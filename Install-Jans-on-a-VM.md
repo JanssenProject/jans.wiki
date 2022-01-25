@@ -1,3 +1,8 @@
+# System Requirements
+* 4 GB RAM
+* 2 CPU
+* 20 GB Disk
+
 # Supported Linux distributions
 * CentOS 8
 * Ubuntu 18
