@@ -5,10 +5,16 @@
 
 # Dynamic download
 1. Download installer
-    `curl https://raw.githubusercontent.com/JanssenProject/jans-setup/master/install.py > install.py`
+```
+    curl https://raw.githubusercontent.com/JanssenProject/jans-setup/master/install.py > install.py
+```
 
 2. Execute installer
-    `python3 install.py`
+```    
+python3 install.py
+```
 
 3. Uninstalling Janssen Server
-    `python3 install.py -uninstall`
+```
+python3 install.py -uninstall
+```
