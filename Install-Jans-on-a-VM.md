@@ -6,7 +6,8 @@
 # Supported Linux distributions
 * CentOS 8
 * Ubuntu 18
-* Ubuntu 20.
+* Ubuntu 20
+* SUSE 15
 
 # Dynamic download
 1. Download installer
