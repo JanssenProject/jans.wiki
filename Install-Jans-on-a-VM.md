@@ -12,7 +12,7 @@
 # Dynamic download
 1. Download installer
 ```
-curl https://raw.githubusercontent.com/JanssenProject/jans/main/jans-linux-setup/install.py > install.py
+curl https://raw.githubusercontent.com/JanssenProject/jans/main/jans-linux-setup/jans_setup/install.py > install.py
 ```
 
 2. Execute installer
