@@ -5,7 +5,6 @@
 
 # Supported Linux distributions
 * CentOS 8
-* Ubuntu 18
 * Ubuntu 20
 * SUSE 15
 
