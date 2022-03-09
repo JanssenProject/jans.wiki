@@ -27,22 +27,24 @@ python3 install.py -uninstall
 # Install from package
 - For el8
 ```
-wget https://repo.gluu.org/jans/jans-1.0.0-el8.x86_64.rpm
-sudo rpm -i jans-1.0.0-el8.x86_64.rpm
+yum install epel-release
+yum install curl
+yum install -y https:$(curl -s -L https://api.github.com/repos/JanssenProject/jans/releases/latest | egrep -o '/.*el8.x86_64.rpm' | head -n 1)
 sudo python3 /opt/jans/jans-setup/setup.py
 ```
 
-- For Ubuntu
+- For Ubuntu 20
 ```
-wget https://repo.gluu.org/jans/jans_1.0.0~ubuntu20.04_amd64.deb
-sudo dpkg -i jans_1.0.0~ubuntu20.04_amd64.deb
-sudo apt-get -f install
+apt update
+apt install wget curl
+wget http:$(curl -s -L https://api.github.com/repos/JanssenProject/jans/releases/latest | egrep -o '/.*ubuntu20.04_amd64.deb' | head -n 1) -O /tmp/jans.ubuntu20.04_amd64.deb
+apt install -y /tmp/jans.ubuntu20.04_amd64.deb
 sudo python3 /opt/jans/jans-setup/setup.py
 ```
 
 - For Suse
 ```
-wget https://repo.gluu.org/jans/jans-1.0.0-suse15.x86_64.rpm
-sudo zypper install jans-1.0.0-suse15.x86_64.rpm
+zypper install curl
+zypper --no-gpg-checks install -y https:$(curl -s -L https://api.github.com/repos/JanssenProject/jans/releases/latest | egrep -o '/.*suse15.x86_64.rpm' | head -n 1)
 sudo python3 /opt/jans/jans-setup/setup.py
 ```
