@@ -27,7 +27,7 @@ python3 install.py -uninstall
 # Install from package
 - For el8
 ```
-yum install epel-release
+yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 yum module enable mod_auth_openidc
 yum install curl
 yum install -y https:$(curl -s -L https://api.github.com/repos/JanssenProject/jans/releases/latest | egrep -o '/.*el8.x86_64.rpm' | head -n 1)
