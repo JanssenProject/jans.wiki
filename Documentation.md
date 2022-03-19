@@ -1,0 +1,2 @@
+# Community
+[Community Documentation](https://github.com/JanssenProject/jans/tree/main/docs/community) has helpful information and details needed by community members to get involved and contribute to Janssen Project.
