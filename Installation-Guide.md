@@ -1,9 +1,10 @@
 Here are a few ways to get up and running:
-* [Install on a VM](#install-on-a-vm)
+* [Linux Packages](#linux-packages)
 * [Install on Rancher Marketplace](#install-on-rancher-marketplace)
 * [Install with Minikube and Microk8s](#install-with-minikube-and-microk8s)
+* [Dynamic Download](#dynamic-download)
 
-# Install on a VM
+# Linux Packages
 
 ## System Requirements
 * 4 GB RAM
@@ -11,28 +12,13 @@ Here are a few ways to get up and running:
 * 20 GB Disk
 
 ## Supported Linux distributions
-* CentOS 8
+* el8 (CentOS 8 and RedHat 8)
 * Ubuntu 20
 * SUSE 15
 
-## Dynamic download
-1. Download installer
-```
-curl https://raw.githubusercontent.com/JanssenProject/jans/main/jans-linux-setup/jans_setup/install.py > install.py
-```
-
-2. Execute installer
-```    
-python3 install.py
-```
-
-3. Uninstalling Janssen Server
-```
-python3 install.py -uninstall
-```
-
 ## Install from package
-- For el8
+
+- For el8 (CentOS 8 and RedHat 8)
 ```
 yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 yum module enable mod_auth_openidc
@@ -57,7 +43,7 @@ zypper --no-gpg-checks install -y https:$(curl -s -L https://api.github.com/repo
 sudo python3 /opt/jans/jans-setup/setup.py
 ```
 
-# Install  on Rancher Marketplace
+# Install on Rancher Marketplace
 
 For this quick start we will use a [single node Kubernetes install in docker with a self-signed certificate](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/single-node-docker/). 
 
@@ -84,7 +70,7 @@ Summary of steps :
 10. In Step 2, customize the settings for the Janssen installation. Specifically `Optional Services` from where you can enable Janssen modules.
 11. In Step 3, unselect the `Wait` option and start the installation.
 
-# Install with Minikube and Microk8s
+# Kubernetes
 
 ## System Requirements for cloud deployments
 
@@ -126,3 +112,31 @@ This will install docker, microk8s, helm and Janssen with the default settings t
 | Auth server | `https://FQDN/.well-known/openid-configuration`                 |
 | fido2       | `https://FQDN/.well-known/fido2-configuration` |
 | scim        | `https://FQDN/.well-known/scim-configuration`  |
+
+# Dynamic Download
+
+## System Requirements
+* 4 GB RAM
+* 2 CPU
+* 20 GB Disk
+
+## Supported Linux distributions
+* CentOS 8
+* Ubuntu 20
+* SUSE 15
+
+## Dynamic download
+1. Download installer
+```
+curl https://raw.githubusercontent.com/JanssenProject/jans/main/jans-linux-setup/jans_setup/install.py > install.py
+```
+
+2. Execute installer
+```    
+python3 install.py
+```
+
+3. Uninstalling Janssen Server
+```
+python3 install.py -uninstall
+```
