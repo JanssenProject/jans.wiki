@@ -6,19 +6,18 @@ Here are a few ways to get up and running:
 
 # Linux Packages
 
-## System Requirements
+**System Requirements**
 * 4 GB RAM
 * 2 CPU
 * 20 GB Disk
 
-## Supported Linux distributions
-* el8 (CentOS 8 and RedHat 8)
+**Supported Linux distributions**
+* Enterprise Linux 8 (CentOS 8 and Red Hat 8)
 * Ubuntu 20
 * SUSE 15
 
-## Install from package
 
-- For el8 (CentOS 8 and RedHat 8)
+## Enterprise Linux 8 (CentOS 8 and Red Hat 8)
 ```
 yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 yum module enable mod_auth_openidc
@@ -27,7 +26,7 @@ yum install -y https:$(curl -s -L https://api.github.com/repos/JanssenProject/ja
 sudo python3 /opt/jans/jans-setup/setup.py
 ```
 
-- For Ubuntu 20
+## Ubuntu 20
 ```
 apt update
 apt install wget curl
@@ -36,7 +35,7 @@ apt install -y /tmp/jans.ubuntu20.04_amd64.deb
 sudo python3 /opt/jans/jans-setup/setup.py
 ```
 
-- For Suse
+## Suse 15
 ```
 zypper install curl
 zypper --no-gpg-checks install -y https:$(curl -s -L https://api.github.com/repos/JanssenProject/jans/releases/latest | egrep -o '/.*suse15.x86_64.rpm' | head -n 1)
@@ -49,7 +48,8 @@ For this quick start we will use a [single node Kubernetes install in docker wit
 
 > For a more generic setup, you may use Rancher UI to deploy the setup. For more options please follow this [link](https://rancher.com/docs/rancher/v2.6/en/installation/). 
 
-Summary of steps :
+
+**Summary of steps**:
 
 1. Provision a Linux 4 CPU, 16 GB RAM, and 50GB SSD VM with ports `443` and `80` open. Save the VM IP address. For development environments, the VM can be set up using VMWare Workstation Player or VirtualBox with Ubuntu 20.0.4 operating system running on VM.
 2. Install [Docker](https://docs.docker.com/engine/install/).
@@ -72,10 +72,11 @@ Summary of steps :
 
 # Kubernetes
 
-## System Requirements for cloud deployments
+**System Requirements for cloud deployments**
 
-Note:  
-For local deployments like `minikube` and `microk8s` or cloud installations in demo mode, resources may be set to the minimum and hence can have `8GB RAM`, `4 CPU`, and `50GB disk` in total to run all services.
+  
+> For local deployments like `minikube` and `microk8s` or cloud installations in demo mode, resources may be set to the minimum and hence can have `8GB RAM`, `4 CPU`, and `50GB disk` in total to run all services.
+
 
 Releases of images are in style 1.0.0-beta.0, 1.0.0-0
 
@@ -96,7 +97,7 @@ Please calculate the minimum required resources as per services deployed. The fo
 
 
 
-## Quickstart Janssen with Microk8s
+**Summary of steps**:
 
 Start a fresh ubuntu `18.04` or `20.04` 4 CPU, 16 GB RAM, and 50GB SSD VM with ports `443` and `80` open. Then execute the following
 
@@ -113,19 +114,22 @@ This will install docker, microk8s, helm and Janssen with the default settings t
 | fido2       | `https://FQDN/.well-known/fido2-configuration` |
 | scim        | `https://FQDN/.well-known/scim-configuration`  |
 
+
 # Dynamic Download
 
-## System Requirements
+**System Requirements**
 * 4 GB RAM
 * 2 CPU
 * 20 GB Disk
 
-## Supported Linux distributions
-* CentOS 8
+**Supported Linux distributions**
+* Enterprise Linux 8 (CentOS 8 and Red Hat 8)
 * Ubuntu 20
 * SUSE 15
 
-## Dynamic download
+
+**Summary of steps**
+
 1. Download installer
 ```
 curl https://raw.githubusercontent.com/JanssenProject/jans/main/jans-linux-setup/jans_setup/install.py > install.py
