@@ -17,7 +17,7 @@ Here are a few ways to get up and running:
 * SUSE 15
 
 
-## Enterprise Linux 8 (CentOS 8 and Red Hat 8)
+## EL 8 (CentOS 8 and Red Hat 8)
 ```
 yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 yum module enable mod_auth_openidc
@@ -42,7 +42,7 @@ zypper --no-gpg-checks install -y https:$(curl -s -L https://api.github.com/repo
 sudo python3 /opt/jans/jans-setup/setup.py
 ```
 
-# Install on Rancher Marketplace
+# Rancher Marketplace
 
 For this quick start we will use a [single node Kubernetes install in docker with a self-signed certificate](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/single-node-docker/). 
 
