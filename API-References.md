@@ -1,7 +1,3 @@
-# Janssen API References
-
-## Overview
-
 This page contains the links to all Swagger and Java code documentation for the Janssen Project.
 
 | Service | REST API | Javadoc |  
