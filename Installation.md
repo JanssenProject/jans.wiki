@@ -1,16 +1,16 @@
 Here are a few ways to get up and running:
-* [Install Jans on a VM](https://github.com/JanssenProject/jans/wiki/Install-Jans-on-a-VM)
-* [Minikube and MicroK8s](https://github.com/JanssenProject/jans/wiki/Install-Jans-with-Minikube-and-microk8s-installation)
-* [Rancher Marketplace](https://github.com/JanssenProject/jans/wiki/Install-Jans-on-Rancher-Marketplace)
+* [Install on a VM](#install-on-a-vm)
+* [Install on Rancher Marketplace](#install-on-rancher-marketplace)
+* [Install with Minikube and Microk8s](#install-with-minikube-and-microk8s)
 
-# Install Jans on a VM
+# Install on a VM
 
-## System Requirements
+### System Requirements
 * 4 GB RAM
 * 2 CPU
 * 20 GB Disk
 
-## Supported Linux distributions
+### Supported Linux distributions
 * CentOS 8
 * Ubuntu 20
 * SUSE 15
@@ -57,7 +57,7 @@ zypper --no-gpg-checks install -y https:$(curl -s -L https://api.github.com/repo
 sudo python3 /opt/jans/jans-setup/setup.py
 ```
 
-# Install Jans on Rancher Marketplace
+# Install  on Rancher Marketplace
 
 For this quick start we will use a [single node Kubernetes install in docker with a self-signed certificate](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/single-node-docker/). 
 
@@ -84,7 +84,7 @@ Summary of steps :
 10. In Step 2, customize the settings for the Janssen installation. Specifically `Optional Services` from where you can enable Janssen modules.
 11. In Step 3, unselect the `Wait` option and start the installation.
 
-# Install Jans with Minikube and microk8s installation
+# Install with Minikube and Microk8s
 
 ## System Requirements for cloud deployments
 
