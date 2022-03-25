@@ -3,14 +3,11 @@
 ## Charter
 Refer to [Janssen Project charter](https://github.com/JanssenProject/jans/blob/main/docs/community/charter.md) to understand the mission and technical charter of the Janssen Project
 
-## Copyright notice
-Understand Janssen project's approach towards copyright via [Janssen Project Copyright notices](https://github.com/JanssenProject/jans/blob/main/docs/community/copyright-notices.md)
+## Code of Conduct
+Janssen Project community follows [code of conduct](https://github.com/JanssenProject/jans/blob/main/docs/CODE_OF_CONDUCT.md) that makes this community welcoming and inclusive
 
 ## How to contribute
 Find out how you can contribute to Janssen Project using [contribution guide](https://github.com/JanssenProject/jans/blob/main/docs/CONTRIBUTING.md)
-
-## Code of Conduct
-Janssen Project community follows [code of conduct](https://github.com/JanssenProject/jans/blob/main/docs/CODE_OF_CONDUCT.md) that makes this community welcoming and inclusive
 
 # Releases and Changelog
 Keep track of the latest and greatest of Janssen releases through [Changelog](https://github.com/JanssenProject/jans/blob/main/docs/CHANGELOG.md)
