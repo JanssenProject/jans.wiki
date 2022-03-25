@@ -5,12 +5,12 @@ Here are a few ways to get up and running:
 
 # Install on a VM
 
-### System Requirements
+## System Requirements
 * 4 GB RAM
 * 2 CPU
 * 20 GB Disk
 
-### Supported Linux distributions
+## Supported Linux distributions
 * CentOS 8
 * Ubuntu 20
 * SUSE 15
@@ -110,7 +110,7 @@ Please calculate the minimum required resources as per services deployed. The fo
 
 
 
-## Quickstart Janssen with microk8s
+## Quickstart Janssen with Microk8s
 
 Start a fresh ubuntu `18.04` or `20.04` 4 CPU, 16 GB RAM, and 50GB SSD VM with ports `443` and `80` open. Then execute the following
 
