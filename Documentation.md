@@ -10,7 +10,7 @@ Janssen Project community follows [code of conduct](https://github.com/JanssenPr
 Find out how you can contribute to Janssen Project using [contribution guide](https://github.com/JanssenProject/jans/blob/main/docs/CONTRIBUTING.md)
 
 # Releases and Changelog
-Keep track of the latest and greatest of Janssen releases through [Changelog](https://github.com/JanssenProject/jans/blob/main/docs/CHANGELOG.md)
+Keep track of the latest and greatest of Janssen through [releases](https://github.com/JanssenProject/jans/releases)
 
 # User Guides
 [User Documentation](https://github.com/JanssenProject/jans/tree/main/docs/user) contains guides on how to use and integrate Janssen.
