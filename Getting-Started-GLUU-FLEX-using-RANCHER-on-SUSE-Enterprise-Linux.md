@@ -1,4 +1,4 @@
- <!--- [Give the motivation for the guide, its scope, and its intended audience.] -->
+<!--- [Give the motivation for the guide, its scope, and its intended audience.] -->
 
 # Introduction 
 
@@ -20,19 +20,13 @@ This guide will cover the Gluu Flex installation using Rancher and demonstrate u
 
 This guide is intended as a quick start guide for the new users, it will help with easy setup and configuration of Gluu Flex using Rancher. This guide also covers securing a web application by using Gluu Flex which is an OpenID Connect Provider (OP). 
 
- 
-
 <!--- [Provide an overview of the minimum viable architecture with hints or guidance for upscaling to fully-supported, enterprise deployment.  Include relevant images.] -->
 
-# Technical overview 
-
- 
+# Technical overview  
 
 <!--- [Be sure to clearly state prerequisites for this guide.  Reference other documents to provide guidance where possible.  Include any special consideration notes.] -->
 
 # Prerequisites 
-
- 
 
 <!--- [Provide step-by-step guide (provide console commands or focused screenshots) to installing the components of this solution, assuming the prerequisites are in place.  If it helps clarity, subdivide into sections for each component.] -->
 
@@ -42,14 +36,6 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 # Demonstration 
 
- 
-
- 
-
 <!--- [Restate the motivation, summarize what was covered, suggest next steps.] -->
 
 # Summary 
-
- 
-
- 
