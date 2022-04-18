@@ -32,7 +32,7 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 # Installation 
 
-# Rancher Marketplace
+## Rancher Marketplace
 
 For this quick start we will use a [single node Kubernetes install in docker with a self-signed certificate](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/single-node-docker/). 
 
