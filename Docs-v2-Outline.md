@@ -23,6 +23,7 @@
         * Rancher Marketplace
         * Kubernetes
     * Setup
+    * CORS
 
 * Upgrade Guide
     * VM
@@ -57,6 +58,12 @@
            * Gluu Cert Manager
            * Gluu OpenDJ
 
+* Developer Guide
+    * Interception Script Overview
+    * Testing / Debugging scripts
+    * Web Flows
+    * ... List of Scripts ... 
+
 * Auth Server
     * User Authentication
         * Web Applications
@@ -65,6 +72,17 @@
         * Non-web Devices
         * CIBA
         * JARM
+        * Social Login
+            * Facebook
+            * Google
+            * Apple
+        * Inbound SAML
+        * Forgot Password
+            * Email
+            * SMS
+        * Registration
+        * Multiple Sessions
+        * Adaptive Authentication
     * Client Management
         * Client Registration 
         * Software Statements
@@ -78,6 +96,9 @@
     * Logout
         * Front Channel
         * Back Channel
+    * User Claims (Attributes)
+        * Built-in claims
+        * Adding custom claims
 
 * Config API
 
