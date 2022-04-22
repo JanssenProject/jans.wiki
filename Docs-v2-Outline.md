@@ -57,5 +57,35 @@
            * Gluu Cert Manager
            * Gluu OpenDJ
 
+* Auth Server
+    * User Authentication
+        * Web Applications
+        * Mobile Applications
+        * Single Page Applications
+        * Non-web Devices
+        * CIBA
+        * JARM
+    * Client Management
+        * Client Registration 
+        * Software Statements
+        * Client Authentication
+        * Access Tokens
+        * Refresh Tokens
+        * Scopes
+        * PAR
+        * RAR
+    * Key Management
+    * Logout
+        * Front Channel
+        * Back Channel
 
+* Config API
+
+* FIDO 
+
+* SCIM
+
+* Client API
+
+* Eleven
 
