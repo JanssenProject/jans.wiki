@@ -1,5 +1,8 @@
 * Deployment and Planning Guide
     * Use Cases
+    * Components
+    * Persistence
+    * Caching
     * Cloud Native
     * VM Cluster
     * VM Single Instance
@@ -16,9 +19,9 @@
         * Rancher Marketplace
         * Kubernetes
 
-# Reference
+* Reference
    * Swagger API
-   * Database Schema
+   * Database Schema / Indexing / Operational Basics
         * LDAP
         * MySQL
         * Couchbase
@@ -28,4 +31,5 @@
        * FIDO
        * SCIM
        * Auth Server
+   * Javadocs
 
