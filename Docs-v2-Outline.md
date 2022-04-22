@@ -12,6 +12,7 @@
     * VM Single Instance
     * Multi-tenancy
     * Benchmarking
+    * Timeout Management (Sessions, Tokens, Applications)
 
 * Installation
     * VM
@@ -65,7 +66,10 @@
     * ... List of Scripts ... 
 
 * Auth Server
+    * OpenID Provider Metadata
     * User Authentication
+        * Pairwise / Public subject identifiers
+        * id_token (include claims)
         * Web Applications
         * Mobile Applications
         * Single Page Applications
@@ -85,13 +89,16 @@
         * Adaptive Authentication
     * Client Management
         * Client Registration 
-        * Software Statements
         * Client Authentication
         * Access Tokens
         * Refresh Tokens
-        * Scopes
+        * Scopes (OpenID, OAuth, Dynamic, Spontaneous)
+        * Redirect URIs
+        * Grant Types
+        * Software Statements
+        * Sector Identifier
         * PAR
-        * RAR
+        * Client Metadata
     * Key Management
     * Logout
         * Front Channel
