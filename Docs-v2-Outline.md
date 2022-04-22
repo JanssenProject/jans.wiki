@@ -24,8 +24,15 @@
         * Kubernetes
     * Setup
 
+* Upgrade Guide
+    * VM
+    * Cloud Native
+        * Zero downtime Upgrades
+    * Backup
+    * Rollback
+
 * Reference
-   * Swagger API
+   * Swagger / OpenAPI Documentation
    * Database Schema / Indexing / Operational Basics
         * LDAP
         * MySQL
