@@ -1,12 +1,17 @@
-* Deployment and Planning Guide
+* Architecture Guide
+    * Platform Goal
     * Use Cases
     * Components
+    * Key Management
+
+* Deployment and Planning Guide
     * Persistence
     * Caching
     * Cloud Native
     * VM Cluster
     * VM Single Instance
     * Multi-tenancy
+    * Benchmarking
 
 * Installation
     * VM
@@ -14,10 +19,10 @@
         * EL 8 
         * Suse 
         * Dynamic Download
-        * Setup Script
     * Cloud Native
         * Rancher Marketplace
         * Kubernetes
+    * Setup
 
 * Reference
    * Swagger API
