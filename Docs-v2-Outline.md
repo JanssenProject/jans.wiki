@@ -78,7 +78,7 @@
         * Web Applications
         * Mobile Applications
         * Single Page Applications
-        * Non-web Devices
+        * Non-web Devices (ROPW / Device Flow)
         * CIBA
         * JARM
         * Social Login
@@ -92,6 +92,14 @@
             * SMS
         * Multiple Sessions
         * Adaptive Authentication
+    * API Access Control
+        * Client Credential Grant Flow
+        * Using scopes to manage extent of Access
+        * Adding claims into access tokens
+        * Reference versus Value access tokens: When to JWT?
+        * Software Statements: trusted client registration
+        * Using OAuth with API Gateways
+        * Using OPA and access tokens
     * Client Management
         * Client metadata table 
         * Client Registration 
@@ -110,6 +118,10 @@
     * User Claims (Attributes)
         * Built-in claims
         * Adding custom claims
+    * UMA
+        * Introduction: When to use it
+        * Non-browser UMA flows
+        * Interacting with users via the claims gathering endpoint
 
 * Config API
 
