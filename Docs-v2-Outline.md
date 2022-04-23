@@ -1,10 +1,10 @@
-* Architecture Guide
+* **Architecture Guide**
     * Platform Goal
     * Use Cases
     * Components
     * Key Management
 
-* Deployment and Planning Guide
+* **Deployment and Planning Guide**
     * Persistence
     * Caching
     * Cloud Native
@@ -14,7 +14,7 @@
     * Benchmarking
     * Timeout Management (Sessions, Tokens, Applications)
 
-* Installation
+* **Installation**
     * Setup / Initial Configuration
     * VM
         * Ubuntu 
@@ -27,7 +27,7 @@
         * Kubernetes - Local / Amazon / Google / MS / Open Shift 
     * CORS configuration
 
-* Upgrade Guide
+* **Upgrade Guide**
     * VM
         * Version upgrade paths
         * Backup
@@ -37,7 +37,7 @@
         * Backup
         * Rollback
 
-* Reference
+* **Reference**
    * Swagger / OpenAPI Documentation
    * Database Schema / Indexing / Operational Basics
         * LDAP
@@ -63,13 +63,13 @@
            * Gluu Cert Manager
            * Gluu OpenDJ
 
-* Developer Guide
+* **Developer Guide**
     * Interception Script Overview
     * Testing / Debugging scripts
     * Web Flows
     * ... List of Scripts ... 
 
-* Auth Server
+* **Auth Server**
     * OpenID Provider metadata
     * Supported cryptographic Algorithms
     * Key management and rotation
@@ -136,7 +136,7 @@
         * Non-browser UMA flows
         * Interacting with users via the claims gathering endpoint
 
-* User Guide
+* **User Guide**
     * Custom Web Development
         * Protecting a website with mod_auth_openidc
         * AppAuth iOS
@@ -152,22 +152,49 @@
         * Rancher + Jans
         * Rocket + Jans
 
-* Config API
+* **Config API**
+    * Swagger
+    * Configuration
+    * Security
+    * Logs
+    * Monitoring
 
-* FIDO 
+* **FIDO** 
+    * Swagger
+    * Configuration
+    * Vendor metadata management
+    * Key management / rotation
+    * Logs
+    * Monitoring
+    * Support for USB authenticators
+    * Support for platform authenticators
+    * Support for Bluetooth authenticators
+    * SCIM Extension
 
-* SCIM
+* **SCIM**
+    * Swagger
+    * Configuration
+    * Logs
+    * Monitoring
+    * OAuth protection
+    * Security considerations
 
-* Client API
+* **Client API**
+    * Overview
+    * Swagger
+    * Configuration
+    * Logs
+    * Monitoring
+    * Key management
 
-* Cloud Native Operation Guide
+* **Cloud Native Operation Guide**
     * Logs
     * Health Check
     * Restarting pods
     * Secret management
     * Managing istio service mesh
  
-* VM Operation Guide
+* **VM Operation Guide**
    * Running setup
    * Backup
    * Logs
