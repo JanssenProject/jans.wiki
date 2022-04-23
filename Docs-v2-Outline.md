@@ -197,9 +197,9 @@
     * Logs
     * Monitoring
     * OAuth protection
-***
-
     * Security considerations
+
+***
 
 * **Client API**
     * Overview
