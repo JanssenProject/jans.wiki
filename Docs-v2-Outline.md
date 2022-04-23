@@ -209,6 +209,9 @@
     * Monitoring
     * Key management
 
+ 
+***
+
 * **Cloud Native Operation Guide**
     * Logs
     * Health Check
@@ -216,6 +219,8 @@
     * Secret management
     * Managing istio service mesh
  
+***
+
 * **VM Operation Guide**
    * Running setup
    * Backup
