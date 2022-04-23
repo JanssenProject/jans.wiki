@@ -4,6 +4,8 @@
     * Components
     * Key Management
 
+***
+
 * **Deployment and Planning Guide**
     * Persistence
     * Caching
@@ -177,6 +179,8 @@
     * Logs
     * Monitoring
     * OAuth protection
+***
+
     * Security considerations
 
 * **Client API**
