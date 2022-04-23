@@ -15,6 +15,7 @@
     * Timeout Management (Sessions, Tokens, Applications)
 
 * Installation
+    * Setup / Initial Configuration
     * VM
         * Ubuntu 
         * EL 8 
@@ -22,16 +23,18 @@
         * Dynamic Download
     * Cloud Native
         * Rancher Marketplace
-        * Kubernetes
-    * Setup
-    * CORS
+        * Kubernetes - Local / Amazon / Google / MS / Open Shift 
+    * CORS configuration
 
 * Upgrade Guide
     * VM
+        * Version upgrade paths
+        * Backup
+        * Rollback
     * Cloud Native
-        * Zero downtime Upgrades
-    * Backup
-    * Rollback
+        * Version upgrade paths
+        * Backup
+        * Rollback
 
 * Reference
    * Swagger / OpenAPI Documentation
