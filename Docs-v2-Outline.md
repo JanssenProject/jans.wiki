@@ -92,6 +92,7 @@
             * SMS
         * Multiple Sessions
         * Adaptive Authentication
+        * Internationalization (language support)
     * API Access Control
         * Client Credential Grant Flow
         * Using scopes to manage extent of Access
