@@ -230,3 +230,24 @@
    * Managing key rotation
    * Certificates
    * Web services
+
+
+*** 
+
+* **Two-Factor Authentication Catalog **
+    * Gluu Casa
+    * FIDO / WebAuthn
+    * OTP
+    * SMS SMPP
+    * SMS Twilio
+    * Email
+    * BioID
+    * Whispeak
+    * Duo Security
+    * PingID
+    * Deduce
+    * PrivacyIdea
+    * Vericlouds
+    * Stytch
+    * Transmit
+    * 1Kosmos
