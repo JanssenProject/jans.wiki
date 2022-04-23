@@ -66,7 +66,9 @@
     * ... List of Scripts ... 
 
 * Auth Server
-    * OpenID Provider Metadata
+    * OpenID Provider metadata
+    * Supported cryptographic Algorithms
+    * Key management and rotation
     * User Authentication
         * Pairwise / Public subject identifiers
         * id_token (include claims)
@@ -81,13 +83,14 @@
             * Google
             * Apple
         * Inbound SAML
+        * Registration
         * Forgot Password
             * Email
             * SMS
-        * Registration
         * Multiple Sessions
         * Adaptive Authentication
     * Client Management
+        * Client metadata table 
         * Client Registration 
         * Client Authentication
         * Access Tokens
@@ -98,8 +101,6 @@
         * Software Statements
         * Sector Identifier
         * PAR
-        * Client Metadata
-    * Key Management
     * Logout
         * Front Channel
         * Back Channel
@@ -115,5 +116,19 @@
 
 * Client API
 
-* Eleven
-
+* Cloud Native Operation Guide
+    * Logs
+    * Health Check
+    * Restarting pods
+    * Secret management
+    * Managing istio service mesh
+ 
+* VM Operation Guide
+   * Running setup
+   * Backup
+   * Logs
+   * Checking service status
+   * Restarting services
+   * Managing key rotation
+   * Certificates
+   * Web services
