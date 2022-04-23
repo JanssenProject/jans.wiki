@@ -234,7 +234,7 @@
 
 *** 
 
-* **Two-Factor Authentication Catalog **
+* **Two-Factor Authentication Catalog**
     * Gluu Casa
     * FIDO / WebAuthn
     * OTP
@@ -251,3 +251,5 @@
     * Stytch
     * Transmit
     * 1Kosmos
+
+***
