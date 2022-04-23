@@ -20,6 +20,7 @@
         * Ubuntu 
         * EL 8 
         * Suse 
+        * RHEL 8 FIPS DISA STIG
         * Dynamic Download
     * Cloud Native
         * Rancher Marketplace
@@ -72,15 +73,20 @@
     * OpenID Provider metadata
     * Supported cryptographic Algorithms
     * Key management and rotation
+    * Reporting
+        * Monthly active users
+        * Failed / Successful authentications
+        * Tokens issued
+        * Counts of Users, Clients 
     * User Authentication
         * Pairwise / Public subject identifiers
         * id_token (include claims)
+        * Consent
+        * Forcing re-authentication
         * Web Applications
         * Mobile Applications
         * Single Page Applications
         * Non-web Devices (ROPW / Device Flow)
-        * CIBA
-        * JARM
         * Social Login
             * Facebook
             * Google
@@ -93,14 +99,20 @@
         * Multiple Sessions
         * Adaptive Authentication
         * Internationalization (language support)
+        * PKCS
+        * CIBA
+        * JARM
+        * DPoP
+        * MTLS
     * API Access Control
+        * Access tokens: reference tokens versus value tokens (aka JWT's)
         * Client Credential Grant Flow
         * Using scopes to manage extent of Access
         * Adding claims into access tokens
-        * Reference versus Value access tokens: When to JWT?
         * Software Statements: trusted client registration
         * Using OAuth with API Gateways
         * Using OPA and access tokens
+        * Swagger / OpenAPI best practices for security
     * Client Management
         * Client metadata table 
         * Client Registration 
@@ -123,6 +135,22 @@
         * Introduction: When to use it
         * Non-browser UMA flows
         * Interacting with users via the claims gathering endpoint
+
+* User Guide
+    * Custom Web Development
+        * Protecting a website with mod_auth_openidc
+        * AppAuth iOS
+        * AppAuth Android
+        * AppAuth JS 
+        * Node + Jans
+        * React + Jans
+        * Angular + Jans
+        * Spring Boot + Jans
+        * Django + Jans
+        * Flask + Jans
+    * Applications
+        * Rancher + Jans
+        * Rocket + Jans
 
 * Config API
 
