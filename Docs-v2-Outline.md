@@ -16,6 +16,8 @@
     * Benchmarking
     * Timeout Management (Sessions, Tokens, Applications)
 
+***
+
 * **Installation**
     * Setup / Initial Configuration
     * VM
@@ -29,6 +31,8 @@
         * Kubernetes - Local / Amazon / Google / MS / Open Shift 
     * CORS configuration
 
+***
+
 * **Upgrade Guide**
     * VM
         * Version upgrade paths
@@ -38,6 +42,8 @@
         * Version upgrade paths
         * Backup
         * Rollback
+
+***
 
 * **Reference**
    * Swagger / OpenAPI Documentation
@@ -65,11 +71,15 @@
            * Gluu Cert Manager
            * Gluu OpenDJ
 
+***
+
 * **Developer Guide**
     * Interception Script Overview
     * Testing / Debugging scripts
     * Web Flows
     * ... List of Scripts ... 
+
+***
 
 * **Auth Server**
     * OpenID Provider metadata
@@ -138,6 +148,8 @@
         * Non-browser UMA flows
         * Interacting with users via the claims gathering endpoint
 
+***
+
 * **User Guide**
     * Custom Web Development
         * Protecting a website with mod_auth_openidc
@@ -154,12 +166,16 @@
         * Rancher + Jans
         * Rocket + Jans
 
+***
+
 * **Config API**
     * Swagger
     * Configuration
     * Security
     * Logs
     * Monitoring
+
+***
 
 * **FIDO** 
     * Swagger
@@ -172,6 +188,8 @@
     * Support for platform authenticators
     * Support for Bluetooth authenticators
     * SCIM Extension
+
+***
 
 * **SCIM**
     * Swagger
