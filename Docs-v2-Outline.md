@@ -1,12 +1,7 @@
-* **Architecture Guide**
+* **Deployment and Planning Guide**
     * Platform Goal
     * Use Cases
     * Components
-    * Key Management
-
-***
-
-* **Deployment and Planning Guide**
     * Cloud Native
     * VM Cluster
     * VM Single Instance
