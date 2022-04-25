@@ -81,6 +81,7 @@
         * Person Authentication
         * Consent Gathering
         * Post Authentication
+        * id_token
         * Resource Owner Password Credentials
         * CIBA End User Notification
         * OpenID Configuration
@@ -95,12 +96,17 @@
         * UMA RPT Policies
         * UMA Claims Gathering
         * SCIM
+        * Persistence
 ***
 
 * **Auth Server**
     * OpenID Provider metadata
-    * Supported cryptographic Algorithms
-    * Key management and rotation
+    * Crypto
+        * Supported cryptographic Algorithms
+        * Local PKCS key storage
+        * Key rotation
+        * Jans Eleven HSM API
+    * Health
     * Reporting
         * Monthly active users
         * Failed / Successful authentications
@@ -114,6 +120,7 @@
         * Web Applications
         * Mobile Applications
         * Single Page Applications
+        * Impersonation
         * Non-web Devices (ROPW / Device Flow)
         * Social Login
             * Facebook
@@ -130,6 +137,7 @@
         * JARM
         * DPoP
         * MTLS
+        * Custom Request params
     * API Access Control
         * Access tokens: reference tokens versus value tokens (aka JWT's)
         * Client Credential Grant Flow
@@ -165,7 +173,12 @@
         * Web Pages (Login, Consent etc)
         * Client Configuration (e.g. Display Name [#1057](https://github.com/JanssenProject/jans/issues/1057))
         * Scope descriptions
-
+    * Logging
+        * Standard logs
+        * Log Levels
+        * Audit logs
+        * Custom logs
+        * log4j2 configuration
 ***
 
 * **Integration Guide**
@@ -174,12 +187,14 @@
         * AppAuth iOS
         * AppAuth Android
         * AppAuth JS 
-        * Node + Jans
-        * React + Jans
-        * Angular + Jans
-        * Spring Boot + Jans
-        * Django + Jans
-        * Flask + Jans
+        * Node
+        * React
+        * React Native
+        * Angular
+        * Spring Boot
+        * Django
+        * Flask
+        * ASP .Net 
     * SAML
         * SSO with SAML SP's
             * Shibboleth IDP with Gluu Server 4
@@ -261,6 +276,7 @@
     * Gluu Casa
     * FIDO / WebAuthn
     * OTP
+    * Super Gluu
     * SMS SMPP
     * SMS Twilio
     * Email
