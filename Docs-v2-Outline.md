@@ -110,7 +110,6 @@
             * SMS
         * Multiple Sessions
         * [Adaptive Authentication](https://github.com/JanssenProject/jans/wiki/Adaptive-Authentication-scripts-(Person-Authentication-scripts))
-        * Internationalization (language support)
         * PKCS
         * CIBA
         * JARM
@@ -147,6 +146,10 @@
         * Introduction: When to use it
         * Non-browser UMA flows
         * Interacting with users via the claims gathering endpoint
+    * International
+        * Web Pages (Login, Consent etc)
+        * Client Configuration (e.g. Display Name [#1057](https://github.com/JanssenProject/jans/issues/1057))
+        * Scope descriptions
 
 ***
 
