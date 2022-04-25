@@ -99,7 +99,7 @@
         * Mobile Applications
         * Single Page Applications
         * Non-web Devices (ROPW / Device Flow)
-        * Social Login
+        * [Social Login](https://github.com/JanssenProject/jans/wiki/Social-logins)
             * Facebook
             * Google
             * Apple
