@@ -74,10 +74,14 @@
 ***
 
 * **Developer Guide**
-    * [Interception Script Overview](https://github.com/JanssenProject/jans/wiki/Interception-scripts--(or--Custom-scripts))
-    * Testing / [Debugging scripts](https://github.com/JanssenProject/jans/wiki/Debugging-a-custom-script)
+    * Interception Script Overview
+    * Testing / Debugging scripts
     * Web Flows
-    * [... List of Scripts ...](https://github.com/JanssenProject/jans/wiki/Interception-scripts--(or--Custom-scripts)#types-of-interception-scripts-in-jans-server) 
+    * Scripts
+        * 
+        * 
+        * 
+        *
 
 ***
 
@@ -99,9 +103,9 @@
         * Mobile Applications
         * Single Page Applications
         * Non-web Devices (ROPW / Device Flow)
-        * [Social Login](https://github.com/JanssenProject/jans/wiki/Social-logins)
+        * Social Login
             * Facebook
-            * [Google](https://github.com/JanssenProject/jans/wiki/Social-Login-with-Google)
+            * Google
             * Apple
         * Inbound SAML
         * Registration
@@ -109,7 +113,7 @@
             * Email
             * SMS
         * Multiple Sessions
-        * [Adaptive Authentication](https://github.com/JanssenProject/jans/wiki/Adaptive-Authentication-scripts-(Person-Authentication-scripts))
+        * Adaptive Authentication
         * PKCS
         * CIBA
         * JARM
