@@ -213,8 +213,8 @@
         * Federation with SAML IDPs
         * SAML IDP Initiated Authentication
     * Applications
-        * Rancher + Jans
-        * Rocket + Jans
+        * Rancher
+        * Rocket
         * NextCloud
         * Wordpress
         * Magento
