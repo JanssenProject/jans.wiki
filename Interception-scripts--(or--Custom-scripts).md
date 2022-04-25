@@ -52,11 +52,11 @@ class UpdateToken(UpdateTokenType):
 
    def modifyIdToken(self, jsonWebResponse, context):
 
-       Step1: <get openbanking_intent_id from session >
+       # Step1: <get openbanking_intent_id from session >
               sessionId = context.getSession()
               openbanking_intent_id = sessionId.getSessionAttributes().get("openbanking_intent_id ")   
     
-       Step2: <add custom claims to ID token here>
+       # Step2: <add custom claims to ID token here>
               jsonWebResponse.getClaims().setClaim("openbanking_intent_id ", openbanking_intent_id )
                 
 ```
