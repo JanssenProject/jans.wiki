@@ -78,23 +78,23 @@
     * Testing / Debugging scripts
     * Web Flows
     * Scripts
-        1 Person Authentication
-        1 Consent Gathering
-        1 Post Authentication
-        1 Resource Owner Password Credentials
-        1 CIBA End User Notification
-        1 OpenID Configuration
-        1 Dynamic Scopes
-        1 Application Session
-        1 End Session
-        1 Client Registration
-        1 Introspection
-        1 Update Token
-        1 Revoke Token
-        1 ID Generator
-        1 UMA RPT Policies
-        1 UMA Claims Gathering
-        1 SCIM
+        1. Person Authentication
+        1. Consent Gathering
+        1. Post Authentication
+        1. Resource Owner Password Credentials
+        1. CIBA End User Notification
+        1. OpenID Configuration
+        1. Dynamic Scopes
+        1. Application Session
+        1. End Session
+        1. Client Registration
+        1. Introspection
+        1. Update Token
+        1. Revoke Token
+        1. ID Generator
+        1. UMA RPT Policies
+        1. UMA Claims Gathering
+        1. SCIM
 ***
 
 * **Auth Server**
