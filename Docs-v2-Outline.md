@@ -119,7 +119,6 @@
             * Facebook
             * Google
             * Apple
-        * Inbound SAML
         * Registration
         * Forgot Password
             * Email
@@ -169,7 +168,7 @@
 
 ***
 
-* **User Guide**
+* **Integration Guide**
     * Custom Web Development
         * Protecting a website with mod_auth_openidc
         * AppAuth iOS
@@ -181,6 +180,11 @@
         * Spring Boot + Jans
         * Django + Jans
         * Flask + Jans
+    * SAML
+        * SSO with SAML SP's
+            * Shibboleth IDP with Gluu Server 4
+            * SimpleSAML PHP
+        * Federation with SAML IDPs
     * Applications
         * Rancher + Jans
         * Rocket + Jans
