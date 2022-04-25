@@ -166,6 +166,10 @@
         * Software Statements
         * Sector Identifier
         * PAR
+    * FAPI
+        * Open Banking Requirements
+        * Client Registration
+        * FAPI Authentication Request
     * Logout
         * Front Channel
         * Back Channel
