@@ -7,13 +7,19 @@
 ***
 
 * **Deployment and Planning Guide**
-    * Persistence
-    * Caching
     * Cloud Native
     * VM Cluster
     * VM Single Instance
+    * Persistence
+    * Caching
+    * Load Balancers
+    * Certificates / Keys
+    * DNS
     * Multi-tenancy
     * Benchmarking
+    * Application Portal
+    * Discovery
+    * Customization / Localization
     * Timeout Management (Sessions, Tokens, Applications)
 
 ***
@@ -115,6 +121,8 @@
     * User Authentication
         * Pairwise / Public subject identifiers
         * id_token (include claims)
+        * ACRs
+        * Prompt parameter / Login Hint
         * Consent
         * Passwordless
         * Forcing re-authentication
@@ -123,6 +131,7 @@
         * Single Page Applications
         * Impersonation
         * Non-web Devices (ROPW / Device Flow)
+        * Returning Group / Role User information
         * Social Login
             * Facebook
             * Google
@@ -203,9 +212,14 @@
             * Shibboleth IDP with Gluu Server 4
             * SimpleSAML PHP
         * Federation with SAML IDPs
+        * SAML IDP Initiated Authentication
     * Applications
         * Rancher + Jans
         * Rocket + Jans
+        * NextCloud
+        * Wordpress
+        * Magento
+        * Teleport
     * Passport-JS
 ***
 
@@ -282,6 +296,8 @@
     * Super Gluu
     * SMS SMPP
     * SMS Twilio
+    * Radius
+    * Windows SPENGO / Kerberos
     * Email
     * X.509 Certificate 
     * Allowed Countries
