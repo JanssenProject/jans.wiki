@@ -116,6 +116,7 @@
         * Pairwise / Public subject identifiers
         * id_token (include claims)
         * Consent
+        * Passwordless
         * Forcing re-authentication
         * Web Applications
         * Mobile Applications
@@ -127,6 +128,8 @@
             * Google
             * Apple
         * Registration
+        * Password Expiration
+        * Lock account on failed attempts
         * Forgot Password
             * Email
             * SMS
@@ -280,6 +283,8 @@
     * SMS SMPP
     * SMS Twilio
     * Email
+    * X.509 Certificate 
+    * Allowed Countries
     * BioID
     * Whispeak
     * Duo Security
@@ -290,5 +295,6 @@
     * Stytch
     * Transmit
     * 1Kosmos
+    * Gluu Scan API
 
 ***
