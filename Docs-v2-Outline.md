@@ -74,10 +74,10 @@
 ***
 
 * **Developer Guide**
-    * Interception Script Overview
+    * [Interception Script Overview](https://github.com/JanssenProject/jans/wiki/Interception-scripts--(or--Custom-scripts))
     * Testing / Debugging scripts
     * Web Flows
-    * ... List of Scripts ... 
+    * [... List of Scripts ...](https://github.com/JanssenProject/jans/wiki/Interception-scripts--(or--Custom-scripts)#types-of-interception-scripts-in-jans-server) 
 
 ***
 
