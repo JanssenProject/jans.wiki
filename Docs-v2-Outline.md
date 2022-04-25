@@ -220,6 +220,13 @@
         * Wordpress
         * Magento
         * Teleport
+    * SaaS provider
+        * Office365
+        * Salesforce
+        * Google
+        * Zoom
+        * Webex 
+        * Amazon AWS
     * Passport-JS
 ***
 
