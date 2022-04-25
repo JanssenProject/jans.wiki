@@ -220,6 +220,7 @@
         * Wordpress
         * Magento
         * Teleport
+        * Moodle
     * SaaS provider
         * Office365
         * Salesforce
@@ -227,6 +228,8 @@
         * Zoom
         * Webex 
         * Amazon AWS
+        * Jira
+        * Docusign
     * Passport-JS
 ***
 
@@ -304,7 +307,7 @@
     * SMS SMPP
     * SMS Twilio
     * Radius
-    * Windows SPENGO / Kerberos
+    * Integrated Windows Authentication (IWA) / SPENGO / Kerberos
     * Email
     * X.509 Certificate 
     * Allowed Countries
