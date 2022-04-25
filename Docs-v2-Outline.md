@@ -101,7 +101,7 @@
         * Non-web Devices (ROPW / Device Flow)
         * [Social Login](https://github.com/JanssenProject/jans/wiki/Social-logins)
             * Facebook
-            * Google
+            * [Google](https://github.com/JanssenProject/jans/wiki/Social-Login-with-Google)
             * Apple
         * Inbound SAML
         * Registration
