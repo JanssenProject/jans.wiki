@@ -90,7 +90,7 @@ More details of this mentioned in the [link](https://github.com/maduvena/jans-do
 4. 
 
 ## Implementing Multistep authentication
-1. [Redirect to previous step](https://github.com/JanssenProject/jans/blob/main/jans-linux-setup/jans_setup/static/extension/person_authentication/other/basic.reset_to_step/BasicResetToStepExternalAuthenticator.py): The purpose of mentioning this script here is to give an example of the Person authentication custom script can easily modified to incorporate a business requirement. 
+1. [Redirect to previous step](https://github.com/JanssenProject/jans/blob/main/jans-linux-setup/jans_setup/static/extension/person_authentication/other/basic.reset_to_step/BasicResetToStepExternalAuthenticator.py): The purpose of mentioning this script here is to give an example of the Person authentication custom script where the number of steps varies depending on the context or business requirement. 
 
 ## Implementing Social logins 
 You can use a `PersonAuthenticationType` script to allow users to sign using credentials from popular **Social Identity providers ** or **Inbound Identity Providers** like Facebook, Google and Apple. After users authenticate, we provision their Social Identity Provider credentials into the Jans-auth server. No additional username, password, credentials are needed for this user.
