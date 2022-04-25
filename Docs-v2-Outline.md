@@ -299,7 +299,7 @@
 
 *** 
 
-* **Two-Factor Authentication Catalog**
+* ** Authentication Script Catalog**
     * Gluu Casa
     * FIDO / WebAuthn
     * OTP
@@ -309,6 +309,9 @@
     * Radius
     * Integrated Windows Authentication (IWA) / SPENGO / Kerberos
     * Email
+    * Forgot Password
+    * Registration
+    * Account Lockout
     * X.509 Certificate 
     * Allowed Countries
     * BioID
