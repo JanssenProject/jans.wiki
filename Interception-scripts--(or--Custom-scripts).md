@@ -16,7 +16,7 @@ Scripts can easily be upgraded and doesn't require forking the Jans Server code 
 
 # Types of Interception scripts in Jans server
 Listed below, are custom scripts classified into various types, each of which represents a feature of the Jans server that can be extended as per the business need. Each script type is described by a java interface whose methods should be overridden to implement your business case. 
-1. [Person Authentication](https://github.com/maduvena/jans-docs/wiki/Person-Authentication-scripts) : Allows the definition of multi-step authentication workflows, including adaptive authentication, where the number of steps varies depending on the context
+1. [Person Authentication](https://github.com/maduvena/jans-docs/wiki/Person-Authentication-scripts) : Allows the definition of multi-step authentication workflows, including adaptive authentication - where the number of steps varies depending on the context.
 1. Consent Gathering : Allows exact customization of the authorization (or consent) process. By default, the OP will request authorization for each scope, and display the respective scope description.
 1. User Registration
 1. Update User
