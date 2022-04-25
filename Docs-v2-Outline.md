@@ -188,7 +188,7 @@
     * Applications
         * Rancher + Jans
         * Rocket + Jans
-
+    * Passport-JS
 ***
 
 * **Config API**
