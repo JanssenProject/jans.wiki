@@ -109,7 +109,7 @@
             * Email
             * SMS
         * Multiple Sessions
-        * Adaptive Authentication
+        * [Adaptive Authentication](https://github.com/JanssenProject/jans/wiki/Person-Authentication-scripts)
         * Internationalization (language support)
         * PKCS
         * CIBA
