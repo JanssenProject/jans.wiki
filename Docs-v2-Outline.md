@@ -21,6 +21,7 @@
     * Self-Service Password / 2FA Portal
     * Identity Access Governance 
     * Role Based Access Management
+    * Integration with a central Authorization Service
     * Stepped-up Authentication / Adaptive Authentication
     * Delegated User Administration
     * Passwordless Authentication
@@ -125,6 +126,7 @@
         * Local PKCS key storage
         * Key rotation
         * Jans Eleven HSM API
+        * How to validate JWTs
     * Health
     * Reporting
         * Monthly active users
@@ -138,6 +140,10 @@
         * Request objects
         * Prompt parameter / Login Hint
         * Consent
+            * Customize
+            * List / Delete Consents for Person
+        * Userinfo endpoint
+             * Overview, configuration, claims parameter
         * Passwordless
         * Forcing re-authentication
         * Web Applications
@@ -152,11 +158,12 @@
             * Apple
         * Registration
         * Password Expiration
-        * Lock account on failed attempts
+        * Temporarirly locking or permanently disabling accounts
         * Forgot Password
             * Email
             * SMS
-        * Multiple Sessions
+        * Multiple Sessions in One Browser
+        * Multiple Sessions for many browsers, devices
         * Adaptive Authentication
         * PKCS
         * CIBA
@@ -187,12 +194,15 @@
         * PAR
         * Custom Client Claims
     * FAPI
-        * Open Banking Requirements
+        * Open Banking Requirements / Federation Operator Role
         * Client Registration
+        * MTLS
         * FAPI Authentication Request
     * Logout
         * Front Channel
         * Back Channel
+        * Customizing logout
+        * Forcing logout on browser exit
     * User Claims (Attributes)
         * Built-in claims
         * Adding custom claims
@@ -285,6 +295,7 @@
     * Monitoring
     * OAuth protection
     * Security considerations
+    * Bulk adding users
 
 ***
 
