@@ -87,7 +87,7 @@
     * Interception Script Overview
     * Testing / Debugging scripts
     * Web Flows
-    * Set variables in Context
+    * Set variables in Context for scripts / xhtml
     * Customization
         * Message files
         * Error Pages
@@ -135,6 +135,7 @@
         * Pairwise / Public subject identifiers
         * id_token (include claims)
         * ACRs
+        * Request objects
         * Prompt parameter / Login Hint
         * Consent
         * Passwordless
