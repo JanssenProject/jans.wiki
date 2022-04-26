@@ -332,7 +332,7 @@
 
 *** 
 
-* ** Authentication Script Catalog**
+* **Authentication Script Catalog**
     * Gluu Casa
     * FIDO / WebAuthn
     * OTP
