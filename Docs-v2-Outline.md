@@ -7,6 +7,7 @@
     * VM Single Instance
     * Persistence
     * Caching
+    * Security Best Practices
     * Load Balancers
     * Certificates / Keys
     * DNS
@@ -17,11 +18,13 @@
     * Customization / Localization
     * Timeout Management (Sessions, Tokens, Applications)
     * Identity Management
+    * Self-Service Password / 2FA Portal
     * Identity Access Governance 
     * Role Based Access Management
     * Stepped-up Authentication / Adaptive Authentication
     * Delegated User Administration
     * Passwordless Authentication
+    * Authenticating non-humans (Machine-to-Machine)
 
 ***
 
@@ -84,6 +87,10 @@
     * Interception Script Overview
     * Testing / Debugging scripts
     * Web Flows
+    * Customization
+        * Message files
+        * Error Pages
+        * Login / Consent Pages
     * Scripts
         * Person Authentication
         * Consent Gathering
@@ -172,6 +179,7 @@
         * Software Statements
         * Sector Identifier
         * PAR
+        * Custom Client Claims
     * FAPI
         * Open Banking Requirements
         * Client Registration
@@ -237,6 +245,7 @@
         * Jira
         * Docusign
     * Passport-JS
+    * Gluu Casa
 ***
 
 * **Config API**
