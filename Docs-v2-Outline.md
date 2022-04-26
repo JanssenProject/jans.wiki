@@ -16,6 +16,12 @@
     * Discovery
     * Customization / Localization
     * Timeout Management (Sessions, Tokens, Applications)
+    * Identity Management
+    * Identity Access Governance 
+    * Role Based Access Management
+    * Stepped-up Authentication / Adaptive Authentication
+    * Delegated User Administration
+    * Passwordless Authentication
 
 ***
 
