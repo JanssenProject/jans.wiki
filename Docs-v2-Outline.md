@@ -87,6 +87,7 @@
     * Interception Script Overview
     * Testing / Debugging scripts
     * Web Flows
+    * Set variables in Context
     * Customization
         * Message files
         * Error Pages
@@ -114,6 +115,10 @@
 ***
 
 * **Auth Server**
+    * Configuration 
+         * JSON Properties
+         * External Libraries
+         * JVM considerations
     * OpenID Provider metadata
     * Crypto
         * Supported cryptographic Algorithms
@@ -190,6 +195,7 @@
     * User Claims (Attributes)
         * Built-in claims
         * Adding custom claims
+        * Claim uniqueness / validation
     * UMA
         * Introduction: When to use it
         * Non-browser UMA flows
