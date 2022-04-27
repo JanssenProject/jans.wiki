@@ -203,6 +203,7 @@
         * Back Channel
         * Customizing logout
         * Forcing logout on browser exit
+        * WebCM based logout with Chrome
     * User Claims (Attributes)
         * Built-in claims
         * Adding custom claims
