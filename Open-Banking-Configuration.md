@@ -9,7 +9,7 @@ Its best to use the cloud native deployment for open banking so you can take adv
 
 The subsequent parts of this section cover details on its installation, configuration and settings related to the registering an OpenID client,[Pushed authorization requests (PAR)](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-par-07), [JWT Secured Authorization Response Mode (JARM)](https://github.com/JanssenProject/docs/issues/24) and MTLS. 
 
-## Installation: VM Based Distribution
+## Installation: VM Distribution
 
 This section covers details on setting-up the Openbanking use-case in a Janssen VM. We recommend the Cloud Native Distribution for production environment. However, for development and testing VM distribution will be easier. It can be installed on any of the main Linux distributions.
 
