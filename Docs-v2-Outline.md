@@ -49,7 +49,7 @@
         * Version upgrade paths
         * Backup
         * Rollback
-    * Cloud Native
+    * Kubernetes
         * Version upgrade paths
         * Backup
         * Rollback
