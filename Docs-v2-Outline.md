@@ -2,7 +2,7 @@
     * Platform Goal
     * Use Cases
     * Components
-    * Cloud Native
+    * Kubernetes
     * VM Cluster
     * VM Single Instance
     * Persistence
@@ -37,9 +37,9 @@
         * Suse 
         * RHEL 8 FIPS DISA STIG
         * Dynamic Download
-    * Cloud Native
+    * Kubernetes
         * Rancher Marketplace
-        * Kubernetes - Local / Amazon / Google / MS / Open Shift 
+        * Local / Amazon / Google / MS / Open Shift 
     * CORS configuration
 
 ***
@@ -310,7 +310,7 @@
  
 ***
 
-* **Cloud Native Operation Guide**
+* **Kubernetes Operation Guide**
     * Logs
     * Health Check
     * Restarting pods
