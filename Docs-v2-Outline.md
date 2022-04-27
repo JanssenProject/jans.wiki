@@ -358,5 +358,6 @@
     * Transmit
     * 1Kosmos
     * Gluu Scan API
+    * Sign in With Ethereum
 
 ***
