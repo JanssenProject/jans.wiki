@@ -134,8 +134,10 @@ After successful installation, we have following two methods to access the Open 
 1. jans-cli (recommended) or 
 2. curl
 
+# Janssen Command Line Interface (jans-cli)
 
-# Janssen Command Line Interface (jans-cli):
 Jans-cli is a command line interface to configure the Janssen software and it supports both interactive and command-line options for configuration. 
 
-Jans-cli calls the [Jans Config API](https://github.com/JanssenProject/jans/tree/main/jans-config-api) to perform various operations. During Janssen installation, the installer creates a client to use Jans Config API. Jans-cli uses this client to call Jans Config API.
+Jans-cli calls the [Jans Config API](https://github.com/JanssenProject/jans/tree/main/jans-config-api) to perform various operations related to attributes, scopes, authentication method, cache, custom scripts, database, OpenId connect clients, user management, etc. During Janssen installation, the installer creates a client to use Jans Config API. Jans-cli uses this client to call Jans Config API.
+
+## OpenID Connect Client Configuration
