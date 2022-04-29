@@ -128,7 +128,7 @@
         * Jans Eleven HSM API
         * How to validate JWTs
     * Health
-    * Reporting
+    * Reporting / Metrics
         * Monthly active users
         * Failed / Successful authentications
         * Tokens issued
@@ -165,7 +165,7 @@
         * Multiple Sessions in One Browser
         * Multiple Sessions for many browsers, devices
         * Adaptive Authentication
-        * PKCS
+        * PKCE
         * CIBA
         * JARM
         * DPoP
@@ -186,7 +186,7 @@
         * Client Authentication
         * Access Tokens
         * Refresh Tokens
-        * Scopes (OpenID, OAuth, Dynamic, Spontaneous)
+        * Scopes (Default, OpenID, OAuth, Dynamic, Spontaneous)
         * Redirect URIs
         * Grant Types
         * Software Statements
