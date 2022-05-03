@@ -171,6 +171,7 @@
         * DPoP
         * MTLS
         * Custom Request params
+        * SIOP
     * API Access Control
         * Access tokens: reference tokens versus value tokens (aka JWT's)
         * Client Credential Grant Flow
