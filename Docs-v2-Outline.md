@@ -269,10 +269,12 @@
 
 * **Config API**
     * Swagger
-    * Configuration
+    * Configuration 
     * Security
     * Logs
     * Monitoring
+    * Call Config API with CURL
+    * Call Config API with Command Line Interface (CLI)
 
 ***
 
