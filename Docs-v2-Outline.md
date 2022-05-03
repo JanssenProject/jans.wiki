@@ -81,7 +81,6 @@
            * Persistence
            * Gluu Cert Manager
            * Gluu OpenDJ
-
 ***
 
 * **Developer Guide**
@@ -101,7 +100,8 @@
         * Resource Owner Password Credentials
         * CIBA End User Notification
         * OpenID Configuration
-        * Dynamic Scopes
+        * Dynamic Scope
+        * Spontaneous Scope
         * Application Session
         * End Session
         * Client Registration
@@ -113,6 +113,8 @@
         * UMA Claims Gathering
         * SCIM
         * Persistence
+        * Config API
+     
 ***
 
 * **Auth Server**
