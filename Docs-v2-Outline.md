@@ -176,7 +176,7 @@
         * Access tokens: reference tokens versus value tokens (aka JWT's)
         * Client Credential Grant Flow
         * Using scopes to manage extent of Access
-        * Adding claims into access tokens
+        * Adding user claims into access tokens
         * Software Statements: trusted client registration
         * Using OAuth with API Gateways
         * Using OPA and access tokens
