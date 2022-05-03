@@ -286,8 +286,7 @@
     * Support for USB authenticators
     * Support for platform authenticators
     * Support for Bluetooth authenticators
-    * SCIM Extension
-
+    * SCIM Extension to Add/Delete device for Person
 ***
 
 * **SCIM**
@@ -298,6 +297,7 @@
     * OAuth protection
     * Security considerations
     * Bulk adding users
+    * Adding Custom Attributes
 
 ***
 
