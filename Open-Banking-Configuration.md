@@ -22,7 +22,7 @@ Prepare a Linux VM with the following minimum specs (recommended):
 - 2 CPU units
 - 50 GB disk space
 
-The VM must have a static IP address and a resolvable hostname. A fully qualified domain name (FQDN) is required for production deployments.
+Preferably, the VM must have a static IP address and a resolvable host name. A fully qualified domain name (FQDN) is required for production deployments.
 
 ## Installation
 
