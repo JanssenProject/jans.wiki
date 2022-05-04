@@ -89,6 +89,8 @@ Steps:
 
 To make sure `google` has been enabled successfully as a default authentication method, you can check your Gluu Server's OpenID Connect configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`. Find `"acr_values_supported":` and you should see `"google"`. 
 
+## Test the feature - Sign-in with Google
+
 
 
 
