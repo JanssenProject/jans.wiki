@@ -19,6 +19,7 @@ The following steps explain how to create credentials for your project. Your app
 2. Click Create credentials > OAuth client ID.
 3. Select the Web application application type.
 4. Name your OAuth 2.0 client and click Create
+5. Configure **Authorized redirect URIs** , click **ADD URI** to add the Janssen's `https://my.auth.server/postlogin.htm` where the control returns back to the AS.
 
 
 ## Configure jans-auth server
