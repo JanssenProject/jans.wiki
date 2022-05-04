@@ -69,6 +69,10 @@
        * SCIM
        * Auth Server
    * Javadocs
+   * Command Line Interface (CLI)
+       * Interactive Mode
+       * Script Mode
+       * Authentication via Device Flow 
    * Kubernetes
        * Config and Secret Keys
        * Image Config Properties
@@ -276,8 +280,8 @@
     * Security
     * Logs
     * Monitoring
-    * Call Config API with CURL
-    * Call Config API with Command Line Interface (CLI)
+    * Calling the Config API with CURL
+    * Calling the Config API with the Command Line Interface (CLI)
 
 ***
 
