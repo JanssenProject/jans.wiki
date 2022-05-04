@@ -110,7 +110,8 @@
         * Revoke Token
         * ID Generator
         * UMA RPT Policies
-        * UMA Claims Gathering
+        * UMA Claims Gathering (Web Flow)
+        * UMA Claims (JWT Transformation)
         * SCIM
         * Persistence
         * Config API
