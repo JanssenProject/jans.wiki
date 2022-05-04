@@ -10,7 +10,7 @@ An out-of-the-box feature, the Sign-in with Apple Authentication script is a `Pe
 
 ## Configurations at Apple Identity Provider:
 You will need to configure a service id, linked to your App identifier. For each website that uses Sign In with Apple, register a services identifier (Services ID) and configure your domain and return URL. 
-1. Under `Certificates, Identifiers and Profiles` --> `Identifiers` --> Click on the + button
+1. Under `Certificates, Identifiers and Profiles` --> `Identifiers` --> Click on the `+` button
 2. In the `Register a new identifier` select `Service ID`
 3. After filling out the description and identifier name, save the Service ID
 4. Now edit the saved Service ID and enable the `Sign in with Apple` checkbox and click `Configure` button
