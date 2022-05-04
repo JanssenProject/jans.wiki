@@ -30,7 +30,7 @@ The custom script has the following properties:
 
 To update this setting in Jans persistence, follow this [link](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-custom-scripts.md#update-an-existing-custom-script) 
 
-# Enable Sign-in with Apple Authentication script
+### Enable Sign-in with Apple Authentication script
 By default, users will get the default authentication mechanism as specified above. However, using the OpenID Connect acr_values parameter, web and mobile clients can request any enabled authentication mechanism.
 
 Obtain the json contents of `apple` custom script by using a jans-cli command like get-config-scripts-by-type, get-config-scripts-by-inum etc.
@@ -42,7 +42,7 @@ Now Sign-in with Apple is an available authentication mechanism for your Janssen
 
 !!! Note To make sure `apple` has been enabled successfully, you can check your Janssen's Auth Server OpenID Connect configuration by navigating to the following URL: https://<hostname>/.well-known/openid-configuration. Find "acr_values_supported": and you should see "apple".
 
-### Enable Sign-in with Apple Script as default authentication script:
+### Make Sign-in with Apple Script as default authentication script:
 
 Use this [link](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-default-authentication-method.md) as a reference.
 
