@@ -308,12 +308,17 @@
 
 * **Client API**
     * Overview
+    * OAuth Features
+    * OpenID Connect Features
+    * UMA Features
+    * SIOP Features
     * Swagger
     * Configuration
     * Logs
     * Monitoring
     * Key management
-
+    * SDKs
+        * Java
  
 ***
 
