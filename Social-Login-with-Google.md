@@ -66,7 +66,7 @@ e.g : /opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-type
 Update the custom script and change the enabled attribute to `true`
 Now Google is an available authentication mechanism for your Janssen Server. This means that, using OpenID Connect acr_values, applications can now request Google authentication for users.
 
-!!! Note To make sure FIDO2 has been enabled successfully, you can check your Janssen's Auth Server OpenID Connect configuration by navigating to the following URL: https://<hostname>/.well-known/openid-configuration. Find "acr_values_supported": and you should see "google".
+!!! Note To make sure `google` has been enabled successfully, you can check your Janssen's Auth Server OpenID Connect configuration by navigating to the following URL: https://<hostname>/.well-known/openid-configuration. Find "acr_values_supported": and you should see "google".
 
 ### Enable Google Script as default authentication script:
 
