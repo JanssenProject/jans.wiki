@@ -21,8 +21,6 @@ You will need to configure a service id, linked to your App identifier. For each
 Configure the custom script: 
 ### Properties
 
-apple_jwks https://appleid.apple.com/auth/keys
-
 The custom script has the following properties:    
 
 |	Property	|	Description		| Input value     |
