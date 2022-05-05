@@ -146,4 +146,4 @@ Jans-cli calls the [Jans Config API](https://github.com/JanssenProject/jans/tree
 
      * get the client schema
 
-     * run post-oauth-openid-clients command
+     * run post-oauth-openid-clients operation
