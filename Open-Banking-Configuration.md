@@ -141,3 +141,9 @@ Jans-cli is a command line interface to configure the Janssen software and it su
 Jans-cli calls the [Jans Config API](https://github.com/JanssenProject/jans/tree/main/jans-config-api) to perform various operations related to attributes, scopes, authentication method, cache, custom scripts, database, OpenId connect clients, user management, etc. During Janssen installation, the installer creates a client to use Jans Config API. Jans-cli uses this client to call Jans Config API.
 
 ## OpenID Connect Client Configuration
+1. Get List of OpenID Clients (all/ limited)
+1. Creating a New OpenID Clients
+
+     * get the client schema
+
+     * run post-oauth-openid-clients command
