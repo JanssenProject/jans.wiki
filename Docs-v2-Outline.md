@@ -26,6 +26,7 @@
     * Delegated User Administration
     * Passwordless Authentication
     * Authenticating non-humans (Machine-to-Machine)
+    * FAQ
 
 ***
 
@@ -41,6 +42,7 @@
         * Rancher Marketplace
         * Local / Amazon / Google / MS / Open Shift 
     * CORS configuration
+    * FAQ
 
 ***
 
@@ -53,6 +55,7 @@
         * Version upgrade paths
         * Backup
         * Rollback
+    * FAQ
 
 ***
 
@@ -119,6 +122,7 @@
         * SCIM
         * Persistence
         * Config API
+    * FAQ
      
 ***
 
@@ -230,6 +234,7 @@
         * Audit logs
         * Custom logs
         * log4j2 configuration
+    * FAQ
 ***
 
 * **Integration Guide**
@@ -272,6 +277,7 @@
         * Docusign
     * Passport-JS
     * Gluu Casa
+    * FAQ
 ***
 
 * **Config API**
@@ -332,6 +338,7 @@
     * Restarting pods
     * Secret management
     * Managing istio service mesh
+    * FAQ
  
 ***
 
@@ -344,6 +351,7 @@
    * Managing key rotation
    * Certificates
    * Web services
+   * FAQ
 
 
 *** 
