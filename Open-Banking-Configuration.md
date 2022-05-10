@@ -113,7 +113,7 @@ The following command will create a client certification chain (private key, pub
 cat client.key client.crt ca.crt >client.pem
 ```
 
-Use this pem file to create JWKs for the clients (if required). To create a JWK, you can use a free utility published at [https://mkjwk.org](https://mkjwk.org). Or you can download the command-line tool from [GitHub](https://github.com/mitreid-connect/json-web-key-generator). There are numerous other online PEM-to-JWKS tools available like [JWKConvertFunctions](https://8gwifi.org/jwkconvertfunctions.jsp). We may need to add/update some data in these generated JWKs.
+Use this pem file to create JWKs for the clients (if required). To create a JWK, you can use a free utility published at [https://mkjwk.org]11111(https://mkjwk.org). Or you can download the command-line tool from [GitHub](https://github.com/mitreid-connect/json-web-key-generator). There are numerous other online PEM-to-JWKS tools available like [JWKConvertFunctions](https://8gwifi.org/jwkconvertfunctions.jsp). We may need to add/update some data in these generated JWKs.
 
 !!!Note 
     It is important to give different values of the Common Name field (“Common Name (e.g. server FQDN or YOUR name) []”) for the CA, Server and  clients. Other fields may have common values but the same values for Common Name of all certificates results in certificate verification failed at runtime.
@@ -144,6 +144,35 @@ Jans-cli calls the [Jans Config API](https://github.com/JanssenProject/jans/tree
 1. Get List of OpenID Clients (all/ limited)
 1. Creating a New OpenID Clients
 
+     * Print details of available commands for OpenID Connect Client Configuration: 
+
+          ```
+          /opt/jans/jans-cli/config-cli.py --info OAuthOpenIDConnectClients
+
+		Operation ID: get-oauth-openid-clients
+		     Description: Gets list of OpenID Connect clients
+		     Parameters:
+		     limit: Search size - max size of the results to return. [integer]
+		     pattern: Search pattern. [string]
+		Operation ID: post-oauth-openid-clients
+		     Description: Create new OpenId connect client
+		     Schema: /components/schemas/Client
+		Operation ID: put-oauth-openid-clients
+		     Description: Update OpenId Connect client.
+		     Schema: /components/schemas/Client
+		Operation ID: get-oauth-openid-clients-by-inum
+		     Description: Get OpenId Connect Client by Inum.
+		     url-suffix: inum
+		Operation ID: delete-oauth-openid-clients-by-inum
+		     Description: Delete OpenId Connect client.
+		     url-suffix: inum
+		Operation ID: patch-oauth-openid-clients-by-inum
+		     Description: Update modified properties of OpenId Connect client by Inum.
+		     url-suffix: inum
+		     Schema: Array of /components/schemas/PatchRequest
+          ```   
+
      * get the client schema
+
 
      * run post-oauth-openid-clients operation
