@@ -172,7 +172,9 @@ Jans-cli calls the [Jans Config API](https://github.com/JanssenProject/jans/tree
 		     Schema: Array of /components/schemas/PatchRequest
           ```   
 
-     * get the client schema
-
-
-     * run post-oauth-openid-clients operation
+     * Get the client schema: The following command will display a client schema as a JSON with all the properties of a client. It is not important to fill all details for each of the client. The output of this command should be saved for later use to create the client by filling desired details. This updated schema file will be input to the next command to create the client. 
+          ```
+               /opt/jans/jans-cli/config-cli.py --schema /components/schemas/Client
+          ```
+        
+     * run post-oauth-openid-clients operation: The following command takes the updated client schema file. 
