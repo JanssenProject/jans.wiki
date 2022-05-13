@@ -178,3 +178,6 @@ Jans-cli calls the [Jans Config API](https://github.com/JanssenProject/jans/tree
           ```
         
      * run post-oauth-openid-clients operation: The following command creates the client using the the input from the schema file filled with desired details about the client. 
+          ```
+               /opt/jans/jans-cli/config-cli.py --operation-id get-oauth-openid-clients --schema /path/of/schema/file
+          ```
