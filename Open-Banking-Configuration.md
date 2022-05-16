@@ -180,5 +180,5 @@ This section will cover both interractive and commandline option to create a cli
         
      * Create Client by runing post-oauth-openid-clients operation: The following command creates the client using the input from the schema file filled with desired details about the client. The following command requires to complete the authentication and authorization flow, it also gives the instruction on how to complete it. 
           ```
-               /opt/jans/jans-cli/config-cli.py --operation-id runing post-oauth-openid-clients --data /path/of/schema/file/newclient.json
+               /opt/jans/jans-cli/config-cli.py --operation-id post-oauth-openid-clients --data /path/of/schema/file/newclient.json
           ```
