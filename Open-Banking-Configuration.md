@@ -11,7 +11,7 @@ The subsequent parts of this section cover details on its installation, configur
 
 # Installation: VM Distribution
 
-This section covers details on setting-up the Openbanking use-case in a Janssen VM. We recommend the Cloud Native Distribution for production environment. However, for development and testing VM distribution will be easier. It can be installed on any of the main Linux distributions.
+This section covers details on setting-up the open banking use-case in a Janssen VM. We recommend the Cloud Native Distribution for production environment. However, for development and testing VM distribution will be easier. It can be installed on any of the main Linux distributions.
 
 ## VM Preparation
 
@@ -141,7 +141,7 @@ Jans-cli is a command line interface to configure the Janssen software and it su
 Jans-cli calls the [Jans Config API](https://github.com/JanssenProject/jans/tree/main/jans-config-api) to perform various operations related to attributes, scopes, authentication method, cache, custom scripts, database, OpenId connect clients, user management, etc. During Janssen installation, the installer creates a client to use Jans Config API. Jans-cli uses this client to call Jans Config API.
 
 ## OpenID Connect Client Configuration
-This section will cover both interractive and commandline option to create a client. 
+This section will cover both interactive and command line option to create a client. 
 1. Get List of OpenID Clients (all/ limited)
 1. Creating a New OpenID Clients
 
@@ -178,7 +178,7 @@ This section will cover both interractive and commandline option to create a cli
                /opt/jans/jans-cli/config-cli.py --schema /components/schemas/Client
           ```
         
-     * Create Client by runing post-oauth-openid-clients operation: The following command creates the client using the input from the schema file filled with desired details about the client. The following command requires to complete the authentication and authorization flow, it also gives the instruction on how to complete it. 
+     * Create Client by running post-oauth-openid-clients operation: The following command creates the client using the input from the schema file filled with desired details about the client. The following command requires to complete the authentication and authorization flow, it also gives the instruction on how to complete it. 
           ```
                /opt/jans/jans-cli/config-cli.py --operation-id post-oauth-openid-clients --data /path/of/schema/file/newclient.json
           ```
