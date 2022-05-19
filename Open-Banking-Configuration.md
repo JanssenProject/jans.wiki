@@ -120,7 +120,7 @@ Use this pem file to create JWKs for the clients (if required). To create a JWK,
 
 ### Importing the CA certificate in JVM truststore and signing, encryption keys into auth-Server keystore: 
 
-The command line utility keytool is installed with JDK, it can be used to import the CA certificate in JVM truststore (/opt/jre/lib/security/cacerts) and  signing,encryption keys into the jans-auth server’s keystore(/etc/certs/jans-auth-keys.jks).
+The command line utility keytool is installed with JDK, it can be used to import the CA certificate in JVM truststore (/opt/jre/lib/security/cacerts) and  signing,encryption keys into the jans-auth server’s keystore (/etc/certs/jans-auth-keys.jks).
 
 ```
 ./keytool -importcert -file /path/to/file/filename.cer -keystore /etc/certs/jans-auth-keys.jks -alias yourkeystore
@@ -173,7 +173,7 @@ This section will cover both interactive and command line option to create a cli
 		     Schema: Array of /components/schemas/PatchRequest
           ```   
 
-     * Get the client schema: The following command will display a client schema as a JSON with all the properties of a client. It is not important to fill all details for each of the client. The output of this command should be saved for later use to create the client by filling desired details (say its name is newclient.json). This updated schema file(newclient.json) will be input to the next command to create the client. 
+     * Get the client schema: The following command will display a client schema as a JSON with all the properties of a client. It is not important to fill all details for each of the client. The output of this command should be saved for later use to create the client by filling desired details (say its name is newclient.json). This updated schema file (newclient.json) will be input to the next command to create the client. 
           ```
                /opt/jans/jans-cli/config-cli.py --schema /components/schemas/Client
           ```
