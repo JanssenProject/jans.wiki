@@ -73,6 +73,8 @@ Before the last question installer process will display the selected choices and
 Execute the installation script with the `-uninstall` argument.
 
 ### MTLS Configuration
+!!!Note
+    jans linux installer, creates test CA certificate for server and client. You may not need this section if you are testing open banking installation.
 
 For MTLS, OBIE-issued (for openbanking UK) certificates and keys should be used. The following discussion assumes that the file `ca.crt` has a CA certificate and `ca.key` has a CA private key. 
 Following command generates self-signed ca.crt and ca.key: 
