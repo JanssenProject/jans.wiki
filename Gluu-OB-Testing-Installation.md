@@ -1,0 +1,31 @@
+!!!Note 
+    Use this installation for testing only
+
+This installation uses Gluu Testing certificate.
+
+1) Download installer
+  
+```
+wget https://raw.githubusercontent.com/JanssenProject/jans/main/jans-linux-setup/jans_setup/install.py -O install.py`
+```
+
+2) Execute installer
+ 
+```
+python3 install.py --profile=openbanking --args="-ob-key-fn=/opt/jans/jans-setup/openbanking/static/ob-gluu-test.key -static-kid=ob-gluu-test -jwks-uri=https://ox.gluu.org/icrby8xcvbcv/ob/ob-gluu-test.jwks --disable-ob-auth-script -ob-alias=ob-gluu-test"
+```
+
+Please enter defaults to here (press just enter), it will download certificate from **jwksUri**
+
+```
+Use external key? [Y|n] : y
+  Openbanking Key File [/opt/jans/jans-setup/openbanking/static/ob-gluu-test.key] : 
+  Openbanking Certificate File [/root/obsigning.pem] : 
+  Openbanking Key Alias [ob-gluu-test] : 
+```
+
+3) Execute CLI as
+
+```
+ /opt/jans/jans-cli/config-cli.py -CC /opt/jans/jans-setup/output/CA/client.crt -CK /opt/jans/jans-setup/output/CA/client.key
+```
