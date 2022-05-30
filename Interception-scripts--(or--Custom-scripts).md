@@ -60,8 +60,75 @@ class UpdateToken(UpdateTokenType):
               jsonWebResponse.getClaims().setClaim("openbanking_intent_id ", openbanking_intent_id )
                 
 ```
-# Implementation language - Jython
-Interception scripts are written in [Jython](http://www.jython.org/), enabling Java or Python libraries to be imported. While the syntax of the script requires Python, most of the functionality can be written in Java.
+# Implementation languages - Jython or pure Java
+
+Interception scripts are written in [Jython](http://www.jython.org/) or in Java, enabling Java or Python libraries to be imported. While the syntax of the script requires Python for Jython, most of the functionality can be written in Java.
+
+## Using pure Java scripts
+
+Under script in this case means java source file (e.g. `Discovery.java`) which is compiled by AS and executed at runtime. 
+
+Notes:
+* there not package set in pure java scripts
+* scripts must implement predefined interface which can be found in [CustomScriptType source code](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/CustomScriptType.java)
+* all libraries available at runtime to server are available also to pure java script
+* to log to `jans-auth_script.log` use `scriptLogger`
+* normal log will log in to `jans-auth.log`
+
+**Example pure java script**
+```
+import io.jans.model.SimpleCustomProperty;
+import io.jans.model.custom.script.model.CustomScript;
+import io.jans.model.custom.script.type.discovery.DiscoveryType;
+import io.jans.service.custom.script.CustomScriptManager;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.json.JSONObject;
+
+import java.util.Map;
+
+/**
+ * @author Yuriy Zabrovarnyy
+ */
+public class Discovery implements DiscoveryType {
+
+    private static final Logger log = LoggerFactory.getLogger(Discovery.class);
+    private static final Logger scriptLogger = LoggerFactory.getLogger(CustomScriptManager.class);
+
+    @Override
+    public boolean init(Map<String, SimpleCustomProperty> configurationAttributes) {
+        log.info("Init of Discovery Java custom script");
+        return true;
+    }
+
+    @Override
+    public boolean init(CustomScript customScript, Map<String, SimpleCustomProperty> configurationAttributes) {
+        log.info("Init of Discovery Java custom script");
+        return true;
+    }
+
+    @Override
+    public boolean destroy(Map<String, SimpleCustomProperty> configurationAttributes) {
+        log.info("Destroy of Discovery Java custom script");
+        return true;
+    }
+
+    @Override
+    public int getApiVersion() {
+        log.info("getApiVersion Discovery Java custom script: 11");
+        return 11;
+    }
+
+    @Override
+    public boolean modifyResponse(Object responseAsJsonObject, Object context) {
+        scriptLogger.info("write to script logger");
+        JSONObject response = (JSONObject) responseAsJsonObject;
+        response.accumulate("key_from_java", "value_from_script_on_java");
+        return true;
+    }
+}
+
+```
 
 ## Using Python libraries in a script:
 ### Caution:
