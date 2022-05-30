@@ -26,6 +26,8 @@ Preferably, the VM must have a static IP address and a resolvable host name. A f
 
 ## Installation
 
+Please refer to [Gluu OB Testing Installation](https://github.com/JanssenProject/jans/wiki/Gluu-OB-Testing-Installation)
+
 Download the installer (`install.py`)
 ```
 wget https://raw.githubusercontent.com/JanssenProject/jans/main/jans-linux-setup/jans_setup/install.py
