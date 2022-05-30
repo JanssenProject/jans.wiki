@@ -70,6 +70,7 @@ Under script in this case means java source file (e.g. `Discovery.java`) which i
 
 Notes:
 * there not package set in pure java scripts
+* name of the class must match to the name set in [CustomScriptType source code](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/CustomScriptType.java) (e.g. for discovery script it is "Discovery") 
 * scripts must implement predefined interface which can be found in [CustomScriptType source code](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/CustomScriptType.java)
 * all libraries available at runtime to server are available also to pure java script
 * to log to `jans-auth_script.log` use `scriptLogger`
