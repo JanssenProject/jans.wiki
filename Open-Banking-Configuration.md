@@ -183,10 +183,10 @@ This section will cover both interactive and command line option to create a cli
 
      * Get the client schema: The following command will display a client schema as a JSON with all the properties of a client. It is not important to fill all details for each of the client. The output of this command should be saved for later use to create the client by filling desired details (say its name is newclient.json). This updated schema file (newclient.json) will be input to the next command to create the client. 
           ```
-               /opt/jans/jans-cli/config-cli.py --schema /components/schemas/Client
+               /opt/jans/jans-cli/config-cli.py --schema /components/schemas/Client -CC /path/of/client/cert/client.crt -CK /path/of/client/cert/client.key
           ```
         
      * Create Client by running post-oauth-openid-clients operation: The following command creates the client using the input from the schema file filled with desired details about the client. The following command requires to complete the authentication and authorization flow, it also gives the instruction on how to complete it. 
           ```
-               /opt/jans/jans-cli/config-cli.py --operation-id post-oauth-openid-clients --data /path/of/schema/file/newclient.json
+               /opt/jans/jans-cli/config-cli.py --operation-id post-oauth-openid-clients --data /path/of/schema/file/newclient.json -CC /path/of/client/cert/client.crt -CK /path/of/client/cert/client.key
           ```
