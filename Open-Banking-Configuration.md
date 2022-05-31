@@ -152,29 +152,33 @@ This section will cover both interactive and command line option to create a cli
      * Print details of available commands for OpenID Connect Client Configuration: 
 
           ```
-          /opt/jans/jans-cli/config-cli.py --info OAuthOpenIDConnectClients
+          sudo /opt/jans/jans-cli/config-cli.py --info OAuthOpenIDConnectClients -CC /path/of/client/cert/client.crt -CK /path/of/client/cert/client.key
 
 		Operation ID: get-oauth-openid-clients
-		     Description: Gets list of OpenID Connect clients
-		     Parameters:
-		     limit: Search size - max size of the results to return. [integer]
-		     pattern: Search pattern. [string]
+		  Description: Gets list of OpenID Connect clients
+		  Parameters:
+		  limit: Search size - max size of the results to return. [integer]
+		  pattern: Search pattern. [string]
+		  startIndex: The 1-based index of the first query result. [integer]
+		  sortBy: Attribute whose value will be used to order the returned response. [string]
+		  sortOrder: Order in which the sortBy param is applied. Allowed values are "ascending" and "descending". [string]
 		Operation ID: post-oauth-openid-clients
-		     Description: Create new OpenId connect client
-		     Schema: /components/schemas/Client
+		  Description: Create new OpenId connect client
+		  Schema: /components/schemas/Client
 		Operation ID: put-oauth-openid-clients
-		     Description: Update OpenId Connect client.
-		     Schema: /components/schemas/Client
+		  Description: Update OpenId Connect client.
+		  Schema: /components/schemas/Client
 		Operation ID: get-oauth-openid-clients-by-inum
-		     Description: Get OpenId Connect Client by Inum.
-		     url-suffix: inum
+		  Description: Get OpenId Connect Client by Inum.
+		  url-suffix: inum
 		Operation ID: delete-oauth-openid-clients-by-inum
-		     Description: Delete OpenId Connect client.
-		     url-suffix: inum
+		  Description: Delete OpenId Connect client.
+		  url-suffix: inum
 		Operation ID: patch-oauth-openid-clients-by-inum
-		     Description: Update modified properties of OpenId Connect client by Inum.
-		     url-suffix: inum
-		     Schema: Array of /components/schemas/PatchRequest
+		  Description: Update modified properties of OpenId Connect client by Inum.
+		  url-suffix: inum
+		  Schema: Array of /components/schemas/PatchRequest
+		
           ```   
 
      * Get the client schema: The following command will display a client schema as a JSON with all the properties of a client. It is not important to fill all details for each of the client. The output of this command should be saved for later use to create the client by filling desired details (say its name is newclient.json). This updated schema file (newclient.json) will be input to the next command to create the client. 
