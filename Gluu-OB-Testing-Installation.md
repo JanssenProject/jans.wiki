@@ -15,7 +15,7 @@ wget https://raw.githubusercontent.com/JanssenProject/jans/main/jans-linux-setup
 python3 install.py --profile=openbanking --args="-ob-key-fn=/opt/jans/jans-setup/openbanking/static/ob-gluu-test.key -static-kid=ob-gluu-test -jwks-uri=https://ox.gluu.org/icrby8xcvbcv/ob/ob-gluu-test.jwks --disable-ob-auth-script -ob-alias=ob-gluu-test"
 ```
 
-Please enter defaults to here (press just enter), it will download certificate from **jwksUri**
+Please enter defaults for the following questions (press just enter key), it will download certificate from **jwksUri**
 
 ```
 Use external key? [Y|n] : y
