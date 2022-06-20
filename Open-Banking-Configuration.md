@@ -74,7 +74,7 @@ Execute the installation script with the `-uninstall` argument.
 
 ### MTLS Configuration
 !!!Note
-    jans linux installer (install.py in the jans_setup folder of [jans-linux-setup](https://github.com/JanssenProject/jans/tree/main/jans-linux-setup/) project), creates test CA certificate for server and client. You may not need this section if you are testing open banking installation.
+    jans linux installer (install.py in the jans_setup folder of [jans-linux-setup](https://github.com/JanssenProject/jans/tree/main/jans-linux-setup/) project), creates test certificates for CA, server and a client. The test open banking installation may skip the MTLS configuration as its already done by the installer.
 
 For MTLS, OBIE-issued (for openbanking UK) certificates and keys should be used. The following discussion assumes that the file `ca.crt` has a CA certificate and `ca.key` has a CA private key. 
 Following command generates self-signed ca.crt and ca.key: 
