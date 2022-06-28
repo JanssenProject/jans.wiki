@@ -62,7 +62,7 @@ The installation script will install required tools, programs, packages and then
 | Enter Openbanking static kid | The fallback key when key is not passed in requests (as required by Openbanking)|
 | Use external key | If yes, link to an external Open Banking key file |
 
-Before the last question installer process will display the selected choices and confirms to proceed. as
+Before the last question installer process will display the selected choices and confirmation prompt to proceed with the selected choices for the installation as:
 
 | Prompt | Description |
 | ---- | --------- |
