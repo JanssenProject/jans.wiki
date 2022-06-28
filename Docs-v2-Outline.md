@@ -143,7 +143,7 @@
      
 ***
 
-* **Auth Server**
+* **Auth Server Admin Guide**
     * Configuration 
          * JSON Properties
          * External Libraries
