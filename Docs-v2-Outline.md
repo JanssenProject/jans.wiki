@@ -292,7 +292,6 @@
 ***
 
 * **FIDO Admin** 
-    * Swagger
     * Configuration
     * Vendor metadata management
     * Key management / rotation
@@ -305,7 +304,6 @@
 ***
 
 * **SCIM Admin Guide**
-    * Swagger
     * Configuration
     * Logs
     * Monitoring
@@ -317,7 +315,6 @@
 ***
 
 * **Client API Admin Guide**
-    * Overview
     * OAuth Features
     * OpenID Connect Features
     * UMA Features
