@@ -122,25 +122,7 @@
         * SCIM
         * Persistence
         * Config API
-    * Implementation Design
-        * agama
-        * fidowallet
-        * jans-auth-server
-        * jans-cli
-        * jans-client-api
-        * jans-config-api
-        * jans-core
-        * jans-eleven
-        * jans-fido2
-        * jans-notify
-        * jans-orm
-        * jans-scim
-    * CI-CD 
-        * Jenkins CI (Current)
-        * Github CI (Up coming)
-        * Release process
-    * FAQ
-     
+
 ***
 
 * **Auth Server Admin Guide**
@@ -402,3 +384,24 @@
     * Sign in With Ethereum
 
 ***
+
+* Jans Developer Top Level Folder
+    * Implementation Design
+        * agama
+        * fidowallet
+        * jans-auth-server
+        * jans-cli
+        * jans-client-api
+        * jans-config-api
+        * jans-core
+        * jans-eleven
+        * jans-fido2
+        * jans-notify
+        * jans-orm
+        * jans-scim
+    * CI-CD 
+        * Jenkins CI (Current)
+        * Github CI (Up coming)
+        * Release process
+    * FAQ
+     
