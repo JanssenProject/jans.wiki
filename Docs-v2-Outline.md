@@ -280,7 +280,7 @@
     * FAQ
 ***
 
-* **Config API**
+* **Config API Admin**
     * Swagger
     * Configuration 
     * Security
@@ -291,7 +291,7 @@
 
 ***
 
-* **FIDO** 
+* **FIDO Admin** 
     * Swagger
     * Configuration
     * Vendor metadata management
@@ -304,7 +304,7 @@
     * SCIM Extension to Add/Delete device for Person
 ***
 
-* **SCIM**
+* **SCIM Admin Guide**
     * Swagger
     * Configuration
     * Logs
@@ -316,7 +316,7 @@
 
 ***
 
-* **Client API**
+* **Client API Admin Guide**
     * Overview
     * OAuth Features
     * OpenID Connect Features
