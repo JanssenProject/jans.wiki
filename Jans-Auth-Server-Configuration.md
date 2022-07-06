@@ -8,7 +8,7 @@ This section covers default values for client.
 |idTokenSignedResponseAlg | RS512 |
 | userInfoSignedResponseAlg | RS512 |
 | userInfoEncryptedResponseAlg | RSA-OAEP |
-| userInfoEncryptedResponseEnc |      |
+| userInfoEncryptedResponseEnc | RSA-OAEP |
 | accessTokenLifetime | 3600 |
 
 
