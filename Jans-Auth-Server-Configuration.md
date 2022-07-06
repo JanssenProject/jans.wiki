@@ -5,11 +5,11 @@ This section covers default values for client.
 | -------------   |:-------------:|
 | applicationType | web | 
 | subjectType | public|
-|idTokenSignedResponseAlg |      |
-| userInfoSignedResponseAlg |      |
-| userInfoEncryptedResponseAlg |      |
+|idTokenSignedResponseAlg | RS512 |
+| userInfoSignedResponseAlg | RS512 |
+| userInfoEncryptedResponseAlg | RSA-OAEP |
 | userInfoEncryptedResponseEnc |      |
-| accessTokenLifetime |      |
+| accessTokenLifetime | 3600 |
 
 
 
