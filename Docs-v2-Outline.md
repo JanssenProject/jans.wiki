@@ -136,7 +136,7 @@
         * Supported cryptographic Algorithms
         * Local PKCS key storage
         * Key rotation
-        * Jans Eleven HSM API
+        * Jans Eleven configuration
         * How to validate JWTs
     * Health
     * Reporting / Metrics
@@ -311,6 +311,21 @@
     * Security considerations
     * Bulk adding users
     * Adding Custom Attributes
+
+***
+
+* **Jans Eleven Admin Guide**
+    * Jans Elevel Admin Guide
+    * Overview / Architecture
+    * Supported Algorithms
+    * Swagger
+    * How to Configure (properties?)
+    * Logs
+    * Monitoring
+    * Testing with SoftHSM
+    * Testing with Amazon CloudHSM
+    * Testing with Google Cloud Key Management
+    * Testing end-to-end with Auth Server
 
 ***
 
