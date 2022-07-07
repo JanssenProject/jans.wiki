@@ -315,7 +315,6 @@
 ***
 
 * **Jans Eleven Admin Guide**
-    * Jans Elevel Admin Guide
     * Overview / Architecture
     * Supported Algorithms
     * Swagger
