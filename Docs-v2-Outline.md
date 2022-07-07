@@ -320,7 +320,8 @@
     * Swagger
     * How to Configure (properties?)
     * Logs
-    * Monitoring
+    * Monitoring (sig|enc operations / other stats?)
+    * Health
     * Testing with SoftHSM
     * Testing with Amazon CloudHSM
     * Testing with Google Cloud Key Management
