@@ -7,6 +7,11 @@
 * Device flow for authentication
 * Properties file in `./config` with user settings
 * Interactive Mode
-  * List commands should return first 10 items automatically
-  * Executed funtions should log equivalent command mode options
+  * When you list entities, it should return first 10 items automatically and then give the option to filter results another way
+  * Interactive mode writes log with equivalent command one liner
+  * Fields that have well known values (like response_type), admin should be able to select
+  * For Add entity commands, required fields first, then most often used, then others grouped by similarity
+  * Always enable a user to cancel and go back one screen, section home, or home screen
+  * Never make user enter any inum
+  * Show summary and confirm before writes
 * Command Mode
