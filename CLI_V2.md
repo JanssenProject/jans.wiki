@@ -5,6 +5,7 @@
 
 ## Requirements
 * Device flow for authentication
+* Access token lifetime: 60 minutes
 * Properties file in `./config/jans-cli.ini` with user settings
 * Interactive Mode
   * When you list entities, it should return first 10 items automatically and then give the option to filter results another way
