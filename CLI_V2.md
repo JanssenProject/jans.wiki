@@ -5,7 +5,7 @@
 
 ## Requirements
 * Device flow for authentication
-* Properties file in `./config` with user settings
+* Properties file in `./config/jans-cli.ini` with user settings
 * Interactive Mode
   * When you list entities, it should return first 10 items automatically and then give the option to filter results another way
   * Interactive mode writes `command-audit.log` with equivalent command one liner
