@@ -4,9 +4,13 @@
 * [Command Line Interface Guidelines](https://clig.dev/)
 
 ## Requirements
+* CLI should handle config for all Janssen Project server components: Auth Server, FIDO, SCIM, Client API, Config API
 * Device flow for authentication
 * Access token lifetime: 60 minutes -- no refresh token. 
 * Properties file in `./config/jans-cli.ini` with user settings
+* Command Mode
+  * one liner to execute a command
+  * input data stored as JSON (base64 encoded? url encoded? file?)
 * Interactive Mode
   * When you list entities, it should return first 10 items automatically and then give the option to filter results another way
   * Interactive mode writes `command-audit.log` with equivalent command one liner
@@ -16,4 +20,8 @@
   * Never make user enter any inum
   * Show summary and confirm before writes
   * Logout function should delete access token
-* Command Mode
+* Plugins
+  * Extends functionality of CLI
+  * Plugins specified by user in `jans-cli.ini` 
+  * Installed in extra folders in projects
+  * args should have plugin namespace
