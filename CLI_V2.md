@@ -14,4 +14,5 @@
   * Always enable a user to cancel and go back one screen, section home, or home screen
   * Never make user enter any inum
   * Show summary and confirm before writes
+  * Logout function should delete access token
 * Command Mode
