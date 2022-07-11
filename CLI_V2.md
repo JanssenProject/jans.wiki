@@ -25,3 +25,8 @@
   * Plugins specified by user in `jans-cli.ini` 
   * Installed in extra folders in projects
   * args should have plugin namespace
+
+* Screenshots
+
+![jans_admin drawio](https://user-images.githubusercontent.com/3717101/178167293-a26d0d08-ccb9-48ed-89b9-17807259fa5f.png)
+
