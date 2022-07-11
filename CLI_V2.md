@@ -28,5 +28,6 @@
 
 * Screenshots
 
-![jans_admin drawio](https://user-images.githubusercontent.com/3717101/178167293-a26d0d08-ccb9-48ed-89b9-17807259fa5f.png)
+![jans_admin drawio (1)](https://user-images.githubusercontent.com/3717101/178290691-8bb6b2c7-5ef7-40fd-aebd-c1c49ab8f38a.png)
+
 
