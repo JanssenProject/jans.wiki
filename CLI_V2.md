@@ -26,11 +26,11 @@
   * Installed in extra folders in projects
   * args should have plugin namespace
 
-* Script Screenshot
+## Script Screenshot
 
 ![jans_admin-script-form drawio](https://user-images.githubusercontent.com/3717101/178524056-b82b96b6-5487-4810-a4fb-9ef957ebe06d.png)
 
-* Auth Server - Client Screenshots
+## Auth Server - Client Screenshots
 
 ![jans_admin-clients-view drawio](https://user-images.githubusercontent.com/3717101/178555206-3e93786e-7726-4efa-93df-739c2bd5c616.png)
 
