@@ -30,4 +30,7 @@
 
 ![jans_admin drawio (1)](https://user-images.githubusercontent.com/3717101/178290691-8bb6b2c7-5ef7-40fd-aebd-c1c49ab8f38a.png)
 
+![jans_admin-client-view drawio](https://user-images.githubusercontent.com/3717101/178398563-493462ab-2728-4eba-ae65-44c3fd6e1a1a.png)
+
+
 
