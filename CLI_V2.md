@@ -32,7 +32,7 @@
 
 
 ***
-![jans_admin-clients-view drawio](https://user-images.githubusercontent.com/3717101/178524072-824f433c-1245-414a-afec-29f1e1e0f5c7.png)
+![jans_admin-clients-view drawio (1)](https://user-images.githubusercontent.com/3717101/178525971-930e6f95-c7e0-4503-9d4e-3403704c1dd5.png)
 
 ***
 
