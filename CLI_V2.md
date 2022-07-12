@@ -28,11 +28,15 @@
 
 * Screenshots
 
-![jans_admin drawio (1)](https://user-images.githubusercontent.com/3717101/178290691-8bb6b2c7-5ef7-40fd-aebd-c1c49ab8f38a.png)
+![jans_admin-script-form drawio](https://user-images.githubusercontent.com/3717101/178524056-b82b96b6-5487-4810-a4fb-9ef957ebe06d.png)
+
 
 ***
-![jans_admin-client-view drawio (1)](https://user-images.githubusercontent.com/3717101/178401777-53285fef-7648-4e9d-bbf6-2cd012aa3ca6.png)
+![jans_admin-clients-view drawio](https://user-images.githubusercontent.com/3717101/178524072-824f433c-1245-414a-afec-29f1e1e0f5c7.png)
 
+***
+
+![jans_admin-client-view drawio](https://user-images.githubusercontent.com/3717101/178524097-ca8b57f6-5b3c-4601-8484-78f62f33c089.png)
 
 # ASCII ART Title Page ! 
 
