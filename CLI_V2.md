@@ -1,9 +1,9 @@
 Bringing Joy to Janssen Admins
 
-## Reference
+# Reference
 * [Command Line Interface Guidelines](https://clig.dev/)
 
-## Requirements
+# Requirements
 * CLI should handle config for all Janssen Project server components: Auth Server, FIDO, SCIM, Client API, Config API
 * Device flow for authentication
 * Access token lifetime: 60 minutes -- no refresh token. 
@@ -26,43 +26,27 @@ Bringing Joy to Janssen Admins
   * Installed in extra folders in projects
   * args should have plugin namespace
 
-## Auth Server: Scripts
+# Auth Server: Scripts
 
 ![jans_admin-script-form drawio](https://user-images.githubusercontent.com/3717101/178524056-b82b96b6-5487-4810-a4fb-9ef957ebe06d.png)
 
-## Auth Server: Clients
+# Auth Server: Clients
 
 ![jans_admin-clients-view drawio](https://user-images.githubusercontent.com/3717101/178555206-3e93786e-7726-4efa-93df-739c2bd5c616.png)
-
 ***
 ![jans_admin-client-1 drawio](https://user-images.githubusercontent.com/3717101/178648718-8a250319-4b98-4ada-9bae-cb4883adc5ee.png)
-
-
 ***
 ![jans_admin-client-2 drawio](https://user-images.githubusercontent.com/3717101/178648730-c3361048-4b6e-482a-949f-1bda394a6992.png)
-
-
 ***
 ![jans_admin-client-3 drawio](https://user-images.githubusercontent.com/3717101/178648742-02387970-f797-45b2-b88d-999ef7da0984.png)
-
-
 ***
-
 ![jans_admin-client-4 drawio](https://user-images.githubusercontent.com/3717101/178648748-06e1d561-ac2e-47cf-8307-923c29067f3c.png)
-
 ***
 ![jans_admin-client-5 drawio](https://user-images.githubusercontent.com/3717101/178648761-41229df1-2f0e-482d-aca0-56664d7a6137.png)
-
-
 ***
 ![jans_admin-client-6 drawio](https://user-images.githubusercontent.com/3717101/178648767-f1ef42a7-bf8c-4473-9bb3-8daf84fda912.png)
-
-
 ***
 ![jans_admin-client-7 drawio](https://user-images.githubusercontent.com/3717101/178648777-85534b2d-155a-43e7-a9de-16dbf4caf55b.png)
-
-
-
 ***
 
 ![jans_admin-client-8 drawio](https://user-images.githubusercontent.com/3717101/178648782-f4193d7c-364c-4deb-bf92-a3a52a686503.png)
@@ -71,13 +55,11 @@ Bringing Joy to Janssen Admins
 ## Auth Server: Scopes
 
 ![jans_admin-scopes-list drawio](https://user-images.githubusercontent.com/3717101/178834800-1935339d-f7c2-4d03-b260-c05134946cf8.png)
-
-
 ***
 
 
 
-## ASCII ART Title Page
+# ASCII ART Title Page
 
 ```
                       --------------------¶¶¶¶¶¶¶¶
