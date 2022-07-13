@@ -26,11 +26,11 @@
   * Installed in extra folders in projects
   * args should have plugin namespace
 
-## Script Screenshot
+## Auth Server: Scripts
 
 ![jans_admin-script-form drawio](https://user-images.githubusercontent.com/3717101/178524056-b82b96b6-5487-4810-a4fb-9ef957ebe06d.png)
 
-## Auth Server - Client Screenshots
+## Auth Server: Clients
 
 ![jans_admin-clients-view drawio](https://user-images.githubusercontent.com/3717101/178555206-3e93786e-7726-4efa-93df-739c2bd5c616.png)
 
@@ -68,10 +68,16 @@
 ![jans_admin-client-8 drawio](https://user-images.githubusercontent.com/3717101/178648782-f4193d7c-364c-4deb-bf92-a3a52a686503.png)
 
 
-***
+## Auth Server: Scopes
+
+![jans_admin-scopes-list drawio](https://user-images.githubusercontent.com/3717101/178834800-1935339d-f7c2-4d03-b260-c05134946cf8.png)
+
 
 ***
-# ASCII ART Title Page ! 
+
+
+
+## ASCII ART Title Page ! 
 
 ```
                       --------------------¶¶¶¶¶¶¶¶
