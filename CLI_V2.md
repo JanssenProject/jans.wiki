@@ -52,7 +52,7 @@ Bringing Joy to Janssen Admins
 ![jans_admin-client-8 drawio](https://user-images.githubusercontent.com/3717101/178648782-f4193d7c-364c-4deb-bf92-a3a52a686503.png)
 
 
-## Auth Server: Scopes
+# Auth Server: Scopes
 
 ![jans_admin-scopes-list drawio](https://user-images.githubusercontent.com/3717101/178834800-1935339d-f7c2-4d03-b260-c05134946cf8.png)
 ***
