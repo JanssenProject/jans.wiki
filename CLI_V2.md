@@ -56,7 +56,7 @@ Bringing Joy to Janssen Admins
 
 ![jans_admin-scopes-list drawio](https://user-images.githubusercontent.com/3717101/178834800-1935339d-f7c2-4d03-b260-c05134946cf8.png)
 ***
-![jans_admin-scopes-1 drawio](https://user-images.githubusercontent.com/3717101/178840183-eb291c0a-65ad-454a-8f6b-27f6df1f6a44.png)
+![jans_admin-scopes-1 drawio](https://user-images.githubusercontent.com/3717101/178840599-a08a4a34-9062-4db8-975c-ce1257a9eae6.png)
 ***
 
 
