@@ -35,37 +35,40 @@
 ![jans_admin-clients-view drawio](https://user-images.githubusercontent.com/3717101/178555206-3e93786e-7726-4efa-93df-739c2bd5c616.png)
 
 ***
+![jans_admin-client-1 drawio](https://user-images.githubusercontent.com/3717101/178648718-8a250319-4b98-4ada-9bae-cb4883adc5ee.png)
 
-![jans_admin-client-edit-1 drawio](https://user-images.githubusercontent.com/3717101/178555263-7b86d613-cab7-4af9-98fa-9c5fe60dbb68.png)
-
-***
-
-![jans_admin-client-edit-2 drawio](https://user-images.githubusercontent.com/3717101/178555300-7bc3635e-79cf-4d4b-9cc7-a35bcba0cd18.png)
 
 ***
+![jans_admin-client-2 drawio](https://user-images.githubusercontent.com/3717101/178648730-c3361048-4b6e-482a-949f-1bda394a6992.png)
 
-![jans_admin-client-edit-3 drawio](https://user-images.githubusercontent.com/3717101/178555316-fb27daa3-9146-4774-82ab-aa5459d5fc0f.png)
-
-***
-
-![jans_admin-client-edit-4 drawio](https://user-images.githubusercontent.com/3717101/178555341-7e6b378b-13c3-4384-9f18-aab3622fe387.png)
 
 ***
-
-![jans_admin-client-edit-5 drawio](https://user-images.githubusercontent.com/3717101/178555387-6e62db13-ef93-4207-a38a-ae7d0d5ccdf4.png)
-
-***
-
-![jans_admin-client-edit-6 drawio](https://user-images.githubusercontent.com/3717101/178555423-fc4190e6-10c3-417f-98f1-cda2e0119ae6.png)
-
-***
-
-![jans_admin-client-edit-7 drawio](https://user-images.githubusercontent.com/3717101/178555444-e7505f6d-d2bd-4e7b-a464-2ee3156883f6.png)
+![jans_admin-client-3 drawio](https://user-images.githubusercontent.com/3717101/178648742-02387970-f797-45b2-b88d-999ef7da0984.png)
 
 
 ***
 
-![jans_admin-client-edit-8 drawio](https://user-images.githubusercontent.com/3717101/178555473-4d23945e-0b38-412a-89a5-db70b10ec279.png)
+![jans_admin-client-4 drawio](https://user-images.githubusercontent.com/3717101/178648748-06e1d561-ac2e-47cf-8307-923c29067f3c.png)
+
+***
+![jans_admin-client-5 drawio](https://user-images.githubusercontent.com/3717101/178648761-41229df1-2f0e-482d-aca0-56664d7a6137.png)
+
+
+***
+![jans_admin-client-6 drawio](https://user-images.githubusercontent.com/3717101/178648767-f1ef42a7-bf8c-4473-9bb3-8daf84fda912.png)
+
+
+***
+![jans_admin-client-7 drawio](https://user-images.githubusercontent.com/3717101/178648777-85534b2d-155a-43e7-a9de-16dbf4caf55b.png)
+
+
+
+***
+
+![jans_admin-client-8 drawio](https://user-images.githubusercontent.com/3717101/178648782-f4193d7c-364c-4deb-bf92-a3a52a686503.png)
+
+
+***
 
 ***
 # ASCII ART Title Page ! 
