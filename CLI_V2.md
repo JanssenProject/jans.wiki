@@ -58,7 +58,15 @@ Bringing Joy to Janssen Admins
 ***
 ![jans_admin-scopes-1 drawio](https://user-images.githubusercontent.com/3717101/178840599-a08a4a34-9062-4db8-975c-ce1257a9eae6.png)
 ***
+![jans_admin-scopes-1 drawio](https://user-images.githubusercontent.com/3717101/178849392-bb4e9663-514f-4ac1-8581-3bd73a985c08.png)
+***
+![jans_admin-scopes-2 drawio](https://user-images.githubusercontent.com/3717101/178849393-919a40e5-5aa6-4391-a27c-c44f5118a581.png)
+***
+![jans_admin-scopes-3 drawio](https://user-images.githubusercontent.com/3717101/178849395-19ba8287-6fcb-4fe9-ba5d-af1b26be1d7b.png)
+***
+![jans_admin-scopes-4 drawio](https://user-images.githubusercontent.com/3717101/178849397-dc42a9ce-c1df-4859-9ec5-9f0ec4514077.png)
 
+***
 
 # ASCII ART Title Page
 
