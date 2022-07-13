@@ -1,4 +1,4 @@
-# CLI v2: Bringing Joy to Janssen Admins
+Bringing Joy to Janssen Admins
 
 ## Reference
 * [Command Line Interface Guidelines](https://clig.dev/)
@@ -77,7 +77,7 @@
 
 
 
-## ASCII ART Title Page ! 
+## ASCII ART Title Page
 
 ```
                       --------------------¶¶¶¶¶¶¶¶
