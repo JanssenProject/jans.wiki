@@ -16,6 +16,7 @@ Here are a few ways to get up and running:
 * Ubuntu 20
 * SUSE 15
 
+  **Note:** *SELinux should be disabled*
 
 ## EL 8 (CentOS 8 and Red Hat 8)
 ```
