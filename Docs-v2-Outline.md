@@ -60,12 +60,25 @@
 ***
 
 * **Reference**
-   * Swagger / OpenAPI Documentation
-   * Database Schema / Indexing / Operational Basics
+   * OpenAPI Documentation
+   * Database Schema / Operational Basics
         * LDAP
+            * Schema
+            * Configuration
+            * Operation
         * MySQL
+            * Schema
+            * Configuration
+            * Operation
         * Couchbase
+            * Schema
+            * Configuration
+            * Operation
         * Spanner
+            * Schema
+            * Configuration
+            * Operation
+        * Converting data (e.g. from LDAP to MySQL)
    * JSON Configuration / Properties
        * Auth Server
        * FIDO
@@ -75,7 +88,7 @@
    * Command Line Interface (CLI)
        * Interactive Mode
        * Script Mode
-       * Authentication via Device Flow 
+       * Authentication via Device Flow
    * Kubernetes
        * Config and Secret Keys
        * Image Config Properties
