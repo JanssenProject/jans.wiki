@@ -158,6 +158,9 @@
         * Tokens issued
         * Counts of Users, Clients 
     * User Authentication
+        * Authorize endpoint
+        * Token endpoint
+        * Userinfo endpoint
         * Pairwise / Public subject identifiers
         * id_token (include claims)
         * ACRs
@@ -166,8 +169,6 @@
         * Consent
             * Customize
             * List / Delete Consents for Person
-        * Userinfo endpoint
-             * Overview, configuration, claims parameter
         * Passwordless
         * Forcing re-authentication
         * Web Applications
