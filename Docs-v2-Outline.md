@@ -36,7 +36,7 @@
         * Ubuntu 
         * EL 8 
         * Suse 
-        * RHEL 8 FIPS DISA STIG
+        * RHEL 8 DISA STIG 
         * Dynamic Download
     * Kubernetes
         * Local
@@ -46,19 +46,6 @@
         * Red Hat Open Shift 
         * Rancher Marketplace
     * CORS configuration
-    * FAQ
-
-***
-
-* **Upgrade Guide**
-    * VM
-        * Version upgrade paths
-        * Backup
-        * Rollback
-    * Kubernetes
-        * Version upgrade paths
-        * Backup
-        * Rollback
     * FAQ
 
 ***
@@ -86,55 +73,16 @@
 
 ***
 
-* **Reference**
-   * OpenAPI Documentation
-   * Database Schema / Operational Basics
-        * LDAP
-            * Schema
-            * Configuration
-            * Operation
-            * Namespace Diagram (DIT)
-        * Couchbase
-            * Schema
-            * Configuration
-            * Operation
-            * Buckets
-        * MySQL
-            * Schema
-            * Configuration
-            * Operation
-        * Spanner
-            * Schema
-            * Configuration
-            * Operation
-        * Postgres
-            * Schema
-            * Configuration
-            * Operation
-        * Converting data (e.g. from LDAP to MySQL)
-   * JSON Configuration / Properties
-       * Auth Server
-       * FIDO
-       * SCIM
-       * Client-API
-       * Config API
-   * Javadocs
-   * Command Line Interface (CLI)
-       * Interactive Mode
-       * Script Mode
-       * Authentication via Device Flow
-   * Kubernetes
-       * Config and Secret Keys
-       * Image Config Properties
-           * Config Init
-           * Auth Server
-           * Config API
-           * FIDO
-           * SCIM
-           * Client API
-           * Persistence
-           * Gluu Cert Manager
-           * Gluu OpenDJ
+* **Config API Admin**
+    * Swagger
+    * Configuration 
+    * Security
+    * Logs
+    * Monitoring
+    * Plugins
+    * Calling the Config API with CURL
+    * Calling the Config API with the Command Line Interface (CLI)
+
 ***
 
 * **Auth Server Admin Guide**
@@ -267,7 +215,141 @@
         * Config API
 ***
 
-* **Integration Guide**
+* **Reference**
+   * OpenAPI Documentation
+   * Database Schema / Operational Basics
+        * LDAP
+            * Schema
+            * Configuration
+            * Operation
+            * Namespace Diagram (DIT)
+        * Couchbase
+            * Schema
+            * Configuration
+            * Operation
+            * Buckets
+        * MySQL
+            * Schema
+            * Configuration
+            * Operation
+        * Spanner
+            * Schema
+            * Configuration
+            * Operation
+        * Postgres
+            * Schema
+            * Configuration
+            * Operation
+        * Converting data (e.g. from LDAP to MySQL)
+   * JSON Configuration / Properties
+       * Auth Server
+       * FIDO
+       * SCIM
+       * Client-API
+       * Config API
+   * Javadocs
+   * Command Line Interface (CLI)
+       * Interactive Mode
+       * Script Mode
+       * Authentication via Device Flow
+   * Kubernetes
+       * Config and Secret Keys
+       * Image Config Properties
+           * Config Init
+           * Auth Server
+           * Config API
+           * FIDO
+           * SCIM
+           * Client API
+           * Persistence
+           * Gluu Cert Manager
+           * Gluu OpenDJ
+
+***
+
+* **Jans Eleven Admin Guide**
+    * Overview / Architecture
+    * Supported Algorithms
+    * Swagger
+    * How to Configure (properties?)
+    * Logs
+    * Monitoring (sig|enc operations / other stats?)
+    * Health
+    * Testing with SoftHSM
+    * Testing with Amazon CloudHSM
+    * Testing with Google Cloud Key Management
+    * Testing end-to-end with Auth Server
+
+***
+
+* **FIDO Admin** 
+    * Configuration
+    * Vendor metadata management
+    * Key management / rotation
+    * Logs
+    * Monitoring
+    * Support for USB authenticators
+    * Support for platform authenticators
+    * Support for Bluetooth authenticators
+    * SCIM Extension to Add/Delete device for Person
+
+***
+
+* **SCIM Admin Guide**
+    * Configuration
+    * Logs
+    * Monitoring
+    * OAuth protection
+    * Security considerations
+    * Bulk adding users
+    * Adding Custom Attributes
+
+***
+
+* **Client API Admin Guide**
+    * OAuth Features
+    * OpenID Connect Features
+    * UMA Features
+    * SIOP Features
+    * Swagger
+    * Configuration
+    * Logs
+    * Monitoring
+    * Key management
+    * SDKs
+        * Java
+ 
+***
+
+* **Janssen Recipes**
+    * Returning Group / Role User information
+    * Passwordless
+    * Forcing re-authentication
+    * Web Applications
+    * Mobile Applications
+    * Single Page Applications
+    * Impersonation
+    * Social Login
+    * Registration
+    * Password Expiration
+    * Temporarirly locking or permanently disabling accounts
+    * Forgot Password
+        * Email
+        * SMS
+    * Adaptive Authentication
+    * API Access Control
+        * Access tokens: reference tokens versus value tokens (aka JWT's)
+        * Client Credential Grant Flow
+        * Using scopes to manage extent of Access
+        * Adding user claims into access tokens
+        * Software Statements: trusted client registration
+        * Using OAuth with API Gateways
+        * Using OPA and access tokens
+        * Swagger / OpenAPI best practices for security
+    * FAPI
+        * Open Banking Requirements / Federation Operator Role
+        * Client Registration
+        * FAPI Authentication Request
     * Custom Web Development
         * Protecting a website with mod_auth_openidc
         * AppAuth iOS
@@ -309,73 +391,23 @@
     * Passport-JS
     * Gluu Casa
     * FAQ
-***
-
-* **Config API Admin**
-    * Swagger
-    * Configuration 
-    * Security
-    * Logs
-    * Monitoring
-    * Calling the Config API with CURL
-    * Calling the Config API with the Command Line Interface (CLI)
 
 ***
 
-* **FIDO Admin** 
-    * Configuration
-    * Vendor metadata management
-    * Key management / rotation
-    * Logs
-    * Monitoring
-    * Support for USB authenticators
-    * Support for platform authenticators
-    * Support for Bluetooth authenticators
-    * SCIM Extension to Add/Delete device for Person
-***
-
-* **SCIM Admin Guide**
-    * Configuration
-    * Logs
-    * Monitoring
-    * OAuth protection
-    * Security considerations
-    * Bulk adding users
-    * Adding Custom Attributes
+* **Upgrade Guide**
+    * VM
+        * Version upgrade paths
+        * Backup
+        * Rollback
+    * Kubernetes
+        * Version upgrade paths
+        * Backup
+        * Rollback
+    * FAQ
 
 ***
 
-* **Jans Eleven Admin Guide**
-    * Overview / Architecture
-    * Supported Algorithms
-    * Swagger
-    * How to Configure (properties?)
-    * Logs
-    * Monitoring (sig|enc operations / other stats?)
-    * Health
-    * Testing with SoftHSM
-    * Testing with Amazon CloudHSM
-    * Testing with Google Cloud Key Management
-    * Testing end-to-end with Auth Server
-
-***
-
-* **Client API Admin Guide**
-    * OAuth Features
-    * OpenID Connect Features
-    * UMA Features
-    * SIOP Features
-    * Swagger
-    * Configuration
-    * Logs
-    * Monitoring
-    * Key management
-    * SDKs
-        * Java
- 
-***
-
-* **Jans Developer Top Level Folder**
+* ** Janssen Project Developer **
     * Implementation Design
         * agama
         * fidowallet
@@ -396,36 +428,3 @@
     * FAQ
 
 ***
-
-* **Janssen Recipes**
-
-    * Returning Group / Role User information
-    * Passwordless
-    * Forcing re-authentication
-    * Web Applications
-    * Mobile Applications
-    * Single Page Applications
-    * Impersonation
-    * Social Login
-    * Registration
-    * Password Expiration
-    * Temporarirly locking or permanently disabling accounts
-    * Forgot Password
-        * Email
-        * SMS
-    * Adaptive Authentication
-    * API Access Control
-        * Access tokens: reference tokens versus value tokens (aka JWT's)
-        * Client Credential Grant Flow
-        * Using scopes to manage extent of Access
-        * Adding user claims into access tokens
-        * Software Statements: trusted client registration
-        * Using OAuth with API Gateways
-        * Using OPA and access tokens
-        * Swagger / OpenAPI best practices for security
-    * FAPI
-        * Open Banking Requirements / Federation Operator Role
-        * Client Registration
-        * FAPI Authentication Request
-
-     
