@@ -395,7 +395,10 @@
         * Release process
     * FAQ
 
-# Janssen Recipes
+***
+
+* **Janssen Recipes**
+
     * Returning Group / Role User information
     * Passwordless
     * Forcing re-authentication
