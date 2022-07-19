@@ -63,6 +63,29 @@
 
 ***
 
+* **Kubernetes Operation Guide**
+    * Logs
+    * Health Check
+    * Restarting pods
+    * Secret management
+    * Managing istio service mesh
+    * FAQ
+ 
+***
+
+* **VM Operation Guide**
+   * Running setup
+   * Backup
+   * Logs
+   * Checking service status
+   * Restarting services
+   * Managing key rotation
+   * Certificates
+   * Web services
+   * FAQ
+
+***
+
 * **Reference**
    * OpenAPI Documentation
    * Database Schema / Operational Basics
@@ -114,11 +137,106 @@
            * Gluu OpenDJ
 ***
 
+* **Auth Server Admin Guide**
+    * Configuration
+         * JSON Properties
+         * JVM considerations
+         * External Libraries
+    * Session Management
+        * What is a session
+        * IDP v. RP sessions
+        * Multiple sessions in one browser
+        * Multiple browser sessions
+    * Endpoints
+        * Configuration endpoint
+        * Client Registration Endpoint
+        * Authorization endpoint
+            * acr_values param
+            * Custom request params          
+        * Token endpoint
+        * Userinfo endpoint
+        * Token revocation endpoint
+        * Session revocation endpoint
+        * End session endpoint
+        * Clientinfo endpoint
+        * Introspection endpoint
+        * Device authorization
+        * Backchannel authentication endpoint
+    * Crypto
+        * Supported cryptographic Algorithms
+        * Local PKCS key storage
+        * Jans Eleven configuration
+        * Key rotation
+        * Manual key regeneration
+    * OpenID features
+        * Pairwise / Public subject identifiers
+        * id_token (include claims)
+        * ACRs
+        * Request objects
+        * Prompt parameter
+        * Consent
+            * Customize
+            * List / Delete Consents for Person
+        * CIBA
+        * JARM
+        * SIOP
+        * User Claims (Attributes)
+            * Built-in claims
+            * Adding custom claims
+            * Claim uniqueness / validation
+        * Logout
+            * Front Channel
+            * Back Channel
+            * Customizing logout
+            * Forcing logout on browser exit
+            * WebCM based logout with Chrome
+    * OAuth features 
+        * Password grant
+        * Device grant
+        * Client credential grant
+        * PKCE
+        * DPoP
+        * MTLS
+        * PAR
+    * UMA features
+        * overview
+        * RPT endpoint
+        * claims gathering endpoint
+    * Client Management
+        * Client schema (standard / custom)
+        * Client registration
+        * Client authentication
+        * Access tokens
+        * Refresh tokens
+        * Scopes 
+        * Redirect URIs
+        * Grant Types
+        * Software Statements
+        * Sector Identifier
+    * International
+        * Web Pages (Login, Consent etc)
+        * Client Configuration
+        * Scope descriptions
+    * Reporting / Metrics
+        * Health
+        * Monthly active users
+        * Failed / Successful authentications
+        * Tokens issued
+        * Counts of Users, Clients
+    * Logging
+        * Standard logs
+        * Log Levels
+        * Audit logs
+        * Custom logs
+        * log4j2 configuration
+***
+
 * **Developer Guide**
+    * Agama
     * Interception Script Overview
     * Testing / Debugging scripts
-    * Front Channel Context (Browser Session)
-    * Back Channel Context
+    * Front Channel Scripts
+    * Back Channel Scripts
     * Customization
         * Message files
         * Error Pages
@@ -147,133 +265,6 @@
         * SCIM
         * Persistence
         * Config API
-***
-
-* **Auth Server Admin Guide**
-    * Configuration
-         * JSON Properties
-         * External Libraries
-         * JVM considerations
-    * Endpoints
-        * Configuration endpoint
-        * Client Registration Endpoint
-        * Authorization endpoint
-        * Token endpoint
-        * Userinfo endpoint
-        * Token revocation endpoint
-        * Session revocation endpoint
-        * End session endpoint
-        * Clientinfo endpoint
-        * Introspection endpoint
-        * Device authorization
-        * Backchannel authentication endpoint
-    * Crypto
-        * Supported cryptographic Algorithms
-        * Local PKCS key storage
-        * Key rotation
-        * Jans Eleven configuration
-        * How to validate JWTs
-    * Session
-
-    * Health
-    * Reporting / Metrics
-        * Monthly active users
-        * Failed / Successful authentications
-        * Tokens issued
-        * Counts of Users, Clients
-    * OpenID Connect features
-        * Pairwise / Public subject identifiers
-        * id_token (include claims)
-        * ACRs
-        * Request objects
-        * Prompt parameter
-        * Consent
-            * Customize
-            * List / Delete Consents for Person
-    * OAuth features 
-        * Password grant
-        * Device grant
-        * Client credential grant
-
-        * Returning Group / Role User information
-        * Passwordless
-        * Forcing re-authentication
-        * Web Applications
-        * Mobile Applications
-        * Single Page Applications
-        * Impersonation
-        * Social Login
-            * Facebook
-            * Google
-            * Apple
-        * Registration
-        * Password Expiration
-        * Temporarirly locking or permanently disabling accounts
-        * Forgot Password
-            * Email
-            * SMS
-        * Multiple Sessions in One Browser
-        * Multiple Sessions for many browsers, devices
-        * Adaptive Authentication
-        * PKCE
-        * CIBA
-        * JARM
-        * DPoP
-        * MTLS
-        * Custom Request params
-        * SIOP
-    * API Access Control
-        * Access tokens: reference tokens versus value tokens (aka JWT's)
-        * Client Credential Grant Flow
-        * Using scopes to manage extent of Access
-        * Adding user claims into access tokens
-        * Software Statements: trusted client registration
-        * Using OAuth with API Gateways
-        * Using OPA and access tokens
-        * Swagger / OpenAPI best practices for security
-    * Client Management
-        * Client metadata table 
-        * Client Registration 
-        * Client Authentication
-        * Access Tokens
-        * Refresh Tokens
-        * Scopes (Default, OpenID, OAuth, Dynamic, Spontaneous)
-        * Redirect URIs
-        * Grant Types
-        * Software Statements
-        * Sector Identifier
-        * PAR
-        * Custom Client Claims
-    * FAPI
-        * Open Banking Requirements / Federation Operator Role
-        * Client Registration
-        * MTLS
-        * FAPI Authentication Request
-    * Logout
-        * Front Channel
-        * Back Channel
-        * Customizing logout
-        * Forcing logout on browser exit
-        * WebCM based logout with Chrome
-    * User Claims (Attributes)
-        * Built-in claims
-        * Adding custom claims
-        * Claim uniqueness / validation
-    * UMA
-        * Introduction: When to use it
-        * Non-browser UMA flows
-        * Interacting with users via the claims gathering endpoint
-    * International
-        * Web Pages (Login, Consent etc)
-        * Client Configuration (e.g. Display Name [#1057](https://github.com/JanssenProject/jans/issues/1057))
-        * Scope descriptions
-    * Logging
-        * Standard logs
-        * Log Levels
-        * Audit logs
-        * Custom logs
-        * log4j2 configuration
-    * FAQ
 ***
 
 * **Integration Guide**
@@ -305,13 +296,14 @@
         * Teleport
         * Moodle
         * Drupal
+        * Kafka
     * SaaS provider
         * Office365
-        * Salesforce
         * Google
+        * Amazon AWS
+        * Salesforce
         * Zoom
         * Webex 
-        * Amazon AWS
         * Jira
         * Docusign
     * Passport-JS
@@ -383,60 +375,6 @@
  
 ***
 
-* **Kubernetes Operation Guide**
-    * Logs
-    * Health Check
-    * Restarting pods
-    * Secret management
-    * Managing istio service mesh
-    * FAQ
- 
-***
-
-* **VM Operation Guide**
-   * Running setup
-   * Backup
-   * Logs
-   * Checking service status
-   * Restarting services
-   * Managing key rotation
-   * Certificates
-   * Web services
-   * FAQ
-
-
-*** 
-
-* **Authentication Script Catalog**
-    * Gluu Casa
-    * FIDO / WebAuthn
-    * OTP
-    * Super Gluu
-    * SMS SMPP
-    * SMS Twilio
-    * Radius
-    * Integrated Windows Authentication (IWA) / SPENGO / Kerberos
-    * Email
-    * Forgot Password
-    * Registration
-    * Account Lockout
-    * X.509 Certificate 
-    * Allowed Countries
-    * BioID
-    * Whispeak
-    * Duo Security
-    * PingID
-    * Deduce
-    * PrivacyIdea
-    * Vericlouds
-    * Stytch
-    * Transmit
-    * 1Kosmos
-    * Gluu Scan API
-    * Sign in With Ethereum
-
-***
-
 * **Jans Developer Top Level Folder**
     * Implementation Design
         * agama
@@ -456,4 +394,35 @@
         * Github CI (Up coming)
         * Release process
     * FAQ
+
+# Janssen Recipes
+    * Returning Group / Role User information
+    * Passwordless
+    * Forcing re-authentication
+    * Web Applications
+    * Mobile Applications
+    * Single Page Applications
+    * Impersonation
+    * Social Login
+    * Registration
+    * Password Expiration
+    * Temporarirly locking or permanently disabling accounts
+    * Forgot Password
+        * Email
+        * SMS
+    * Adaptive Authentication
+    * API Access Control
+        * Access tokens: reference tokens versus value tokens (aka JWT's)
+        * Client Credential Grant Flow
+        * Using scopes to manage extent of Access
+        * Adding user claims into access tokens
+        * Software Statements: trusted client registration
+        * Using OAuth with API Gateways
+        * Using OPA and access tokens
+        * Swagger / OpenAPI best practices for security
+    * FAPI
+        * Open Banking Requirements / Federation Operator Role
+        * Client Registration
+        * FAPI Authentication Request
+
      
