@@ -332,6 +332,7 @@
     * Single Page Applications
     * Impersonation
     * Social Login
+    * Inbound SAML
     * Registration
     * Password Expiration
     * Temporarirly locking or permanently disabling accounts
