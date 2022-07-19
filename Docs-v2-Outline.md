@@ -31,16 +31,20 @@
 ***
 
 * **Installation**
-    * Setup / Initial Configuration
     * VM
+        * VM requirements
         * Ubuntu 
         * EL 8 
         * Suse 
         * RHEL 8 FIPS DISA STIG
         * Dynamic Download
     * Kubernetes
+        * Local
+        * Amazon
+        * Google
+        * Microsoft Azure
+        * Red Hat Open Shift 
         * Rancher Marketplace
-        * Local / Amazon / Google / MS / Open Shift 
     * CORS configuration
     * FAQ
 
@@ -66,15 +70,21 @@
             * Schema
             * Configuration
             * Operation
-        * MySQL
-            * Schema
-            * Configuration
-            * Operation
+            * Namespace Diagram (DIT)
         * Couchbase
             * Schema
             * Configuration
             * Operation
+            * Buckets
+        * MySQL
+            * Schema
+            * Configuration
+            * Operation
         * Spanner
+            * Schema
+            * Configuration
+            * Operation
+        * Postgres
             * Schema
             * Configuration
             * Operation
@@ -83,7 +93,8 @@
        * Auth Server
        * FIDO
        * SCIM
-       * Auth Server
+       * Client-API
+       * Config API
    * Javadocs
    * Command Line Interface (CLI)
        * Interactive Mode
@@ -106,13 +117,13 @@
 * **Developer Guide**
     * Interception Script Overview
     * Testing / Debugging scripts
-    * Web Flows
-    * Agama
-    * Set variables in Context for scripts / xhtml
+    * Front Channel Context (Browser Session)
+    * Back Channel Context
     * Customization
         * Message files
         * Error Pages
         * Login / Consent Pages
+        * Internationalization (language support)
     * Scripts
         * Person Authentication
         * Consent Gathering
@@ -136,47 +147,61 @@
         * SCIM
         * Persistence
         * Config API
-
 ***
 
 * **Auth Server Admin Guide**
-    * Configuration 
+    * Configuration
          * JSON Properties
          * External Libraries
          * JVM considerations
-    * OpenID Provider metadata
+    * Endpoints
+        * Configuration endpoint
+        * Client Registration Endpoint
+        * Authorization endpoint
+        * Token endpoint
+        * Userinfo endpoint
+        * Token revocation endpoint
+        * Session revocation endpoint
+        * End session endpoint
+        * Clientinfo endpoint
+        * Introspection endpoint
+        * Device authorization
+        * Backchannel authentication endpoint
     * Crypto
         * Supported cryptographic Algorithms
         * Local PKCS key storage
         * Key rotation
         * Jans Eleven configuration
         * How to validate JWTs
+    * Session
+
     * Health
     * Reporting / Metrics
         * Monthly active users
         * Failed / Successful authentications
         * Tokens issued
-        * Counts of Users, Clients 
-    * User Authentication
-        * Authorize endpoint
-        * Token endpoint
-        * Userinfo endpoint
+        * Counts of Users, Clients
+    * OpenID Connect features
         * Pairwise / Public subject identifiers
         * id_token (include claims)
         * ACRs
         * Request objects
-        * Prompt parameter / Login Hint
+        * Prompt parameter
         * Consent
             * Customize
             * List / Delete Consents for Person
+    * OAuth features 
+        * Password grant
+        * Device grant
+        * Client credential grant
+
+        * Returning Group / Role User information
         * Passwordless
         * Forcing re-authentication
         * Web Applications
         * Mobile Applications
         * Single Page Applications
         * Impersonation
-        * Non-web Devices (ROPW / Device Flow)
-        * Returning Group / Role User information
         * Social Login
             * Facebook
             * Google
