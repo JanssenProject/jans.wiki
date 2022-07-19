@@ -80,8 +80,10 @@
     * Logs
     * Monitoring
     * Plugins
-    * Calling the Config API with CURL
-    * Calling the Config API with the Command Line Interface (CLI)
+    * Command Line Interface (CLI)
+        * Interactive mode
+        * Batch mode
+    * CURL Cheat Sheet
 
 ***
 
