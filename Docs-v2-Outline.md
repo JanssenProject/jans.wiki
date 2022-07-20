@@ -80,6 +80,7 @@
 
 * **Configuration Guide**
     * Configuration CLI
+        * Standalone Installation
         * Interactive mode
         * Batch mode
         * Authentication via Device Flow
