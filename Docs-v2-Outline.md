@@ -58,9 +58,9 @@
     * Customization's
     * Secret and Configuration reference
     * Image reference
+    * Start order
     * Logs
     * Health Check
-    * Restarting pods
     * FAQ
  
 ***
