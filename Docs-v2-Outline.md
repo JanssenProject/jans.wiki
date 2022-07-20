@@ -119,8 +119,7 @@
     * Crypto
         * Supported cryptographic Algorithms
         * Local PKCS key storage
-        * Jans Eleven configuration
-        * Key rotation
+        * Key storage
         * Manual key regeneration
     * OpenID features
         * Pairwise / Public subject identifiers
