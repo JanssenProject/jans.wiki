@@ -95,6 +95,12 @@
         * IDP v. RP sessions
         * Multiple sessions in one browser
         * Multiple browser sessions
+    * Tokens
+        * OAuth Access Tokens
+        * OAuth Refresh Tokens
+        * OpenID id_token
+        * OpenID Userinfo token
+        * UMA RPT Token
     * Endpoints
         * Configuration endpoint
         * Client Registration Endpoint
