@@ -76,20 +76,12 @@
    * Web services
    * FAQ
 
-***
-
-* **Config API Admin**
-    * Swagger
-    * Configuration 
-    * Security
-    * Logs
-    * Monitoring
-    * Plugins
-    * Command Line Interface (CLI)
+*** **Configuration Guide**
+    * Configuration CLI
         * Interactive mode
         * Batch mode
     * CURL Cheat Sheet
-
+    * SCIM CLI
 ***
 
 * **Auth Server Admin Guide**
@@ -325,6 +317,16 @@
     * Key management
     * SDKs
         * Java
+
+***
+
+* **Config API Admin**
+    * Swagger
+    * Configuration 
+    * Security
+    * Logs
+    * Monitoring
+    * Plugins
  
 ***
 
