@@ -155,8 +155,8 @@
         * RPT endpoint
         * claims gathering endpoint
     * Client Management
+        * Managing clients
         * Client schema (standard / custom)
-        * Client registration
         * Client authentication
         * Configuration
             * Redirect URIs
