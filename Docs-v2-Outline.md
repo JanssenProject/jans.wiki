@@ -38,12 +38,12 @@
         * Suse 
         * RHEL 8 DISA STIG 
         * Dynamic Download
-    * Kubernetes
+    * Helm Deployments
         * Local
-        * Amazon
-        * Google
-        * Microsoft Azure
-        * Red Hat Open Shift 
+        * Amazon EKS
+        * Google GKE
+        * Microsoft Azure AKS
+        * Red Hat Open Shift
         * Rancher Marketplace
     * CORS configuration
     * FAQ
@@ -51,11 +51,16 @@
 ***
 
 * **Kubernetes Operation Guide**
+    * Scaling
+    * Upgrading
+    * Backup and Restore
+    * Certificate Management
+    * Customization's
+    * Secret and Configuration reference
+    * Image reference
     * Logs
     * Health Check
     * Restarting pods
-    * Secret management
-    * Managing istio service mesh
     * FAQ
  
 ***
