@@ -39,12 +39,12 @@
         * RHEL 8 DISA STIG 
         * Dynamic Download
     * Helm Deployments
-        * Local
+        * Local Kubernetes Cluster
         * Amazon EKS
         * Google GKE
         * Microsoft Azure AKS
         * Red Hat Open Shift
-        * Rancher Marketplace
+        * Using Rancher Marketplace
     * CORS configuration
     * FAQ
 
