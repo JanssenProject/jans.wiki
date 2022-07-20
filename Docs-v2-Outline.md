@@ -364,7 +364,7 @@
         * Using OAuth with API Gateways
         * Using OPA and access tokens
         * Swagger / OpenAPI best practices for security
-    * FAPI
+    * Open Banking
         * Open Banking Requirements / Federation Operator Role
         * Client Registration
         * FAPI Authentication Request
