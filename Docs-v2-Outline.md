@@ -118,8 +118,8 @@
         * Backchannel authentication endpoint
     * Crypto
         * Supported cryptographic Algorithms
-        * Local PKCS key storage
         * Key storage
+        * Key rotation
         * Manual key regeneration
     * OpenID features
         * Pairwise / Public subject identifiers
