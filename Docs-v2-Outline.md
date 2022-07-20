@@ -76,7 +76,9 @@
    * Web services
    * FAQ
 
-*** **Configuration Guide**
+***
+
+* **Configuration Guide**
     * Configuration CLI
         * Interactive mode
         * Batch mode
