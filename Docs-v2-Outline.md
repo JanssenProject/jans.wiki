@@ -90,7 +90,6 @@
     * Configuration
          * JSON Properties
          * JVM considerations
-         * External Libraries
     * Session Management
         * What is a session
         * IDP v. RP sessions
@@ -184,6 +183,7 @@
     * Agama
     * Interception Script Overview
     * Testing / Debugging scripts
+    * External Libraries
     * Front Channel Scripts
     * Back Channel Scripts
     * Customization
