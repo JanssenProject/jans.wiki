@@ -142,7 +142,6 @@
             * Back Channel
             * Customizing logout
             * Forcing logout on browser exit
-            * WebCM based logout with Chrome
     * OAuth features 
         * Password grant
         * Device grant
@@ -159,11 +158,15 @@
         * Client schema (standard / custom)
         * Client registration
         * Client authentication
-        * Redirect URIs
-        * Grants
-        * Response types
+        * Configuration
+            * Redirect URIs
+            * Grants
+            * Response types
+            * Pre-authorization
+            * Client crypto
         * Software Statements
         * Sector Identifier
+        * Client scripts
     * International
         * Web Pages (Login, Consent etc)
         * Client Configuration
