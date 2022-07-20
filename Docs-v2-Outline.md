@@ -82,6 +82,7 @@
     * Configuration CLI
         * Interactive mode
         * Batch mode
+        * Authentication via Device Flow
     * CURL Cheat Sheet
     * SCIM CLI
 ***
@@ -255,10 +256,6 @@
        * Client-API
        * Config API
    * Javadocs
-   * Command Line Interface (CLI)
-       * Interactive Mode
-       * Script Mode
-       * Authentication via Device Flow
    * Kubernetes
        * Config and Secret Keys
        * Image Config Properties
