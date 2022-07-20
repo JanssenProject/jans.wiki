@@ -66,7 +66,8 @@ Note: Spontaneous Scopes are READ ONLY. They should show up in search results; a
 ***
 ![jans_admin-scopes-3 drawio](https://user-images.githubusercontent.com/3717101/178849395-19ba8287-6fcb-4fe9-ba5d-af1b26be1d7b.png)
 ***
-![jans_admin-scopes-4 drawio (1)](https://user-images.githubusercontent.com/3717101/180030452-9bce80c2-149e-4bbb-a668-0b5f0be099be.png)
+
+![jans_admin-scopes-4 drawio (2)](https://user-images.githubusercontent.com/3717101/180053125-4e0328f2-3562-4884-8582-eb8f11564e27.png)
 
 ***
 
