@@ -54,6 +54,8 @@ Bringing Joy to Janssen Admins
 
 # Auth Server: Scopes
 
+Note: Spontaneous Scopes are READ ONLY. They should show up in search results; admins can view a spontaneous scope. But admins cannot create a spontanous scope--creation only happens when an authorized client presents a spontaneous scope at the token endpoint.
+
 ![jans_admin-scopes-list drawio](https://user-images.githubusercontent.com/3717101/178834800-1935339d-f7c2-4d03-b260-c05134946cf8.png)
 ***
 ![jans_admin-scopes-1 drawio](https://user-images.githubusercontent.com/3717101/178840599-a08a4a34-9062-4db8-975c-ce1257a9eae6.png)
