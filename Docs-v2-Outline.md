@@ -275,7 +275,6 @@
 * **Jans Eleven Admin Guide**
     * Overview / Architecture
     * Supported Algorithms
-    * Swagger
     * How to Configure (properties?)
     * Logs
     * Monitoring (sig|enc operations / other stats?)
