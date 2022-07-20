@@ -159,11 +159,9 @@
         * Client schema (standard / custom)
         * Client registration
         * Client authentication
-        * Access tokens
-        * Refresh tokens
-        * Scopes 
         * Redirect URIs
-        * Grant Types
+        * Grants
+        * Response types
         * Software Statements
         * Sector Identifier
     * International
