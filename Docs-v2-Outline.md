@@ -52,12 +52,9 @@
 
 * **Kubernetes Operation Guide**
     * Scaling
-    * Upgrading
     * Backup and Restore
     * Certificate Management
-    * Customization's
-    * Secret and Configuration reference
-    * Image reference
+    * Customization
     * Start order
     * Logs
     * Health Check
