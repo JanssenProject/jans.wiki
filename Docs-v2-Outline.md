@@ -227,6 +227,8 @@
 * **Reference**
    * OpenAPI Documentation
    * Database Schema / Operational Basics
+        * Database Overview
+        * RDBMS Erwin table
         * LDAP
             * Schema
             * Configuration
@@ -241,6 +243,7 @@
             * Schema
             * Configuration
             * Operation
+        * MariaDB
         * Spanner
             * Schema
             * Configuration
@@ -249,7 +252,7 @@
             * Schema
             * Configuration
             * Operation
-        * Converting data (e.g. from LDAP to MySQL)
+        * Converting data
    * JSON Configuration / Properties
        * Auth Server
        * FIDO
