@@ -42,14 +42,13 @@ Bringing Joy to Janssen Admins
 ***
 ![jans_admin-client-4 drawio](https://user-images.githubusercontent.com/3717101/178648748-06e1d561-ac2e-47cf-8307-923c29067f3c.png)
 ***
-![jans_admin-client-5 drawio](https://user-images.githubusercontent.com/3717101/178648761-41229df1-2f0e-482d-aca0-56664d7a6137.png)
+![jans_admin-client-5 drawio (1)](https://user-images.githubusercontent.com/3717101/180818759-59e4c39d-b540-46a0-b103-4a3c38267ca5.png)
 ***
 ![jans_admin-client-6 drawio](https://user-images.githubusercontent.com/3717101/178648767-f1ef42a7-bf8c-4473-9bb3-8daf84fda912.png)
 ***
 ![jans_admin-client-7 drawio (2)](https://user-images.githubusercontent.com/3717101/180816887-332ce266-75bf-4907-87fa-c4e73083cae9.png)
 ***
-
-![jans_admin-client-8 drawio](https://user-images.githubusercontent.com/3717101/178648782-f4193d7c-364c-4deb-bf92-a3a52a686503.png)
+![jans_admin-client-8 drawio (1)](https://user-images.githubusercontent.com/3717101/180818718-2fc65e78-aa1e-4792-b89e-7e0d0c160cc6.png)
 
 
 # Auth Server: Scopes
