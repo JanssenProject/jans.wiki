@@ -46,7 +46,7 @@ Bringing Joy to Janssen Admins
 ***
 ![jans_admin-client-6 drawio](https://user-images.githubusercontent.com/3717101/178648767-f1ef42a7-bf8c-4473-9bb3-8daf84fda912.png)
 ***
-![jans_admin-client-7 drawio (1)](https://user-images.githubusercontent.com/3717101/180554301-96971c01-6fd5-44df-8d06-b78ef45ec307.png)
+![jans_admin-client-7 drawio (2)](https://user-images.githubusercontent.com/3717101/180816887-332ce266-75bf-4907-87fa-c4e73083cae9.png)
 ***
 
 ![jans_admin-client-8 drawio](https://user-images.githubusercontent.com/3717101/178648782-f4193d7c-364c-4deb-bf92-a3a52a686503.png)
