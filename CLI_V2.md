@@ -57,18 +57,16 @@ Note: Spontaneous Scopes are READ ONLY. They should show up in search results; a
 
 ![jans_admin-scopes-list drawio](https://user-images.githubusercontent.com/3717101/178834800-1935339d-f7c2-4d03-b260-c05134946cf8.png)
 ***
-![jans_admin-scopes-1 drawio](https://user-images.githubusercontent.com/3717101/178840599-a08a4a34-9062-4db8-975c-ce1257a9eae6.png)
+![jans_admin-scopes-1 drawio (1)](https://user-images.githubusercontent.com/3717101/180835994-3cc447b4-d7fa-4fcc-a464-5d13a9a0c596.png)
 ***
-![jans_admin-scopes-1 drawio](https://user-images.githubusercontent.com/3717101/178849392-bb4e9663-514f-4ac1-8581-3bd73a985c08.png)
+![jans_admin-scopes-2 drawio (1)](https://user-images.githubusercontent.com/3717101/180836008-ccd083c1-1f9a-4564-ae2c-4a45bbda8b66.png)
 ***
-![jans_admin-scopes-2 drawio](https://user-images.githubusercontent.com/3717101/178849393-919a40e5-5aa6-4391-a27c-c44f5118a581.png)
+![jans_admin-scopes-3 drawio (1)](https://user-images.githubusercontent.com/3717101/180836022-0bccd7b1-812d-4f83-9e8f-5bc16985b591.png)
 ***
-![jans_admin-scopes-3 drawio](https://user-images.githubusercontent.com/3717101/178849395-19ba8287-6fcb-4fe9-ba5d-af1b26be1d7b.png)
+![jans_admin-scopes-4 drawio (3)](https://user-images.githubusercontent.com/3717101/180836035-02516c75-26c5-46f6-abd8-7b15f90e34ed.png)
 ***
+![jans_admin-scopes-5 drawio](https://user-images.githubusercontent.com/3717101/180836067-41fa12ca-af00-4e3f-baa4-ac13d541751e.png)
 
-![jans_admin-scopes-4 drawio (2)](https://user-images.githubusercontent.com/3717101/180053125-4e0328f2-3562-4884-8582-eb8f11564e27.png)
-
-***
 
 # ASCII ART Title Page
 
