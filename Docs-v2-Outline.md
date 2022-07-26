@@ -422,7 +422,7 @@
 
 ***
 
-* ** Janssen Project Developer **
+* **Janssen Project Development Guide**
     * Implementation Design
         * agama
         * fidowallet
