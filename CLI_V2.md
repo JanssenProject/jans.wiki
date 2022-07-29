@@ -31,8 +31,8 @@ Bringing Joy to Janssen Admins
 ![jans_admin-script-form drawio](https://user-images.githubusercontent.com/3717101/178524056-b82b96b6-5487-4810-a4fb-9ef957ebe06d.png)
 
 # Auth Server: Clients
+![jans_admin-clients-list drawio](https://user-images.githubusercontent.com/3717101/181815515-deb5ee49-eac3-4fa7-9af4-7b27666e583c.png)
 
-![jans_admin-clients-view drawio](https://user-images.githubusercontent.com/3717101/178555206-3e93786e-7726-4efa-93df-739c2bd5c616.png)
 ## Client Page 1
 ![jans_admin-client-1 drawio](https://user-images.githubusercontent.com/3717101/178648718-8a250319-4b98-4ada-9bae-cb4883adc5ee.png)
 ## Client Page 2
