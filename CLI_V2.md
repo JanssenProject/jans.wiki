@@ -33,23 +33,23 @@ Bringing Joy to Janssen Admins
 # Auth Server: Clients
 
 ![jans_admin-clients-view drawio](https://user-images.githubusercontent.com/3717101/178555206-3e93786e-7726-4efa-93df-739c2bd5c616.png)
-***
+## Client Page 1
 ![jans_admin-client-1 drawio](https://user-images.githubusercontent.com/3717101/178648718-8a250319-4b98-4ada-9bae-cb4883adc5ee.png)
-***
+## Client Page 2
 ![jans_admin-client-2 drawio](https://user-images.githubusercontent.com/3717101/178648730-c3361048-4b6e-482a-949f-1bda394a6992.png)
-***
+## Client Page 3
 ![jans_admin-client-3 drawio](https://user-images.githubusercontent.com/3717101/178648742-02387970-f797-45b2-b88d-999ef7da0984.png)
-***
+## Client Page 4
 ![jans_admin-client-4 drawio](https://user-images.githubusercontent.com/3717101/178648748-06e1d561-ac2e-47cf-8307-923c29067f3c.png)
-***
+## Client Page 5
 ![jans_admin-client-5 drawio](https://user-images.githubusercontent.com/3717101/180845476-c72f3c66-28b7-49d0-b16b-2be1481e00df.png)
-***
+### UMA Resource Detail
 ![jans_admin-UMA-Resource drawio](https://user-images.githubusercontent.com/3717101/181678846-01f17a15-835c-4e1a-ab1c-aad5a5f623e3.png)
-***
+## Client Page 6 
 ![jans_admin-client-6 drawio](https://user-images.githubusercontent.com/3717101/178648767-f1ef42a7-bf8c-4473-9bb3-8daf84fda912.png)
-***
+## Client Page 7
 ![jans_admin-client-7 drawio (2)](https://user-images.githubusercontent.com/3717101/180816887-332ce266-75bf-4907-87fa-c4e73083cae9.png)
-***
+## Client Page 8
 ![jans_admin-client-8 drawio (1)](https://user-images.githubusercontent.com/3717101/180818718-2fc65e78-aa1e-4792-b89e-7e0d0c160cc6.png)
 
 
@@ -57,16 +57,17 @@ Bringing Joy to Janssen Admins
 
 Note: Spontaneous Scopes are READ ONLY. They should show up in search results; admins can view a spontaneous scope. But admins cannot create a spontanous scope--creation only happens when an authorized client presents a spontaneous scope at the token endpoint.
 
+## Scopes List
 ![jans_admin-scopes-list drawio](https://user-images.githubusercontent.com/3717101/178834800-1935339d-f7c2-4d03-b260-c05134946cf8.png)
-***
+## OAuth Scopes Page
 ![jans_admin-scopes-1 drawio (1)](https://user-images.githubusercontent.com/3717101/180835994-3cc447b4-d7fa-4fcc-a464-5d13a9a0c596.png)
-***
+## OpenID Scopes Page
 ![jans_admin-scopes-2 drawio (1)](https://user-images.githubusercontent.com/3717101/180836008-ccd083c1-1f9a-4564-ae2c-4a45bbda8b66.png)
-***
+# Dynamic Scopes Page
 ![jans_admin-scopes-3 drawio (1)](https://user-images.githubusercontent.com/3717101/180836022-0bccd7b1-812d-4f83-9e8f-5bc16985b591.png)
-***
+## Spontaneous Scopes Page
 ![jans_admin-scopes-4 drawio (3)](https://user-images.githubusercontent.com/3717101/180836035-02516c75-26c5-46f6-abd8-7b15f90e34ed.png)
-***
+## UMA Scopes Page
 ![jans_admin-scopes-5 drawio](https://user-images.githubusercontent.com/3717101/180836067-41fa12ca-af00-4e3f-baa4-ac13d541751e.png)
 
 
