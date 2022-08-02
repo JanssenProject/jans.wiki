@@ -6,7 +6,7 @@ This installation uses Gluu Testing certificate.
 1) Download installer
   
 ```
-wget https://raw.githubusercontent.com/JanssenProject/jans/main/jans-linux-setup/jans_setup/install.py -O install.py`
+wget https://raw.githubusercontent.com/JanssenProject/jans/main/jans-linux-setup/jans_setup/install.py -O install.py
 ```
 
 2) Execute installer
