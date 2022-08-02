@@ -34,7 +34,7 @@ Bringing Joy to Janssen Admins
 ![jans_admin-clients-list drawio](https://user-images.githubusercontent.com/3717101/181815515-deb5ee49-eac3-4fa7-9af4-7b27666e583c.png)
 
 ## Client Page 1
-![jans_admin-client-1 drawio](https://user-images.githubusercontent.com/3717101/178648718-8a250319-4b98-4ada-9bae-cb4883adc5ee.png)
+![jans_admin-client-1 drawio](https://user-images.githubusercontent.com/3717101/182425758-4a2c43a3-53d7-4989-9567-fd916524c81d.png)
 ## Client Page 2
 ![jans_admin-client-2 drawio](https://user-images.githubusercontent.com/3717101/178648730-c3361048-4b6e-482a-949f-1bda394a6992.png)
 ## Client Page 3
