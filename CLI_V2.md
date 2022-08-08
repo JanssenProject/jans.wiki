@@ -34,7 +34,7 @@ Bringing Joy to Janssen Admins
 ![jans_admin-clients-list drawio](https://user-images.githubusercontent.com/3717101/181815515-deb5ee49-eac3-4fa7-9af4-7b27666e583c.png)
 
 ## Client Page 1
-![jans_admin-client-1 drawio](https://user-images.githubusercontent.com/3717101/182425758-4a2c43a3-53d7-4989-9567-fd916524c81d.png)
+![jans_admin-client-1 drawio (1)](https://user-images.githubusercontent.com/3717101/183466924-9d5571a3-f483-4ebc-a524-3ecb2d721f4c.png)
 ## Client Page 2
 ![jans_admin-client-2 drawio](https://user-images.githubusercontent.com/3717101/178648730-c3361048-4b6e-482a-949f-1bda394a6992.png)
 ## Client Page 3
@@ -48,7 +48,7 @@ Bringing Joy to Janssen Admins
 ## Client Page 6 
 ![jans_admin-client-6 drawio](https://user-images.githubusercontent.com/3717101/178648767-f1ef42a7-bf8c-4473-9bb3-8daf84fda912.png)
 ## Client Page 7
-![jans_admin-client-7 drawio](https://user-images.githubusercontent.com/3717101/182211106-d037c385-a63b-4edf-bdd5-e6f64322b886.png)
+![jans_admin-client-7 drawio (2)](https://user-images.githubusercontent.com/3717101/183466952-ac0d6173-ef50-4b1c-9f7e-e22565e79b10.png)
 ## Client Page 8
 ![jans_admin-client-8 drawio (1)](https://user-images.githubusercontent.com/3717101/180818718-2fc65e78-aa1e-4792-b89e-7e0d0c160cc6.png)
 
