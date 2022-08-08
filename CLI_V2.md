@@ -42,7 +42,7 @@ Bringing Joy to Janssen Admins
 ## Client Page 4
 ![jans_admin-client-4 drawio](https://user-images.githubusercontent.com/3717101/178648748-06e1d561-ac2e-47cf-8307-923c29067f3c.png)
 ## Client Page 5
-![jans_admin-client-5 drawio](https://user-images.githubusercontent.com/3717101/180845476-c72f3c66-28b7-49d0-b16b-2be1481e00df.png)
+![jans_admin-client-5 drawio (1)](https://user-images.githubusercontent.com/3717101/183469700-42e0eb8a-e51c-4f7b-b3ac-dd7bdfc39a4b.png)
 ### UMA Resource Detail
 ![jans_admin-UMA-Resource drawio](https://user-images.githubusercontent.com/3717101/181678846-01f17a15-835c-4e1a-ab1c-aad5a5f623e3.png)
 ## Client Page 6 
