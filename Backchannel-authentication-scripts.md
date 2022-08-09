@@ -6,6 +6,24 @@ Ticket: https://github.com/JanssenProject/jans/issues/1528
 # Design
 ![image](https://user-images.githubusercontent.com/86965029/174393605-8bcc1033-9bc3-4254-ad49-23a255649f33.png)
 
+Source-code for sequence diagram
+```
+Title password Grant with State
+
+Person->Browser: Navigate to website
+Browser->Website:
+Website->Browser:Display login page
+Person->Browser: Enter Username / PW
+Browser->Website: (creds)
+Website->IDP: /token?uid=_&pw=&browser_ip=_
+IDP->Website: {"redirect": "/authz/state=1F2D41A", ...}
+Website->Browser:
+Browser->IDP: /authz?state=1F2D41A
+IDP->IDP: check IP address is\n same as state
+IDP->Browser: write cookie / send redirect_uri
+Browser->Website: redirect_uri
+```
+
 ## Solution
 In order to process the whole authorization, idea is to use resource owner password credentials grant type in the first stage, over there process the authentication as we do today, but also write in cache a short-lived token to recognize such authenticated user, then return to the client such short-lived token. During authorization, browser should send that token as part of the custom params and in the AS we should verify if that user is already authenticated using the short-lived param in the cache, then AS will write cookies, create the session and return to the client information required for this.
 
