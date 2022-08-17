@@ -47,7 +47,7 @@ Learn more about acr_values in the [OpenID Connect core spec](http://openid.net/
 Jans-auth comprises of a number of beans, configuration files and Facelets (JSF) views, packaged as a WAR module. That means custom scripts and custom pages (JSF facelets) can make use of business logic already encapsulated in the Weld managed beans. The following sections explain how authentication flow can be built using a custom script. 
 
 ## Writing a custom script
-The (PersonAuthenticationType)[https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/auth/PersonAuthenticationType.java] script is described by a java interface whose methods should be overridden to implement an authentication workflow.
+The [PersonAuthenticationType](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/auth/PersonAuthenticationType.java) script is described by a java interface whose methods should be overridden to implement an authentication workflow.
 The [article](https://github.com/maduvena/jans-docs/wiki/Writing-a-Custom-script) talks about these methods in detail and the psuedo code in each method  will help drive home the point.
 
 ## Writing UI pages:
