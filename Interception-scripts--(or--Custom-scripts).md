@@ -312,6 +312,5 @@ E.g:
 
 ## Client specific implementations
 
-## FAQs and troubleshooting
 ## Useful links
 1. [Custom scripts and jans-cli](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-custom-scripts.md#find-list-of-custom-scripts)
