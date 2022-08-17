@@ -162,7 +162,7 @@ Install your library with `/opt/jython-<version>/bin/pip install <library_name> 
 * Restart the jans-auth service : `systemctl restart jans-auth`
 
 ### Debugging a Jython script
-This [article]() covers the details.
+This [article](https://github.com/JanssenProject/jans/blob/main/docs/admin/developer/interception-scripts-debug.md) covers the details.
 
 ***
 
