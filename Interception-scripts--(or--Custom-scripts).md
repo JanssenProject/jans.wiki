@@ -25,7 +25,9 @@ Listed below, are custom scripts classified into various types, each of which re
 
 Interception scripts are written in **[Jython](http://www.jython.org/)** or in **pure Java**, enabling Java or Python libraries to be imported. 
 
-## Implementation using Pure Java 
+***
+
+## Implementation in Pure Java 
 
 Under script in this case means java source file (e.g. `Discovery.java`) which is compiled by AS and executed at runtime. 
 
@@ -91,7 +93,7 @@ public class Discovery implements DiscoveryType {
 }
 
 ```
-## Using Java libraries in a script:
+### Using Java libraries in a script:
 ### Steps:
 1. Add library jars to `/opt/jans/jetty/jans-auth/custom/libs/`
 2. Edit /opt/jans/jetty/jans-auth/webapps/jans-auth.xml and add the following line replacing the word `library-name` with the actual name of the library:
@@ -100,6 +102,8 @@ public class Discovery implements DiscoveryType {
 ```
 3. Restart jans-auth service
 `systemctl restart jans-auth` 
+
+***
 
 ## Implementation in Jython 
 The example below is only meant to convey the concept, we will cover the details in later parts of the documentation.
@@ -131,8 +135,8 @@ class UpdateToken(UpdateTokenType):
                 
 ```
 
-## Using Python libraries in a script:
-### Caution:
+### Using Python libraries in a script:
+
 1. You can only use libraries (packages and modules) that are written in **Pure Python**. Importing a Python class which is a wrapper around a library written in C is not supported by the Jans server. As an example, the psycopg2 library used to connect to PostgreSQL from Python. Since it is a C wrapper around libpq, it won't work with Jython.  
 
 1. Python 3 packages / modules are not supported.
@@ -149,18 +153,16 @@ Install your library with `/opt/jython-<version>/bin/pip install <library_name> 
 * Restart the jans-auth service : `systemctl restart jans-auth`
 
 
+***
 
-
-
-
-# Mandatory methods in any Custom script
+### Mandatory methods in any Custom script
 * `init(self, customScript, configurationAttributes)` :	This method is only called once during the script initialization (or jans-auth service restarts). It can be used for global script initialization, initiate objects etc
 
 * `destroy(self, configurationAttributes)`:	This method is called when a custom script fails to initialize or upon jans-auth service restarts. It can be used to free resource and objects created in the init() method
 
 * `getApiVersion(self, configurationAttributes, customScript)` : The getApiVersion method allows API changes in order to do transparent migration from an old script to a new API. Only include the customScript variable if the value for getApiVersion is greater than 10
 
-# Configurable properties of a custom script
+### Configurable properties of a custom script
 <table>
 <tr><td> Name </td><td>unique identifier for the custom script e.g. update_user</td></tr>
 <tr><td> Description </td><td>Description text</td></tr>
@@ -176,7 +178,9 @@ Install your library with `/opt/jython-<version>/bin/pip install <library_name> 
 <tr><td> Custom properties</td><td>Key - value pairs for configurable parameters like Third Party API keys, location of configuration files etc </td></tr>
  </table>
 
-#  Operations on custom scripts using jans-cli
+***
+
+###  Operations on custom scripts using jans-cli
 
 Jans-cli supports the following six operations on custom scripts: 
 
@@ -189,7 +193,7 @@ Jans-cli supports the following six operations on custom scripts:
 6. `delete-config-scripts-by-inum`, requires an argument `--url-suffix inum: _____`
 
 The post-config-scripts and put-config-scripts require various details about the scripts. The following command gives the basic schema of the custom scripts to pass to these operations. 
-## Basic schema of a custom script
+### Basic schema of a custom script
 Command:
 
 `/opt/jans/jans-cli/config-cli.py --schema /components/schemas/CustomScript `
@@ -254,6 +258,9 @@ To add or modify a script first, we need to create the script's python file (e.g
   "internal": false
 }
 ```
+
+***
+
 ## Add, Modify and Delete a script
 
 The following command will add a new script with details given in /tmp/sample.json file. __The jans-cli will generate a unique inum of this new script if we skip inum in the json file.__ 
@@ -272,7 +279,7 @@ To delete a custom script by its inum, use the following command:
 /opt/jans/jans-cli/config-cli.py --operation-id delete-config-scripts-by-inum --url-suffix inum:SAMPLE-TEST-INUM 
 ```
 
-### List existing custom scripts
+## List existing custom scripts
 These commands to print the details are important, as using them we can get the inum of these scripts which is required to perform update or delete operation.
 
 1. The following command will display the details of all the existing custom scripts. This will be helpful to get the inum of scripts to perform the update and delete operation. 
@@ -297,10 +304,8 @@ E.g:
  ``` 
 
 
-# Client specific implementations
+## Client specific implementations
 
-
-###
-# FAQs and troubleshooting
-# Useful links
+## FAQs and troubleshooting
+## Useful links
 1. [Custom scripts and jans-cli](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-custom-scripts.md#find-list-of-custom-scripts)
