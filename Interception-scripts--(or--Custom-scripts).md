@@ -164,7 +164,7 @@ Install your library with `/opt/jython-<version>/bin/pip install <library_name> 
 
 ### Configurable properties of a custom script
 <table>
-<tr><td> Name </td><td>unique identifier for the custom script e.g. update_user</td></tr>
+<tr><td> Name </td><td>unique identifier(name) for the custom script e.g. person_authentication_google</td></tr>
 <tr><td> Description </td><td>Description text</td></tr>
 <tr><td> Programming Languages </td><td>Python </td></tr>
 <tr><td> Level </td><td>Used in Person Authentication script type, the strength of the credential is a numerical value assigned to the custom script that is tied to the authentication method. The higher the value, the stronger it is considered. Thus, if a user has several credentials enrolled, he will be asked to present the one of them having the highest strength associated.</td></tr>
