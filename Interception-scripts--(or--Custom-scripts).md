@@ -20,40 +20,12 @@ Listed below, are custom scripts classified into various types, each of which re
 1. UMA 2 RPT Authorization Policies
 1. UMA 2 Claims-Gathering
 
-# An example
-The example below is only meant to convey the concept, we will cover the details in later parts of the documentation.
-Suppose, we are implementing an Openbanking Identity platform and we have to add business specific claims say `openbanking_intent_id` to the ID token. The custom script which will help us accomplish our goal is of the type `UpdateTokenType` where the `modifyIdToken` method has to be implemented. A sample custom script with this business logic will be as stated below :
-```
-class UpdateToken(UpdateTokenType):
-    def __init__(self, currentTimeMillis):
-        self.currentTimeMillis = currentTimeMillis
 
-    def init(self, customScript, configurationAttributes):
-        < initialization code comes here > 
-        return True
-
-    def destroy(self, configurationAttributes):
-        < clean up code comes here>
-        return True
-
-    def getApiVersion(self):
-        return <version number>
-
-   def modifyIdToken(self, jsonWebResponse, context):
-
-       # Step1: <get openbanking_intent_id from session >
-              sessionId = context.getSession()
-              openbanking_intent_id = sessionId.getSessionAttributes().get("openbanking_intent_id ")   
-    
-       # Step2: <add custom claims to ID token here>
-              jsonWebResponse.getClaims().setClaim("openbanking_intent_id ", openbanking_intent_id )
-                
-```
 # Implementation languages - Jython or pure Java
 
 Interception scripts are written in **[Jython](http://www.jython.org/)** or in **pure Java**, enabling Java or Python libraries to be imported. 
 
-## Pure Java scripts
+## Implementation using Pure Java 
 
 Under script in this case means java source file (e.g. `Discovery.java`) which is compiled by AS and executed at runtime. 
 
@@ -128,6 +100,36 @@ public class Discovery implements DiscoveryType {
 ```
 3. Restart jans-auth service
 `systemctl restart jans-auth` 
+
+## Implementation in Jython 
+The example below is only meant to convey the concept, we will cover the details in later parts of the documentation.
+Suppose, we are implementing an Openbanking Identity platform and we have to add business specific claims say `openbanking_intent_id` to the ID token. The custom script which will help us accomplish our goal is of the type `UpdateTokenType` where the `modifyIdToken` method has to be implemented. A sample custom script with this business logic will be as stated below :
+```
+class UpdateToken(UpdateTokenType):
+    def __init__(self, currentTimeMillis):
+        self.currentTimeMillis = currentTimeMillis
+
+    def init(self, customScript, configurationAttributes):
+        < initialization code comes here > 
+        return True
+
+    def destroy(self, configurationAttributes):
+        < clean up code comes here>
+        return True
+
+    def getApiVersion(self):
+        return <version number>
+
+   def modifyIdToken(self, jsonWebResponse, context):
+
+       # Step1: <get openbanking_intent_id from session >
+              sessionId = context.getSession()
+              openbanking_intent_id = sessionId.getSessionAttributes().get("openbanking_intent_id ")   
+    
+       # Step2: <add custom claims to ID token here>
+              jsonWebResponse.getClaims().setClaim("openbanking_intent_id ", openbanking_intent_id )
+                
+```
 
 ## Using Python libraries in a script:
 ### Caution:
