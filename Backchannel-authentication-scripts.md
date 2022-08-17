@@ -1,8 +1,6 @@
 # Overview
 This article describes how to process login via backchannel and when browser is processing authorization, AS will recognize automatically the authenticated user, write cookies and then establish the session.
 
-Ticket: https://github.com/JanssenProject/jans/issues/1528
-
 # Design
 ![image](https://user-images.githubusercontent.com/86965029/174393605-8bcc1033-9bc3-4254-ad49-23a255649f33.png)
 
