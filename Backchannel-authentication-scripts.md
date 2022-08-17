@@ -32,13 +32,36 @@ Above the **jans-auth** record of the **jansAppConf** table, enable a new attrib
 
 Example:
 ```
-"authorizationRequestCustomAllowedParameters": {
+"authorizationRequestCustomAllowedParameters": [
     {
         "paramName": "bcAuthnToken",
         "returnInResponse": true
     }
-}
+]
 ```
+**Sample CURL**
+1. Obtain access token
+   ```
+   curl -u "put_client_id_here:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token \
+      -d  "grant_type=client_credentials&scope=https://jans.io/oauth/jans-auth-server/config/properties.write"
+   ```
+2. Apply patch
+   ```
+   curl -X PATCH -k -H 'Content-Type: application/json-patch+json' \ 
+      -i 'jans-config-api/api/v1/jans-auth-server/config' \ 
+      -H "Authorization: Bearer put_access_token_here" --data '[
+         {
+          "op": "add",
+          "path": "authorizationRequestCustomAllowedParameters",
+          "value": [
+                       {
+                        "paramName": "bcAuthnToken",
+                        "returnInResponse": true
+                       }
+                   ]
+          }
+         ]'
+   ```
 
 ## Custom Script Registration
 In the table **jansCustomScr** enable 2 new scripts:
