@@ -94,7 +94,7 @@ public class Discovery implements DiscoveryType {
 
 ```
 ### Using Java libraries in a script:
-### Steps:
+<br> **Steps:**
 1. Add library jars to `/opt/jans/jetty/jans-auth/custom/libs/`
 2. Edit /opt/jans/jetty/jans-auth/webapps/jans-auth.xml and add the following line replacing the word `library-name` with the actual name of the library:
 ```
@@ -141,7 +141,7 @@ class UpdateToken(UpdateTokenType):
 
 1. Python 3 packages / modules are not supported.
 
-### Steps:
+<br> **Steps:**
 1. Pure Python libraries should be added to `/opt/jans/python/libs`
 
 2. Using pip to install additional Python packages: 
