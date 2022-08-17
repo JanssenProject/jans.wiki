@@ -53,19 +53,19 @@ The [article](https://github.com/maduvena/jans-docs/wiki/Writing-a-Custom-script
 ## Writing UI pages:
 All pages are **xhtml** files. The Jans-auth server comes with a default set of pages for login, logout, errors, authorizations. You can easily override these pages or write new ones. You can easily apply your own stylesheet, images and resouce-bundles to your pages. 
 
-This [article](https://github.com/maduvena/jans-docs/wiki/Writing-UI-pages) covers all the details you need to write your own web page. 
+This [article](https://jans.io/docs/admin/developer/customization/customize-web-pages/) covers all the details you need to write your own web page. 
 
 ## Building business logic in Custom script:  
-Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most important aspects of business logic are implemented through a set of beans. Details and examples of this can be found in this [article](https://github.com/maduvena/jans-docs/wiki/Building-business-logic-in-a-custom-script)
+Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most important aspects of business logic are implemented through a set of beans. Details and examples of this can be found in this [article](https://jans.io/docs/admin/developer/managed-beans/)
 
 ## Adding libraries for use in the custom script
 Java or Python libraries to be imported and used very easily. Remember incase you opt for a python library, it should be written in "pure python" only.
-More details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wiki/Interception-scripts--(or--Custom-scripts)#using-java-libraries-in-a-script)
+More details of this mentioned in the [link](https://jans.io/docs/admin/developer/interception-scripts/#using-java-libraries-in-a-jython-script)
 
 # Uses of Person Authentication script
 
 ## Implementing 2FA authentication mechanisms
-1. [FIDO2](https://github.com/maduvena/jans-docs/wiki/FIDO2InterceptionScript.md) : Authentications using platform authenticators embedded into a person's device or physical USB, NFC or Bluetooth security keys that are inserted into a USB slot of a computer
+1. [FIDO2]() : Authentications using platform authenticators embedded into a person's device or physical USB, NFC or Bluetooth security keys that are inserted into a USB slot of a computer
 2. SMS OTP :  
 3. Email OTP 
 4. 
