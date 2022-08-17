@@ -179,6 +179,10 @@ Install your library with `/opt/jython-<version>/bin/pip install <library_name> 
  </table>
 
 ***
+### Building business logic in a custom script 
+Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most important aspects of business logic are implemented through a set of beans. This [article]() presents many ready-to-use beans which can be used to build a script.
+
+***
 
 ###  Operations on custom scripts using jans-cli
 
