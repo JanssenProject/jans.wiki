@@ -1,22 +1,4 @@
-# Contents
-
-1. Overview
-1. Default authentication method
-1. Multiple Authentication Mechanisms
-1. Writing a PersonAuthenticationType script
-   * Essential building blocks of an authentication workflow
-   * Writing a custom script
-   * Writing UI pages
-   * Weld 3.0 managed beans containing commonly used functionality
-1. Uses of Person Authentication script
-* Implementing 2FA authentication mechanisms
-* Implementing Multistep authentication
-* Implementing Social logins
-* Proactively perform fraud detection
-1. Testing an authentication flow
-1. FAQs
-
-# Overview
+# Adaptive Authentication scripts (Person Authentication scripts)
 The Jans-Auth Server leverages interception scripts of `PersonAuthenticationType` to facilitate complex multi-step, multi-factor authentication workflows
 The authentication flow in the Jans Server is driven by the openID spec. The authorization request to the OP (Jans server) contains an optional query parameter called acr_values which is used by the OP to pick an interception script which will be run when `/authorize` endpoint (Authentication flow) is invoked. The name of each script corresponds with its `acr` value in the Jans-Auth Server.
 
@@ -93,7 +75,7 @@ More details of this mentioned in the [link](https://github.com/maduvena/jans-do
 1. [Redirect to previous step](https://github.com/JanssenProject/jans/blob/main/jans-linux-setup/jans_setup/static/extension/person_authentication/other/basic.reset_to_step/BasicResetToStepExternalAuthenticator.py): The purpose of mentioning this script here is to give an example of the Person authentication custom script where the number of steps varies depending on the context or business requirement. 
 
 ## Implementing Social logins 
-You can use a `PersonAuthenticationType` script to allow users to sign using credentials from popular **Social Identity providers** or **Inbound Identity Providers** like Facebook, Google and Apple. After users authenticate, thier Social Identity Provider credentials are provisioned into the Jans-auth server. 
+You can use a `PersonAuthenticationType` script to allow users to sign using credentials from popular **Social Identity providers** or **Inbound Identity Providers** like Facebook, Google and Apple. After users authenticate, thier Social Identity Provider credentials are provisioned into the Jans-auth server. More on this topic in this [article](https://jans.io/docs/admin/recipes/social-login/)
 
 ## Proactively perform fraud detection
 1. Impossible travel
