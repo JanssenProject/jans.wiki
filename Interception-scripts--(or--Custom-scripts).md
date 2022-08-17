@@ -152,6 +152,8 @@ Run the following command ` /opt/jython-<version>/bin/jython -m ensurepip `
 Install your library with `/opt/jython-<version>/bin/pip install <library_name> ` where <library_name> is the name of the library to install.
 * Restart the jans-auth service : `systemctl restart jans-auth`
 
+### Debugging a Jython script
+This [article]() covers the details.
 
 ***
 
