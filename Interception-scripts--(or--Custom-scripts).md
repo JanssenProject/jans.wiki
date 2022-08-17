@@ -1,15 +1,4 @@
-# Contents
-1. [Overview]()
-1. Types of Interception scripts in Jans server
-1. An example 
-1. [Implementation language - Jython](https://github.com/maduvena/jans-docs/wiki/Interception-scripts---Custom-scripts#implementation-language---jython)
-1. [Mandatory methods in any Custom script]()
-1. Configurable properties of a custom script
-1. Operations on custom scripts using jans-cli
-1. Client specific implementations
-1. FAQs and troubleshooting
-
-# Overview
+# Interception Scripts (or custom scripts)
 
 Interception scripts (or custom scripts)  allow you to define custom business logic for various features offered by the OpenID Provider (Jans-auth server). Some examples of features which can be customized are - implementing a 2FA authentication method, consent gathering, client registration, adding business specific claims to ID token or Access token etc.
 Scripts can easily be upgraded and doesn't require forking the Jans Server code or re-building it. 
@@ -62,9 +51,9 @@ class UpdateToken(UpdateTokenType):
 ```
 # Implementation languages - Jython or pure Java
 
-Interception scripts are written in [Jython](http://www.jython.org/) or in Java, enabling Java or Python libraries to be imported. While the syntax of the script requires Python for Jython, most of the functionality can be written in Java.
+Interception scripts are written in **[Jython](http://www.jython.org/)** or in **pure Java**, enabling Java or Python libraries to be imported. 
 
-## Using pure Java scripts
+## Pure Java scripts
 
 Under script in this case means java source file (e.g. `Discovery.java`) which is compiled by AS and executed at runtime. 
 
@@ -130,6 +119,15 @@ public class Discovery implements DiscoveryType {
 }
 
 ```
+## Using Java libraries in a script:
+### Steps:
+1. Add library jars to `/opt/jans/jetty/jans-auth/custom/libs/`
+2. Edit /opt/jans/jetty/jans-auth/webapps/jans-auth.xml and add the following line replacing the word `library-name` with the actual name of the library:
+```
+<Set name="extraClasspath">/opt/jans/jetty/jans-auth/custom/libs/library-name.jar</Set>
+```
+3. Restart jans-auth service
+`systemctl restart jans-auth` 
 
 ## Using Python libraries in a script:
 ### Caution:
@@ -148,15 +146,7 @@ Run the following command ` /opt/jython-<version>/bin/jython -m ensurepip `
 Install your library with `/opt/jython-<version>/bin/pip install <library_name> ` where <library_name> is the name of the library to install.
 * Restart the jans-auth service : `systemctl restart jans-auth`
 
-## Using Java libraries in a script:
-### Steps:
-1. Add library jars to `/opt/jans/jetty/jans-auth/custom/libs/`
-2. Edit /opt/jans/jetty/jans-auth/webapps/jans-auth.xml and add the following line replacing the word `library-name` with the actual name of the library:
-```
-<Set name="extraClasspath">/opt/jans/jetty/jans-auth/custom/libs/library-name.jar</Set>
-```
-3. Restart jans-auth service
-`systemctl restart jans-auth` 
+
 
 
 
