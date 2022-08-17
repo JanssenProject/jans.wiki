@@ -29,9 +29,9 @@ Interception scripts are written in **[Jython](http://www.jython.org/)** or in *
 
 ## Implementation in Pure Java 
 
-Under script in this case means java source file (e.g. `Discovery.java`) which is compiled by AS and executed at runtime. 
+A script in Java refers to a java source file (e.g. `Discovery.java`) which is compiled by AS and executed at runtime. 
 
-Notes:
+Some rules:
 * there not package set in pure java scripts
 * name of the class must match to the name set in [CustomScriptType source code](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/CustomScriptType.java) (e.g. for discovery script it is "Discovery") 
 * scripts must implement predefined interface which can be found in [CustomScriptType source code](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/CustomScriptType.java)
