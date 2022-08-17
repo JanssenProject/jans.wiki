@@ -155,7 +155,7 @@ Install your library with `/opt/jython-<version>/bin/pip install <library_name> 
 
 ***
 
-### Mandatory methods in any Custom script
+### Mandatory methods to be overridden 
 * `init(self, customScript, configurationAttributes)` :	This method is only called once during the script initialization (or jans-auth service restarts). It can be used for global script initialization, initiate objects etc
 
 * `destroy(self, configurationAttributes)`:	This method is called when a custom script fails to initialize or upon jans-auth service restarts. It can be used to free resource and objects created in the init() method
