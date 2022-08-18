@@ -64,7 +64,7 @@ Note: Spontaneous Scopes are READ ONLY. They should show up in search results; a
 ## OpenID Scopes Page
 ![jans_admin-scopes-2 drawio (1)](https://user-images.githubusercontent.com/3717101/180836008-ccd083c1-1f9a-4564-ae2c-4a45bbda8b66.png)
 # Dynamic Scopes Page
-![jans_admin-scopes-3 drawio (1)](https://user-images.githubusercontent.com/3717101/180836022-0bccd7b1-812d-4f83-9e8f-5bc16985b591.png)
+![jans_admin-scopes-3 drawio (1)](https://user-images.githubusercontent.com/3717101/185483175-4007caf2-bb2b-4d49-9251-2a4da748b0f1.png)
 ## Spontaneous Scopes Page
 ![jans_admin-scopes-4 drawio (3)](https://user-images.githubusercontent.com/3717101/183687087-de87efe9-986b-4431-acbf-bcd674fafee0.png)
 # UMA Scopes Page
