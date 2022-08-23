@@ -1,7 +1,8 @@
-# Overview
+
+## Backchannel authentication scripts
 This article describes how to process login via backchannel and when browser is processing authorization, AS will recognize automatically the authenticated user, write cookies and then establish the session.
 
-# Design
+## Design
 ![image](https://user-images.githubusercontent.com/86965029/174393605-8bcc1033-9bc3-4254-ad49-23a255649f33.png)
 
 Source-code for sequence diagram
@@ -25,7 +26,7 @@ Browser->Website: redirect_uri
 ## Solution
 In order to process the whole authorization, idea is to use resource owner password credentials grant type in the first stage, over there process the authentication as we do today, but also write in cache a short-lived token to recognize such authenticated user, then return to the client such short-lived token. During authorization, browser should send that token as part of the custom params and in the AS we should verify if that user is already authenticated using the short-lived param in the cache, then AS will write cookies, create the session and return to the client information required for this.
 
-# Jans App Configurations
+## Jans App Configurations
 Above the **jans-auth** record of the **jansAppConf** table, enable a new attribute on the **jansConfDyn** field
 
 Example:
@@ -78,9 +79,9 @@ Example:
 ],
 ```
 
-# Flow
+## Flow
 
-## BcAuthToken request:
+### BcAuthToken request:
 
 Firstly, the /token service is called to generate the `bcAuthnToken` (get it from the response header with the key **Bc-Authn-Token**)
 
@@ -118,7 +119,7 @@ Connection: Keep-Alive
 {"access_token":"7a024a59-e132-4c05-9126-f4f36b3d3677","refresh_token":"184c2b60-b5c7-4250-9850-97b0f531743c","scope":"openid","id_token":"eyJraWQiOiJmZGJhY2Q2Yi05YTY0LTQ2MWQtOWJlYy1jOTAyMjc5ZGI2ODZfc2lnX3JzMjU2IiwidHlwIjoiand0IiwiYWxnIjoiUlMyNTYifQ.eyJhdWQiOiIzMTcwY2JjNS0wMDE4LTQ5ZWYtOGJhNi0yNjgwYjY2OGJmMGMiLCJhY3IiOiJzaW1wbGVfcGFzc3dvcmRfYXV0aCIsInN1YiI6Il9Fa3p5aXlRdVBzUm1mYjh3WHlmTTB4U0xDckxwTDJGNnA3RWhEeWRBUHciLCJjb2RlIjoiNDY4MzQ2NjktOGQ1Yy00NmQxLTkwNWEtNmMzNDg3YzZlMDg3IiwiYW1yIjpbXSwiaXNzIjoiaHR0cHM6Ly9qYW5zLmxvY2FsaG9zdCIsImV4cCI6MTY1NjUxNTAwNiwiZ3JhbnQiOiJwYXNzd29yZCIsImlhdCI6MTY1NjUxMTQwNiwic2lkIjoiMTg0ZTllOTktNjFmNi00ZWNhLWE0ZmUtMTMwZmFmZDk1MjE1Iiwib3hPcGVuSURDb25uZWN0VmVyc2lvbiI6Im9wZW5pZGNvbm5lY3QtMS4wIn0.hW0vReGYLzC2RyBHztSFbDYoaYHcCYxatX1lpzWqyW5U2S9eNp58mKKmvdZmMc229Sz5VxqfYflpWuI_6aXsLFR_KT9FY3exSRIRtPiD_fUETdhsVuKWavumVnjvwdAM6ytu5ORJx06DCxEgaG1uXmRiE9GoT8F1uqeo4NxURhVNXmMd2fiiUmgm1lt3-kNhlSg6vMDJS1Aq1idm-XhiSVy895BY-JdpLEGJEycPKr1lpsBTcmasbFNBJv6_orKWlvvgFCVxo7XmbH7Xnmqi6UUo30L6sULqmCsTLa6DaWYfGokHz_0xRflw_Ihv9wlVq8gSdOZGoMaVGzDdKlddZw","token_type":"Bearer","expires_in":299}
 ```
 
-## Authorize request:
+### Authorize request:
 Once you have gotten the **bcAuthnToken** from the previous /token call, you must call authorize attaching the **bcAuthnToken** as a parameter and in the **acr_values** param send the name of the **backchannel-authentication** registered in previous steps.
 
 This script will generate cookies and session associated with the browser if the `BcAuthToken` is valid.
@@ -162,10 +163,10 @@ Connection: Keep-Alive
 With info, you could do whatever you want using browser session.
 NOTE: I added some custom params in case you need to validate something else, for instance browser IP.
 
-# Script templates
+## Script templates
 These scripts are examples of how it worked, but you could customize them based on your needs, for instance browser validations.
 
-## Backchannel authentication script
+### Backchannel authentication script
 ```
 from io.jans.service.cdi.util import CdiUtil
 from io.jans.as.server.security import Identity
@@ -270,7 +271,7 @@ class PersonAuthentication(PersonAuthenticationType):
         return True
 ```
 
-## ROPC backchannel script
+### ROPC backchannel script
 
 ```
 from io.jans.model.custom.script.type.owner import ResourceOwnerPasswordCredentialsType
