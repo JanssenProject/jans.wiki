@@ -12,11 +12,11 @@ This page summarizes some facts to consider when giving shape to ADS project sco
 
 - The Agama `Call` directive plays a major role in any flow. Most of times developers need to delegate something to Java
 
-- Similarly, building templates require you to have minimal HTML/CSS skills
+- Similarly, building templates requires having minimal HTML/CSS skills
 
 - So, the user of this tool has to have some development background? If not, could we offer means to create "drafts" that depict flows' generalities and then make the skilled user turn them into real executable flows (in the lines of BPM practices)?
 
-- Comparing the flows written in Agama so far, I haven't detected any common patterns we could make candidates for re-use
+- Comparing the flows written in Agama so far, I haven't detected any common patterns we could make candidates for re-use. In Agama, re-use occurs at the flow level
 
 ## How did Forgerock make it?
 
