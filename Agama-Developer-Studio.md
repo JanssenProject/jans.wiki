@@ -16,20 +16,22 @@ This page summarizes some facts to consider when giving shape to ADS project sco
 
 - So, the user of this tool has to have some development background? If not, could we offer means to create "drafts" that depict flows' generalities and then make the skilled user turn them into real executable flows (in the lines of BPM practices)?
 
+- Comparing the flows written in Agama so far, I haven't detected any common patterns we could make candidates for re-use
+
 ## How did Forgerock make it?
 
-- They offer high-level [components](https://backstage.forgerock.com/docs/am/7/authentication-guide/auth-node-configuration-hints.html) to drag and drop
+- They offer high-level [components](https://backstage.forgerock.com/docs/am/7/authentication-guide/auth-node-configuration-hints.html) (authentication nodes) to drag and drop
 
-- In a diagram (authentication tree) only makes use of branching based on fixed components' outcomes
+- A diagram (authentication tree) only makes use of branching based on fixed components' outcomes
 
-- In diagrams, it looks like components have no inputs (only configuration parameters). They kind of grab their inputs from contextual data (i.e. they are aware of things that ocurred previously in a flow execution). As an example, e-mail sender knows where to send the message (user's inbox) but this is not explicit in the diagram...
+- In diagrams, it looks like components have no inputs (only configuration parameters and outputs). They kind of grab their inputs from contextual data (i.e. they are aware of things that ocurred previously in a flow execution). Examples:
 
+   - *E-mail sender* knows where to send the message to (user's inbox) but this is not explicit in the diagram...
+   - *OTP collector* verifies the code the user entered is the same as the code generated a couple of steps ago. Somehow this component knows the generated OTP
 
+- The above suggests draggable components hold logical dependencies and must be chained in some specific order. Thus, they are not exactly isolated units of work
 
- avoid usage of 
+- It seems this design allows Forgerock to get rid of lower-level mechanisms like variables and expressions in order to transport and evaluate data, resulting in pretty compact diagrams. I merely see branching and retry jumps (like C's `switch/case` and `goto`)
 
-## Questions
+- It is uncertain how or if they even handle less happier paths, like missing data or component crashes
 
-Let's think about things like:
-
-- 
