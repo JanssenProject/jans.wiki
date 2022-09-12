@@ -16,7 +16,7 @@ This page summarizes some facts to consider when giving shape to ADS project sco
 
 - So, the user of this tool has to have some development background? If not, could we offer means to create "drafts" that depict flows' generalities and then make the skilled user turn them into real executable flows (in the lines of BPM practices)?
 
-- Comparing the flows written in Agama so far, I haven't detected any common patterns we could make candidates for re-use. In Agama, re-use occurs at the flow level
+- Comparing the flows written in Agama so far, I ~~haven't detected any common~~ detected a couple of patterns we could make candidates for re-use
 
 ## How did Forgerock make it?
 
