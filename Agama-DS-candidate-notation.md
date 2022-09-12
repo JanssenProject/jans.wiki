@@ -1,8 +1,10 @@
+**This is a draft**
+
 ## Overview
 
-A candidate graphical notation for Agama Developer Studio is presented. 
+A candidate graphical notation for Agama Developer Studio is presented here. In short, it is a simplification of the flowcharting notation most programmers are familiar with and is focused on the inherent peculiarities of Agama flows.
 
-You may like to check [this](https://github.com/JanssenProject/jans/wiki/Agama-Developer-Studio) first
+You may like to check [this](https://github.com/JanssenProject/jans/wiki/Agama-Developer-Studio) page before proceeding.
 
 ## DSL's most-commonly used features
 
@@ -111,6 +113,8 @@ a bit ugly, right
 
 ## Proposed notation
 
+Note this document does **not cover** how an Agama [flow header](https://docs.jans.io/head/admin/developer/agama/dsl-full/#header-basics) should be specified. However, that's clearly an easy task.
+
 1. Use a rectangle to represent one of:
     - Call
     - Trigger
@@ -130,7 +134,7 @@ a bit ugly, right
 - Consecutive elements (rectangles and triangles) are layed out like a string of beads (i.e. in a thread/strand) horizontally from left to right
 - No arrows to indicate direction, just an horizontal line
 - Under a triangle a new horizontal line is originated and the rules apply again
-- The last (right-most) element on a line originated by a triangle needs not to be chained to the next executable element in the upper line sequence. It is obvious the flow continues at the element to the right of the originating triangle. The flow may also die immediately if a Finish rectangle is reached
+- The last (right-most) element on a line originated by a triangle needs not to be chained to the next executable element in the upper line sequence. It is obvious the flow continues at the element to the right of the originating triangle. The flow may also terminate immediately if a Finish rectangle is reached
 - The contents under a triangle can be collapsed to hide detail
 
 ### Example
@@ -164,6 +168,7 @@ TODO
 
 - ... and drag-and-drop may not be strictly necessary: one could right-click anywhere in an horizontal line to insert a component at that point
 
+- Developers can benefit from this tool, specially when they are starting with Agama
 
 ## Wish list
 
