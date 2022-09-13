@@ -154,7 +154,7 @@ In this authentication flow the user's first login is detected and the user rout
 
 The green callouts are not part of the diagram. They were added as a hint of the things people could see when the given element is explored.
 
-![example2](https://user-images.githubusercontent.com/5444180/189954826-01eef6ad-ab8f-4c3d-a121-7d99ad102f05.png)
+[Click here](https://user-images.githubusercontent.com/5444180/189954826-01eef6ad-ab8f-4c3d-a121-7d99ad102f05.png)
 
 ## Benefits
 
