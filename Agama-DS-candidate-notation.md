@@ -1,5 +1,3 @@
-**This is a draft**
-
 ## Overview
 
 A candidate graphical notation for Agama Developer Studio is presented here. In short, it is a simplification of the flowcharting notation most programmers are familiar with and is focused on some peculiarities of Agama flows.
@@ -140,7 +138,7 @@ Note the proposal does **not cover** how an Agama [flow header](https://docs.jan
 
 ### Example
 
-TODO
+![example1](https://user-images.githubusercontent.com/5444180/189954809-1305e6b8-4206-42f6-95ea-20aa0ad949ea.png)
 
 Text inside elements is descriptive. Actual details would be shown on hover, like the boolean expression applicable to the triangle.
 
@@ -152,7 +150,11 @@ Text inside elements is descriptive. Actual details would be shown on hover, lik
 
 ### A more complete example
 
-TODO
+In this authentication flow the user's first login is detected and the user routed to other flows in order to enroll a second-factor. First, a mobile phone number is attempted, if failed, an OTP device is tried. This flow succeeds when a user has enrolled a credential (upon first login) or passed the 2fa authentication flow (subsequent logins).
+
+The green callouts are not part of the diagram. They were added as a hint of the things people could see when the given element is explored.
+
+![example2](https://user-images.githubusercontent.com/5444180/189954826-01eef6ad-ab8f-4c3d-a121-7d99ad102f05.png)
 
 ## Benefits
 
@@ -163,15 +165,17 @@ TODO
 
 - Easy to follow: left to right, top-bottom-up
 
-- Agama code generation should not be too hard this way
+- Agama code generation should not be too hard
 
 - With this notation, the UI editor is probably easier to code in comparison to using the classical programming flowchart notation
 
 - ... and drag-and-drop may not be strictly necessary: one could right-click anywhere in an horizontal line to insert a component at that point
 
-- Developers can benefit from this tool, specially when they are starting with Agama
+- Developers might benefit from this tool, specially when they are starting with Agama
 
 ## Wish list
+
+- Place icons on the rectangles to easily distinguish their kind
 
 - When creating/editing a Trigger rectangle, allow to pick the flow to trigger from the list of existing registered flows
 
