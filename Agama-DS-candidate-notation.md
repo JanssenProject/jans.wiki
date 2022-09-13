@@ -2,7 +2,7 @@
 
 ## Overview
 
-A candidate graphical notation for Agama Developer Studio is presented here. In short, it is a simplification of the flowcharting notation most programmers are familiar with and is focused on the inherent peculiarities of Agama flows.
+A candidate graphical notation for Agama Developer Studio is presented here. In short, it is a simplification of the flowcharting notation most programmers are familiar with and is focused on some peculiarities of Agama flows.
 
 You may like to check [this](https://github.com/JanssenProject/jans/wiki/Agama-Developer-Studio) page before proceeding.
 
@@ -78,13 +78,13 @@ no `else`s...
 
 What if we don't offer an "else" equivalent in our graphical editor?
 
-It turns out this brings some benefits for diagramming as we'll see later
-
 |Not allowed|Allowed|
 |-|-|
-|TODO|TODO|
+|![not_allowed](https://user-images.githubusercontent.com/5444180/189898547-a0cbb2f5-5ee5-43c3-9b8a-ab4c3a1d0f62.png)|![allowed](https://user-images.githubusercontent.com/5444180/189898535-f4bbbd23-82b3-45cf-888c-87f8f616392e.png)|
 
-In the table above, a rectangle denotes a process which can be a single step, or composite (containining diamonds and rectangles inside)
+It turns out this brings some benefits for diagramming as we'll see later
+
+**Note**: In the table above, a rectangle denotes a process which can be a single step, or composite (containining diamonds and rectangles inside)
 
 Unable to avoid the "else" in a flow? it can be workarounded. Say we have:
 
@@ -99,12 +99,11 @@ if (cond) {
 this can be re-arranged to:
 
 ```
-execA = true
 if (cond) {
     B
-    execA = false
+    B_done = true
 }
-if (execA) {
+if (B_done is true) {
     A
 }
 ```
@@ -112,8 +111,6 @@ if (execA) {
 a bit ugly, right
 
 ## Proposed notation
-
-Note this document does **not cover** how an Agama [flow header](https://docs.jans.io/head/admin/developer/agama/dsl-full/#header-basics) should be specified. However, that's clearly an easy task.
 
 1. Use a rectangle to represent one of:
     - Call
@@ -129,12 +126,16 @@ Note this document does **not cover** how an Agama [flow header](https://docs.ja
 
 1. However, a set of consecutive rectangles can be grouped to configure iteration (Repeat). A Quit rectangle can appear at most once in a group of this kind
 
+Note the proposal does **not cover** how an Agama [flow header](https://docs.jans.io/head/admin/developer/agama/dsl-full/#header-basics) should be specified. However, that's clearly an easy task.
+
 ### Layout rules
 
 - Consecutive elements (rectangles and triangles) are layed out like a string of beads (i.e. in a thread/strand) horizontally from left to right
 - No arrows to indicate direction, just an horizontal line
 - Under a triangle a new horizontal line is originated and the rules apply again
-- The last (right-most) element on a line originated by a triangle needs not to be chained to the next executable element in the upper line sequence. It is obvious the flow continues at the element to the right of the originating triangle. The flow may also terminate immediately if a Finish rectangle is reached
+- The last (right-most) element on a line originated by a triangle does not need to be chained to the next executable element in the upper line sequence:
+    - unless a Finish rectangle was reached, the flow simply continues at the element to the right of the originating triangle
+    - if there is nothing to the right of that triangle, try one level upwards and so on
 - The contents under a triangle can be collapsed to hide detail
 
 ### Example
