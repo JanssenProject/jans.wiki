@@ -150,18 +150,18 @@ Text inside elements is descriptive. Actual details would be shown on hover, lik
 
 ### A more complete example
 
+[Click here](https://user-images.githubusercontent.com/5444180/189954826-01eef6ad-ab8f-4c3d-a121-7d99ad102f05.png)
+
 In this authentication flow the user's first login is detected and the user routed to other flows in order to enroll a second-factor. First, a mobile phone number is attempted, if failed, an OTP device is tried. This flow succeeds when a user has enrolled a credential (upon first login) or passed the 2fa authentication flow (subsequent logins).
 
 The green callouts are not part of the diagram. They were added as a hint of the things people could see when the given element is explored.
-
-[Click here](https://user-images.githubusercontent.com/5444180/189954826-01eef6ad-ab8f-4c3d-a121-7d99ad102f05.png)
 
 ## Benefits
 
 - Simple representation:
     - No arrows needed
-    - Hierarchical like a tree - in contrast to flow charts which resemble directed cyclic graphs
     - Collapsible
+    - Hierarchical like a tree - in contrast to flow charts which resemble directed cyclic graphs
 
 - Easy to follow: left to right, top-bottom-up
 
