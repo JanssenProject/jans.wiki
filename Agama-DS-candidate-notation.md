@@ -84,7 +84,7 @@ It turns out this brings some benefits for diagramming as we'll see later
 
 **Note**: In the table above, a rectangle denotes a process which can be a single step, or composite (containining diamonds and rectangles inside)
 
-Unable to avoid the "else" in a flow? it can be workarounded. Say we have:
+Unable to avoid the "else" in a flow? There is a workaround. Say we have:
 
 ```
 if (cond) {
