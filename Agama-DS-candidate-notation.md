@@ -88,21 +88,22 @@ Unable to avoid the "else" in a flow? There is a workaround. Say we have:
 
 ```
 if (cond) {
-    B
-} else {
     A
+} else {
+    B
 }
 ```
 
 this can be re-arranged to:
 
 ```
+A_done = false
 if (cond) {
-    B
-    B_done = true
-}
-if (B_done is true) {
     A
+    A_done = true
+}
+if (A_done is false) {
+    B
 }
 ```
 
