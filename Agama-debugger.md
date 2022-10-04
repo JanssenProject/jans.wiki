@@ -1,1 +1,0 @@
-This page collects some ideas to design and implement a debugger
