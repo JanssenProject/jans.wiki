@@ -1,1 +1,0 @@
-Hello there :wave:! This documentation has been moved, and here is the [new location](https://docs.jans.io/head/admin/reference/openapi/) on the official Janssen Project documentation site :notebook_with_decorative_cover: 
