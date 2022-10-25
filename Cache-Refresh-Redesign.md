@@ -8,10 +8,11 @@ Cache Refresh uses "brute force" synchronization and only supports LDAP as the s
 
 * No filesystem persistence
 * Plugin architecture
-* Support for non-LDAP backends
+* Support for non-LDAP backends: build user profile mapping file?  
 * Optional use of MQ for assured messaging
 * Better audit logging
-* Better tools to force refresh of a specific user
+* Better tools to compare a the backend data or force refresh of a specific user (including running transformations and interception scripts)
+* Pure java interception script (Get rid of Jython)
 
 # Plugin Architecture
 
