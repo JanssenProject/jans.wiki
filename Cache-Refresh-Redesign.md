@@ -1,11 +1,14 @@
+Cache Refresh is a service built-in to oxTrust. With the move to Janssen, we need to factor out this code. This presents an opportunity to improve Cache Refresh. 
+
 # Gluu 4 Current Functionality
 
-blah blah
+Cache Refresh uses "brute force" synchronization and only supports LDAP as the source identity silo. It performs searches on the backend LDAP server (not one big search, but a bunch of smaller searches), creates a hash value for each source identity, and writes it to a disk. A certain amount of time later, it does the same. With two snapshots of the source data, Cache Refresh performs a Set operation: `Set A - Set B` to find the delta, and then iterates through the delta, updating the entire entry for each changed identity. During the update process, Cache Refresh looks for attribute name transformation (e.g. `samAccountName` -> `uid`), and runs the Cache Refresh interception script. Cache Refresh also relies on an LDAP suffix (`o=site`), to help map the source and destination primary keys. 
 
 # New Requirements for Jans
 
 * No filesystem persistence
 * Plugin architecture
+* Support for non-LDAP backends
 * Optional use of MQ for assured messaging
 * Better audit logging
 * Better tools to force refresh of a specific user
