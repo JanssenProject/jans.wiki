@@ -5,9 +5,9 @@ OpenAPI Specification (formerly Swagger Specification) is an API description for
 - Operation parameters Input and output for each operation
 - Authentication methods
 - Contact information, license, terms of use and other information.
-API specifications can be written in YAML or JSON. The format is easy to learn and readable to both humans and machines. The complete OpenAPI Specification can be found on GitHub: OpenAPI 3.0 Specification (https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md)
+API specifications can be written in YAML or JSON. The format is easy to learn and readable to both humans and machines. The complete OpenAPI Specification can be found on GitHub: [OpenAPI 3.0 Specification] (https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md)
 
-### OpenAPI Specification generation possible at;
+### OpenAPI specification can be generated at;
 - Runtime
 - Build time
 
@@ -19,7 +19,7 @@ This is also called the code first approach.
 
 ###  Project POM changes
 
-- ```swagger-core``` is an open-source Java implementation of Swagger/OpenAPI. Java-related libraries for creating, consuming, and working with OpenAPI definitions It contains a set of modules that enables integration with a JAX-RS to produce OpenAPI definitions. We use its set of annotations to decorate code with meta-data information. 
+- ```swagger-core``` is an open-source Java implementation of Swagger/OpenAPI. It's java-related libraries can be used for creating, consuming, and working with OpenAPI definitions. It contains a set of modules that enables integration with a JAX-RS to produce OpenAPI definitions. We use its set of annotations to decorate code with meta-data information. 
 
 Add its dependency to the project POM
 > ```javascript
@@ -37,7 +37,7 @@ Add its dependency to the project POM
 This plugin is intended to use the Swagger Core library to generate OpenAPI documentation from a JAX-RS based REST service. 
 If you want to learn more about the plugin and available configuration options, please visit its website: https://github.com/openapi-tools/swagger-maven-plugin
 
-To have Swagger generate the OpenAPI specifications as part of the build add in the plugin to the POM.
+To have Swagger generate the OpenAPI specifications as part of the build add plugin to the POM.
 
 >```xml
 ><build>
@@ -74,15 +74,15 @@ To have Swagger generate the OpenAPI specifications as part of the build add in 
 ></build>
 >```
 
-Checkout sample POM ![here](https://github.com/JanssenProject/jans/blob/main/jans-config-api/pom.xml)
+Checkout sample POM [here](https://github.com/JanssenProject/jans/blob/main/jans-config-api/pom.xml)
 
 ### Add meta-data in code
 
-#### Defining general OpenAPI information
+- ```Defining general OpenAPI information```
 @OpenAPIDefinition annotation is used to populate OpenAPI Object fields like - info, tags, servers, security and externalDocs If more than one class is annotated with OpenAPIDefinition, with the same fields defined, behaviour is inconsistent.
 Use this is your Application class that extends javax.ws.rs.core.Application.
 
-**Sample code**
+Sample code snippet
 
 > ```javascript
 > import ...
@@ -123,11 +123,11 @@ Use this is your Application class that extends javax.ws.rs.core.Application.
 >}
 >```
 
-Checkout sample code ![here] (https://github.com/JanssenProject/jans/blob/main/jans-config-api/server/src/main/java/io/jans/configapi/rest/ApiApplication.java#L31)
+Checkout sample code [here] (https://github.com/JanssenProject/jans/blob/main/jans-config-api/server/src/main/java/io/jans/configapi/rest/ApiApplication.java#L31)
 
-#### Defining REST endpoint meta-data
+- ```Defining REST endpoint meta-data```
 
-***Sample code***
+Sample code snippet
 
 > ```javascript
 > import ...
@@ -205,7 +205,7 @@ Checkout sample code ![here] (https://github.com/JanssenProject/jans/blob/main/j
 >     }
 > ```
 
-Checkout sample code ![here] (https://github.com/JanssenProject/jans/blob/main/jans-config-api/server/src/main/java/io/jans/configapi/rest/resource/auth/AttributesResource.java)
+Checkout sample code [here] (https://github.com/JanssenProject/jans/blob/main/jans-config-api/server/src/main/java/io/jans/configapi/rest/resource/auth/AttributesResource.java)
 
 ### Generate code with maven 
 Maven compile command can be used to generate the OpenAPI swagger specification. 
