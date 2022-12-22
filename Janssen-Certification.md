@@ -26,7 +26,7 @@ https://www.certification.openid.net/plan-detail.html?plan=W211Crmc5u8TB
 
 **Observations:** During the process of executing the test plan for this profile, the following issues were encountered.
 
-https://github.com/JanssenProject/jans/labels/certification
+https://github.com/JanssenProject/jans/issues?q=label%3Acertification+is%3Aclosed
 
 
 
