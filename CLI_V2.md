@@ -71,7 +71,7 @@ Note: Spontaneous Scopes are READ ONLY. They should show up in search results; a
 ![jans_admin-scopes-5 drawio](https://user-images.githubusercontent.com/3717101/180836067-41fa12ca-af00-4e3f-baa4-ac13d541751e.png)
 
 # Auth Server - Agama
-![jans_admin-Agama-1.drawio](https://user-images.githubusercontent.com/3717101/209409204-7d6f76b0-3cdf-4023-ac9b-36c271778bf0.png)
+![jans_admin-Agama-1.drawio](https://user-images.githubusercontent.com/3717101/209409541-25a64679-6272-49f5-af51-44142f2a4250.png)
 
 # ASCII ART Title Page
 
