@@ -17,7 +17,8 @@ Configuration
         "client_name": "Test Client 2"
     },
     "consent": {},
-    "description": "Janssen"
+    "description": "Janssen",
+    "publish": "summary"
 }
 ```
 
@@ -34,3 +35,35 @@ https://www.certification.openid.net/plan-detail.html?plan=xFGRGYWQUmvqB&public=
 | Passed | Total  |
 |--------|--------|
 | 37     | **37** |
+
+### Implicit OP (oidcc-implicit-certification-test-plan)
+
+Configuration
+
+```
+{
+    "server": {
+        "discoveryUrl": "https://milton-ch-precious-gopher.gluu.info/jans-auth/.well-known/openid-configuration",
+        "login_hint": "test_user"
+    },
+    "client": {
+        "client_name": "Test Client 1"
+    },
+    "client2": {
+        "client_name": "Test Client 2"
+    },
+    "consent": {},
+    "description": "Janssen",
+    "publish": "summary"
+}
+```
+
+**Test Plan Url**
+
+https://www.certification.openid.net/plan-detail.html?plan=0Pq8WDjRdgF3y&public=true
+
+| Passed | Total  |
+|--------|--------|
+| 58     | **58** |
+
+_Note: In this test plan, some warnings were issued and will be reviewed._
