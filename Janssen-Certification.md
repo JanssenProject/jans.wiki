@@ -67,3 +67,35 @@ https://www.certification.openid.net/plan-detail.html?plan=0Pq8WDjRdgF3y&public=
 | 58     | **58** |
 
 _Note: In this test plan, some warnings were issued and will be reviewed._
+
+### Hybrid OP (oidcc-hybrid-certification-test-plan)
+
+Configuration
+
+```
+{
+    "server": {
+        "discoveryUrl": "https://milton-ch-precious-gopher.gluu.info/jans-auth/.well-known/openid-configuration",
+        "login_hint": "test_user"
+    },
+    "client": {
+        "client_name": "Test Client 1"
+    },
+    "client2": {
+        "client_name": "Test Client 2"
+    },
+    "consent": {},
+    "description": "Janssen",
+    "publish": "summary"
+}
+```
+
+**Test Plan Url**
+
+https://www.certification.openid.net/plan-detail.html?plan=FCP6XcdkU9h48&public=true
+
+| Passed | Total   |
+|--------|---------|
+| 102    | **102** |
+
+_Note: In this test plan, some warnings were issued and will be reviewed._
