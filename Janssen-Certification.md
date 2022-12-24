@@ -1,7 +1,8 @@
 ## Certification profiles
-### OP básico (oidcc-basic-certification-test-plan)
 
-Configuration in json format
+### Basic OP (oidcc-basic-certification-test-plan)
+
+Configuration
 
 ```
 {
@@ -13,20 +14,19 @@ Configuration in json format
         "client_name": "Test Client 1"
     },
     "client2": {
-        "client_name": "Test Client 1"
+        "client_name": "Test Client 2"
     },
     "consent": {},
-    "description": "Gluu Inc."
+    "description": "Janssen"
 }
 ```
 
-Test plan url:
-
-https://www.certification.openid.net/plan-detail.html?plan=W211Crmc5u8TB
-
 **Observations:** During the process of executing the test plan for this profile, the following issues were encountered.
 
-https://github.com/JanssenProject/jans/issues?q=label%3Acertification+is%3Aclosed
+- [3381 Nullpointer Exception when obtaining a new token using refresh token](https://github.com/JanssenProject/jans/issues/3381)
+- [3347 Feat: Date formatter configuration for userinfo](https://github.com/JanssenProject/jans/issues/3347)
+- [3345 Nullpointer Exception when obtaining a new token using refresh token](https://github.com/JanssenProject/jans/issues/3345)
 
-
-
+| Passed | Total  |
+|--------|--------|
+| 37     | **37** |
