@@ -27,6 +27,10 @@ Configuration
 - [3347 Feat: Date formatter configuration for userinfo](https://github.com/JanssenProject/jans/issues/3347)
 - [3345 Nullpointer Exception when obtaining a new token using refresh token](https://github.com/JanssenProject/jans/issues/3345)
 
+**Test Plan Url**
+
+https://www.certification.openid.net/plan-detail.html?plan=xFGRGYWQUmvqB&public=true
+
 | Passed | Total  |
 |--------|--------|
 | 37     | **37** |
