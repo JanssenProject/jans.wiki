@@ -70,7 +70,7 @@ Note: Spontaneous Scopes are READ ONLY. They should show up in search results; a
 # UMA Scopes Page
 ![jans_admin-scopes-5 drawio](https://user-images.githubusercontent.com/3717101/180836067-41fa12ca-af00-4e3f-baa4-ac13d541751e.png)
 
-# Auth Server - Agama
+# Agama
 ![jans_admin-Agama-1 drawio](https://user-images.githubusercontent.com/3717101/209689260-75939839-7e34-496e-b4da-21eb955485f5.png)
 
 # ASCII ART Title Page
