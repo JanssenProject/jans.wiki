@@ -7,7 +7,7 @@ Final result of certification:
 
 **Observations**
 
-During the process of executing the test plan for this profile, the following issues were encountered.
+During the process of executing the test plan, the following issues were encountered.
 
 - [Nullpointer Exception when obtaining a new token using refresh token #3381](https://github.com/JanssenProject/jans/issues/3381)
 - [Feat: Date formatter configuration for userinfo #3347](https://github.com/JanssenProject/jans/issues/3347)
