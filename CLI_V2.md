@@ -73,14 +73,18 @@ Note: Spontaneous Scopes are READ ONLY. They should show up in search results; a
 # Agama
 ![jans_admin-Agama-1 drawio](https://user-images.githubusercontent.com/3717101/209689260-75939839-7e34-496e-b4da-21eb955485f5.png)
 
-# Software Statement Assertions
+# Software Statement Assertion (SSA)
 
-Browse / Search SSA's
+SSA's are JWT's, issued by Auth Server, that are used by a developer during dynamic client registration to prove authorization to obtain protected client credentials. See the [SSA Endpoint Documentation](https://docs.jans.io/v1.0.6/admin/auth-server/endpoints/ssa/) and [Swagger docs](https://gluu.org/swagger-ui/?url=https://raw.githubusercontent.com/JanssenProject/jans/v1.0.6/jans-auth-server/docs/swagger.yaml#/SSA) for more info.
+
+## Browse / Search SSA's
 ![jans_admin-SSA-1 drawio](https://user-images.githubusercontent.com/3717101/214436720-083648af-d8f2-4a16-a4da-1dd0c60967e3.png)
 
-Create SSA
+## Create SSA
 ![jans_admin-SSA-2 drawio](https://user-images.githubusercontent.com/3717101/214436774-a72dacd6-5b7b-43ff-99dc-b67c9f6e0181.png)
 
+## View / Edit / Revoke / Show-Token
+![jans_admin-SSA-3 drawio](https://user-images.githubusercontent.com/3717101/214438599-c0441b5e-3798-4469-a5c0-efba14c91d24.png)
 
 # ASCII ART Title Page
 
