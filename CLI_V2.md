@@ -73,6 +73,15 @@ Note: Spontaneous Scopes are READ ONLY. They should show up in search results; a
 # Agama
 ![jans_admin-Agama-1 drawio](https://user-images.githubusercontent.com/3717101/209689260-75939839-7e34-496e-b4da-21eb955485f5.png)
 
+# Software Statement Assertions
+
+Browse / Search SSA's
+![jans_admin-SSA-1 drawio](https://user-images.githubusercontent.com/3717101/214436720-083648af-d8f2-4a16-a4da-1dd0c60967e3.png)
+
+Create SSA
+![jans_admin-SSA-2 drawio](https://user-images.githubusercontent.com/3717101/214436774-a72dacd6-5b7b-43ff-99dc-b67c9f6e0181.png)
+
+
 # ASCII ART Title Page
 
 ```
