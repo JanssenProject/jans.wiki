@@ -81,10 +81,12 @@ SSA's are JWT's, issued by Auth Server, that are used by a developer during dyna
 ![jans_admin-SSA-1 drawio](https://user-images.githubusercontent.com/3717101/214436720-083648af-d8f2-4a16-a4da-1dd0c60967e3.png)
 
 ## Create SSA
-![jans_admin-SSA-2 drawio](https://user-images.githubusercontent.com/3717101/214436774-a72dacd6-5b7b-43ff-99dc-b67c9f6e0181.png)
+
+![jans_admin-SSA-2 drawio (1)](https://user-images.githubusercontent.com/3717101/214604855-1af9fc1b-fd68-4a35-a192-e8cc1dcf5dd5.png)
 
 ## View / Edit / Revoke / Show-Token
-![jans_admin-SSA-3 drawio](https://user-images.githubusercontent.com/3717101/214438599-c0441b5e-3798-4469-a5c0-efba14c91d24.png)
+
+![jans_admin-SSA-3 drawio (1)](https://user-images.githubusercontent.com/3717101/214604886-a066f76d-fda8-4502-8010-9dd4b95078e7.png)
 
 # ASCII ART Title Page
 
