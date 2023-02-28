@@ -13,7 +13,7 @@ During the process of executing the test plan, the following issues were encount
 - [Feat: Date formatter configuration for userinfo #3347](https://github.com/JanssenProject/jans/issues/3347)
 - [Nullpointer Exception when obtaining a new token using refresh token #3345](https://github.com/JanssenProject/jans/issues/3345)
 - [feat(jans-auth-server): add flexible date formatter handler to AS (required by certification tools) #3600](https://github.com/JanssenProject/jans/issues/3600)
-- [feat(jans-auth-server): add sector_identifier_uri content validation (certification) #3641](https://github.com/JanssenProject/jans/issues/3641)
+- [feat(jans-auth-server): add sector_identifier_uri content validation (certification) #3639](https://github.com/JanssenProject/jans/issues/3639)
 
 This certification process includes the following profiles.
 
