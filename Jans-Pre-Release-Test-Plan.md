@@ -3,5 +3,7 @@ Before we release Jans, we run the following tests for each distribution / datab
   * Run setup
   * Review .well-known config files: openid, fido, uma, scim 
   * Start the TUI and use device-flow for login
-  * Use Jans Tent to Login using password authentication
-  * Test Agama Project Deployment
+  * Jans Tent: test login using password authentication, `acr=simple_password_auth`
+  * Jans Tent: test Agama Project deployment, `acr=agama&agama_flow=qa1`
+
+
