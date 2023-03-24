@@ -17,10 +17,14 @@ This implies we need to do 12 test installations...
   * Jans Tent: test login using password authentication, `acr=simple_password_auth`
   * Jans Tent: test Agama Project deployment, `acr=agama&agama_flow=qa1`
 
+The QA team needs to follow writing in a journal the day to day activities and commands run. With several iterations this should help us automate as much as possible to make their job easier.
+
 Proposed agenda for Pre-release review meeting:
 
-- A build is marked as a Release candidate couple of days in advance
+- A build is marked as a Release candidate couple of days in advance via polls i.e. https://github.com/JanssenProject/jans/discussions/4280
 - Testers need to test release candidate build against sanity tests and give status during the meeting
 - Check that all changes that are part of this release have updated corresponding documentation, and provide status during this meeting
 - Support function should be aware/briefed on upcoming changes as part of the release
-- Release notes (not changelog) should be prepared in advance and reviewed in this meeting. Release notes should accompany release announcements on social media and community forums.
+- Release notes for majore.minor changes only (not changelog) should be prepared in advance to give the user a head up on what changed in summary and reviewed in this meeting.Release notes should accompany release announcements on social media and community forums. 
+
+
