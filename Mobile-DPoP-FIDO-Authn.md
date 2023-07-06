@@ -1,5 +1,6 @@
 
-![DPOP-FIDO-OpenID](https://github.com/JanssenProject/jans/assets/3717101/7b9bf5a5-7e61-494d-8537-2c791c713513)
+![Mobile DPoP FIDO Authn Sequence Diagram](https://github.com/JanssenProject/jans/assets/3717101/b34ba197-168f-41ca-9fcf-cd7fdf900906)
+
 
 ```
 title Mobile Authentication with DPoP and FIDO
@@ -35,9 +36,9 @@ App<->Fido2 Server: FIDO biometric enrollment
 end
  
 alt Call API
-App->Auth Server: /token?id_token=__ : client authn = private key
-Auth Server->Auth Server: determine if\nAuthn required
-loop authn required
+App->Auth Server: /token?id_token=__&grant_type=fido2 : client authn = private key
+Auth Server->Auth Server: id_token\nvalid?
+loop authn required because id_token invalid
 Auth Server->App: 401/Unauthorized\nWWW-Authenticate: fido
 App->Device: FIDO API
 Person<->Device: present biometric
