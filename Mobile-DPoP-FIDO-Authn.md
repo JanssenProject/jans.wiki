@@ -1,7 +1,6 @@
 A design for a first party mobile application that leverages dynamic client registration (DCR), DPoP access tokens, and FIDO user authenticaiton. In Jans Auth Server, we would end up having three entries: one for the person, one for the device (client), and one for the FIDO credential. 
 
-![Mobile DPoP FIDO Authn Sequence Diagram](https://github.com/JanssenProject/jans/assets/3717101/b34ba197-168f-41ca-9fcf-cd7fdf900906)
-
+![Mobile DPoP FIDO Authn Sequence Diagram](https://github.com/JanssenProject/jans/assets/3717101/490c9a49-900e-4984-ba9a-aef90d8703de)
 
 ```
 title Mobile Authentication with DPoP and FIDO
@@ -26,8 +25,13 @@ critical Dynamic Client Registration
 Person->App: Start App
 App<->Device: Get Device info
 Device<->Device Keystore: generate keys
-Device->Auth Server: /register : Send public key
-Auth Server->App: client_id
+Device->Auth Server: /register : Send public key\nfor client authn + app attestation
+Auth Server->Auth Server: validate\napp attestation
+alt attestation good
+Auth Server->Device: client registration response
+else attestation bad
+Auth Server->Device: 400 {"error":"bad_attestation",\n"error_description": "Server verification of app attestation failed"}
+end
 end
 
 alt Enrollment (First time using app)
