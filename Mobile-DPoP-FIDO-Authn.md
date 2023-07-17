@@ -1,7 +1,6 @@
 A design for a first party mobile application that leverages dynamic client registration (DCR), DPoP access tokens, and FIDO user authenticaiton. In Jans Auth Server, we would end up having three entries: one for the person, one for the device (client), and one for the FIDO credential. 
 
-![Mobile DPoP FIDO Authn Sequence Diagram](https://github.com/JanssenProject/jans/assets/3717101/0ee59571-a4ca-4b9f-9bda-4d94c177497b)
-
+![Mobile DPoP FIDO Authn Sequence Diagram](https://github.com/JanssenProject/jans/assets/3717101/d7b348dc-69e9-4427-8c4b-9f200d7a8c97)
 
 ```
 title Mobile Authentication with DPoP and FIDO
