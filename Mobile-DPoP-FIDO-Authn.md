@@ -1,6 +1,7 @@
 A design for a first party mobile application that leverages dynamic client registration (DCR), DPoP access tokens, and FIDO user authenticaiton. In Jans Auth Server, we would end up having three entries: one for the person, one for the device (client), and one for the FIDO credential. 
 
-![Mobile DPoP FIDO Authn Sequence Diagram](https://github.com/JanssenProject/jans/assets/3717101/490c9a49-900e-4984-ba9a-aef90d8703de)
+![Mobile DPoP FIDO Authn Sequence Diagram](https://github.com/JanssenProject/jans/assets/3717101/0ee59571-a4ca-4b9f-9bda-4d94c177497b)
+
 
 ```
 title Mobile Authentication with DPoP and FIDO
@@ -41,22 +42,23 @@ App<->Fido2 Server: FIDO biometric enrollment
 end
  
 alt Call API
-App->Auth Server: /token?id_token=__&grant_type=fido2 : client authn = private key
-Auth Server->Auth Server: id_token\nvalid?
+App->Auth Server: POST /authz-challenge \n  {"acr_values":"fido2",\n  "client_id":"1234",\n  "scope":"xyz"}
+Auth Server->App: 403 Forbidden\n  {"error": "authorization_required",\n   "device_session":"uY29tL2F1dGhlbnRpY"}
 loop authn required because id_token invalid
-Auth Server->App: 401/Unauthorized\nWWW-Authenticate: fido
 App->Device: FIDO API
 Person<->Device: present biometric
 App->Fido2 Server: /fido 2: find user by keyHandle+RP, check fido2 response signature
-Fido2 Server-> App: issue unique fido2 token (ref_id) (token with grant type fido2)
-App->Auth Server: /authorize&display=fido&state=ref_id
-Auth Server->Auth Server: Verify ref_id
-Auth Server->App: id_token
+Fido2 Server-> App: mint token with grant type fido2
+App->Auth Server: POST /authz-challenge\n  {"acr_values":"fido2",\n  "client_id":"1234",\n  "scope":"xyz",\n  "device_session":"uY29tL2F1dGhlbnRpY",\n  "fido2_token":"9d2d-848919ce89c9"}
+Auth Server->Auth Server: Verify fido2 token
+Auth Server->App: code
 end
+App->Auth Server: /token\ncode + private key authn
 Auth Server->App: issue DPoP access_token
 App->API: access_token
 end
 ```
+
 [Paste Source here](https://sequencediagram.org)
 
 See also: https://github.com/JanssenProject/jans/issues/5403
