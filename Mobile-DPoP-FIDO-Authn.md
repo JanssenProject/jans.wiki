@@ -1,4 +1,9 @@
-A design for a first party mobile application that leverages dynamic client registration (DCR), DPoP access tokens, and FIDO user authenticaiton. In Jans Auth Server, we would end up having three entries: one for the person, one for the device (client), and one for the FIDO credential. 
+A design for a first party mobile application that leverages dynamic client registration (DCR), DPoP access tokens, and FIDO user authenticaiton. In Jans Auth Server, we would end up having three long lived entries: one for the person, one for the device (client), and one for the FIDO credential. 
+
+This spec leverages the following IETF drafts 
+* [OAuth 2.0 for First-Party Native Applications](https://www.ietf.org/archive/id/draft-parecki-oauth-first-party-native-apps-00.html)
+* [The Use of Attestation in OAuth 2.0 Dynamic Client Registration](https://www.ietf.org/archive/id/draft-tschofenig-oauth-attested-dclient-reg-00.html).
+* [OAuth 2.0 Demonstrating Proof-of-Possession at the Application Layer (DPoP)](https://www.ietf.org/archive/id/draft-ietf-oauth-dpop-16.html)
 
 ![Mobile DPoP FIDO Authn Sequence Diagram](https://github.com/JanssenProject/jans/assets/3717101/36793e7c-ae58-40dd-a57b-da071378c26e)
 
