@@ -44,7 +44,7 @@ alt Call API
 App->Auth Server: POST /authz-challenge \n  {"acr_values":"fido2",\n  "client_id":"1234",\n  "scope":"xyz"}
 Auth Server->App: 403 Forbidden\n  {"error": "authorization_required",\n   "device_session":"uY29tL2F1dGhlbnRpY"}
 loop authn required because id_token invalid
-App->Device: FIDO API
+App->Device: Android/iOS\nFIDO API
 Person<->Device: present biometric
 App->Fido2 Server: /fido 2: find user by keyHandle+RP, check fido2 response signature
 Fido2 Server-> App: mint token with grant type fido2
