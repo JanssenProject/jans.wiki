@@ -5,7 +5,8 @@ This spec leverages the following IETF drafts
 * [The Use of Attestation in OAuth 2.0 Dynamic Client Registration](https://www.ietf.org/archive/id/draft-tschofenig-oauth-attested-dclient-reg-00.html).
 * [OAuth 2.0 Demonstrating Proof-of-Possession at the Application Layer (DPoP)](https://www.ietf.org/archive/id/draft-ietf-oauth-dpop-16.html)
 
-![Mobile DPoP FIDO Authn Sequence Diagram](https://github.com/JanssenProject/jans/assets/3717101/36793e7c-ae58-40dd-a57b-da071378c26e)
+
+![Mobile Authentication with DPoP and FIDO)](https://github.com/JanssenProject/jans/assets/3717101/c4aac578-056f-456d-a811-44fbfcfc65ef)
 
 
 ```
@@ -41,13 +42,16 @@ end
 end
 
 alt Enrollment (First time using app)
+
 Person<->App: uid / pw\n(future: NFC card,\n or verifiable credential)
-App<->Auth Server: /token : ROPC call
+App->Auth Server: POST /authz-challenge \n  {"acr_values":"pw-enroll",\n  "client_id":"1234",\n  "scope":"authz-challenge"}
+Auth Server->Auth Server: validate pw
 App<->Fido2 Server: FIDO biometric enrollment
+Auth Server->App: code
 end
  
 alt Call API
-App->Auth Server: POST /authz-challenge \n  {"acr_values":"fido2",\n  "client_id":"1234",\n  "scope":"xyz"}
+App->Auth Server: POST /authz-challenge \n  {"acr_values":"fido2",\n  "client_id":"1234",\n  "scope":"authz-challenge"}
 Auth Server->App: 403 Forbidden\n  {"error": "authorization_required",\n   "device_session":"uY29tL2F1dGhlbnRpY"}
 loop authn required because id_token invalid
 App->Device: Android / iOS\nFIDO API
