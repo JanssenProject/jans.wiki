@@ -71,7 +71,9 @@ Response
 ```
 ### 3. Execute Authorization Challenge Endpoint to get the Authorization Code
 
-a. The app extracts `authorization_challenge_endpoint` from the OpenID Provider configuration and requests to get the Authorization Code.
+a. Once DCR is successful the app save OIDC client details in SqlLite DB. Every time the user opens the app check if the client details are present in DB. If yes, then it directly forwards to Login page asking for username/password.
+
+b. On entering username/password the app extracts `authorization_challenge_endpoint` from the OpenID Provider configuration and requests to get the Authorization Code.
 
 ```
 ------------
