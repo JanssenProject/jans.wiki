@@ -3,11 +3,13 @@
 ### 1. Fetch OpenID Provider Configuration
 
 a. On the client registration (DCR) screen user enters the OpenID Provider URL and scope.
+
 b. On click of the `Register` button the app fetches OpenID Provider configuration using URL and stores it in SQLite database table of android. 
 
 ### 2. DCR with attestation
 a. The app extracts `registration_endpoint` from OpenID Provider configuration.
-a. The app fires following request for DCR with attestation.
+
+b. The app fires the following request for DCR with attestation.
 
 ```
 POST https://admin-ui-test.gluu.org/jans-auth/restv1/register
@@ -27,6 +29,50 @@ Req-Body:
 "redirect_uris":["https://admin-ui-test.gluu.org"],
 "response_types":["code"],
 "scope":"openid"
+}
+
+------------
+Resonse
+------------
+{
+  "allow_spontaneous_scopes": false,
+  "jwks": {
+    "keys": [{
+      "kty": "RSA",
+      "e": "AQAB",
+      "n": "pzVIV71wHi1fG3TEcCUJw0uolOBUryEJPy8IFpI20lAWqWw5prPn2mPqsyaOPpQtNX2_12PmZjlDq3SjInipSK_saSJ4pm-LCTOYZm55n5QbiK-iCR0DgCVlAeNj6YIenk1Tdy0KSuYoZxOL7iOdMAT9f7qvRAlSdWivOef_tDEtCIbZ3aKoNujv0xPUmOgnZ0U1QdxK3bmprV08O6dV6-_GJBeEdGZ5qZezPIxyjaxiGcoDk47QxdFz-aD38md-zQDEr9toU08j08bgeZLvbVr5e_M-fzhGY5yEISg1e-87n_v3HbdKFGuRFqYp3CYVayuYMWJsIIq8aEPZxdi8qw"
+    }]
+  },
+  "application_type": "web",
+  "rpt_as_jwt": false,
+  "registration_client_uri": "https://admin-ui-test.gluu.org/jans-auth/restv1/register?client_id=05fd2650-8478-4bca-9488-b14f7219473b",
+  "tls_client_auth_subject_dn": "",
+  "run_introspection_script_before_jwt_creation": false,
+  "registration_access_token": "872ab5ca-457a-4118-95cf-d699dc549967",
+  "client_id": "05fd2650-8478-4bca-9488-b14f7219473b",
+  "token_endpoint_auth_method": "client_secret_basic",
+  "scope": "openid",
+  "client_secret": "97c734ca-a729-49b7-9ec3-514e43ba530b",
+  "client_id_issued_at": 1693571537,
+  "backchannel_logout_uri": [],
+  "backchannel_logout_session_required": false,
+  "client_name": "DPoPAppClient-bc041d99-2c02-4622-8b6b",
+  "par_lifetime": 600,
+  "spontaneous_scopes": [],
+  "id_token_signed_response_alg": "RS256",
+  "access_token_as_jwt": false,
+  "grant_types": ["authorization_code"],
+  "subject_type": "pairwise",
+  "additional_token_endpoint_auth_methods": [],
+  "keep_client_authorization_after_expiration": false,
+  "require_par": false,
+  "redirect_uris": ["https://admin-ui-test.gluu.org"],
+  "redirect_uris_regex": "",
+  "additional_audience": [],
+  "frontchannel_logout_session_required": false,
+  "client_secret_expires_at": 0,
+  "access_token_signing_alg": "RS256",
+  "response_types": ["code"]
 }
 ```
 
