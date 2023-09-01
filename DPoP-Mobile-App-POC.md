@@ -2,14 +2,13 @@
 
 ### 1. Fetch OpenID Provider Configuration
 
-a. On the client registration (DCR) screen user enters the OpenID Provider URL and scope.
+a. On the client registration (DCR) screen user enters the OpenID Provider Configuration URL and scope.
 
 b. On click of the `Register` button the app fetches OpenID Provider configuration using URL and stores it in SQLite database table of android. 
 
 ### 2. DCR with attestation
-a. The app extracts `registration_endpoint` from OpenID Provider configuration.
 
-b. The app fires the following request for DCR with attestation.
+a. The app extracts `registration_endpoint` from OpenID Provider configuration and requests for DCR with attestation.
 
 ```
 ------------
@@ -72,16 +71,14 @@ Response
 ```
 ### 3. Execute Authorization Challenge Endpoint to get the Authorization Code
 
-a. The app extracts `authorization_challenge_endpoint` from the OpenID Provider configuration.
-
-b. The app fires the following request to get the Authorization Code.
+a. The app extracts `authorization_challenge_endpoint` from the OpenID Provider configuration and requests to get the Authorization Code.
 
 ```
 ------------
 Request
 ------------
 
-curl -k https://admin-ui-test.gluu.org/jans-auth/restv1/authorization_challenge -d 'grant_type=authorization_code' -d 'scope=openid' -d 'username=admin' -d 'password=zzzzzzzzz' -d 'state=0x74ab847000' -d 'nonce=8974ab847000' -d 'client_id=05fd2650-8478-4bca-9488-b14f7219473b'
+curl -k https://admin-ui-test.gluu.org/jans-auth/restv1/authorization_challenge -d 'grant_type=authorization_code' -d 'scope=openid' -d 'username=admin' -d 'password=secret' -d 'state=0x74ab847000' -d 'nonce=8974ab847000' -d 'client_id=05fd2650-8478-4bca-9488-b14f7219473b'
 
 ------------
 Response
@@ -90,6 +87,7 @@ Response
 ```
 
 ### 4. DPop Token using Authorization Code.
+a. The app extracts `token_endpoint` from the OpenID Provider configuration and requests to get the access_token.
 
 ```
 ------------
@@ -105,7 +103,9 @@ Response
 {"access_token":"fb49e7e7-2831-4dfd-8947-30ea2c6f305e","scope":"openid","id_token":"eyJraWQiOiJjb25uZWN0X2E4MWQyZWIzLTY2YTYtNGEzOS1hN2I2LTEzODBiMzAzYTYwNl9zaWdfcnMyNTYiLCJ0eXAiOiJqd3QiLCJhbGciOiJSUzI1NiJ9.eyJhdF9oYXNoIjoiTG5ocnFjR0ZiYmw1X3ZCaG1Yanc1ZyIsInN1YiI6IkxVS0RHR0Q3aXQtb3lqUFE3akV6RV90WF9IZVVvcVRjeU1weTNNZ0ZIa0EiLCJhbXIiOltdLCJpc3MiOiJodHRwczovL2FkbWluLXVpLXRlc3QuZ2x1dS5vcmciLCJub25jZSI6Ijg5NzRhYjg0NzAwMCIsImphbnNPcGVuSURDb25uZWN0VmVyc2lvbiI6Im9wZW5pZGNvbm5lY3QtMS4wIiwiYXVkIjoiMDVmZDI2NTAtODQ3OC00YmNhLTk0ODgtYjE0ZjcyMTk0NzNiIiwicmFuZG9tIjoiMDg4ZmQ5MTUtNDA5NC00NDgxLTlkODEtZTllZDdhMTY3MGE3IiwiYWNyIjoiZGVmYXVsdF9jaGFsbGVuZ2UiLCJjX2hhc2giOiJjZmJ0d0ZWek51QzhpVDFFQWtJdGlnIiwiYXV0aF90aW1lIjoxNjkzNTc0Mzg0LCJleHAiOjE2OTM1NzgwMTgsImdyYW50IjoiYXV0aG9yaXphdGlvbl9jb2RlIiwiaWF0IjoxNjkzNTc0NDE4fQ.ODhYZTdC0IJjidUAMyVbRKKoovyW1-2AdzVPtn6tx232Vjx6Mxs-Sng57YV6lUdjFLbYfmUjn5JM90Zg3buJHpu6gZKaLs_44j-1i9NbJrAFhe_6libXO0Bib4v5vacYx_0zllXO5FklDdvctahxFc9-xG8pTolkqEGJGjILyNI70NOjodZxBTPPZDBSER9MnD0V_CmRM0izonroV_HyvWDCbTJm9sjBufoY2UkpKCYpyKytu5zSUFq6gq3DEX661Vx_ANgpzy_0BkJgfQ4-juvVPoBdcQnqK7akpwgqyf82NK-pFSZXdduO1Z343L_uYyzzurEkMHf6s_8jre4EXw","token_type":"DPoP","expires_in":299}
 
 ```
-### 5. User Info
+### 5. Get User Info
+
+a. The app extracts `userinfo_endpoint` from the OpenID Provider configuration and requests to user-info.
 
 ```
 ------------
