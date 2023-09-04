@@ -8,7 +8,7 @@ b. On click of the `Register` button the app fetches OpenID Provider configurati
 
 ### 2. DCR with attestation
 
-a. The app extracts `registration_endpoint` from OpenID Provider configuration and requests for DCR with attestation.
+The app extracts `registration_endpoint` from OpenID Provider configuration and requests for DCR with attestation.
 
 ```
 ------------
@@ -89,7 +89,7 @@ Response
 ```
 
 ### 4. DPop Token using Authorization Code.
-a. The app extracts `token_endpoint` from the OpenID Provider configuration and requests to get the access_token.
+The app extracts `token_endpoint` from the OpenID Provider configuration and requests to get the access_token.
 
 ```
 ------------
@@ -107,7 +107,7 @@ Response
 ```
 ### 5. Get User Info
 
-a. The app extracts `userinfo_endpoint` from the OpenID Provider configuration and requests to user-info.
+The app extracts `userinfo_endpoint` from the OpenID Provider configuration and requests to user-info.
 
 ```
 ------------
@@ -123,5 +123,8 @@ Response
 {"sub":"LUKDGGD7it-oyjPQ7jEzE_tX_HeUoqTcyMpy3MgFHkA"}
 ```
 
+### 6. Logout
+
+The access token is revoked in the logout process.
 
 **References: ** https://github.com/JanssenProject/jans/wiki/Mobile-DPoP-FIDO-Authn
