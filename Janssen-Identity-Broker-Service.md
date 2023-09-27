@@ -13,10 +13,7 @@ customers SAML IDP as Provider.
 User will be presented  with a list of identity providers from which they can authenticate.
 
 ## Currently supported Protocol
-SAML v2.0
-
-As an intermediary service, the identity broker is responsible for creating a trust relationship with an external identity provider 
-r is an intermediary service that connects multiple service providers with different identity providers.
+- SAML v2.0
 
 ## Components
 Janssen Inbound SAML comprises the following components:
