@@ -6,6 +6,7 @@ Jas and Identity Provider's will establish a trust relationship by exchanging th
 ## Sample Flow
 
 
+```mermaid
 sequenceDiagram
 autonumber 1
     title Inbound Identity
@@ -35,13 +36,7 @@ autonumber 1
     Website->Jans Auth Server: 23. /userinfo
     Jans Auth Server->Website: 24. user claims JWT
     Website->Website: 25. Validate JWT\nCreate app session
-
-
-## Use Case
-Jans prospective customers have their own SAML IDP. Thus using JIBS the users of customers will be able to authenticate against their existing IDP 
-seamlessly without registering a new account with Jans Server. In such a scenario we can use Janssen Keycloak as Broker and 
-customers SAML IDP as Provider.
-User will be presented  with a list of identity providers from which they can authenticate.
+```
 
 ## Currently supported Protocol
 - SAML v2.0
