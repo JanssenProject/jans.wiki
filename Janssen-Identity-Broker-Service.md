@@ -5,7 +5,6 @@ Jas and Identity Provider's will establish a trust relationship by exchanging th
 
 ## Sample Flow
 
-![image](https://github.com/JanssenProject/jans/assets/43700552/44b3a7ad-49f2-461c-97f8-b1e16b4ddd0f)
 
 ```mermaid
 sequenceDiagram
