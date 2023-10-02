@@ -8,7 +8,9 @@
 * Client Update Token: This is a one-time-use reference token presented by the client to they client registration endpoint to update its data, e.g. a new public key resulting from rotation.
 
 ## Step One: Dynamic Client Registration 
-![new_mobile_architecture-toplogy](https://github.com/JanssenProject/jans/assets/3717101/ed2d9933-199c-411c-9491-9b021262b0f8)
+
+![Mobile Bank Security-DCR](https://github.com/JanssenProject/jans/assets/3717101/e51681ce-6d72-4e8e-b80f-52499f47130f)
+
 
 ```
 title Mobile Bank Security - Dynamic Client Registration
