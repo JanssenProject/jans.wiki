@@ -9,7 +9,7 @@
 
 ## Step One: Dynamic Client Registration 
 
-Dynamic Client Registration ("DCR") is key to security. Each device has its own unique client registration record--it's own client_id, it's own registered public key. This is critical for security because it enables us to verify the integrity of the software, i.e. that the app calling our APIs has not been modified, by comparing the checksum of the software installed on the device with the checksum available on the Play Store / App Store. By registering a public key, it enables us to perform client authentication using asymetric secrets, and to use proof of possession tokens, which mitigate any attacks that involve a leaked token.
+Dynamic Client Registration ("DCR") is key to security. Each device has its own unique client registration record--it's own client_id, it's own registered public key. This is critical for security because it enables us to verify the integrity of the software--that the app calling our API has not been modified--by comparing the checksum of the software installed on the device with the checksum available on the Play Store / App Store. By registering a public key, it enables us to perform client authentication using asymetric secrets, and to use proof of possession tokens, which mitigate any attacks that involve a leaked token.
 
 ![Mobile Bank Security-DCR](https://github.com/JanssenProject/jans/assets/3717101/3974ceb2-ae9f-4b8a-98e1-f568254f9ab9)
 
