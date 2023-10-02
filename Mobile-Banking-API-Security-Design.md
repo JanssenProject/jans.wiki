@@ -20,11 +20,8 @@ actor Person
 participant Device
 participant App
 participant Auth Server
-participant API Gateway
 database Identity Store
 participant Google Play Store
-
-
 Person->Device: 1. Open App
 Device->App:
 App->Auth Server: 2. DCR Request:\nSSA, Attestation\nPublic key
