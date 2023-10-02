@@ -1,4 +1,6 @@
 
+![bank-mobile-topology](https://github.com/JanssenProject/jans/assets/3717101/20469b26-98c3-4fb4-a28d-c1b86a5faf2a)
+
 ## Tokens
 
 * SSA : Software Statement Assertion -- a JWT issued by Welab and bundled in the mobile application binary. This JWT is presented when the device performs client registration and provides metadata about the software that enables automated provisioning.
@@ -6,7 +8,7 @@
 * Access Token : A reference or value token returned to the client that may contains scopes specifying the extent of access for the client which obtained it. The access token may include other standard OAuth claims or extension claims. 
 * Client Update Token: This is a one-time-use reference token presented by the client to they client registration endpoint to update its data, e.g. a new public key resulting from rotation.
 
-## Step One: Dynamic Client Registration 
+## Dynamic Client Registration 
 
 Dynamic Client Registration ("DCR") is key to security. Each device has its own unique client registration record--it's own client_id, it's own registered public key. This is critical for security because it enables us to verify the integrity of the software--that the app calling our API has not been modified--by comparing the checksum of the software installed on the device with the checksum available on the Play Store / App Store. By registering a public key, it enables us to perform client authentication using asymetric secrets, and to use proof of possession tokens, which mitigate any attacks that involve a leaked token.
 
@@ -36,9 +38,13 @@ App->App: Ready for User\nIdentity Enrollment
 
 After the app has performed DCR, we need to identify the Person and enroll credentials for subsequent authentication. 
 
-## Authentication
+## User Authentication
 
 This is the process to authenticate both the device and the presence of the person in order to obtain an access token to call the Bank's API. 
+
+## Client Authentication
+
+The Client should use private key authentication.
 
 ## API Authorization
 
@@ -47,3 +53,7 @@ How to evaluate access tokens and other contextual information to control access
 ## Logout
 
 How a person can terminate an active session on the mobile device.
+
+## Scopes
+
+Publication of scopes; mapping of Scopes to Verified Permissions; API gateway scope filter; publication of scopes in SSA; dynamic scopes
