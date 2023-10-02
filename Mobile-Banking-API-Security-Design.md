@@ -32,3 +32,19 @@ Auth Server->App: client_id\nclient update token
 App->App: Ready for User\nIdentity Enrollment
 ```
 [sequencediagram.org link](https://sequencediagram.org/index.html#initialData=C4S2BsFMAIFkHsBGIrQEIEMB2BraBlSAYwFcAnMAT2gFpoARSrDAWxCOgGFwRIthoAJUgBzEAGdgZDKHhYAUPIxFg8MtAAKkMuLnyADhjKgiIQ-waQAbu0gGjJs9gEBBffvvH2Tiy5LAACwJtK215ABMZDEQMcRgASXC+UGBqfFUyO0MvU3MBAHF4eBFUDXAMNIy7LR05GgA+emtbAC5oAEYAOmgAeX0+aDcPJpsiSAahlvkhif8gwjJQsjaAJm76TkEhSABHEkhJFoAdLHx8FwAaQeBgA+AZEDkTjRJEHg4cSEppueDF7VmgT+SzaAGZugA1DA8SK3AjnH5AhZLAA8DUKxVK5UqakgbShMJkMBcNzuDz0fiRIW0aPqiWSVAIVTanEyROgRB4yWgmSIanCiPm1LIE3cbU5vH4AH0QOEThLuSR9LCYKpPgoZvVJtsMOFqAAzNTQACqcTIJ3p-EZAFEsGR4OBwCxkvIgA)
+
+## User Registration
+
+After the app has performed DCR, we need to identify the Person and enroll credentials for subsequent authentication. 
+
+## Authentication
+
+This is the process to authenticate both the device and the presence of the person in order to obtain an access token to call the Bank's API. 
+
+## API Authorization
+
+How to evaluate access tokens and other contextual information to control access to the Bank's API.
+
+## Logout
+
+How a person can terminate an active session on the mobile device.
