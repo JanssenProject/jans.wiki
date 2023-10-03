@@ -70,7 +70,7 @@ alt fail
 API GW->App: Error Code
 end
 ```
-[Welab ForgeRock use cases.docx.pdf](https://github.com/JanssenProject/jans/files/12796076/Welab.ForgeRock.use.cases.docx.pdf)
+![Mobile Bank - RO Authn](https://github.com/JanssenProject/jans/assets/3717101/5e798992-7e09-4e4e-a607-a7e722cea31a)
 
 [sequencediagram.org link](https://sequencediagram.org/index.html#initialData=C4S2BsFMAIFkHsBGIrQEIEMB2BraBlSAYwFcAnMAT2gFpoAlSAZ3nKJgHkB3LSM6AJJZgfDEVDwsAKCljg8fgAU+LaQAcMZUERAbh0ACKQAbiHZSNWs7uzBoAQTVqLm7Tf32SwABYE+xvikAEwxgDEQMJhgBIMhhKgJ5MkgXKx09O3tFAWgAcQB1VLcM6EUDRSLrEsxcB2ypZTJVGgA+I1N2AC5oAEYAOmgONTiHJylweHg1BkgAcxAmEX4AHwcvbzjtUJhV-BE1GhJnRwO2kzNIboAmAYAZeHmsaCYiZLiGlUlWk+6AZgGDPBnvAALaQHwgLCzKQnAA833WfjIATI3QA9Bh1gAvGhEbwYcBQKEpOJBGGIwjIvjfJzdIjwWIwpzwlqeHxIlHo+Q4d4nb7ZPL5OkE8DQUlqeCQ4AwgUFfk5ArdYwEkAhEQAHSwRHAIE20FekCCTBlCvy8sFSpVasgmrE7CYTGg3N5svyLLKim6bO8ChAWJgLymzFk4DsTBIRHtxqyppZNTwMe6s3B+skImEJsFNLU3WSLDYJKwZIJdgAZhgUJm5azadAAKJkMgKaAAYQZhbJQA)
 
