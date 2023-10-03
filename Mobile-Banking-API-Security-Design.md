@@ -5,8 +5,14 @@
 
 * SSA : Software Statement Assertion -- a JWT issued by the Bank and bundled in the mobile application binary. This JWT is presented when the device performs client registration and provides metadata about the software that enables automated provisioning.
 * id_token : A JWT identity assertion returned to the mobile application by the AS after a web authentication flow that details the authentication event. User claims may be included in this token, or the AS may require explicit request to the AS Userinfo endpoint which returns its own JWT.
-* Access Token : A reference or value token returned to the client that may contains scopes specifying the extent of access for the client which obtained it. The access token may include other standard OAuth claims or extension claims. 
+* Access Token : A reference or value token (JWT) returned to the client, whose JSON payload may include standard and extension claims. For access tokens which are used to calling a Bank API, DPoP access tokens mitigate the risk of token leakage. 
 * Client Update Token: This is a one-time-use reference token presented by the client to they client registration endpoint to update its data, e.g. a new public key resulting from rotation.
+
+## Scopes
+
+In OAuth, the scopes claim of the access token are frequently used to convey the extent of access granted to the client. 
+
+Publication of scopes; mapping of Scopes to Verified Permissions; API gateway scope filter; publication of scopes in SSA; dynamic scopes
 
 ## Dynamic Client Registration 
 
@@ -82,8 +88,3 @@ How to evaluate access tokens and other contextual information to control access
 
 As client tokens are short lived, the Mobile Bank App can just delete the local copy of the token. 
 
-## Scopes
-
-In OAuth, the scopes claim of the access token are frequently used to convey the extent of access granted to the client. 
-
-Publication of scopes; mapping of Scopes to Verified Permissions; API gateway scope filter; publication of scopes in SSA; dynamic scopes
