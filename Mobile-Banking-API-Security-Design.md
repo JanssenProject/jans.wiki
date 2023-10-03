@@ -80,8 +80,10 @@ How to evaluate access tokens and other contextual information to control access
 
 ## Logout
 
-How a person can terminate an active session on the mobile device.
+As client tokens are short lived, the Mobile Bank App can just delete the local copy of the token. 
 
 ## Scopes
+
+In OAuth, the scopes claim of the access token are frequently used to convey the extent of access granted to the client. 
 
 Publication of scopes; mapping of Scopes to Verified Permissions; API gateway scope filter; publication of scopes in SSA; dynamic scopes
