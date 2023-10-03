@@ -9,7 +9,7 @@
 
 ## Scopes
 
-In OAuth, the scope claim values of the access token are frequently used to convey the extent of access granted to the client. The required scopes for an API are defined in the OpenAPI metadata using the `security` and `oauth2` schema. Note in the example below how the endpoint URL and HTTP method are used for course grain access control.
+In OAuth, the scope claim values of the access token are frequently used to convey the extent of access granted to the client. Which scopes a client can obtain during DCR is determined by the presented SSA. The required scopes for an API are defined in the OpenAPI metadata using the `security` and `oauth2` schema. Note in the example below how the endpoint URL and HTTP method are used for course grain access control.  
 
 ```
   /api/v1/account:
@@ -20,10 +20,9 @@ In OAuth, the scope claim values of the access token are frequently used to conv
           - https://bank.tld/account.admin
 ```
 
-Scopes to Verified Permissions
+## Policies 
 
-
-API gateway scope filter; publication of scopes in SSA; dynamic scopes
+Verified Permissions 
 
 ## Dynamic Client Registration 
 
@@ -93,7 +92,7 @@ end
 
 ## API Authorization
 
-How to evaluate access tokens and other contextual information to control access to the Bank's API.
+The API Gateway is the policy enforcement point. It validates the access token and only allows an endpoint/method request if the client presents an access token with the required scopes. Ideally, the API gateway does not need to make an inter-service HTTPS call. 
 
 ## Logout
 
