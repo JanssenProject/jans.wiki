@@ -16,9 +16,9 @@ In OAuth, the scope claim values of the access token are frequently used to conv
   /api/v1/account:
     get:
        security:
-      - oauth2:
-        - https://bank.tld/account.read
-        - https://bank.tld/account.admin
+        - oauth2:
+          - https://bank.tld/account.read
+          - https://bank.tld/account.admin
 ```
 
 Publication of scopes; mapping of Scopes to Verified Permissions; API gateway scope filter; publication of scopes in SSA; dynamic scopes
