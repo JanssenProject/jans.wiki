@@ -6,7 +6,7 @@
 * SSA : Software Statement Assertion -- a JWT issued by the Bank and bundled in the mobile application binary. This JWT is presented when the device performs client registration and provides metadata about the software that enables automated provisioning.
 * Access Token : A reference or value token (JWT) returned to the client, whose JSON payload may include standard and extension claims. For access tokens which are used to calling a Bank API, DPoP access tokens mitigate the risk of token leakage. 
 * Client Update Token: This is a one-time-use reference token presented by the client to they client registration endpoint to update its data, e.g. a new public key resulting from rotation.
-* id_token : A JWT identity assertion returned to the mobile application by the AS after a **web** authentication flow that details the authentication event. An id_token is not available in a backchannel authentication flow, because the OpenID specification does not consider this possibility. 
+* id_token : A JWT identity assertion returned to a **web** application after a valid OpenID Connect authentication request. An id_token is not available in a backchannel authentication flow, because the OpenID specification does not consider this possibility. 
 
 ## Scopes
 
