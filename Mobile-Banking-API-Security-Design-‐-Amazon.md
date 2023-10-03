@@ -92,7 +92,7 @@ end
 
 ## API Authorization
 
-The API Gateway is the policy enforcement point. It validates the access token and only allows an endpoint/method request if the client presents an access token with the required scopes. The API gateway does not need to make an interservice HTTPS calls.
+The API Gateway is the policy enforcement point. It validates the access token and only allows an endpoint/method request if the client presents an access token with the required scopes. The API gateway does not need to make any interservice HTTPS calls.
 
 ## Logout
 
