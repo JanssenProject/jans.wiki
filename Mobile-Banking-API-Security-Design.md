@@ -37,7 +37,7 @@ App->App: Ready for User\nIdentity Enrollment
 
 ## User Registration and Authentication
 
-After the Mobile Bank App instance has performed DCR on the person's device, we need to identify the Person and enroll credentials for subsequent authentication. To do this, Mobile Bank App will make multiple calls to the [Authorization Challenge endpoint](https://docs.jans.io/v1.0.18/admin/auth-server/endpoints/authorization-challenge/) until a code is returned, per the [OAuth 2.0 for First-Party Native Applications](https://www.ietf.org/archive/id/draft-parecki-oauth-first-party-native-apps-00.html) draft. Each workflow is defined using an Authorization Challenge [interception script](https://docs.jans.io/v1.0.18/admin/developer/scripts/authorization-challenge/). The Mobile Bank App invokes a specific script using the `acr` request parameter. Once the Mobile Bank App obtains a code, it will present it at the `/token` endpoint along with client authentication to obtain an access token JWT 
+After the Mobile Bank App instance has performed DCR on the person's device, we need to identify the Person and enroll credentials for subsequent authentication. To do this, Mobile Bank App will make multiple calls to the [Authorization Challenge endpoint](https://docs.jans.io/v1.0.18/admin/auth-server/endpoints/authorization-challenge/) until a code is returned, per the [OAuth 2.0 for First-Party Native Applications](https://www.ietf.org/archive/id/draft-parecki-oauth-first-party-native-apps-00.html) draft. Each workflow is defined using an Authorization Challenge [interception script](https://docs.jans.io/v1.0.18/admin/developer/scripts/authorization-challenge/). The Mobile Bank App invokes a specific script using the `acr` request parameter. Once the Mobile Bank App obtains a code, it will present it at the `/token` endpoint along with [JWT private key client authentication](https://docs.jans.io/head/admin/auth-server/client-management/client-authn/#client_secret_jwt) to obtain an access token JWT.
 
 ```
 title Mobile Bank Security - Resource Owner Interaction
@@ -73,8 +73,6 @@ end
 ![Mobile Bank - RO Authn](https://github.com/JanssenProject/jans/assets/3717101/5e798992-7e09-4e4e-a607-a7e722cea31a)
 
 [sequencediagram.org link](https://sequencediagram.org/index.html#initialData=C4S2BsFMAIFkHsBGIrQEIEMB2BraBlSAYwFcAnMAT2gFpoAlSAZ3nKJgHkB3LSM6AJJZgfDEVDwsAKCljg8fgAU+LaQAcMZUERAbh0ACKQAbiHZSNWs7uzBoAQTVqLm7Tf32SwABYE+xvikAEwxgDEQMJhgBIMhhKgJ5MkgXKx09O3tFAWgAcQB1VLcM6EUDRSLrEsxcB2ypZTJVGgA+I1N2AC5oAEYAOmgONTiHJylweHg1BkgAcxAmEX4AHwcvbzjtUJhV-BE1GhJnRwO2kzNIboAmAYAZeHmsaCYiZLiGlUlWk+6AZgGDPBnvAALaQHwgLCzKQnAA833WfjIATI3QA9Bh1gAvGhEbwYcBQKEpOJBGGIwjIvjfJzdIjwWIwpzwlqeHxIlHo+Q4d4nb7ZPL5OkE8DQUlqeCQ4AwgUFfk5ArdYwEkAhEQAHSwRHAIE20FekCCTBlCvy8sFSpVasgmrE7CYTGg3N5svyLLKim6bO8ChAWJgLymzFk4DsTBIRHtxqyppZNTwMe6s3B+skImEJsFNLU3WSLDYJKwZIJdgAZhgUJm5azadAAKJkMgKaAAYQZhbJQA)
-
-## Client Authentication at the token endpoint
 
 The Client should use private key authentication.
 
