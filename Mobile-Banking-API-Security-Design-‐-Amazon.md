@@ -22,7 +22,7 @@ In OAuth, the scope claim values of the access token are frequently used to conv
 
 ## Policies 
 
-Policies are defined using the [Cedar](https://www.cedarpolicy.com/en) language, which are evaluated by the [AWS Verified Permissions](https://aws.amazon.com/verified-permissions/) authorization service. Use the Gluu Flex Update Token [interception script](https://docs.jans.io/v1.0.18/admin/developer/scripts/update-token/) to iterate calls to AWS Verified Permissions.
+Policies are defined using the [Cedar](https://www.cedarpolicy.com/en) language, which are evaluated by the [AWS Verified Permissions](https://aws.amazon.com/verified-permissions/) authorization service. The Gluu Flex Update Token [interception script](https://docs.jans.io/v1.0.18/admin/developer/scripts/update-token/) may iterate calls to AWS Verified Permissions for each scope.
 
 ## Dynamic Client Registration 
 
