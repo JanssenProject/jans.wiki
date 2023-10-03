@@ -37,7 +37,7 @@ App->App: Ready for User\nIdentity Enrollment
 
 ## User Registration
 
-After the Mobile Bank App instance has performed DCR on the person's device, we need to identify the Person and enroll credentials for subsequent authentication. To do this, Mobile Bank App will make multiple calls to the [Authorization Challenge endpoint](https://docs.jans.io/v1.0.18/admin/auth-server/endpoints/authorization-challenge/) until a code is returned. 
+After the Mobile Bank App instance has performed DCR on the person's device, we need to identify the Person and enroll credentials for subsequent authentication. To do this, Mobile Bank App will make multiple calls to the [Authorization Challenge endpoint](https://docs.jans.io/v1.0.18/admin/auth-server/endpoints/authorization-challenge/) until a code is returned, per the [OAuth 2.0 for First-Party Native Applications](https://www.ietf.org/archive/id/draft-parecki-oauth-first-party-native-apps-00.html) draft. Each workflow is defined using an Authorization Challenge [interception script](https://docs.jans.io/v1.0.18/admin/developer/scripts/authorization-challenge/). The Mobile Bank App invokes a specific script using the `acr` request parameter.
 
 ## User Authentication
 
