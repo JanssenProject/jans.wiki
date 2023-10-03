@@ -23,7 +23,7 @@ In OAuth, the scope claim values of the access token are frequently used to conv
 
 ## Policies 
 
-Policies are defined using the [Cedar](https://www.cedarpolicy.com/en) language, which are evaluated by the [AWS Verified Permissions](https://aws.amazon.com/verified-permissions/) authorization service. The Gluu Flex Update Token [interception script](https://docs.jans.io/v1.0.18/admin/developer/scripts/update-token/) should iterate requests for protected scopes to the AWS Verified Permissions service.
+Policies are defined using the [Cedar](https://www.cedarpolicy.com/en) language, which are evaluated by the [AWS Verified Permissions](https://aws.amazon.com/verified-permissions/) authorization service. The Gluu Flex Update Token [interception script](https://docs.jans.io/head/admin/developer/scripts/update-token/) should iterate requests for protected scopes to the AWS Verified Permissions service.
 
 ## Dynamic Client Registration 
 
@@ -53,7 +53,7 @@ App->App: Ready for User\nIdentity Enrollment
 
 ## User Registration, Authentication, Step Up Authn
 
-After the Mobile Bank App instance has performed DCR on the person's device, we need to identify the Person and enroll credentials for subsequent authentication. To do this, Mobile Bank App will make multiple calls to the [Authorization Challenge endpoint](https://docs.jans.io/v1.0.18/admin/auth-server/endpoints/authorization-challenge/) until a code is returned, per the [OAuth 2.0 for First-Party Native Applications](https://www.ietf.org/archive/id/draft-parecki-oauth-first-party-native-apps-00.html) draft. Authentication, registration and stepped-up flows are specified by the client using the `acr` parameter of the Authorization Challenge request. Each `acr` is mapped to a Gluu Flex [interception script](https://docs.jans.io/v1.0.18/admin/developer/scripts/authorization-challenge/). Once the Mobile Bank App obtains a code, it will present it at the `/token` endpoint along with [JWT private key client authentication](https://docs.jans.io/head/admin/auth-server/client-management/client-authn/#client_secret_jwt) to obtain an access token.
+After the Mobile Bank App instance has performed DCR on the person's device, we need to identify the Person and enroll credentials for subsequent authentication. To do this, Mobile Bank App will make multiple calls to the [Authorization Challenge endpoint](https://docs.jans.io/head/admin/auth-server/endpoints/authorization-challenge/) until a code is returned, per the [OAuth 2.0 for First-Party Native Applications](https://www.ietf.org/archive/id/draft-parecki-oauth-first-party-native-apps-00.html) draft. Authentication, registration and stepped-up flows are specified by the client using the `acr` parameter of the Authorization Challenge request. Each `acr` is mapped to a Gluu Flex [interception script](https://docs.jans.io/head/admin/developer/scripts/authorization-challenge/). Once the Mobile Bank App obtains a code, it will present it at the `/token` endpoint along with [JWT private key client authentication](https://docs.jans.io/head/admin/auth-server/client-management/client-authn/#client_secret_jwt) to obtain an access token.
 
 ```
 title Mobile Bank Security - Resource Owner Interaction
