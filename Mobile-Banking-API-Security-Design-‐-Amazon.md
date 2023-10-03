@@ -1,5 +1,5 @@
 
-![new_mobile_architecture drawio (1)](https://github.com/JanssenProject/jans/assets/3717101/a46e0212-f053-4146-a377-c4a0d7c8bdd6)
+![Topology Diagram - Amazon](https://github.com/JanssenProject/jans/assets/3717101/a46e0212-f053-4146-a377-c4a0d7c8bdd6)
 
 
 ## Tokens
