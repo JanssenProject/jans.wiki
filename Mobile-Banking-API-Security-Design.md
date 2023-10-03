@@ -6,11 +6,20 @@
 * SSA : Software Statement Assertion -- a JWT issued by the Bank and bundled in the mobile application binary. This JWT is presented when the device performs client registration and provides metadata about the software that enables automated provisioning.
 * Access Token : A reference or value token (JWT) returned to the client, whose JSON payload may include standard and extension claims. For access tokens which are used to calling a Bank API, DPoP access tokens mitigate the risk of token leakage. 
 * Client Update Token: This is a one-time-use reference token presented by the client to they client registration endpoint to update its data, e.g. a new public key resulting from rotation.
-* id_token : A JWT identity assertion returned to the mobile application by the AS after a **web** authentication flow that details the authentication event. User claims may be included in this token, or the AS may require explicit request to the AS Userinfo endpoint which returns its own JWT. An `id_token` is not available in a backchannel authentication flow, because the OpenID specification does not consider this possibility. It's possible that an id_token may be present for a web based interaction, for example account recovery.
+* id_token : A JWT identity assertion returned to the mobile application by the AS after a **web** authentication flow that details the authentication event. An id_token is not available in a backchannel authentication flow, because the OpenID specification does not consider this possibility. 
 
 ## Scopes
 
-In OAuth, the scopes claim of the access token are frequently used to convey the extent of access granted to the client. 
+In OAuth, the scope claim values of the access token are frequently used to convey the extent of access granted to the client. The required scopes for an API should be defined in the OpenAPI metadata using the `security` and `oauth2` schema. Note in the example below how the endpoint URL and HTTP method are used for course grain access control.  
+
+```
+  /api/v1/account:
+    get:
+       security:
+      - oauth2:
+        - https://bank.tld/account.read
+        - https://bank.tld/account.admin
+```
 
 Publication of scopes; mapping of Scopes to Verified Permissions; API gateway scope filter; publication of scopes in SSA; dynamic scopes
 
