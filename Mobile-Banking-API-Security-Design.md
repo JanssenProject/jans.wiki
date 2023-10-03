@@ -35,15 +35,11 @@ App->App: Ready for User\nIdentity Enrollment
 ```
 [sequencediagram.org link](https://sequencediagram.org/index.html#initialData=C4S2BsFMAIFkHsBGIrQEIEMB2BraBlSAYwFcAnMAT2gFpoARSrDAWxCOgGFwRIthoAJUgBzEAGdgZDKHhYAUPIxFg8MtAAKkMuLnyADhjKgiIQ-waQAbu0gGjJs9gEBBffvvH2Tiy5LAACwJtK215ABMZDEQMcRgASXC+UGBqfFUyO0MvU3MBAHF4eBFUDXAMNIy7LR05GgA+emtbAC5oAEYAOmgAeX0+aDcPJpsiSAahlvkhif8gwjJQsjaAJm76TkEhSABHEkhJFoAdLHx8FwAaQeBgA+AZEDkTjRJEHg4cSEppueDF7VmgT+SzaAGZugA1DA8SK3AjnH5AhZLAA8DUKxVK5UqakgbQALJDoSBYTAXDc7g89H4kSFtGj6olklQCFU2gBWbqcTIyGBEHjJaCZIhqcKI+Z0sgTdxtABs3X5vH4AH0SSdFYKSPpSdBVJ8FDN6pNoAB2brCDDhagAMzU0AAqnEyCcmfwWQBRLBkeDgcAsZLyIA)
 
-## User Registration
+## User Registration and Authentication
 
 After the Mobile Bank App instance has performed DCR on the person's device, we need to identify the Person and enroll credentials for subsequent authentication. To do this, Mobile Bank App will make multiple calls to the [Authorization Challenge endpoint](https://docs.jans.io/v1.0.18/admin/auth-server/endpoints/authorization-challenge/) until a code is returned, per the [OAuth 2.0 for First-Party Native Applications](https://www.ietf.org/archive/id/draft-parecki-oauth-first-party-native-apps-00.html) draft. Each workflow is defined using an Authorization Challenge [interception script](https://docs.jans.io/v1.0.18/admin/developer/scripts/authorization-challenge/). The Mobile Bank App invokes a specific script using the `acr` request parameter.
 
-## User Authentication
-
-This is the process to authenticate both the device and the presence of the person in order to obtain an access token to call the Bank's API. 
-
-## Client Authentication
+## Client Authentication at the token endpoint
 
 The Client should use private key authentication.
 
