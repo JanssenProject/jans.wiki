@@ -22,7 +22,7 @@ In OAuth, the scope claim values of the access token are frequently used to conv
 
 ## Policies 
 
-Verified Permissions 
+Policies are defined using the [Cedar](https://www.cedarpolicy.com/en) language, which are evaluated by the [AWS Verified Permissions](https://aws.amazon.com/verified-permissions/) authorization service. Use the Gluu Flex Update Token [interception script](https://docs.jans.io/v1.0.18/admin/developer/scripts/update-token/) to iterate calls to AWS Verified Permissions.
 
 ## Dynamic Client Registration 
 
@@ -92,7 +92,7 @@ end
 
 ## API Authorization
 
-The API Gateway is the policy enforcement point. It validates the access token and only allows an endpoint/method request if the client presents an access token with the required scopes. Ideally, the API gateway does not need to make an inter-service HTTPS call. 
+The API Gateway is the policy enforcement point. It validates the access token and only allows an endpoint/method request if the client presents an access token with the required scopes. The API gateway does not need to make an interservice HTTPS calls.
 
 ## Logout
 
