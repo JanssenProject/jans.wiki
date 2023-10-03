@@ -1,5 +1,5 @@
 
-![bank-mobile-topology](https://github.com/JanssenProject/jans/assets/3717101/20469b26-98c3-4fb4-a28d-c1b86a5faf2a)
+![bank-mobile-topology](https://github.com/JanssenProject/jans/assets/3717101/5a50d95c-2475-4f2d-8da4-7824b1f0e644)
 
 ## Tokens
 
@@ -10,7 +10,7 @@
 
 ## Dynamic Client Registration 
 
-Dynamic Client Registration ("DCR") is key to security. Each device has its own unique client registration record--it's own client_id, it's own registered public key. This is critical for security because it enables us to verify the integrity of the software--that the app calling our API has not been modified--by comparing the checksum of the software installed on the device with the checksum available on the Play Store / App Store. By registering a public key, it enables us to perform client authentication using asymetric secrets, and to use proof of possession tokens, which mitigate any attacks that involve a leaked token.
+Dynamic Client Registration ("DCR") is key to security. Each device has its own unique client registration record--it's own client_id, it's own registered public key. By registering a public key, it enables us to perform client authentication using asymetric secrets, and to use proof of possession tokens, which mitigate any attacks that involve a leaked token. Also during DCR, we can verify the integrity of the software--that the app calling our API has not been modified--by comparing the checksum of the software installed on the device with the checksum available on the Play Store / App Store.
 
 ![Mobile Bank Security-DCR](https://github.com/JanssenProject/jans/assets/3717101/3974ceb2-ae9f-4b8a-98e1-f568254f9ab9)
 
