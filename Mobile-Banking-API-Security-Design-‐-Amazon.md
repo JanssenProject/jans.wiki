@@ -10,7 +10,7 @@
 
 ## Scopes
 
-In OAuth, the scope claim values of the access token are frequently used to convey the extent of access granted to the client. The required scopes for an API should be defined in the OpenAPI metadata using the `security` and `oauth2` schema. Note in the example below how the endpoint URL and HTTP method are used for course grain access control.  
+In OAuth, the scope claim values of the access token are frequently used to convey the extent of access granted to the client. The required scopes for an API are defined in the OpenAPI metadata using the `security` and `oauth2` schema. Note in the example below how the endpoint URL and HTTP method are used for course grain access control.
 
 ```
   /api/v1/account:
