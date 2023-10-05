@@ -37,19 +37,28 @@ title Mobile Bank Security - Dynamic Client Registration
 actor Person
 participant Device
 participant App
+participant App Server
+participant Play Integrity API
+participant Google Play server
 participant Auth Server
 database Identity Store
-participant Google Play Store
+
 Person->Device: 1. Open App
-Device->App:
-App->Auth Server: 2. DCR Request:\nSSA, Attestation\nPublic key
-Auth Server->Auth Server: 3. Validate SSA
-Auth Server<->Google Play Store: Validate Attestation
-Auth Server<->Identity Store: Create client record
-Auth Server->App: client_id\nclient update token
-App->App: Ready for User\nIdentity Enrollment
+Device->App: 
+App->Play Integrity API: 2. requestIntegrityToken(nonce)
+Play Integrity API->App: 3. token
+App->App Server: 4. token
+App Server->Google Play server: 5. decrypt and verify token
+Google Play server->App Server: 6. token payload
+App Server->App: 7. integrity verdict
+App->Auth Server: 8. DCR Request:\nSSA, Attestation (integrity verdict as claim)\nPublic key
+Auth Server->Auth Server: 9. Validate SSA 
+Auth Server<->Auth Server: 10. Validate attested integrity verdict \n (using interception script)
+Auth Server<->Identity Store: 11. Create client record
+Auth Server->App: 12. client_id\nclient update token
+App->App: 13. Ready for User\nIdentity Enrollment
 ```
-[sequencediagram.org link](https://sequencediagram.org/index.html#initialData=C4S2BsFMAIFkHsBGIrQEIEMB2BraBlSAYwFcAnMAT2gFpoARSrDAWxCOgGFwRIthoAJUgBzEAGdgZDKHhYAUPIxFg8MtAAKkMuLnyADhjKgiIQ-waQAbu0gGjJs9gEBBffvvH2Tiy5LAACwJtK215ABMZDEQMcRgASXC+UGBqfFUyO0MvU3MBAHF4eBFUDXAMNIy7LR05GgA+emtbAC5oAEYAOmgAeX0+aDcPJpsiSAahlvkhif8gwjJQsjaAJm76TkEhSABHEkhJFoAdLHx8FwAaQeBgA+AZEDkTjRJEHg4cSEppueDF7VmgT+SzaAGZugA1DA8SK3AjnH5AhZLAA8DUKxVK5UqakgbQALJDoSBYTAXDc7g89H4kSFtGj6olklQCFU2gBWbqcTIyGBEHjJaCZIhqcKI+Z0sgTdxtABs3X5vH4AH0SSdFYKSPpSdBVJ8FDN6pNoAB2brCDDhagAMzU0AAqnEyCcmfwWQBRLBkeDgcAsZLyIA)
+![image](https://github.com/JanssenProject/jans/assets/32794267/2475128a-5612-4d46-87c4-de9998801cca)
 
 ## User Registration, Authentication, Step Up
 
