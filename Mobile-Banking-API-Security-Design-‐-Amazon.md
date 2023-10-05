@@ -29,7 +29,7 @@ Policies are defined using the [Cedar](https://www.cedarpolicy.com/en) language,
 
 Dynamic Client Registration ("DCR") is key to security. Each device has its own unique client registration record--it's own client_id, it's own registered public key. By registering a public key, the client can authenticate using an asymmetric secret. It's also possible to user proof of possession tokens, mitigating the risk of a leaked token. Also during DCR, we can verify the integrity of the software--that the Mobile Bank App calling our API has not been modified--by comparing the checksum of the software installed on the device with the checksum available on the Play Store / App Store.
 
-![Mobile Bank Security-DCR](https://github.com/JanssenProject/jans/assets/3717101/737237f7-b350-44a2-b213-3556ab9da689)
+![image](https://github.com/JanssenProject/jans/assets/32794267/2475128a-5612-4d46-87c4-de9998801cca)
 
 ```
 title Mobile Bank Security - Dynamic Client Registration
@@ -58,7 +58,6 @@ Auth Server<->Identity Store: 11. Create client record
 Auth Server->App: 12. client_id\nclient update token
 App->App: 13. Ready for User\nIdentity Enrollment
 ```
-![image](https://github.com/JanssenProject/jans/assets/32794267/2475128a-5612-4d46-87c4-de9998801cca)
 
 ## User Registration, Authentication, Step Up
 
