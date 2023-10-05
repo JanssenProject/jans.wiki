@@ -1,5 +1,6 @@
 
-![Topology Diagram - Amazon](https://github.com/JanssenProject/jans/assets/3717101/a46e0212-f053-4146-a377-c4a0d7c8bdd6)
+![mobile_bank_federation_topology](https://github.com/JanssenProject/jans/assets/3717101/4ea53a7e-6261-4703-ac2b-2ce91d3e7a35)
+
 
 
 ## Tokens
