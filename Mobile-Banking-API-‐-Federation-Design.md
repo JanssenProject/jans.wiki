@@ -1,5 +1,6 @@
 
-![mobile_bank_federation_opa](https://github.com/JanssenProject/jans/assets/3717101/99b6d040-5767-45b9-a693-fa970c90416b)
+![mobile_bank_federation_topology (1)](https://github.com/JanssenProject/jans/assets/3717101/10de4136-c6fa-4c49-9529-be96a6ceeb75)
+
 
 ## Tokens
 
