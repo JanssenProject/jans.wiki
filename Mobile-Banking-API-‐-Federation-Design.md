@@ -7,7 +7,7 @@
 * Access Token : A reference or value token (JWT) returned to the client, whose JSON payload may include standard and extension claims. For access tokens which are used to calling a Bank API, DPoP access tokens mitigate the risk of token leakage. 
 * id_token: Identity Assertion obtained after the code flow. 
 * Client Update Token: This is a one-time-use reference token returned to the client after DCR, enabling the client to update its own data, e.g. perform key rotation.
-* Transaction Token: A token that aligns with the [OAuth Draft](https://sgnl-ai.github.io/transaction-tokens/) that provides a fine-grain token to share information available across microservices.
+* Transaction Token: A token that aligns with this proposed [OAuth Draft](https://sgnl-ai.github.io/transaction-tokens/) that provides a fine-grain token to share information available across microservices.
 
 ## Scopes
 
