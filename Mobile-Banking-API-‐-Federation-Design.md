@@ -7,6 +7,7 @@
 * Access Token : A reference or value token (JWT) returned to the client, whose JSON payload may include standard and extension claims. For access tokens which are used to calling a Bank API, DPoP access tokens mitigate the risk of token leakage. 
 * id_token: Identity Assertion obtained after the code flow. 
 * Client Update Token: This is a one-time-use reference token returned to the client after DCR, enabling the client to update its own data, e.g. perform key rotation.
+* Transaction Token: A token that aligns with the [OAuth Draft](https://sgnl-ai.github.io/transaction-tokens/) that provides a fine-grain token to share information available across microservices.
 
 ## Scopes
 
@@ -23,7 +24,7 @@ In OAuth, the scope claim values of the access token are frequently used to conv
 
 ## Policies 
 
-Policies are defined using the [Cedar](https://www.cedarpolicy.com/en) language, which are evaluated by the [AWS Verified Permissions](https://aws.amazon.com/verified-permissions/) authorization service. The Gluu Flex Update Token [interception script](https://docs.jans.io/head/admin/developer/scripts/update-token/) should iterate requests for protected scopes to the AWS Verified Permissions service.
+Policies are defined using the [Rego](https://www.openpolicyagent.org/docs/latest/#rego) language, which are evaluated by a local [OPA](https://www.openpolicyagent.org/docs/latest/#running-opa) authorization service. Because OPA requires all data and policies in memory, the OPAL server is used to stream realtime updates to OPAL clients in a fanout pub-sub topology, which update the local OPA instances via the OPA bundles API.
 
 ## Dynamic Client Registration 
 
@@ -100,7 +101,7 @@ end
 
 ## API Authorization
 
-The API Gateway is the policy enforcement point. It validates the access token and only allows an endpoint/method request if the client presents an access token with the required scopes. The API gateway does not need to make any interservice HTTPS calls.
+The API Gateway is the policy enforcement point. It relies on a local OPA server, running as a sidecar to make the policy decision.
 
 ## Logout
 
