@@ -17,7 +17,7 @@ You can also refer to Keycloak Server Administration Guide's [SAML v2.0 Identity
 
 ## Step 2: Keycloak Server installation and setup
 1. Download and extract Keycloak server from [Keycloak Site](https://www.keycloak.org/downloads)
-2. Start Keycloak server.[Refer Keycloak Getting started](https://www.keycloak.org/downloads)(https://www.keycloak.org/getting-started/getting-started-zip)
+2. Start Keycloak server. [Refer Keycloak Getting started](https://www.keycloak.org/downloads)(https://www.keycloak.org/getting-started/getting-started-zip)
 3. Create an admin user.
 
 ## Step 3: Create new Realm  
@@ -45,7 +45,7 @@ You can also refer to Keycloak Server Administration Guide's [SAML v2.0 Identity
 8. **Import config from file**, upload the Gluu SAML IDP metadata file saved in **Step#1**.
 ![image](https://github.com/JanssenProject/jans/assets/43700552/b9cd4da0-1336-4fa3-9584-7a07a4d14547)
 
-9. Manually update Service provider entity ID. Example **https://<gluu.server>/identity**
+9. Manually update Service provider entity ID. Example **https://<gluu.server>/idp/shibboleth**
 ![image](https://github.com/JanssenProject/jans/assets/43700552/3cb18993-1685-4cad-a263-d11364613db1)
 
 10. Save the details.
