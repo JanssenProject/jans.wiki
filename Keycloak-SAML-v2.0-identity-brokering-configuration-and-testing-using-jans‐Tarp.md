@@ -24,7 +24,7 @@ You can also refer to Keycloak Server Administration Guide's [SAML v2.0 Identity
 1. Login as admin
 2. Create new Realm. [Refer Create a realm section](https://www.keycloak.org/downloads)(https://www.keycloak.org/getting-started/getting-started-zip) 
 
-## Step 4: Create Keycloak SAML2.0 Identity Provider 
+## Step 4: Create Keycloak SAML Identity Provider 
 1. Login as admin.
 2. Select the newly created Realm.
 3. Click **Identity providers** from left pane.
