@@ -11,7 +11,7 @@ You can also refer to Keycloak Server Administration Guide's [SAML v2.0 Identity
 - Jans-Tarp Extension
 
 ## Step 1: Save Gluu SAML IDP metadata file
-1. Hit https://<gluu.server>/idp/shibboleth
+1. Navigate browser to `https://<gluu.server>/idp/shibboleth`
 2. Export and save Gluu SAML IDP metadata file. This will be required in **Step#4** to setup Keycloak SAML Identity Provider.
 ![image](https://github.com/JanssenProject/jans/assets/43700552/9224142d-fc25-4286-a264-16251165d1e1)
 
