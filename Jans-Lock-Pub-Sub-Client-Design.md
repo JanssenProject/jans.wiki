@@ -1,6 +1,5 @@
 
-![jans-lock-topology](https://github.com/JanssenProject/jans/assets/3717101/8e97c2e7-c4d0-4b39-9c8f-7a3943ffdc3c)
-
+![jans-lock-topology](https://github.com/JanssenProject/jans/assets/3717101/17f9fbe1-0ee9-40d6-91f7-14aa987ff5be)
 
 ## Overview
 
