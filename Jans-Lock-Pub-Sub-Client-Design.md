@@ -1,5 +1,6 @@
 
-![jans-lock-topology drawio](https://github.com/JanssenProject/jans/assets/3717101/f069c9cc-77bc-4658-9722-0ed8af7d1189)
+![jans-lock-topology](https://github.com/JanssenProject/jans/assets/3717101/8e97c2e7-c4d0-4b39-9c8f-7a3943ffdc3c)
+
 
 ## Overview
 
