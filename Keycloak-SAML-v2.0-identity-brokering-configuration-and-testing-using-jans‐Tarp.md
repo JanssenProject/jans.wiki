@@ -53,10 +53,11 @@ You can also refer to Keycloak Server Administration Guide's [SAML v2.0 Identity
 ## Step 5: Create a KC Client **If using Tarp this step can be avoided** 
 1. Login as admin
 2. Create OpenID Connect Client and Save the Client.
-![image](https://github.com/JanssenProject/jans/assets/43700552/85df83fd-3219-4063-87b2-c36d04a6754e)
+![image](https://github.com/JanssenProject/jans/assets/43700552/e7d341a3-64fd-4e5c-9c89-af967f7d78b4)
 
 3. Set the Access Type to Confidential 
-![image](https://github.com/JanssenProject/jans/assets/43700552/e7d341a3-64fd-4e5c-9c89-af967f7d78b4)
+![image](https://github.com/JanssenProject/jans/assets/43700552/85df83fd-3219-4063-87b2-c36d04a6754e)
+
 
 4. Set **Root URL** and **Valid redirect URI** of the IDP. Example **https://<gluu.server>/identity**
 ![image](https://github.com/JanssenProject/jans/assets/43700552/8ac68938-2d16-4742-bd07-93f377896155)
