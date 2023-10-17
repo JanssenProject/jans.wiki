@@ -7,7 +7,7 @@ You can also refer to Keycloak Server Administration Guide's [SAML v2.0 Identity
 ## Software Requirement
 
 - Keycloak Server: 
-- SAML IDP: We will be using Gluu server. 
+- SAML IDP: Gluu 4 Shibboleth IDP in our example. 
 - Jans-Tarp Extension
 
 ## Step 1: Save Gluu SAML IDP metadata file
