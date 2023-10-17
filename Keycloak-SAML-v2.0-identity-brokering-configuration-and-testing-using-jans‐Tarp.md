@@ -8,7 +8,7 @@ You can also refer to Keycloak Server Administration Guide's [SAML v2.0 Identity
 
 - Keycloak Server: 
 - SAML IDP: We will be using Gluu server. 
-
+- Jans-Tarp Extension
 
 ## Step 1: Keycloak Server installation and setup
 1. Download and extract Keycloak server from [Keycloak Site](https://www.keycloak.org/downloads)
@@ -61,11 +61,9 @@ You can also refer to Keycloak Server Administration Guide's [SAML v2.0 Identity
 2. Click on **Manage People** and Add User
 ![image](https://github.com/JanssenProject/jans/assets/43700552/57c67324-71c7-40ca-a871-5ccc6371de49)
 
-
 ## Step 7: Save Gluu SAML IDP metadata file
 1. Hit https://<gluu.server>/idp/shibboleth
 2. Export and save Gluu SAML IDP metadata file
-
 
 ## Step 8: Update Keycloak SAML2.0 Identity Provider with IDP details
 1. Login as admin.
