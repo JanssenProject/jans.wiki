@@ -3,7 +3,7 @@
 
 ## Overview
 
-[OPA](https://openpolicyagent.org) is a [CNCF](https://cncf.io) project that provides a compact Policy Decision Point ("PDP") that runs as a sidecar locally. It is very performant because all data and policies are in memory. To be useful, you have to figure out how to keep the data and policies updated in real time. Jans Lock is proposed as a new component that uses a [Pub/Sub fanout topology](https://www.pubnub.com/guides/what-is-fan-out-software/) to [push](https://www.openpolicyagent.org/docs/latest/external-data/#option-4-push-data) updates from Auth Server to distributed Lock clients, which call the OPA [bundles API](https://www.openpolicyagent.org/docs/latest/management-bundles/) to make real time data available for policy decisions in OPA. 
+[OPA](https://openpolicyagent.org) is a [CNCF](https://cncf.io) project that provides a compact Policy Decision Point ("PDP") that runs as a sidecar locally. It is very performant because all data and policies are in memory. To be useful, you have to figure out how to keep the data and policies updated in real time. Jans Lock is proposed as a new component that uses a [Pub/Sub fanout topology](https://www.pubnub.com/guides/what-is-fan-out-software/) to [push](https://www.openpolicyagent.org/docs/latest/external-data/#option-4-push-data) updates from Auth Server to Lock clients to make real time data available for policy decisions in OPA. 
 
 It looks like we can use websockets in Auth Server Weld to handle the Pub/Sub requirement. For example:
 
