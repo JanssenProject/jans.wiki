@@ -33,6 +33,6 @@ public class WebsocketService {
 
 The main thing we want to make available to OPA are tokens--both access tokens and [transaction tokens](https://sgnl-ai.github.io/transaction-tokens/). To minimize the load on Auth Server, we should send reference ids to the Lock clients, not the token values. Each Lock client should then retreive the token values directly from the Database or Cache Service.
 
-It's important that the size of the Lock client is small--maybe Quarkus v. Weld? 
+It's important that the size of the Lock client is small--maybe Quarkus v. Weld? We need an HTTPS `/health` endpoint for the Jans Lock Client, so it has to be some kind of web application.
 
 
