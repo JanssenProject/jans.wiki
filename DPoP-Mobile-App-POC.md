@@ -129,9 +129,14 @@ The access token is revoked in the logout process.
 
 **References: ** https://github.com/JanssenProject/jans/wiki/Mobile-DPoP-FIDO-Authn
 
+
 ## FIDO Registration and Authentication
 
-### Registration
+1. Using [BiometricPrompt](https://developer.android.com/reference/android/hardware/biometrics/BiometricPrompt) which provides a consistent user interface to fingerprint registration/authentication.
+
+App reference: https://github.com/duo-labs/android-webauthn-authenticator
+
+### Webauthn Registration
 
 ![image](https://github.com/JanssenProject/jans/assets/32794267/96b34729-049e-4c57-a5b7-cd8f7ddd24ee)
 ```
@@ -148,3 +153,4 @@ jans-fido->jans-fido: 1. Verify the signature over the clientDataHash and the at
 Android App->jans-fido: created credentials response
 ```
 
+### Webauthn Authentication
