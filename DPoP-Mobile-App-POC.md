@@ -128,3 +128,23 @@ Response
 The access token is revoked in the logout process.
 
 **References: ** https://github.com/JanssenProject/jans/wiki/Mobile-DPoP-FIDO-Authn
+
+## FIDO Registration and Authentication
+
+### Registration
+
+![image](https://github.com/JanssenProject/jans/assets/32794267/96b34729-049e-4c57-a5b7-cd8f7ddd24ee)
+```
+title WebAuthn Registration Flow for Native App
+
+actor User
+
+User->Android App: submit username, displayName
+Android App->jans-fido: POST attestation/options \n { "username": "admin",\n "displayName": "admin",\n  "attestation": "none"}
+jans-fido->Android App: PublicKeyCredentialCreationOptions:\n {"attestation": "none",\n "authenticatorSelection": {},\n "challenge": "vr27LUiJZF2CN4AncVTsAWlJzAVNsofcr8zM3Ej2Dk8",\n "pubKeyCredParams": [...],\n "rp": {...},\n "user": {...}}
+Android App->Android App:Authenticator code will do following:\n 1. create a new asymmetric key pair and safely store the private key\n 2. The public key becomes part of the attestation, which the authenticator signs over with the attestation private key.\n 3. public key, a credential id, and other attestation data are returned to the browser where they become the attestationObject
+Android App->jans-fido: POST /attestation/result\n {  "id": "X9FrwMfmzj...",\n "response": { "attestationObject": "o2NmbXRoZmlk...",\n "clientDataJSON": "eyJjaGFsbGVuZ..."},\n  "clientExtensionResults": {}}
+jans-fido->jans-fido: 1. Verify the signature over the clientDataHash and the attestation\n 2. verify registration data
+Android App->jans-fido: created credentials response
+```
+
