@@ -140,7 +140,7 @@ App reference: https://github.com/duo-labs/android-webauthn-authenticator
 
 **Reference: **
 
-https://developers.yubico.com/WebAuthn/WebAuthn_Developer_Guide/WebAuthn_Client_Authentication.html
+https://developers.yubico.com/WebAuthn/WebAuthn_Developer_Guide/WebAuthn_Client_Registration.html
 
 https://webauthn.guide/#registration
 
