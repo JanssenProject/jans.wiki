@@ -138,13 +138,14 @@ App reference: https://github.com/duo-labs/android-webauthn-authenticator
 
 ### Webauthn Registration
 
-**Reference: **
+**Reference:**
 
 https://developers.yubico.com/WebAuthn/WebAuthn_Developer_Guide/WebAuthn_Client_Registration.html
 
 https://webauthn.guide/#registration
 
-![image](https://github.com/JanssenProject/jans/assets/32794267/96b34729-049e-4c57-a5b7-cd8f7ddd24ee)
+![image](https://github.com/JanssenProject/jans/assets/32794267/67f60edf-cd6d-4941-9c9f-e4d61ce84ef1)
+
 
 ```
 title WebAuthn Registration Flow for Native App
