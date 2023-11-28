@@ -138,6 +138,10 @@ App reference: https://github.com/duo-labs/android-webauthn-authenticator
 
 ### Webauthn Registration
 
+**Reference: **
+https://developers.yubico.com/WebAuthn/WebAuthn_Developer_Guide/WebAuthn_Client_Authentication.html
+https://webauthn.guide/#registration
+
 ![image](https://github.com/JanssenProject/jans/assets/32794267/96b34729-049e-4c57-a5b7-cd8f7ddd24ee)
 ```
 title WebAuthn Registration Flow for Native App
@@ -154,3 +158,6 @@ Android App->jans-fido: created credentials response
 ```
 
 ### Webauthn Authentication
+
+**Wiki WIP** (It will use `/assertion/options` and `/assertion/result` of jans-fido)
+
