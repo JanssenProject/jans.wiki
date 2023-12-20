@@ -1,12 +1,12 @@
 Re-use and portability is one of the most important business goals of Agama. Initially we thought that a developer would fork a project from the Agama Lab **Explore Catalog**, make some changes, and Release their own version. But what we've discovered is that we may need to actually Trigger flows from parent projects, without making any modifications (and it may be too late to fork that project and use it as the base). For example, in a flow that calls an OpenID Provider, the developer may want to Trigger [io.jans.inbound.oauth2.AuthzCodeWithUserInfo](https://github.com/GluuFederation/agama-openid/blob/main/code/io.jans.inbound.oauth2.AuthzCodeWithUserInfo.flow). Right now there is no good way to do this other then copying all the assets into your project.
 
-Using agama-openid as an example, what if we change the folder structure of a `.gama` to this: 
+What if we change the folder structure of a `.gama` to this: 
 
 ```
 ├── code/
 ├── lib/
 ├── web/
-     ├── gluufederation/agama-openid/ 
+     ├── gluufederation/agama-openid/       <--- github_id and project to avoid collissions
 ├── project.json   
 ├── LICENSE        
 └── README.md
