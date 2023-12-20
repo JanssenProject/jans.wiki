@@ -17,5 +17,5 @@ Questions:
 * The code and lib should be namespaced. It's only the web folder we need to namespace. Although perhaps we could also add folders to the lib folder? 
 * Where is the schema for project.json? Is this versioned?
 * Would we add a field in project.json for "parent_projects" or something like that? 
-* Impacts to Agama Lab UI? 
+* Impacts to Agama Lab UI? When you add a Parent Project from the Catalog, it copies the assets into your project? What about updates to the parent_project? Would Agama Lab automatically fetch any updates?  
 * Impacts to project publication process? For example, we should perhaps not allow derivative projects in Agama Lab... `parent_projects` must be null.
