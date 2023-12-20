@@ -39,5 +39,5 @@ To solve this, we could make a few changes to the archive and metadata.
 Questions:
 
 * Should we also add optional parent-folders to `lib`? 
-* Impacts to Agama Lab UI? When you add a Parent Project from the Catalog, it copies the assets into your project? What about updates to the parent_project? Would Agama Lab automatically fetch any updates?  
+* Impacts to Agama Lab UI? When you add a Parent Project from the Catalog, it copies the assets into your project? What about updates to the parent_project? Can the developer should see a notification about available updates, and choose to apply them?
 * Impacts to project publication process? For example, we should perhaps not allow derivative projects in Agama Lab... `parent_projects` must be null.
