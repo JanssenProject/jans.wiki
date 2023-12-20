@@ -37,6 +37,5 @@ Re-use and portability is one of the most important business goals of Agama. Ini
 Questions:
 
 * Should we also add optional parent-folders to `lib`? 
-* Would we add a field in project.json for "parent_projects" or something like that? 
 * Impacts to Agama Lab UI? When you add a Parent Project from the Catalog, it copies the assets into your project? What about updates to the parent_project? Would Agama Lab automatically fetch any updates?  
 * Impacts to project publication process? For example, we should perhaps not allow derivative projects in Agama Lab... `parent_projects` must be null.
