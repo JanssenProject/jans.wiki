@@ -46,6 +46,7 @@ To solve this, we could make a few changes to the archive and metadata.
   1. Notifications about dependency version updates
   1. Present an option to bundle certain projects in the `.gama`
   1. Show links to dependency docs of available published projects--for example, smart drop down selector for Trigger to available flows (including depenencies)
+  1. Perhaps we can optionally show the parent project assets--but they are greyed out and **read only**
 
 * Publication Process
   1. Impacts to project publication process? For example, we should perhaps not allow derivative projects in Agama Lab... `parent_project` must be null.
