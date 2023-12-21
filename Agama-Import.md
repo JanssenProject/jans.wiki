@@ -30,14 +30,22 @@ To solve this, we could make a few changes to the archive and metadata.
   },
   "noDirectLaunch": [ "test" ]
   "parent_project": { 
-      "GluuFederation/agama-pw": {"version": "1.9.42"},
-      "GluuFederation/agama-openid": {"version": "3.3.2"}
+      "GluuFederation/agama-pw": {"version": "1.9.42", "include_in_gama": True},
+      "GluuFederation/agama-openid": {"version": "3.3.2", "include_in_gama": False}
   }
 }
 ```
 
-Questions:
+### Impacts / questions
 
-* Should we also add optional parent-folders to `lib`? 
-* Impacts to Agama Lab UI? When you add a Parent Project from the Catalog, it copies the assets into your project? What about code updates to the `parent_project`? Can the developer should see a notification about available updates, and choose to apply them?
-* Impacts to project publication process? For example, we should perhaps not allow derivative projects in Agama Lab... `parent_project` must be null.
+* .gama 
+  1. Add parent folder to `web` (github-id/repo)
+  1. Should we also add optional parent-folders to `lib`? 
+
+* Agama Lab 
+  1. Notifications about dependency version updates
+  1. Present an option to bundle certain projects in the `.gama`
+  1. Show links to dependency docs of available published projects--for example, smart drop down selector for Trigger to available flows (including depenencies)
+
+* Publication Process
+  1. Impacts to project publication process? For example, we should perhaps not allow derivative projects in Agama Lab... `parent_project` must be null.
