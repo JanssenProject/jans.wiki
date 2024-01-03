@@ -40,7 +40,6 @@ To solve this, we could make a few changes to the archive and metadata.
 
 * .gama 
   1. Add parent folder to `web` (github-id/repo)
-  1. Should we also add optional parent-folders to `lib`? 
 
 * Agama Lab 
   1. Notifications about dependency version updates
