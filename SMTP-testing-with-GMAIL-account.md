@@ -14,5 +14,6 @@ Refer Gmail Support [docs](https://support.google.com/mail/answer/185833?hl=en)
 
 4. Test
 
-![image](https://github.com/JanssenProject/jans/assets/43700552/787c266c-b4db-4fa5-9218-b6bb5a0ebb31)
+![image](https://github.com/JanssenProject/jans/assets/43700552/32869cb0-fe42-4a18-bc74-371e7fc57885)
+
 
