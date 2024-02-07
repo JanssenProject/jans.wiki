@@ -49,3 +49,12 @@ To solve this, we could make a few changes to the archive and metadata.
 
 * Publication Process
   1. Impacts to project publication process? For example, we should perhaps not allow derivative projects in Agama Lab... `parent_project` must be null.
+
+### More questions
+
+Things to consider before undertaking implementation:
+
+1. how will TUI display deployments now? when uploading an archive with several imported projects, several rows will appear, ie. one per project?
+1. if so, how will removal work now? eg. if a project is removed, their dependencies too?
+1. what if someone deploys a new version of a project but the currently deployed version is a dependency of another existing project? (project versioning is not supported because there cannot be several versions of the same Java class simultaneously)
+1. While agama-lab will show a sort of "merged" view for code and lib directories, will the generated archive contain the archives of the corresponding dependencies instead? ie. dependencies not "exploded" ?
