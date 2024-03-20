@@ -152,13 +152,37 @@ title WebAuthn Registration Flow for Native App
 
 actor User
 
-User->Android App: submit username, displayName
-Android App->jans-fido: POST attestation/options \n { "username": "admin",\n "displayName": "admin",\n  "attestation": "none"}
+title WebAuthn Registration Flow for Native App
+
+actor User
+
+User->Android App: submit username, \njans-fido configuration url
+Android App-> Android App: save following urls from jans-fido configuration into Mobile database\n1. /attestation/options\n2. /attestation/result\n 3. /assertion/options\n4. /assertion/result
+
+opt registration
+Android App-> Android App: 1.show biometric prompt requesting fingerprint\n2. On successful enrolment generate asymetric key pair in android keystore
+Android App->jans-fido: POST /attestation/options \n { "username": "admin",\n "displayName": "admin",\n  "attestation": "none"}
 jans-fido->Android App: PublicKeyCredentialCreationOptions:\n {"attestation": "none",\n "authenticatorSelection": {},\n "challenge": "vr27LUiJZF2CN4AncVTsAWlJzAVNsofcr8zM3Ej2Dk8",\n "pubKeyCredParams": [...],\n "rp": {...},\n "user": {...}}
-Android App->Android App:Authenticator code will do following:\n 1. create a new asymmetric key pair and safely store the private key\n 2. The public key becomes part of the attestation, which the authenticator signs over with the attestation private key.\n 3. public key, a credential id, and other attestation data are returned to the browser where they become the attestationObject
-Android App->jans-fido: POST /attestation/result\n {  "id": "X9FrwMfmzj...",\n "response": { "attestationObject": "o2NmbXRoZmlk...",\n "clientDataJSON": "eyJjaGFsbGVuZ..."},\n  "clientExtensionResults": {}}
-jans-fido->jans-fido: 1. Verify the signature over the clientDataHash and the attestation\n 2. verify registration data
-Android App->jans-fido: created credentials response
+Android App->Android App: generate attestationObject from authenticatior using /attestation/options response
+Android App->Android App: generate ClientDataJSON and ClientDataHash using challenge, type: webauthn.create and origin (jans-fido host)
+Android App->jans-fido: POST /attestation/result \n {"id": "bas64 encoded attestationObject.getCredentialId() ...",\n"type": "public-key",\n "response": {\n"attestationObject": "base64url encoded attestationObject",\n       "clientDataJSON": "base64url encoded clientDataJSON"\n }}
+jans-fido->Android App: {createdCredentials={type=public-key, id=BS7CHyycngx9H3D8oZQ2sohKBsEDkQ_yoJTClWwR95Y=}, \nstatus=ok, errorMessage=}
+
+end
+
+opt authentication
+Android App-> Android App: 1.show biometric prompt requesting fingerprint\n2. On successful capturing of fingerprint generate asymetric key pair\n and match with key pair stored during enrolment
+Android App->jans-fido: POST /assertion/options\n{"username": "admin"}
+jans-fido->Android App:AssertionOptionResponse\n{challenge='XCijJZZqvUPHf-SEuMID5Ef9lP5jcsG3A6blPtGy7e0',\n user='null',\n userVerification='preferred', \nrpId='admin-ui-test.gluu.org', \nstatus='ok',\n errorMessage='', \nallowCredentials=[...]}
+Android App-> Android App:generate ClientDataJSON and ClientDataHash using challenge, type: webauthn.get and origin (jans-fido host)
+Android App-> Android App: get assertionObject from authenticator using above response and clientDataHash
+Android App->jans-fido: POST /assertion/result\n{"id": "base64 encoded assertionObject.CredentialId",\n "type":"public-key",\n "rawId": "base64 encoded assertionObject.CredentialId",\n "response":{"clientDataJSON": "bas64 encoded ClientDataJSON", \n"authenticatorData": "base64 encoded assertionObject.authenticatorData",\n "signature": "base64 encoded assertionObject.signature"\n}}
+jans-fido->Android App: {authenticatedCredentials={type=public-key, id=UIIoHYAJygJgfBJeSloipjLT34AHznSAuDZyj75aPMs=}, status=ok, errorMessage=, username=admin}
+end
+
+
+
+
 ```
 
 ### Webauthn Authentication
