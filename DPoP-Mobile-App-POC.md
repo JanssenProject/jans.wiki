@@ -144,7 +144,8 @@ https://developers.yubico.com/WebAuthn/WebAuthn_Developer_Guide/WebAuthn_Client_
 
 https://webauthn.guide/#registration
 
-![image](https://github.com/JanssenProject/jans/assets/32794267/67f60edf-cd6d-4941-9c9f-e4d61ce84ef1)
+
+![screencapture-sequencediagram-org-2024-03-20-20_15_07](https://github.com/JanssenProject/jans/assets/32794267/a9a9b1d3-381b-4c2b-8296-53eb15ab271d)
 
 
 ```
