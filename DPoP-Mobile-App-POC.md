@@ -130,13 +130,12 @@ The access token is revoked in the logout process.
 **References: ** https://github.com/JanssenProject/jans/wiki/Mobile-DPoP-FIDO-Authn
 
 
-## FIDO Registration and Authentication
+## FIDO Registration and Authentication (using jans-fido)
 
 1. Using [BiometricPrompt](https://developer.android.com/reference/android/hardware/biometrics/BiometricPrompt) which provides a consistent user interface to fingerprint registration/authentication.
 
-App reference: https://github.com/duo-labs/android-webauthn-authenticator
+2. Using Authenticator : https://github.com/duo-labs/android-webauthn-authenticator/tree/master
 
-### Webauthn Registration
 
 **Reference:**
 
@@ -149,9 +148,6 @@ https://webauthn.guide/#registration
 
 
 ```
-title WebAuthn Registration Flow for Native App
-
-actor User
 
 title WebAuthn Registration Flow for Native App
 
@@ -164,7 +160,7 @@ opt registration
 Android App-> Android App: 1.show biometric prompt requesting fingerprint\n2. On successful enrolment generate asymetric key pair in android keystore
 Android App->jans-fido: POST /attestation/options \n { "username": "admin",\n "displayName": "admin",\n  "attestation": "none"}
 jans-fido->Android App: PublicKeyCredentialCreationOptions:\n {"attestation": "none",\n "authenticatorSelection": {},\n "challenge": "vr27LUiJZF2CN4AncVTsAWlJzAVNsofcr8zM3Ej2Dk8",\n "pubKeyCredParams": [...],\n "rp": {...},\n "user": {...}}
-Android App->Android App: generate attestationObject from authenticatior using /attestation/options response
+Android App->Android App: generate attestationObject from authenticator using /attestation/options response
 Android App->Android App: generate ClientDataJSON and ClientDataHash using challenge, type: webauthn.create and origin (jans-fido host)
 Android App->jans-fido: POST /attestation/result \n {"id": "bas64 encoded attestationObject.getCredentialId() ...",\n"type": "public-key",\n "response": {\n"attestationObject": "base64url encoded attestationObject",\n       "clientDataJSON": "base64url encoded clientDataJSON"\n }}
 jans-fido->Android App: {createdCredentials={type=public-key, id=BS7CHyycngx9H3D8oZQ2sohKBsEDkQ_yoJTClWwR95Y=}, \nstatus=ok, errorMessage=}
@@ -181,12 +177,5 @@ Android App->jans-fido: POST /assertion/result\n{"id": "base64 encoded assertion
 jans-fido->Android App: {authenticatedCredentials={type=public-key, id=UIIoHYAJygJgfBJeSloipjLT34AHznSAuDZyj75aPMs=}, status=ok, errorMessage=, username=admin}
 end
 
-
-
-
 ```
-
-### Webauthn Authentication
-
-**Wiki WIP** (It will use `/assertion/options` and `/assertion/result` of jans-fido)
 
