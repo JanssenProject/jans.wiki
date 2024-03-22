@@ -23,7 +23,7 @@ See the links below for specific installation instructions on the following plat
 ## Configuration
 
 | Flow          | Claim           | Value  |
-| ------------- |:---------------:| -----:|
+| ------------- |:---------------:| :-----|
 | org.gluu.agama.<name>.<flow2> | ACCOUNT_ID | client id |
 | org.gluu.agama.<name>.<flow2> | AUTH_TOKEN | yucky static token |
 
