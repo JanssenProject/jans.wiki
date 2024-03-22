@@ -2,7 +2,7 @@ Agama Project Readme's should look like this:
 
 # Agama ______ 
 
-This Agama Project `<solves the following list of challnges>` for the `<list of use cases>`. For more information you can also see 
+This Agama Project `<solves the following list of challenges>` for the `<list of use cases>`. For more information you can also see 
 * Vendor Home Page
 * Relevant Open Standards
 * Other helpful links
