@@ -14,17 +14,9 @@ This Agama Project `<solves the following list of challenges>` for the `<list of
 
 ## Supported IDPs
 
-* Jans Auth Server
+* Jans Auth Server [info](.) `<-- Link to deployment instructions page, e.g. jans-deploy.md`
 * Gluu Flex
 * Keycloak
-
-## Deployment Instructions
-
-See the links below for specific installation instructions on the following platforms.
-
-* Janssen Project (link to page with any Platform specific deployment instructions)
-* Gluu Flex 
-* Keycloak 
 
 ## Flows
 
