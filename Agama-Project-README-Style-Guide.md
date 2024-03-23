@@ -14,9 +14,11 @@ This Agama Project `<solves the following list of challenges>` for the `<list of
 
 ## Supported IDPs
 
-* Jans Auth Server [info](.) `<-- Link to deployment instructions page, e.g. jans-deploy.md`
-* Gluu Flex
-* Keycloak
+| IDP                             | Description                            |
+| :------------------------------ |:---------------------------------------| 
+| Jans Auth Server                |:[Deployment instructions](.)           | 
+| Gluu Flex                       |:[Deployment instructions](.)           | 
+| Keycloak                        |:[Deployment instructions](.)           | 
 
 ## Flows
 
