@@ -12,13 +12,28 @@ This Agama Project `<solves the following list of challenges>` for the `<list of
 * Agama Dependency: Name of Agama Project (link to Github home for project)
 * Third Party Accounts: Any other info needed for this project to work
 
-## Deployment
+## Supported IDPs
+
+* Jans Auth Server
+* Gluu Flex
+* Keycloak
+
+## Deployment Instructions
 
 See the links below for specific installation instructions on the following platforms.
 
 * Janssen Project (link to page with any Platform specific deployment instructions)
 * Gluu Flex 
 * Keycloak 
+
+## Flows
+
+| Qualified Name                  | Description                            |
+| ------------------------------- |:---------------------------------------| 
+| `org.gluu.agama.<name>.<flow1>` | Stuff that happens in flow 1           | 
+| `org.gluu.agama.<name>.<flow2>` | More stuff that happens in flow 2      | 
+| `org.gluu.agama.<name>.<flow3>` | Different stuff that happens in flow 3 | 
+
 
 ## Configuration
 
