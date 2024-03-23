@@ -16,9 +16,9 @@ This Agama Project `<solves the following list of challenges>` for the `<list of
 
 | IDP                             | Description                            |
 | :------------------------------ |:---------------------------------------| 
-| Jans Auth Server                |:[Deployment instructions](.)           | 
-| Gluu Flex                       |:[Deployment instructions](.)           | 
-| Keycloak                        |:[Deployment instructions](.)           | 
+| Jans Auth Server                |[Deployment instructions](.)           | 
+| Gluu Flex                       |[Deployment instructions](.)           | 
+| Keycloak                        |[Deployment instructions](.)           | 
 
 ## Flows
 
