@@ -48,6 +48,14 @@ Sample JSON:
     }
 ```
 
+## Sequence Diagrams
+
+#### org.gluu.agama.`<name>.<flow1>`
+
+(sequence diagram)
+
+[sequencediagram.org "share" link which brings up the text of the sequence diagram](.)
+
 ## Demo
 _Optional_
 
