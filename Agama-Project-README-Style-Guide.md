@@ -49,6 +49,7 @@ Sample JSON:
 ```
 
 ## Sequence Diagrams
+_Optional_
 
 #### org.gluu.agama.`<name>.<flow1>`
 
