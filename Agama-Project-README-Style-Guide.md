@@ -54,7 +54,7 @@ Sample JSON:
 
 (sequence diagram)
 
-[sequencediagram.org "share" link which brings up the text of the sequence diagram](.)
+[sequencediagram.org "URL to share" to sequence diagram source](.)
 
 ## Demo
 _Optional_
