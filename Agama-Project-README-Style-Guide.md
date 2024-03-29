@@ -20,7 +20,7 @@ This Agama Project `<solves the following list of challenges>` for the `<list of
 | Gluu Flex                       |[Deployment instructions](gluu-deploy.md)           | 
 | Keycloak                        |[Deployment instructions](kc-deploy.md)           | 
 
-> Each IDP (Jans, Gluu, KC) should have a specific page with any platform specific instructions. For example, `jans-deploy.md`, `gluu-deploy.md`, and `kc-deploy.md` And each of these markdown pages would contain any platform specific information, like what jars to install or screenshots about how to deploy.
+> Each IDP (Jans, Gluu, KC) should have a markdown page with any platform specific instructions. For example, `jans-deploy.md`, `gluu-deploy.md`, and `kc-deploy.md` And each of these markdown pages would contain any platform specific information, like what jars to install or screenshots about how to deploy.
 
 ## Flows
 
