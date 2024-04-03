@@ -24,6 +24,11 @@ Also , an authentication flow as a sequence diagram is provided below
 ![kc-agama-flow](https://i.ibb.co/kQNnYMM/kc-agama-flow.png)
 
 
+## Deployment
+
+* _KC Admin UI mockup_ (Agama Project CRUD, see Jans TUI or Gluu AdminUI for example)
+* _KC CLI example mockup_
+* Asset persistence (DB? filesystem? both?)
 
 ## 3. Implementation
   For Keycloak , pending discussion with the agama team , we're thinking of leveraging 
