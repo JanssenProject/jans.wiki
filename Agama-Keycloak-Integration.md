@@ -35,5 +35,9 @@ Also , an authentication flow as a sequence diagram is provided below
 the `authenticator` feature of Keycloak. But all in all,  agama will in some ways substitute itself to the existing browser flow process that already ships with KC.
 
 
-## 4. Proposed  Enhancements 
-TBD
+## 4. Test Plan
+
+* Fork Project from Agama Lab Explore Catalog
+* Deploy on KC
+* Invoke with ACR
+
