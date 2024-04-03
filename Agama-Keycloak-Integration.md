@@ -6,7 +6,7 @@ Agama is a low code block programming solution to build web login flows. In addi
 Agama is governed at the [Janssen Project](https://jans.io) including the following: 
 * A domain specific language ("DSL") defined [here](https://docs.jans.io/head/agama/introduction/).
 * A project archive format ("`.gama`") defined [here](https://docs.jans.io/head/agama/gama-format/)
-* An Apache 2.0 licensed Java implementation of an Agama interpreter.
+* An Apache 2.0 licensed Java transpiler [here](https://github.com/JanssenProject/jans/tree/main/agama).
 
 An IDP that supports Agama would need to have a way to deploy and run `.gama` archives. Jans Auth Server is where all the development and testing of Agama has been done.  Keycloak  ("KC") is the obvious next target to expand this capability to a larger community of IDP deployments. So this Agama Keycloak Integration project is an attempt to enable a KC admin to deploy an Agama archive, and then to map OpenID authentication requests to the right Agama flows. 
 
