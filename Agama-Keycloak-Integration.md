@@ -1,4 +1,3 @@
-## Agama Keycloak Integration 
 
 ## 1. Project Overview 
 
