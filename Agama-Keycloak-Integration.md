@@ -27,7 +27,7 @@ Also , an authentication flow as a sequence diagram is provided below
 ## Deployment
 
 * _KC Admin UI mockup_ (Agama Project CRUD, see Jans TUI or Gluu AdminUI for example)
-* _KC CLI example mockup_
+* _KC API example mockup_
 * Asset persistence (DB? filesystem? both?)
 
 ## 3. Implementation
