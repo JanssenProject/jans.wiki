@@ -12,9 +12,7 @@ An IDP that supports Agama would need to have a way to deploy and run `.gama` ar
 
 ## 2. General Architecture and Authentication Flow
 
-It's important to see how , irrespective of the IDP type, Agama is expected to 
-fit into the authentication ecosystem. A tentative diagram is shown below.
-The components in the diagram are:
+Below is a list of some of the components of an Agama authentication ecosystem:
 - `IDP Authentication Component`: When a user attempts to authenticate at the IDP, this is the component the IDP hands over the management of the authentication process to. It could be an authentication script , a core authentication management component within the idp itself, or even part of a native authentication flow.
 - `Agama Core` : This is where the bulk of the work for Agama happens. A better name could be the agama engine. It interprets and runs agama flows.
 - `Agama IDP Driver`: This driver is specific to every IDP Agama is to run on. It provides a consistent API that `Agama Core` leverages to "talk" to the IDP. The idea being for each primitive command or operation (input or output) that `Agama Core` interprets while running the flow, unless it's an operation it can do internally, it will request the driver to run said operation in a way that is specific to the underlying IDP. The response or access to data from the IDP is also abstracted away by the driver. It basically is an isolation layer between the core and the IDP
