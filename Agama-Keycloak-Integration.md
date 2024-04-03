@@ -1,14 +1,18 @@
 
 ## 1. Project Overview 
 
-  Agama is a low code block programming solution to build web login flows. It's 
-currently being used in Janssen as a DSL for "identity orchestration". The aim of 
-this project is to port it's usage to keycloak to leverage it's abilities in creating 
-web login flows in keycloak.
+Agama is a low code block programming solution to build web login flows. In addition to person authentication,  developers can use Agama for other "identity orchestration" flows, such as federated discovery, registration, account recovery, assurance level changes and consent. 
+
+Agama is governed at the [Janssen Project](https://jans.io) including the following: 
+* A domain specific language ("DSL") defined [here](https://docs.jans.io/head/agama/introduction/).
+* A project archive format (".gama") defined [here](https://docs.jans.io/head/agama/gama-format/)
+* An Apache 2.0 licensed Java implementation of an Agama interpreter.
+
+An IDP that supports Agama would need to have a way to deploy and run .gama archives. Jans Auth Server is where all the development and testing of Agama has been done.  Keycloak  ("KC") is the obvious next target to expand this capability to a larger community of IDP deployments. So this Agama Keycloak Integration project is an attempt to enable a KC admin to deploy an Agama archive, and then to map OpenID authentication requests to the right Agama flows. 
 
 ## 2. General Architecture and Authentication Flow
 
- It's important to see how , irrespective of what IDP is being used , Agama is expected to 
+It's important to see how , irrespective of what IDP is being used , Agama is expected to 
 fit into the authentication ecosystem. A tentative diagram is shown below.
 The components in the diagram are:
 - `IDP Authentication Component`: When a user attempts to authenticate at the IDP, this is the component the IDP hands over the management of the authentication process to. It could be an authentication script , a core authentication management component within the idp itself, or even part of a native authentication flow.
