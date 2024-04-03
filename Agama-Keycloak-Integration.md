@@ -12,7 +12,7 @@ An IDP that supports Agama would need to have a way to deploy and run `.gama` ar
 
 ## 2. General Architecture and Authentication Flow
 
-It's important to see how , irrespective of what IDP is being used , Agama is expected to 
+It's important to see how , irrespective of the IDP type, Agama is expected to 
 fit into the authentication ecosystem. A tentative diagram is shown below.
 The components in the diagram are:
 - `IDP Authentication Component`: When a user attempts to authenticate at the IDP, this is the component the IDP hands over the management of the authentication process to. It could be an authentication script , a core authentication management component within the idp itself, or even part of a native authentication flow.
