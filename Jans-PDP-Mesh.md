@@ -1,1 +1,2 @@
-![lock_overview](https://github.com/JanssenProject/jans/assets/3717101/701cc3ed-86ed-4eb3-ab31-9fd5884f0138)
+
+![lock-overview](https://github.com/JanssenProject/jans/assets/3717101/666e7702-d894-4c78-bd95-6711fa56b337)
