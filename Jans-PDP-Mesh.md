@@ -8,3 +8,15 @@
 1. On startup and periodically retreive policy updates from Git
 1. On startup and periodically retreive latest JWKS keys (to validate JWTs)
 1. Eventually... publish an OpenID AuthZEN API interface as a REST alteranative to the cedar SDKs
+
+### JWT Token Requirements
+
+1. Must contain unique id
+1. Must be valid: `exp`, `nbf`, `aud`
+1. Must have valid signature from trusted JWKS endpoint
+
+### Web Socket Requirements
+
+1. MTLS
+2. Dynamic Client Registration ? 
+3. Optional SSA
