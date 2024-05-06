@@ -1,1 +1,1 @@
-![lock_overview](https://github.com/JanssenProject/jans/assets/3717101/d10d5c52-f45c-4c9f-9a2a-d3717de80f49)
+![cedarling-diagram](https://github.com/JanssenProject/jans/assets/3717101/2cdfd5af-5340-46c0-adab-548730329b1c)
