@@ -1,6 +1,5 @@
 
-![cedarling-diagram](https://github.com/JanssenProject/jans/assets/3717101/f3777e33-4ed1-46a0-87d5-ccf65e0984c0)
-
+![cedarling-diagram](https://github.com/JanssenProject/jans/assets/3717101/c56908f4-a6a9-41a6-8d0b-52fe229253ee)
 
 ### Cedarling Requirements
 
