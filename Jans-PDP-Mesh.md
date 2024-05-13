@@ -1,5 +1,6 @@
 
-![gluu-authz-architecture-05-2024](https://github.com/JanssenProject/jans/assets/3717101/83bd0846-ad9c-4442-a83e-b6f7ef7cb97b)
+![Gluu_Authz_Archiecture](https://github.com/JanssenProject/jans/assets/3717101/b66a13ed-20ee-4b12-a250-76725abfa0b6)
+
 
 
 ### Cedarling Requirements
