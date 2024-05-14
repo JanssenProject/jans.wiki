@@ -13,10 +13,24 @@
 
 ### JWT Token Requirements
 
-1. Must contain unique id
-1. Must be valid: `exp`, `nbf`, `aud`
+1. Must contain claim with token UUID
+1. Must be valid: `exp`, `nbf`
 1. Must have valid signature from trusted JWKS endpoint
 
+## Token Revocation List JWT
+
+This is a new kind of JWT that we will mint, looking something like this:
+
+```
+{"revoked_tokens": ["9zRbNR3RZVapfGuAXgzrXWt9", "46ur92TFhHIGyEdK7Q54yzxhH", "4Tk9XzdLI4Kh5gNzA5umiYy1VbZv", ...],
+ "iat": "...", 
+ "exp": "...",
+ "nbf": "...",  
+  ...
+} `
+```
+
+Not sure if this token should be signed by the AS or the Lock Master.
 
 ### Sequence Diagrams
 * [API Access Control](https://sequencediagram.org/index.html#initialData=C4S2BsFMAIBkHsDGBraBaaBhSATAhgE7ggB2A5tAIICuwAFgF7QDKkAjtZCYjACIh4yBPAFsAUGLyJg8AtAAKkAgGd4JMV1DAAntABCBeAHdlSjSS26Dx03MoAHe+cvQA6pABGysJGdgreCSolPIAkn46WLiExOQRujT0LEoAbmaa-nBIqACyeMrAZmKKKmpoAHzWJkoAXNAAcngpIGR4hQA6FvDQRp7ehWJVthXuXj51AOIAogAqYqP9kBVDtdCDhtUEyxu2VI51pCnwyL4rdo7bNqsEuCA30utX5-YViXTJBGkEdW8k0ABK7E4BWgAAp5ABpTBTACUYjeHy+l02dX4yns4DwugQZFICkEkFByjhJVUJGRthqbwyiDapx2SletHerE+q3hzMRjMqDOedUQ8Bw9Keexe5QRrK+dRmxy4AKBkBB4KhsI5SUl3IlqVWAFV7PhCtAZScSJ1QhYlDx7KA1CxEAQQNa1SztVseSKHPY6lIeMplAB9GQm6AAKVcMzBACJKDNIzCADSdEA4QOyv5hmaJkg62ykABm3QzEjOouWgWCYUms2gAHoPHhMdxIJ03rIQAw2iA1D85npy1QwhVsPgiKQyPyG+BoHhmQxQQBvSM+xUBoNcSM9gC+cOHMTHQ+io-IdQAjAA6aAANQbybpofDLBaJDa1BunQATBfMHRIChoCA82gNc-huI4ThwMRdyPMgyyCAdQh+cBwGMQZ+xCUIKSUUU6mUahEF9ZRULg9CmXVV06kBMCYGNLhnS5N0ED-PIClWep4FAPNtGlNNoFA2UIMY3J8kKN0oNicdoByUhgGgEhICMe8ZhqToaL+SikE7W1YBAApIMPcSDxHcS6mvYgDWotNOnU2kbT+bSQQzIA)
