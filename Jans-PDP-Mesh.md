@@ -3,8 +3,8 @@
 
 ### Cedarling Requirements
 
-1. Listen for messages on the _Lock_ channel for revocations: sessions or tokens.
-1. Send health, telemetry for enterprise reporting
+1. UDP Multicast: Get/validate updated Token Revocation List JWT
+1. Send health, telemetry via HTTPS for enterprise reporting
 1. On startup and periodically retreive policy updates from Git
 1. On startup and periodically retreive latest JWKS keys (to validate JWTs)
 1. Future:OpenID AuthZEN API REST interface (alteranative Cedar SDK)
