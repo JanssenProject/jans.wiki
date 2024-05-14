@@ -4,8 +4,9 @@
 
 ### Cedarling Requirements
 
-1. UDP Multicast: Get/validate updated Token Revocation List JWT
-1. Send health, telemetry via HTTPS for enterprise reporting
+1. UDP Multicast: Get updated Token Revocation List JWT
+1. Validate Token Revocation List JWT with public key of Message Hub
+1. REST call to `/audit` endpoint of Message Hub health to send telemetry, health and logs
 1. On startup and periodically retreive policy updates from Git
 1. On startup and periodically retreive latest JWKS keys (to validate JWTs)
 1. Future:OpenID AuthZEN API REST interface (alteranative Cedar SDK)
