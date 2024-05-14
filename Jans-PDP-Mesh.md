@@ -17,7 +17,7 @@
 1. Must be valid: `exp`, `nbf`
 1. Must have valid signature from trusted JWKS endpoint
 
-## Token Revocation List JWT
+### Token Revocation List JWT
 
 This is a new kind of JWT. Not sure if this token should be signed by the AS or the Lock Master. Looks like this:
 
