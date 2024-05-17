@@ -4,6 +4,7 @@
 
 ### Cedarling Requirements
 
+1. Embed [Rust Cedar PDP](https://github.com/cedar-policy/cedar)
 1. Websockets: Get updated [Token Status List JWT](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-status-list-02#name-status-list-response)
 1. Validate Token Status List JWT with Auth Server Public Key
 1. REST call to `/audit` endpoint of Message Hub health to send telemetry, health and logs
