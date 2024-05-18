@@ -8,7 +8,7 @@
 1. Lock Master POST `/audit` Send telemetry, health and logs to OAuth protected Lock Master endpoint
 1. Auth Server POST `/register` If no client creds are present, generate keys and perform OpenID Dynamic Client Registration (upload JWKS); present SSA JWT if available. Request 24 hour client expiration.
 1. Auth Server POST `/token` Use Client Credential Grant to obtain a JWT access token from Auth Server, needed to call the `audit` endpoint.
-1. GET GIT: repo On startup and periodically retreive policy updates from Git
+1. GET GIT: On startup and periodically retreive policy updates from Git
 1. GET `/jwks`: On startup and periodically retreive latest Auth Server JWKS keys (to validate JWTs)
 1. Future: OpenID AuthZEN API REST interface (alteranative Cedar SDK)
 
