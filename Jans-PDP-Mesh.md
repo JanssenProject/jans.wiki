@@ -1,15 +1,15 @@
 
-![lock-cedarling](https://github.com/JanssenProject/jans/assets/3717101/cf3d2a5d-26d6-43d3-8ffa-21858c28b8a2)
-
+![lock-cederaling-architecture](https://github.com/JanssenProject/jans/assets/3717101/f869c5e2-0a2d-4f53-8b8b-a2711ae73b28)
 
 ### Cedarling Requirements
 
-1. Embed [Rust Cedar PDP](https://github.com/cedar-policy/cedar)
-1. Websockets: Get updated [Token Status List JWT](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-status-list-02#name-status-list-response)
-1. Validate Token Status List JWT with Auth Server Public Key
-1. REST call to `/audit` endpoint of Message Hub health to send telemetry, health and logs
-1. On startup and periodically retreive policy updates from Git
-1. On startup and periodically retreive latest JWKS keys (to validate JWTs)
+1. Embed PDP [Rust Cedar PDP](https://github.com/cedar-policy/cedar)
+1. HTTPS SSE: Process notifications of updated [Token Status List JWT](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-status-list-02#name-status-list-response); validate with Auth Server Public Key
+1. Lock Master POST `/audit` Send telemetry, health and logs to OAuth protected Lock Master endpoint
+1. Auth Server POST `/register` If no client creds are present, generate keys and perform OpenID Dynamic Client Registration (upload JWKS); present SSA JWT if available.
+1. Auth Server POST `/token` Use Client Credential Grant to obtain a JWT access token from Auth Server
+1. GET git repo On startup and periodically retreive policy updates from Git
+1. GET `/jwks` On startup and periodically retreive latest Auth Server JWKS keys (to validate JWTs)
 1. Future: OpenID AuthZEN API REST interface (alteranative Cedar SDK)
 
 ### Sequence Diagrams
