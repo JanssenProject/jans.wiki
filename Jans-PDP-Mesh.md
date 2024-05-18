@@ -6,7 +6,7 @@
 1. Embed PDP [Rust Cedar PDP](https://github.com/cedar-policy/cedar)
 1. HTTPS SSE: Process notifications of updated [Token Status List JWT](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-status-list-02#name-status-list-response); validate with Auth Server Public Key
 1. Lock Master POST `/audit` Send telemetry, health and logs to OAuth protected Lock Master endpoint
-1. Auth Server POST `/register` If no client creds are present, generate keys and perform OpenID Dynamic Client Registration (upload JWKS); present SSA JWT if available.
+1. Auth Server POST `/register` If no client creds are present, generate keys and perform OpenID Dynamic Client Registration (upload JWKS); present SSA JWT if available. Request 24 hour client expiration.
 1. Auth Server POST `/token` Use Client Credential Grant to obtain a JWT access token from Auth Server, needed to call the `audit` endpoint.
 1. GET git repo On startup and periodically retreive policy updates from Git
 1. GET `/jwks` On startup and periodically retreive latest Auth Server JWKS keys (to validate JWTs)
