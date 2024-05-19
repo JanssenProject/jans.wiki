@@ -1,5 +1,5 @@
 
-![lock-cederaling-architecture](https://github.com/JanssenProject/jans/assets/3717101/cd9fdd46-6e2b-4935-ae26-1ca656aed088)
+![lock-cederaling-architecture](https://github.com/JanssenProject/jans/assets/3717101/5027edda-22e9-439e-a393-04ee0c950bd9)
 
 ### Cedarling Requirements
 
