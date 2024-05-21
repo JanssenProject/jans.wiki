@@ -17,7 +17,7 @@
 1. `/publish` endpoint protected by scope `https://jans.io/scopes/lock/publish` which queues data for from very trusted sources for eventual response by Lock Master via SSE to all subscribed browsers
 1. `/audit` endpoint protected by scope `https://jans.io/scopes/lock/audit` used by Cedarlings to send telemetry and logs.
 1. `/lock_sse` endpoint protected by scope `https://jans.io/scopes/lock/lock_sse` used by Cederalings to subscribe for updates.
-1. Time job to GET `/token_status_list_jwt` from Auth Server, which is published 
+1. Timer job to GET `/token_status_list_jwt` from Auth Server, which is published 
 
 ### Auth Server Requirements
 1. Add `status` index value to JWT
