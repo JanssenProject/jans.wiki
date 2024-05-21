@@ -1,6 +1,5 @@
 
-![cedarling-diagram](https://github.com/JanssenProject/jans/assets/3717101/23ea5f8e-0868-4d51-ae1d-f69af0f4fd72)
-
+![lockmaster-cederling-architecture-diagram](https://github.com/JanssenProject/jans/assets/3717101/5aac1e33-b7f0-40f9-9780-f0a1ce2007ef)
 
 ### Cedarling Requirements
 
