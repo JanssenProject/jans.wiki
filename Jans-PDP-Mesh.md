@@ -21,6 +21,7 @@
 1. Add `status` index value to JWT
 2. Create Auth Server config property to force JWTs for all tokens to have a `jti` value
 3. Generate updated Status list JWT either periodically or real-time (configurable by admin) and invoke `/publish` on Lock Master.
+1. GET `/token_status_list_jwt` endpoint returns current token status list JWT `Content-Type: application/jwt`
 
 
 ### Sequence Diagrams
