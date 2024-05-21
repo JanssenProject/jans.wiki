@@ -19,10 +19,9 @@
 
 ### Auth Server Requirements
 1. Add `status` index value to JWT
-2. Create Auth Server config property to force JWTs for all tokens to have a `jti` value
-3. Generate updated Status list JWT either periodically or real-time (configurable by admin) and invoke `/publish` on Lock Master.
+1. Create Auth Server config property to force JWTs for all tokens to have a `jti` value
 1. GET `/token_status_list_jwt` endpoint returns current token status list JWT `Content-Type: application/jwt`
-
+1. Interception script for token_status_list response
 
 ### Sequence Diagrams
 * [Cedarling Startup](https://sequencediagram.org/index.html#initialData=C4S2BsFMAIBkHsDGBraBaaBhSATAhgE7ggB2A5tAMrCHACuADlZAI52QmIwAiIeZBPAFsAUCI6hgATyy5CxcuJKSZAQTrAAFswIA3SASUq4SVAFk8AZ2AGjYGQHEwY+A2DQACvGKIQkS9Ak8O6ahDjQiPA4uCLY+ESkZGgAfE7AAFzQDpDuXj5+ASJpKXHyiZl5IL7+Sjgiru4AUgDqANKUgcHQoQThkdF1pQnkKepaOvoEmQ4AogAq0C3t0DMkOAzwpMAAFJYAlCJj2pQGkyVyw2SZSx0ASv4bJJaQuwccdQ3QAHLwWMQSWAIuACHiBz2UsQuCiSySG0MyAEYAHTQMgcAx4GzQZCQKSWSHxaGjDTHU4GTIAeQYHAAktxoNwpCRhFU-n5lNB7mQQNZBKB4CRoAAdQWIf7KAD6kAAHgwALwI6D4KQi6CWSx4OXQADeSL1AF9VQArADuyEscr1SMOJImBnOhPK0CptPpjOZQlZmHF7i5POAfJAAs5DwFz1q9Tc0BpADNoOocGAVsyAEZQQZQxIAHmJ4xOenJ0AA9MB4DjBdtvez3JggeEHIJlAc4dmUggUNALNZCx4KZQFkW8HRE8BVUd4AQQAAvTFBkiZABCkEIBmgVtVYurEpAOEteo3Pqlsr3SNVkH0kuk1Ll1lojFV4HgZBPEZb5BzySOdqmxdL5eglY+oCuBZI2wDNpm75tqYnZWDYP6zAOj4oBK6qQCKmACjYyhoHMUjUpkNjSsARbnhIaC8suQjCiQ46TjO-LztAS4rgQa56gSZRQbCkFXMBmIwDMF7AJQ8B0AQXDQMQ3YkLY7bmHB9oOlxfEAKoMPgNjhNQmJ0AEsD+oszRzCIQA)
