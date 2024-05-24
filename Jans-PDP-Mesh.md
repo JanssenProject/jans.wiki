@@ -1,5 +1,5 @@
 
-![lockmaster-cederling-architecture-diagram](https://github.com/JanssenProject/jans/assets/3717101/5aac1e33-b7f0-40f9-9780-f0a1ce2007ef)
+![pdp-mesh](https://github.com/JanssenProject/jans/assets/3717101/ef2d53e9-1e5b-4606-9421-718197edb884)
 
 ### Cedarling Requirements
 
