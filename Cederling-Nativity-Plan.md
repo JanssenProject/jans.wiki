@@ -16,7 +16,7 @@ permit(
 ## JS App
 
 * Needs to call the WASM component using a few lines of JS (ideally one line)
-* Input from JS component is JSON object or string, e.g. 
+* Input from JS component is object 
 ```
 input = {  "access_token": "...", 
            "id_token": "...", 
