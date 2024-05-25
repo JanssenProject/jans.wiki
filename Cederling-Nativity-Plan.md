@@ -14,7 +14,13 @@ permit(
 * Needs to call the WASM component using a few lines of JS (ideally one line)
 * Input from JS component should be JSON object or string, e.g. 
 ```
-input = {"sub": "alice@acme.xyz", "resource": "615243"}
+input = {  "access_token": "...", 
+           "id_token": "...", 
+           "userinfo_token": "...", 
+           "tx_token": "...",
+           "resource": "ReportXYZ",
+           "action":" View"
+         }
 
 decision_result = authz(input)
 
