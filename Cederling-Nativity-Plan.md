@@ -1,3 +1,7 @@
+# Iteration 1
+
+Sample JS browser app that calls WASM component for authz decison.
+
 ## Hold policy store constant
 
 ```
