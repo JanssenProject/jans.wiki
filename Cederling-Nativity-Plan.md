@@ -23,7 +23,7 @@ input = {  "access_token": "...",
            "userinfo_token": "...", 
            "tx_token": "...",
            "resource": "ReportXYZ",
-           "action":" View"
+           "action": "View"
          }
 
 decision_result = authz(input)
