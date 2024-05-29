@@ -1,5 +1,6 @@
 
-![pdp-mesh](https://github.com/JanssenProject/jans/assets/3717101/ef2d53e9-1e5b-4606-9421-718197edb884)
+![lock-cederling-topology](https://github.com/JanssenProject/jans/assets/3717101/5ae90c64-9d99-4fc0-92dc-c9efe45f77d6)
+
 
 ### Cedarling Requirements
 
