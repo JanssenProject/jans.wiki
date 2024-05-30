@@ -9,7 +9,8 @@ input = {  "access_token": "...",
            "tx_token": "...",
            "resource": "ReportXYZ",
            "action": "View",
-           "time": 1717030934
+           "time": 1717030934, 
+           "context": {"trusted_device": True}
          }
 
 decision_result = authz(input)
