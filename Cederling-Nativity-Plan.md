@@ -9,8 +9,10 @@ input = {  "access_token": "...",
            "tx_token": "...",
            "resource": "ReportXYZ",
            "action": "View",
-           "time": 1717030934, 
-           "context": {"trusted_device": True}
+           "context": {"current_time": 1717030934,
+                       "network: 94.72.102.71",
+                       "browser": "Chrome 125.0.6422.77 (Official Build) (arm64)"
+                      }
          }
 
 decision_result = authz(input)
