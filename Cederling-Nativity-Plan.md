@@ -27,6 +27,107 @@ decision_result = authz(input)
 
 ## Schema
 
+```
+namespace Jans{
+    type Context = {
+            "network": ipaddr,
+            "network_type": String,
+            "browser": String, 
+            "operating_system": String,
+            "device_health": [String],
+            "current_time": Long,
+            "geolocation": [String],
+            "fraud_indicators": [String]
+    };
+    type StandardClaims{
+        "iss": TrustedIssuer,
+        "exp": Long,
+        "aud": String,
+        "iat": Long,
+        "jti": String
+    };
+    type Url {
+        "protocol": String,
+        "host": String,
+        "path": String
+    };
+    entity TrustedIssuer = {
+        "issuer_entity_id": Url
+    };
+    entity Client  = {
+        "client_id": String,
+        "iss": TrustedIssuer
+    };
+    entity HTTP_Request = {
+        "url": Url
+        "header": [String],
+        "accept": [String]
+    };
+    entity Application = {
+        "name": String
+    };
+    entity User = {
+        "username": String,
+        "email": String,
+        "phone_number": String,
+        "role": String
+    };
+    entity User in [Role];
+    entity Access_token  = {
+        "std_claims" = StandardClaims,
+        "nbf": Long,
+        "scope": String
+    };
+    entity Id_token  = {
+        "std_claims" = StandardClaims,
+        "sub": String,
+        "acr": [String],
+        "amr": String,
+        "azp": String,
+        "name": String,
+        "phone_number": String,
+        "birthdate": String,
+        "role": [String]
+    };
+    entity Userinfo_token  = {
+        "sub" = String,
+        "std_claims" = StandardClaims,
+        "name": String,
+        "phone_number": String,
+        "birthdate": String,
+        "role": [String],
+        "email": String
+    };
+    action POST appliesTo {
+        resource: HTTP_Request,
+        context: Context
+    };
+    action GET appliesTo {
+        resource: HTTP_Request,
+        context: Context
+    };
+    action PUT appliesTo {
+        resource: HTTP_Request,
+        context: Context
+    };
+    action DELETE appliesTo {
+        resource: HTTP_Request,
+        context: Context
+    };
+    action HEAD appliesTo {
+        resource: HTTP_Request,
+        context: Context
+    };
+    action PATCH appliesTo {
+        resource: HTTP_Request,
+        context: Context
+    };
+    action Access appliesTo {
+        resource: Application;
+        context: Context
+    };
+}
+```
 [Here](https://github.com/nynymike/cedar-playground/blob/main/gluu_lock.cedarschema)
 
 
