@@ -130,4 +130,8 @@ namespace Jans{
 ```
 [Here](https://github.com/nynymike/cedar-playground/blob/main/gluu_lock.cedarschema)
 
+## Cederling Agama Lab / AdminUI Mockups
+
+[Here](https://github.com/GluuFederation/private/wiki/Agama-Lab-Policy-Mockup)
+
 
