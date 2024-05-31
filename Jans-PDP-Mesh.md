@@ -1,5 +1,5 @@
 
-![lock-cederling-topology](https://github.com/JanssenProject/jans/assets/3717101/5ae90c64-9d99-4fc0-92dc-c9efe45f77d6)
+![ceder-topology](https://github.com/JanssenProject/jans/assets/3717101/72194218-6e6c-4be5-af70-2345448181d7)
 
 
 ### Cedarling Requirements
