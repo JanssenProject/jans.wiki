@@ -4,7 +4,7 @@
 
 ## JS App
 
-* Needs to call the WASM component using a few lines of JS (ideally 1-2)
+* Needs to call the WASM component using a few javascript lines of code (ideally 1-2)
 * Input from JS component is object 
 ```
 input = {  "access_token": ["..."], 
