@@ -22,8 +22,13 @@ input = {  "access_token": ["..."],
 decision_result = authz(input)
 
 ```
+## Startup Sequence Diagram
 
-## Sequence Diagram
+![Cedarling_Startup_Sequence](https://github.com/JanssenProject/jans/assets/3717101/23ea2173-08fc-44c7-8fa7-568270543ee4)
+
+[Source](https://sequencediagram.org/index.html#initialData=IYVwLg9gdiC2BGBTATgAgFBgJZgDaNQGFEATYZXLKAc1QGUxywQAHexARxESgGNF06HtjABPVPzIUq1dCyZZeWeVDATS5ALQ9qVAfOTYlKtQHkWPAJIARVAAVkEAG5YSKOQuPBVqAEqIWCABnHAhkUQ9DRWVvNQAZCF4Aa1QAWWAgsHd0SXJKGk0APlzpGgAuVATgElR4CAgwTORgNl5oADMsahBm7GgMEvzqAB4i-0CQyHCKgHFENUDKXnFMsIIAOgAvZVRO-ByNUpGiku0aPQqANWBKMiz6XgALRFhgVAB6ewglrEQg9Fw9TY7TCqBuuFQABVkCBMqRUJYgkFuMgggNDkMiuYrLYHM5XChZvNUFgkSjUCwQPAlqgkogItioDZ7I4XG5kCcMTIKusAFYAdySaL2AkGMk5UiGFVYdwIYBhmVQq2QAh4JAOkvFhUZzLxbMJ9lMdEhHxVujhyAA-AAdKBKiDtMD88iIAD6mWAWVgwgAvABvABSAHVIQBfW2IAAeLCwvSw0B9AEZHugdbjWQSOdqLEz0-j2Vcbq5PYhbXQHU6XfRGF7hABuW2EFUloiUYSoACiqhwDJzuoz7IleW5qAATAAGROoADUEjbqldrg1w4K2ZxLPzBrsRpN70gdKgtuozQXYgsPsI87UTdIwiwN1QMxPYFTfbz+qzYvKYN4-CRrv3HhlyOUZCgSZI0gyLJkAqbdjQ+UASBwMpbQAQXAR5NgqYBfz+IIAIgA9bQAIQgEhRAqP0ACIJ3HKiABpUCohgmFYegQFwpEqNDYChlA8CUnSC1YJ3D42igTpaAqABVFhZSCS1eJkfjEkEqCDToOgOw+QFkndIIBAEyCLU0IcjgqSFCJ4atPVhSpSTUGUS3+IA)
+
+## Authz Sequence Diagram
 
 ![sequence_diagram](https://github.com/JanssenProject/jans/assets/3717101/3e096b57-2441-45f7-8cb1-6b22df740a84)
 
@@ -32,105 +37,119 @@ decision_result = authz(input)
 ## Schema
 
 ```
-namespace Jans{
+namespace Jans {
     type Context = {
             "network": ipaddr,
             "network_type": String,
             "browser": String, 
             "operating_system": String,
-            "device_health": [String],
+            "device_health": Set<String>,
             "current_time": Long,
-            "geolocation": [String],
-            "fraud_indicators": [String]
+            "geolocation": Set<String>,
+            "fraud_indicators": Set<String>,
     };
-    type StandardClaims{
+    type StandardClaims = {
         "iss": TrustedIssuer,
         "exp": Long,
         "aud": String,
         "iat": Long,
-        "jti": String
+        "jti": String,
     };
-    type Url {
+    type Url = {
         "protocol": String,
         "host": String,
-        "path": String
+        "path": String,
+    };
+    type email_address = {
+        id: String, 
+        domain: String,
     };
     entity TrustedIssuer = {
-        "issuer_entity_id": Url
+        "issuer_entity_id": Url,
     };
     entity Client  = {
         "client_id": String,
-        "iss": TrustedIssuer
+        "iss": TrustedIssuer,
     };
     entity HTTP_Request = {
-        "url": Url
-        "header": [String],
-        "accept": [String]
+        "url": Url,
+        "header": Set<String>,
+        "accept": Set<String>,
     };
     entity Application = {
-        "name": String
+        "name": String,
+        "client": Client,
     };
     entity User = {
-        "username": String,
-        "email": String,
-        "phone_number": String,
-        "role": String
-    };
-    entity User in [Role];
-    entity Access_token  = {
-        "std_claims" = StandardClaims,
-        "nbf": Long,
-        "scope": String
-    };
-    entity Id_token  = {
-        "std_claims" = StandardClaims,
         "sub": String,
-        "acr": [String],
+        "username": String,
+        "email": email_address,
+        "phone_number": String,
+        "role": String,
+    };
+    entity Access_token  = {
+        "std_claims": StandardClaims,
+        "nbf": Long,
+        "scope": String,
+    };
+    entity id_token  = {
+        "std_claims": StandardClaims,
+        "sub": String,
+        "acr": Set<String>,
         "amr": String,
         "azp": String,
         "name": String,
+        "email": email_address,
         "phone_number": String,
         "birthdate": String,
-        "role": [String]
+        "role": Set<String>,
     };
     entity Userinfo_token  = {
-        "sub" = String,
-        "std_claims" = StandardClaims,
+        "sub": String,
+        "std_claims": StandardClaims,
         "name": String,
+        "email": email_address,
         "phone_number": String,
         "birthdate": String,
-        "role": [String],
-        "email": String
+        "role": Set<String>,
     };
     action POST appliesTo {
+        principal: Client,
         resource: HTTP_Request,
-        context: Context
+        context: Context,
     };
     action GET appliesTo {
+        principal: Client,
         resource: HTTP_Request,
-        context: Context
+        context: Context,
     };
     action PUT appliesTo {
+        principal: Client,
         resource: HTTP_Request,
-        context: Context
+        context: Context,
     };
     action DELETE appliesTo {
+        principal: Client,
         resource: HTTP_Request,
-        context: Context
+        context: Context,
     };
     action HEAD appliesTo {
+        principal: Client,
         resource: HTTP_Request,
-        context: Context
+        context: Context,
     };
     action PATCH appliesTo {
+        principal: Client,
         resource: HTTP_Request,
-        context: Context
+        context: Context,
     };
     action Access appliesTo {
-        resource: Application;
-        context: Context
+        principal: User,
+        resource: Application,
+        context: Context,
     };
 }
+
 ```
 [Here](https://github.com/nynymike/cedar-playground/blob/main/gluu_lock.cedarschema)
 
