@@ -42,9 +42,9 @@ The policy store `.zip` file contains three files, which contain all the data th
 2. Cedar Policies - JSON format Policy Set file (beware CLI bug [cedar-950](https://github.com/cedar-policy/cedar/issues/950))
 3. Trusted Issuers - JSON file with below syntax
 
-### Trusted Issuer Schema
+## Trusted Issuer Schema
 
-Should look something like this:
+Out of scope of Cedar, we need to define this: 
 
 ```
 [
