@@ -34,6 +34,16 @@ Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `
 
 * **`SSA_JWT`** : SSA that Cedarling can use during dynamic client registration
 
+## Policy Store
+
+The policy store contains the following:
+
+1. Cedar Schema 
+2. Cedar Policies
+3. Trusted Issuers
+
+With all this information, the Cedarling can verify JWT tokens and evaluate policies. 
+
 ## Startup Sequence Diagram
 
 ![Cedarling_Startup_Sequence](https://github.com/JanssenProject/jans/assets/3717101/5cbbd84a-7872-4c7e-98c3-e3139b0e4d3f)
