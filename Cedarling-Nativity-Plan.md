@@ -34,6 +34,10 @@ Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `
 
 * **`SSA_JWT`** : SSA that Cedarling can use during dynamic client registration for Lock Master deployments.
 
+* **`AUDIT_LEVEL`** : How the Cedarling should send audit updates for Lock Master deployments.
+
+* **`DYNAMIC_CONFIGURATION_LEVEL`** : Controls Cedarling behavior with regard to getting real time config updates for Lock Master deployments.
+
 * **`GET_TOKEN_STATUS_LIST_UPDATES`** : Whether the Cedarling should register for SSE updates for Lock Master deployments.
 
 ## Policy Store
