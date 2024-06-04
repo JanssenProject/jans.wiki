@@ -54,8 +54,7 @@ Out of scope of Cedar, we need to define this:
  "access_tokens": {"trusted": True}, 
  "id_tokens": {"trusted":True, "principal_identifier": "email"},
  "userinfo_tokens": {"trusted": True, "role_mapping": "role"},  
- "tx_tokens": {"trusted": True},
- "get_token_status_list_updates": True
+ "tx_tokens": {"trusted": True}
 },
 ...
 ]
