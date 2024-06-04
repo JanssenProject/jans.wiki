@@ -32,7 +32,9 @@ Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `
 
 * **`LOCK_MASTER_CONFIGURATION_URI`** : URI where Cedarling can get JSON file with all required metadata about Lock Master, e.g. `https://acme.com/.well-known/lock-master-configuration`
 
-* **`SSA_JWT`** : SSA that Cedarling can use during dynamic client registration
+* **`SSA_JWT`** : SSA that Cedarling can use during dynamic client registration for Lock Master deployments.
+
+* **`GET_TOKEN_STATUS_LIST_UPDATES`** : Whether the Cedarling should register for SSE updates for Lock Master deployments.
 
 ## Policy Store
 
