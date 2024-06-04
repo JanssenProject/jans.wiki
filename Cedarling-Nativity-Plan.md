@@ -36,13 +36,30 @@ Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `
 
 ## Policy Store
 
-The policy store contains the following:
+With all this information, the Cedarling can verify JWT tokens and evaluate policies:
 
-1. Cedar Schema - JSON format
-2. Cedar Policies - JSON formatted policy sets
-3. Trusted Issuers
+1. Cedar Schema - JSON format Schema file
+2. Cedar Policies - JSON format Policy Set file (beware CLI bug [cedar-950](https://github.com/cedar-policy/cedar/issues/950))
+3. Trusted Issuers - JSON file with below syntax
 
-With all this information, the Cedarling can verify JWT tokens and evaluate policies. 
+### Trusted Issuer Schema
+
+Should look something like this:
+
+```
+[
+{"name": "Google", 
+ "Description": "Consumer IDP", 
+ "openid_configuration_endpoint": "https://accounts.google.com/.well-known/openid-configuration",
+ "access_tokens": {"trusted": True}, 
+ "id_tokens": {"trusted":True, "principal_identifier": "email"},
+ "userinfo_tokens": {"trusted": True, "role_mapping": "role"},  
+ "tx_tokens": {"trusted": True},
+ "get_token_status_list_updates": True
+},
+...
+]
+```
 
 ## Startup Sequence Diagram
 
