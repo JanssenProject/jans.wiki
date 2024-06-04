@@ -28,7 +28,7 @@ decision_result = authz(input)
 
 Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `SSA_JWT` may be required for client registration to call the Lock Master endpoints. 
 
-* **`POLICY_STORE_URI`** : URI where Cedarling can get zip file with the Cedar policies, Cedar Schema, and Trusted Issuer JSON. 
+* **`POLICY_STORE_URI`** : URI where Cedarling can get zip file with the Cedar policies, Cedar Schema, and Trusted Issuer JSON. This file can be local.
 
 * **`LOCK_MASTER_CONFIGURATION_URI`** : URI where Cedarling can get JSON file with all required metadata about Lock Master, e.g. `https://acme.com/.well-known/lock-master-configuration`
 
