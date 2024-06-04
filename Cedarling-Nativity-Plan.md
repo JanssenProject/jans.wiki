@@ -38,8 +38,8 @@ Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `
 
 The policy store contains the following:
 
-1. Cedar Schema 
-2. Cedar Policies
+1. Cedar Schema - JSON format
+2. Cedar Policies - JSON formatted policy sets
 3. Trusted Issuers
 
 With all this information, the Cedarling can verify JWT tokens and evaluate policies. 
@@ -180,7 +180,7 @@ namespace Jans {
 }
 
 ```
-[Link to @nynymike's project](https://github.com/nynymike/cedar-playground/blob/main/gluu_lock.cedarschema)
+[JSON Format](https://raw.githubusercontent.com/nynymike/cedar-playground/main/cedarling-schema.json)
 
 ## Cederling Agama Lab / AdminUI Mockups
 
