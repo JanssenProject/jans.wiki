@@ -161,7 +161,7 @@ namespace Jans {
 }
 
 ```
-[Here](https://github.com/nynymike/cedar-playground/blob/main/gluu_lock.cedarschema)
+[Link to @nynymike's project](https://github.com/nynymike/cedar-playground/blob/main/gluu_lock.cedarschema)
 
 ## Cederling Agama Lab / AdminUI Mockups
 
