@@ -24,6 +24,14 @@ input = {  "access_token": ["..."],
 decision_result = authz(input)
 
 ```
+## Bootstrap properties
+
+* **POLICY_STORE_URI** : URI where Cedarling can get zip file with the Cedar policies, Cedar Schema, and Trusted Issuer JSON. 
+
+* **LOCK_MASTER_CONFIGURATION_URI** : URI where Cedarling can get JSON file with all required metadata about Lock Master, e.g. `https://acme.com/.well-known/lock-master-configuration`
+
+* **SSA_JWT** : SSA that Cedarling can use during dynamic client registration
+
 ## Startup Sequence Diagram
 
 ![Cedarling_Startup_Sequence](https://github.com/JanssenProject/jans/assets/3717101/b3557a0e-b526-45c0-b2d3-c8a81925d276)
