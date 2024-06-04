@@ -1,6 +1,8 @@
 ## Topology Diagram
 
-[Here](https://github.com/JanssenProject/jans/wiki/Jans-PDP-Mesh)
+![lock-topology](https://github.com/JanssenProject/jans/assets/3717101/1f8cb2a7-209f-4ee5-911f-8ec05a620fcf)
+
+[original requirements](https://github.com/JanssenProject/jans/wiki/Jans-PDP-Mesh)
 
 ## JS App
 
