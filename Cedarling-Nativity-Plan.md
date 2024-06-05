@@ -237,14 +237,14 @@ components:
   schemas:
     Audit:
       properties:
-        client_id:
+        cedarling_client_id:
           type: string
         message:
           type: string
         result_code:
           type: integer
       required:
-      - client_id
+      - cedarling_client_id
       - message
       - result_code
       type: object
