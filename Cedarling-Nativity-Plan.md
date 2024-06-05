@@ -214,4 +214,146 @@ namespace Jans {
 
 [Here](https://github.com/GluuFederation/private/wiki/Agama-Lab-Policy-Mockup)
 
+## Jans Lock Swagger
+
+
+
+
+```
+components:
+  responses:
+    DEFAULT_ERROR:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+      description: Default error response
+    UNPROCESSABLE_ENTITY:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+      description: Unprocessable Entity
+  schemas:
+    Audit:
+      properties:
+        client_id:
+          type: string
+        message:
+          type: string
+        result_code:
+          type: integer
+      required:
+      - client_id
+      - message
+      - result_code
+      type: object
+    Error:
+      properties:
+        code:
+          description: Error code
+          type: integer
+        errors:
+          description: Errors
+          type: object
+        message:
+          description: Error message
+          type: string
+        status:
+          description: Error name
+          type: string
+      type: object
+    PaginationMetadata:
+      properties:
+        first_page:
+          type: integer
+        last_page:
+          type: integer
+        next_page:
+          type: integer
+        page:
+          type: integer
+        previous_page:
+          type: integer
+        total:
+          type: integer
+        total_pages:
+          type: integer
+      type: object
+    WellKnown:
+      properties:
+        audit_uri:
+          type: string
+        config_uri:
+          type: string
+        lock_sse_uri:
+          type: string
+        oauth_as_well_known:
+          type: string
+      required:
+      - lock_master_entity_id
+      - audit_uri
+      - config_uri
+      - lock_sse_uri
+      - oauth_authorization_server_configuration
+      type: object
+  securitySchemes:
+    Bearer:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+host: https://lock-master.gluu.cloud
+info:
+  title: Lock Master Endpoints
+  version: '0.1'
+openapi: 3.0.2
+paths:
+  /.well-known/lock-master-configuration:
+    get:
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WellKnown'
+          description: OK
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+      - Lock Master
+  /audit:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Audit'
+        required: true
+      responses:
+        '200':
+          description: OK
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      security:
+      - Bearer: []
+      tags:
+      - Lock Master
+  /config:
+    get:
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      security:
+      - Bearer: []
+      tags:
+      - Lock Master
+tags:
+- description: Lock Master Endpoints
+  name: Lock Master
+
+```
 
