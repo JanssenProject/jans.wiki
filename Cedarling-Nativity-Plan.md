@@ -40,6 +40,8 @@ Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `
 
 * **`LOG_LEVEL`** : Controls the verbosity of Cedar logging.
 
+* **`SIGNATURE_ALGORITHMS_SUPPORTED`** : ....
+
 * **`DYNAMIC_CONFIGURATION_LEVEL`** : Controls Cedarling behavior with regard to getting real time config updates for Lock Master deployments.
 
 * **`GET_TOKEN_STATUS_LIST_UPDATES`** : Whether the Cedarling should register for SSE updates for Lock Master deployments.
