@@ -38,9 +38,13 @@ Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `
 
 * **`LOG_LEVEL`** : Controls the verbosity of Cedar logging.
 
-* **`AUDIT_LEVEL`** : Controls Cedarling behvavior with regard to ending audit updates for Lock Master deployments.
+* **`AUDIT_LOG_INTERVAL`** : How often to send log messages to Lock Master (0 to turn off log trasmission)
 
-* **`DYNAMIC_CONFIGURATION_LEVEL`** : Controls Cedarling behavior with regard to getting real time config updates for Lock Master deployments.
+* **`AUDIT_HEALTH_INTERVAL`** : How often to send health messages to Lock Master (0 to turn off log trasmission)
+
+* **`AUDIT_TELEMETRY_INTERVAL`** : How often to send telemetry messages to Lock Master (0 to turn off log trasmission)
+
+* **`DYNAMIC_CONFIGURATION`** : Enabled | Disabled, controls whether Cedarling should listen for SSE config updates
 
 * **`GET_TOKEN_STATUS_LIST_UPDATES`** : Whether the Cedarling should register for SSE updates for Lock Master deployments.
 
