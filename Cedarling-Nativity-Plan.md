@@ -46,6 +46,8 @@ Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `
 
 * **`SIGNATURE_ALGORITHMS_SUPPORTED`** : ....
 
+* **`SIGNATURE_VALIDATION`** : Enabled | Disabled 
+
 ## Policy Store
 
 The policy store `.zip` contains all the data the Cedarling needs to verify JWT tokens and evaluate policies:
