@@ -36,15 +36,15 @@ Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `
 
 * **`POLICY_STORE_ID`** : A way for the Cedarling to request a specific policy store from Lock Master
 
-* **`AUDIT_LEVEL`** : Controls Cedarling behvavior with regard to ending audit updates for Lock Master deployments.
-
 * **`LOG_LEVEL`** : Controls the verbosity of Cedar logging.
 
-* **`SIGNATURE_ALGORITHMS_SUPPORTED`** : ....
+* **`AUDIT_LEVEL`** : Controls Cedarling behvavior with regard to ending audit updates for Lock Master deployments.
 
 * **`DYNAMIC_CONFIGURATION_LEVEL`** : Controls Cedarling behavior with regard to getting real time config updates for Lock Master deployments.
 
 * **`GET_TOKEN_STATUS_LIST_UPDATES`** : Whether the Cedarling should register for SSE updates for Lock Master deployments.
+
+* **`SIGNATURE_ALGORITHMS_SUPPORTED`** : ....
 
 ## Policy Store
 
