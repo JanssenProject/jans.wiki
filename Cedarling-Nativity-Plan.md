@@ -215,9 +215,7 @@ namespace Jans {
 
 [Here](https://github.com/GluuFederation/private/wiki/Agama-Lab-Policy-Mockup)
 
-## Jans Lock Swagger
-
-
+## Lock Master Swagger
 
 
 ```
