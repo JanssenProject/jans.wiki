@@ -300,7 +300,7 @@ components:
       - audit_uri
       - config_uri
       - lock_sse_uri
-      - op_config_uri
+      - oauth_as_well_known
       type: object
   securitySchemes:
     Bearer:
@@ -343,6 +343,7 @@ paths:
           $ref: '#/components/responses/DEFAULT_ERROR'
       security:
       - Bearer: []
+      summary: Sends health check
       tags:
       - Audit
   /audit/log:
@@ -362,6 +363,7 @@ paths:
           $ref: '#/components/responses/DEFAULT_ERROR'
       security:
       - Bearer: []
+      summary: Sends log
       tags:
       - Audit
   /audit/telemetry:
@@ -381,10 +383,22 @@ paths:
           $ref: '#/components/responses/DEFAULT_ERROR'
       security:
       - Bearer: []
+      summary: Sends telemetry log
       tags:
       - Audit
   /config:
     get:
+      parameters:
+      - in: query
+        name: policy_store_format
+        required: false
+        schema:
+          type: string
+      - in: query
+        name: policy_store_id
+        required: false
+        schema:
+          type: string
       responses:
         '200':
           content:
@@ -393,45 +407,100 @@ paths:
                 format: binary
                 type: string
           description: OK
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
         default:
           $ref: '#/components/responses/DEFAULT_ERROR'
       security:
       - Bearer: []
+      summary: Returns a zip containing policy store(s)
       tags:
       - Config
   /config/issuers:
     get:
+      parameters:
+      - in: query
+        name: policy_store_format
+        required: false
+        schema:
+          type: string
+      - in: query
+        name: policy_store_id
+        required: false
+        schema:
+          type: string
       responses:
         '200':
           description: OK
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
         default:
           $ref: '#/components/responses/DEFAULT_ERROR'
       security:
       - Bearer: []
+      summary: Returns schema for trusted issuers
       tags:
       - Config
   /config/policy:
     get:
+      parameters:
+      - in: query
+        name: policy_store_format
+        required: false
+        schema:
+          type: string
+      - in: query
+        name: policy_store_id
+        required: false
+        schema:
+          type: string
       responses:
         '200':
           description: OK
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
         default:
           $ref: '#/components/responses/DEFAULT_ERROR'
       security:
       - Bearer: []
+      summary: Returns the policy set
       tags:
       - Config
   /config/schema:
+    get:
+      parameters:
+      - in: query
+        name: policy_store_format
+        required: false
+        schema:
+          type: string
+      - in: query
+        name: policy_store_id
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      security:
+      - Bearer: []
+      summary: Returns the schema for the policy
+      tags:
+      - Config
+  /sse:
     get:
       responses:
         '200':
           description: OK
         default:
           $ref: '#/components/responses/DEFAULT_ERROR'
-      security:
-      - Bearer: []
+      summary: Subscribes to SSE stream
       tags:
-      - Config
+      - Lock SSE
 tags:
 - description: Lock Master Endpoints
   name: Lock Master
@@ -439,6 +508,9 @@ tags:
   name: Audit
 - description: Retrieve policy stores
   name: Config
+- description: Subscribe to SSE
+  name: Lock SSE
+
 
 
 ```
