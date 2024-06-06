@@ -296,7 +296,8 @@ components:
       - audit_uri
       - config_uri
       - lock_sse_uri
-      - oauth_authorization_server_configuration
+      - op_uri
+      - sse_supported
       type: object
   securitySchemes:
     Bearer:
@@ -355,6 +356,7 @@ paths:
 tags:
 - description: Lock Master Endpoints
   name: Lock Master
+
 
 ```
 
