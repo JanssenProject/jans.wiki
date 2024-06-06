@@ -238,14 +238,14 @@ components:
   schemas:
     Audit:
       properties:
-        cedarling_client_id:
+        client_id:
           type: string
         message:
           type: string
         result_code:
           type: integer
       required:
-      - cedarling_client_id
+      - client_id
       - message
       - result_code
       type: object
@@ -292,22 +292,20 @@ components:
         oauth_as_well_known:
           type: string
       required:
-      - lock_master_entity_id
       - audit_uri
       - config_uri
       - lock_sse_uri
-      - op_uri
-      - sse_supported
+      - op_config_uri
       type: object
   securitySchemes:
     Bearer:
       bearerFormat: JWT
       scheme: bearer
       type: http
-host: https://lock-master.gluu.cloud
+host: https://lock.master.gluu.cloud
 info:
   title: Lock Master Endpoints
-  version: '0.1'
+  version: 0.1
 openapi: 3.0.2
 paths:
   /.well-known/lock-master-configuration:
@@ -323,7 +321,7 @@ paths:
           $ref: '#/components/responses/DEFAULT_ERROR'
       tags:
       - Lock Master
-  /audit:
+  /audit/health:
     post:
       requestBody:
         content:
@@ -341,8 +339,62 @@ paths:
       security:
       - Bearer: []
       tags:
-      - Lock Master
+      - Audit
+  /audit/log:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Audit'
+        required: true
+      responses:
+        '200':
+          description: OK
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      security:
+      - Bearer: []
+      tags:
+      - Audit
+  /audit/telemetry:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Audit'
+        required: true
+      responses:
+        '200':
+          description: OK
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      security:
+      - Bearer: []
+      tags:
+      - Audit
   /config:
+    get:
+      responses:
+        '200':
+          content:
+            application/octet-stream:
+              schema:
+                format: binary
+                type: string
+          description: OK
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      security:
+      - Bearer: []
+      tags:
+      - Config
+  /config/issuers:
     get:
       responses:
         '200':
@@ -352,10 +404,36 @@ paths:
       security:
       - Bearer: []
       tags:
-      - Lock Master
+      - Config
+  /config/policy:
+    get:
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      security:
+      - Bearer: []
+      tags:
+      - Config
+  /config/schema:
+    get:
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      security:
+      - Bearer: []
+      tags:
+      - Config
 tags:
 - description: Lock Master Endpoints
   name: Lock Master
+- description: Posts Audit Log to Auth Server
+  name: Audit
+- description: Retrieve policy stores
+  name: Config
 
 
 ```
