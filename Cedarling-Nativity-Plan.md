@@ -54,7 +54,7 @@ Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `
 
 ## Policy Store
 
-The policy store `.zip` contains all the data the Cedarling needs to verify JWT tokens and evaluate policies:
+The policy store is a JSON file that contains all the data the Cedarling needs to verify JWT tokens and evaluate policies:
 
 1. Cedar Schema - JSON format Schema file
 2. Cedar Policies - JSON format Policy Set file (beware CLI bug [cedar-950](https://github.com/cedar-policy/cedar/issues/950))
