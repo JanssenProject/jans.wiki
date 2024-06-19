@@ -24,6 +24,11 @@ input = {  "access_token": ["..."],
 decision_result = authz(input)
 
 ```
+
+## Entity Mapping 
+
+Need to add details about how to render the entities based on the `id_token`, access token, and userinfo token.
+
 ## Bootstrap properties
 
 Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `SSA_JWT` may be required for client registration to call the Lock Master endpoints. 
