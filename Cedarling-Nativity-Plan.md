@@ -27,7 +27,7 @@ decision_result = authz(input)
 
 ## Entity Mapping 
 
-Need to add details about how to render the entities based on the `id_token`, access token, and userinfo token.
+Need to add details about how to render the entities based on the `id_token`, access token, and userinfo token. Do a join on `sub` claim for userinfo token and `id_token`. 
 
 ## Bootstrap properties
 
