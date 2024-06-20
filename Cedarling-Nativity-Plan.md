@@ -104,7 +104,7 @@ namespace Jans {
     type Context = {
             "network": ipaddr,
             "network_type": String,
-            "browser": String, 
+            "user-agent": String, 
             "operating_system": String,
             "device_health": Set<String>,
             "current_time": Long,
