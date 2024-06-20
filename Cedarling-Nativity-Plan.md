@@ -312,6 +312,17 @@ components:
       bearerFormat: JWT
       scheme: bearer
       type: http
+    Client Credentials:
+      bearerFormat: JWT
+      description: Access Token for endpoint
+      flows:
+        clientCredentials:
+          scopes:
+            https://jans.io/oauth/scopes/cedarling: ''
+            https://jans.io/oauth/scopes/lock_sse: ''
+          tokenUrl: https://account.gluu.org/jans-auth/restv1/token
+      scheme: bearer
+      type: oauth2
 host: https://lock.master.gluu.cloud
 info:
   title: Lock Master Endpoints
@@ -347,7 +358,8 @@ paths:
         default:
           $ref: '#/components/responses/DEFAULT_ERROR'
       security:
-      - Bearer: []
+      - Client Credentials:
+        - https://jans.io/oauth/scopes/cedarling
       summary: Sends health check
       tags:
       - Audit
@@ -367,7 +379,8 @@ paths:
         default:
           $ref: '#/components/responses/DEFAULT_ERROR'
       security:
-      - Bearer: []
+      - Client Credentials:
+        - https://jans.io/oauth/scopes/cedarling
       summary: Sends log
       tags:
       - Audit
@@ -387,7 +400,8 @@ paths:
         default:
           $ref: '#/components/responses/DEFAULT_ERROR'
       security:
-      - Bearer: []
+      - Client Credentials:
+        - https://jans.io/oauth/scopes/cedarling
       summary: Sends telemetry log
       tags:
       - Audit
@@ -417,7 +431,8 @@ paths:
         default:
           $ref: '#/components/responses/DEFAULT_ERROR'
       security:
-      - Bearer: []
+      - Client Credentials:
+        - https://jans.io/oauth/scopes/cedarling
       summary: Returns a zip containing policy store(s)
       tags:
       - Config
@@ -442,7 +457,8 @@ paths:
         default:
           $ref: '#/components/responses/DEFAULT_ERROR'
       security:
-      - Bearer: []
+      - Client Credentials:
+        - https://jans.io/oauth/scopes/cedarling
       summary: Returns schema for trusted issuers
       tags:
       - Config
@@ -467,7 +483,8 @@ paths:
         default:
           $ref: '#/components/responses/DEFAULT_ERROR'
       security:
-      - Bearer: []
+      - Client Credentials:
+        - https://jans.io/oauth/scopes/cedarling
       summary: Returns the policy set
       tags:
       - Config
@@ -492,17 +509,21 @@ paths:
         default:
           $ref: '#/components/responses/DEFAULT_ERROR'
       security:
-      - Bearer: []
+      - Client Credentials:
+        - https://jans.io/oauth/scopes/cedarling
       summary: Returns the schema for the policy
       tags:
       - Config
-  /sse:
+  /lock_sse:
     get:
       responses:
         '200':
           description: OK
         default:
           $ref: '#/components/responses/DEFAULT_ERROR'
+      security:
+      - Client Credentials:
+        - https://jans.io/oauth/scopes/lock_sse
       summary: Subscribes to SSE stream
       tags:
       - Lock SSE
@@ -515,8 +536,6 @@ tags:
   name: Config
 - description: Subscribe to SSE
   name: Lock SSE
-
-
 
 ```
 
