@@ -16,6 +16,7 @@ input = {  "access_token": ["..."],
            "resource": "ReportXYZ",
            "action": "View",
            "context": {
+                       "network_type": "VPN",
                        "user-agent": "Chrome 125.0.6422.77 (Official Build) (arm64)"
                       }
          }
