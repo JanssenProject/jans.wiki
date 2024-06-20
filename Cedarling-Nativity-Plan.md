@@ -17,7 +17,7 @@ input = {  "access_token": ["..."],
            "action": "View",
            "context": {
                        "network_type": "VPN",
-                       "user-agent": "Chrome 125.0.6422.77 (Official Build) (arm64)"
+                       "user_agent": "Chrome 125.0.6422.77 (Official Build) (arm64)"
                       }
          }
 
@@ -105,7 +105,7 @@ namespace Jans {
     type Context = {
             "network": ipaddr,
             "network_type": String,
-            "user-agent": String, 
+            "user_agent": String, 
             "operating_system": String,
             "device_health": Set<String>,
             "current_time": Long,
