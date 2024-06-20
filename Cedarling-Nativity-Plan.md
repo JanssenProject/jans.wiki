@@ -9,7 +9,8 @@
 * Needs to call the WASM component using a few javascript lines of code (ideally 1-2)
 * Input from JS component is object 
 ```
-input = {  "access_token": ["..."], 
+input = {  "application" : "CRM",
+           "access_token": ["..."], 
            "id_token": ["..."], 
            "userinfo_token": ["..."], 
            "tx_token": ["..."],
