@@ -144,21 +144,20 @@ https://developers.yubico.com/WebAuthn/WebAuthn_Developer_Guide/WebAuthn_Client_
 https://webauthn.guide/#registration
 
 
-![screencapture-sequencediagram-org-2024-03-20-20_15_07](https://github.com/JanssenProject/jans/assets/32794267/a9a9b1d3-381b-4c2b-8296-53eb15ab271d)
+![screencapture-sequencediagram-org-2024-06-21-22_40_23](https://github.com/JanssenProject/jans/assets/32794267/c84c65e5-8345-48ca-af2d-17707afd23c1)
 
 
 ```
 
-title WebAuthn Registration/authentication Flow for Native App
+title WebAuthn Registration Flow for Native App
 
 actor User
 
 User->Android App: Open App
 Android App->Android App: retrive the issuer from SSA 
-Android App<->jans-auth-server: app fetches OP configuration
-Android App-> Android App: save OP configuration in mobile database
-Android App<->jans-auth-server: app fetches FIDO configuration
-Android App-> Android App: save following urls from jans-fido configuration into Mobile database\n1. /attestation/options\n2. /attestation/result\n 3. /assertion/options\n4. /assertion/result
+Android App<->jans-auth-server: app fetches OP configuration and save it mobile database
+Android App<->jans-auth-server: app fetches FIDO configuration and save it in mobile database
+Android App->jans-auth-server: registers OpenId client using SSA
 Android App->User: shows screen for Passkey Sign-In and Sign-Up
 
 opt registration
@@ -167,7 +166,7 @@ Android App<->jans-auth-server: OAuth2 DPop authentication to fetch user-info
 Android App-> Android App: 1.show biometric prompt requesting fingerprint\n2. On successful enrolment generate asymetric key pair in android keystore
 Android App->jans-fido: POST /attestation/options \n { "username": "admin",\n "displayName": "admin",\n  "attestation": "none"}
 jans-fido->Android App: PublicKeyCredentialCreationOptions:\n {"attestation": "none",\n "authenticatorSelection": {},\n "challenge": "vr27LUiJZF2CN4AncVTsAWlJzAVNsofcr8zM3Ej2Dk8",\n "pubKeyCredParams": [...],\n "rp": {...},\n "user": {...},\n "clientDataHash": "..."}
-Android App->Android App: signs concatenation of authenticatorData(rpId etc..) and clientDataHash to create AttestationObject. \n The private key generated on bimetric enrolment is used for signing.
+Android App->Android App: signs concatenation of authenticatorData and clientDataHash from /attestation/options response to create AttestationObject. \n The private key generated on bimetric enrolment is used for signing.
 
 Android App->Android App: generate ClientDataJSON and ClientDataHash using challenge, type: webauthn.create and origin (jans-fido host)
 Android App->jans-fido: POST /attestation/result \n {"id": "bas64 encoded attestationObject.getCredentialId() ...",\n"type": "public-key",\n "response": {\n"attestationObject": "base64url encoded attestationObject",\n       "clientDataJSON": "base64url encoded clientDataJSON"\n }}
@@ -178,7 +177,7 @@ end
 
 opt authentication
 User->Android App: select the passkey to sign in
-Android App-> Android App: 1.show biometric prompt requesting fingerprint\n2. On successful capturing of fingerprint select the asymetric key pair stored during enrolment
+Android App-> Android App: 1.show biometric prompt requesting fingerprint\n2. On successful matching of fingerprint select the asymetric key pair stored for same passkey during enrolment
 Android App->jans-fido: POST /assertion/options\n{"username": "admin"}
 jans-fido->Android App:AssertionOptionResponse\n{challenge='XCijJZZqvUPHf-SEuMID5Ef9lP5jcsG3A6blPtGy7e0',\n user='null',\n userVerification='preferred', \nrpId='admin-ui-test.gluu.org', \nstatus='ok',\n errorMessage='', \nallowCredentials=[...]}
 Android App->Android App: Construct authenticatorData and sign it using private key
