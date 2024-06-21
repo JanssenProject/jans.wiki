@@ -9,7 +9,7 @@
 * Needs to call the WASM component using a few javascript lines of code (ideally 1-2)
 * Input from JS component is object 
 ```
-input = {  "application" : "CRM",
+input = { 
            "access_token": ["..."], 
            "id_token": ["..."], 
            "userinfo_token": ["..."], 
@@ -29,6 +29,8 @@ decision_result = authz(input)
 ## Bootstrap properties
 
 Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `SSA_JWT` may be required for client registration to call the Lock Master endpoints. 
+
+* **`APPLICATION_NAME`** : Human friendly identifier for this application
 
 * **`POLICY_STORE_URI`** : URI where Cedarling can get zip file with the Cedar policies, Cedar Schema, and Trusted Issuer JSON. This file can be local.
 
