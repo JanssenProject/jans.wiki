@@ -250,5 +250,5 @@ namespace Jans {
 
 ## Lock Master Swagger
 
-https://gluu.org/swagger-ui/?url=https://github.com/JanssenProject/jans/blob/main/jans-lock/lock-master.yaml
+https://gluu.org/swagger-ui/?url=https://raw.githubusercontent.com/JanssenProject/jans/main/jans-lock/lock-master.yaml
 
