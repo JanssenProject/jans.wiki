@@ -80,6 +80,24 @@ Because it's out of scope of Cedar, we need to define this:
 ]
 ```
 
+## Cedarling Functionality
+
+* Startup:
+  - Load Env Variables
+  - Load Policies
+  - DCR
+* Authz
+  - Create entities
+  - Run policy
+* Report
+  - Health
+  - Telemetry
+  - Logging
+* SSE 
+  - Update Status List
+  - Update Config
+  - Report
+
 ## Startup Sequence Diagram
 
 ![Cedarling_Startup_Sequence](https://github.com/JanssenProject/jans/assets/3717101/d5860c4a-ccf9-416a-9aaa-b3829f338916)
