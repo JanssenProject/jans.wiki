@@ -82,7 +82,7 @@ Because it's out of scope of Cedar, we need to define this:
 ]
 ```
 
-## Cedarling Functionality
+## Cedarling Modules
 
 ![cedarling_modules](https://github.com/JanssenProject/jans/assets/3717101/1d197d84-5d81-4dec-a405-0aca3780cd32)
 
