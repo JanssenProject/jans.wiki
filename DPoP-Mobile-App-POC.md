@@ -149,14 +149,14 @@ https://webauthn.guide/#registration
 
 ```
 
-title WebAuthn Registration Flow for Native App
+title WebAuthn Registration/ Authentication Flow for Native App
 
 actor User
 
 User->Android App: Open App
 Android App->Android App: retrive the issuer from SSA 
 Android App<->jans-auth-server: app fetches OP configuration and save it mobile database
-Android App<->jans-auth-server: app fetches FIDO configuration and save it in mobile database
+Android App<->jans-fido: app fetches FIDO configuration and save it in mobile database
 Android App->jans-auth-server: registers OpenId client using SSA
 Android App->User: shows screen for Passkey Sign-In and Sign-Up
 
@@ -186,7 +186,6 @@ Android App-> Android App: get assertionObject from authenticator using above re
 Android App->jans-fido: POST /assertion/result\n{"id": "base64 encoded assertionObject.CredentialId",\n "type":"public-key",\n "rawId": "base64 encoded assertionObject.CredentialId",\n "response":{"clientDataJSON": "bas64 encoded ClientDataJSON", \n"authenticatorData": "base64 encoded assertionObject.authenticatorData",\n "signature": "base64 encoded assertionObject.signature"\n}}
 jans-fido->Android App: {authenticatedCredentials={type=public-key, id=UIIoHYAJygJgfBJeSloipjLT34AHznSAuDZyj75aPMs=}, status=ok, errorMessage=, username=admin}
 end
-
 
 ```
 
