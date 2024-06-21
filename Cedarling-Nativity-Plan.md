@@ -11,7 +11,7 @@
 ```
 input = { 
            "access_token": ["..."], 
-           "id_token": ["..."], 
+           "id_token": "...", 
            "userinfo_token": ["..."], 
            "tx_token": ["..."],
            "resource": "ReportXYZ",
