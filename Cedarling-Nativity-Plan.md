@@ -91,7 +91,7 @@ Because it's out of scope of Cedar, we need to define this:
 
 ## Cedarling Modules
 
-![cedarling_modules](https://github.com/JanssenProject/jans/assets/3717101/0684a8de-6b6c-4143-9d6c-707fe9ff161d)
+![cedarling_modules](https://github.com/JanssenProject/jans/assets/3717101/3fa3ccf1-69c2-4536-b5b1-ff08eb1516c5)
 
 ## Startup Sequence Diagram
 
