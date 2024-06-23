@@ -71,7 +71,7 @@ The policy store is a JSON file that contains all the data the Cedarling needs t
 ```
 
 
-## Trusted Issuer Schema
+### Trusted Issuer Schema
 
 Because it's out of scope of Cedar, we need to define this: 
 
