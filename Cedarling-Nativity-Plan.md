@@ -70,7 +70,7 @@ Non normative example
 {
     "policies": {...},
     "schema": {...},
-    "trust_idps": []
+    "trusted_idps": []
 }
 ```
 
