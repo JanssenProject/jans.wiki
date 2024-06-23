@@ -2,9 +2,6 @@
 
 ![lock-topology_6_23](https://github.com/JanssenProject/jans/assets/3717101/ca3e2fb5-5848-402a-9ff0-0423fd0d6040)
 
-
-[original requirements](https://github.com/JanssenProject/jans/wiki/Jans-PDP-Mesh)
-
 ## JS App
 
 * Needs to call the WASM component using a few javascript lines of code (ideally 1-2)
