@@ -32,13 +32,13 @@ Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `
 
 * **`APPLICATION_NAME`** : Human friendly identifier for this application
 
-* **`POLICY_STORE_URI`** : URI where Cedarling can get zip file with the Cedar policies, Cedar Schema, and Trusted Issuer JSON. This file can be local.
+* **`POLICY_STORE_URI`** : Location of policy store JSON, used if policy store is not local, or retreived from Lock Master.
 
-* **`LOCK_MASTER_CONFIGURATION_URI`** : URI where Cedarling can get JSON file with all required metadata about Lock Master, e.g. `https://acme.com/.well-known/lock-master-configuration`
+* **`LOCK_MASTER_CONFIGURATION_URI`** : URI where Cedarling can get JSON file with all required metadata about Lock Master, i.e. `.well-known/lock-master-configuration`.
 
-* **`SSA_JWT`** : SSA that Cedarling can use during dynamic client registration for Lock Master deployments.
+* **`LOCK_SSA_JWT`** : SSA for DCR in a Lock Master deployment. The Cedarling will validate this SSA JWT prior to DCR.
 
-* **`POLICY_STORE_ID`** : A way for the Cedarling to request a specific policy store from Lock Master
+* **`POLICY_STORE_ID`** : The identifier needed for Lock Master deployments.
 
 * **`LOG_LEVEL`** : Controls the verbosity of Cedar logging.
 
