@@ -26,8 +26,6 @@ decision_result = authz(input)
 
 ## Bootstrap properties
 
-Either `POLICY_STORE_URI` or `LOCK_MASTER_CONFIGURATION_URI` must be provided. `SSA_JWT` may be required for client registration to call the Lock Master endpoints. 
-
 * **`APPLICATION_NAME`** : Human friendly identifier for this application
 
 * **`POLICY_STORE_URI`** : Location of policy store JSON, used if policy store is not local, or retreived from Lock Master.
