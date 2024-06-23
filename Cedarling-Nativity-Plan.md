@@ -62,7 +62,7 @@ The policy store is a JSON file that contains all the data the Cedarling needs t
 2. Cedar Policies - JSON format Policy Set file (beware CLI bug [cedar-950](https://github.com/cedar-policy/cedar/issues/950))
 3. Trusted Issuers - JSON file with below syntax
 
-`cedar_store.json` schema
+`cedarling_store.json` schema
 
 ```
 {
