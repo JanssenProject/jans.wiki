@@ -256,3 +256,10 @@ namespace Jans {
 
 [Swagger UI](https://gluu.org/swagger-ui/?url=https://raw.githubusercontent.com/JanssenProject/jans/main/jans-lock/lock-master.yaml)
 
+## Cedarling token validation
+
+* Validate signature from Trusted Issuer
+* Discard id_token if `aud` does not match access_token `client_id` 
+* Discard any Userinfo token not associated with a `sub` from the id_token
+* If Cedarling is Locked, check token status
+
