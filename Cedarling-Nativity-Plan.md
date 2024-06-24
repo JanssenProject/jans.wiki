@@ -30,6 +30,8 @@ decision_result = authz(input)
 
 * **`APPLICATION_NAME`** : Human friendly identifier for this application
 
+* **`LOCK`** : Enabled | Disabled. If Enabled, the Cedarling will connect to the Lock Master for policies, and subscribe for SSE events. 
+
 * **`POLICY_STORE_URI`** : Location of policy store JSON, used if policy store is not local, or retreived from Lock Master.
 
 * **`LOCK_MASTER_CONFIGURATION_URI`** : URI where Cedarling can get JSON file with all required metadata about Lock Master, i.e. `.well-known/lock-master-configuration`.
@@ -53,6 +55,8 @@ decision_result = authz(input)
 * **`SIGNATURE_ALGORITHMS_SUPPORTED`** : ....
 
 * **`SIGNATURE_VALIDATION`** : Enabled | Disabled 
+
+* **`REQUIRE_AUD_VALIDATION`** : Enabled | Disabled. Controls if Cedarling will discard id_token without an access token with the corresponding client_id.
 
 ## Cedarling Policy Store
 
