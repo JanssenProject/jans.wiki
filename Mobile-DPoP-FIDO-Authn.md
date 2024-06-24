@@ -22,7 +22,7 @@ participant API
 participant App Store
 
 fontfamily mono
-autonumber=1
+autonumber 1
 
 critical Download App
 Person->App Store: Search for App
