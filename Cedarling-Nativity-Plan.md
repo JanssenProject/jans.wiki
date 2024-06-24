@@ -38,7 +38,7 @@ decision_result = authz(input)
 
 * **`LOCK_SSA_JWT`** : SSA for DCR in a Lock Master deployment. The Cedarling will validate this SSA JWT prior to DCR.
 
-* **`POLICY_STORE_ID`** : The identifier needed for Lock Master deployments.
+* **`POLICY_STORE_ID`** : The identifier of the policy stored needed only for Lock Master deployments.
 
 * **`LOG_LEVEL`** : Controls the verbosity of Cedar logging.
 
