@@ -12,8 +12,8 @@ input = {
            "id_token": "...", 
            "userinfo_token": ["..."], 
            "tx_token": ["..."],
-           "resource": "ReportXYZ",
-           "action": "View",
+           "resource": "ChessApp",
+           "action": "Execute",
            "context": {
                        "network_type": "VPN",
                        "user_agent": "Chrome 125.0.6422.77 (Official Build) (arm64)"
