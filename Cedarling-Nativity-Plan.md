@@ -52,9 +52,9 @@ decision_result = authz(input)
 
 * **`SIGNATURE_VALIDATION`** : Enabled | Disabled 
 
-## Policy Store
+## Cedarling Policy Store
 
-The policy store is a JSON file that contains all the data the Cedarling needs to verify JWT tokens and evaluate policies:
+The Cedarling Policy Store is a JSON file that contains all the data the Cedarling needs to verify JWT tokens and evaluate policies:
 
 1. Cedar Schema - JSON format Schema file
 2. Cedar Policies - JSON format Policy Set file (beware CLI bug [cedar-950](https://github.com/cedar-policy/cedar/issues/950))
