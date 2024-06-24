@@ -259,8 +259,9 @@ namespace Jans {
 
 ## Cedarling token validation
 
-* Validate signature from Trusted Issuer
+* Validate signature from Trusted Issuer (if hash not found in cache)
 * Discard id_token if `aud` does not match access_token `client_id` 
 * Discard any Userinfo token not associated with a `sub` from the id_token
 * If Cedarling is Locked, check token status
+* Check access token and id_token `exp` and `nbf` claims if time sent in Context
 
