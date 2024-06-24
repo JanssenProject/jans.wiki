@@ -15,6 +15,7 @@ input = {
            "resource": "ChessApp",
            "action": "Execute",
            "context": {
+                       "ip_address": "54.9.21.201",
                        "network_type": "VPN",
                        "user_agent": "Chrome 125.0.6422.77 (Official Build) (arm64)",
                        "time": "1719266610.98636",
