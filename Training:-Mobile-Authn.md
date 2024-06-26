@@ -12,15 +12,15 @@ Using an SSA to obtain client credentials.
 
 How to do a multi-step backchannel authn flow.
 
-## FIDO Enrollment / Authn
+# FIDO Enrollment / Authn
 
 How to register (new user) using passkeys or authenticate.
 
-## Tokens
+# Tokens
 
 How to obtain a normal OAuth token, and DPoP access tokens--requires token verifier to validate `htm` and `htu` against request.
 
-## Hello World 
+# Hello World 
 
 Build either an iOS or Android app that authenticates against a local Jans install. 
 
