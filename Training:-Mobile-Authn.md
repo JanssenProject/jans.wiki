@@ -16,6 +16,14 @@ How to do a multi-step backchannel authn flow.
 
 How to register (new user) using passkeys or authenticate.
 
+### Enrolment
+
+![enrolment](https://github.com/JanssenProject/jans/assets/32794267/86341db6-682f-4acc-9a3f-9ba42967f30d)
+
+### Authentication
+
+![authentication](https://github.com/JanssenProject/jans/assets/32794267/8cf664db-7359-4fbb-bad1-4d0ee827dd4c)
+
 # Tokens
 
 How to obtain a normal OAuth token, and DPoP access tokens--requires token verifier to validate `htm` and `htu` against request.
