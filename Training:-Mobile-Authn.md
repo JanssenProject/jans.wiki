@@ -77,6 +77,23 @@ Response
 
 How to do a multi-step backchannel authn flow.
 
+After successful Dynamic Client Registration (DCR), the app saves the OIDC client details in the SQLite database. Each time the user opens the app, it checks for these details and, if present, proceeds directly to the passkey enrollment page where the user submits their username and password to continue with the backchannel authentication flow using the Authorization Challenge Endpoint.
+
+The Authorization Challenge Endpoint allows a first-party native client to obtain an authorization code, which can then be exchanged for an access token, enabling a fully browserless OAuth 2.0 experience for native applications. This endpoint adheres to the OAuth 2.0 for First-Party Native Applications specifications.
+
+
+```
+########
+Request
+######## 
+curl -k https://your.janssen.server/jans-auth/restv1/authorization_challenge -d 'grant_type=authorization_code' -d 'scope=openid' -d 'username=admin' -d 'password=secret' -d 'state=0x74ab847000' -d 'nonce=8974ab847000' -d 'client_id=05fd2650–8478–4bca-9488-b14f7219473b'
+
+########
+Response
+########
+{"authorization_code":"cdf09c4a-10f4–467e-9f6f-a697db44b108"}
+```
+
 # FIDO Enrollment / Authn
 
 How to register (new user) using passkeys or authenticate.
