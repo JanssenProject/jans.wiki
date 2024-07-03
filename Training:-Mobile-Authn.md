@@ -101,7 +101,8 @@ How to register (new user) using passkeys or authenticate.
 
 ### Enrolment
 
-![enrolment](https://github.com/JanssenProject/jans/assets/32794267/86341db6-682f-4acc-9a3f-9ba42967f30d)
+![image](https://github.com/JanssenProject/jans/assets/32794267/971ccb8c-3ebd-44b6-8f47-b9b9f0c5e0e4)
+
 
 ### Authentication
 
