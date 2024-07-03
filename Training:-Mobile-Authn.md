@@ -93,7 +93,7 @@ Response
 ########
 {"authorization_code":"cdf09c4a-10f4–467e-9f6f-a697db44b108"}
 ```
-Auth Server provides [AuthorizationChallengeType custom script](https://docs.jans.io/v1.1.2/admin/developer/scripts/authorization-challenge/#script-type-java) which must be used to control Authorization Challenge Endpoint behavior. During user enrollment in aap, username and password verification is expertly guided by the Authorization Challenge script. The script has been enhanced to incorporate passkey verification during the enrolled user's authentication process.
+Auth Server provides [AuthorizationChallengeType custom script](https://docs.jans.io/v1.1.2/admin/developer/scripts/authorization-challenge/#script-type-java) which must be used to control Authorization Challenge Endpoint behavior. During user enrollment in aap, username and password verification is expertly guided by the Authorization Challenge script. The script has been enhanced to incorporate passkey verification during the enrolled user's authentication process. Include an authMethod parameter with values enrol or authenticate in the Authorization Challenge request. This allows the custom script to decide whether to enroll the user (executing username/password verification) or authenticate the user (executing passkey verification).
 
 # FIDO Enrollment / Authn
 
