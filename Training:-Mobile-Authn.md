@@ -106,7 +106,7 @@ How to register (new user) using passkeys or authenticate.
 
 ### Authentication
 
-![authentication](https://github.com/JanssenProject/jans/assets/32794267/8cf664db-7359-4fbb-bad1-4d0ee827dd4c)
+![image](https://github.com/JanssenProject/jans/assets/32794267/1c801fd1-d7cb-4e47-a374-c00e8fc5c9fe)
 
 # Tokens
 
