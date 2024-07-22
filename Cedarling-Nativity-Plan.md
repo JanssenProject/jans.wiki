@@ -8,10 +8,10 @@
 * Input from JS component is object 
 ```
 input = { 
-           "access_token": ["..."], 
+           "access_token": "...", 
            "id_token": "...", 
-           "userinfo_token": ["..."], 
-           "tx_token": ["..."],
+           "userinfo_token": "...", 
+           "tx_token": "...",
            "resource": {"Ticket": {"id": "12345", "creator": "mike@gluu.org", "organization": "gluu"}},
            "action": "Execute",
            "context": {
