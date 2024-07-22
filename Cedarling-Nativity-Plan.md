@@ -13,7 +13,7 @@ input = {
            "userinfo_token": "...", 
            "tx_token": "...",
            "resource": {"Ticket": {"id": "12345", "creator": "mike@gluu.org", "organization": "gluu"}},
-           "action": "Execute",
+           "action": "View",
            "context": {
                        "ip_address": "54.9.21.201",
                        "network_type": "VPN",
