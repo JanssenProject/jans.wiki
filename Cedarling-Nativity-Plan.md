@@ -12,7 +12,7 @@ input = {
            "id_token": "...", 
            "userinfo_token": ["..."], 
            "tx_token": ["..."],
-           "resource": {"ticket": {"id": "12345", "creator": "mike@gluu.org", "organization": "gluu"}},
+           "resource": {"Ticket": {"id": "12345", "creator": "mike@gluu.org", "organization": "gluu"}},
            "action": "Execute",
            "context": {
                        "ip_address": "54.9.21.201",
