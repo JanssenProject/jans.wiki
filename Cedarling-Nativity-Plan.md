@@ -86,7 +86,6 @@ The Cedarling Policy Store is a JSON file that contains all the data the Cedarli
 Because it's out of scope of Cedar, we need to define this: 
 
 ```
-[
 {"name": "Google", 
  "Description": "Consumer IDP", 
  "openid_configuration_endpoint": "https://accounts.google.com/.well-known/openid-configuration",
@@ -96,7 +95,6 @@ Because it's out of scope of Cedar, we need to define this:
  "tx_tokens": {"trusted": True}
 },
 ...
-]
 ```
 
 ## Cedarling Modules
