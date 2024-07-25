@@ -38,6 +38,8 @@ decision_result = authz(input)
 
 * **`CEDARLING_REQUIRE_AUD_VALIDATION`** : Enabled | Disabled. Controls if Cedarling will discard id_token without an access token with the corresponding client_id.
 
+* **`CEDARLING_ROLE_MAPPING`** : Default: `{"id_token": "role", "userinfo_token": "role"}` but the role may be sent as an access token, or with a different identifier. For example, for Ping Identity, you might see `{"userinfo_token": "memberOf"}`.
+
 * **`CEDARLING_LOG_LEVEL`** : Controls the verbosity of Cedar logging.
 
 The following bootstrap properties are only needed for enterprise deployments.
