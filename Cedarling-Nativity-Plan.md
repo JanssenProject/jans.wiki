@@ -274,3 +274,14 @@ namespace Jans {
 * If Cedarling is Locked, check token status
 * Check access token and id_token `exp` and `nbf` claims if time sent in Context
 
+## Lock Design Goals
+
+Original design goals of Jans Lock and the Cedarling:
+
+* Move the PDP to the edge of the network--the browser itself.
+* Make the PDP performant and deterministic (i.e. milliseond statup time and always return a 
+  PERMIT/DENY response).
+* Empower application developers to author policies appropriate for the resources and actions 
+they need to protect.
+* Centralilze audit and health data collection
+* Send updates to the Cedarlings from the Lock Master to enable realtime attack mitigation
