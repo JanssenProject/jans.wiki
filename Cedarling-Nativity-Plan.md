@@ -76,6 +76,7 @@ The Cedarling Policy Store is a JSON file that contains all the data the Cedarli
 
 ```
 {
+    "app_id": "",
     "policies": {...},
     "schema": {...},
     "trusted_idps": []
