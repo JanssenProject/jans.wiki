@@ -5,8 +5,8 @@ This spec leverages the following IETF drafts
 * [The Use of Attestation in OAuth 2.0 Dynamic Client Registration](https://www.ietf.org/archive/id/draft-tschofenig-oauth-attested-dclient-reg-00.html).
 * [OAuth 2.0 Demonstrating Proof-of-Possession at the Application Layer (DPoP)](https://www.ietf.org/archive/id/draft-ietf-oauth-dpop-16.html)
 
+![mobile-dpop](https://github.com/user-attachments/assets/c0901674-3811-4978-9c64-249eb0db1bb5)
 
-![Mobile Authentication with DPoP and FIDO)](https://github.com/JanssenProject/jans/assets/3717101/c4aac578-056f-456d-a811-44fbfcfc65ef)
 
 
 ```
