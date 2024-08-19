@@ -26,7 +26,8 @@ This section shows how to run Fido2 server, for example
 
 1. Start OpenDJ from local folder.
 2. Connect to OpenDJ with Apache DS plugin and update config
-![изображение](https://github.com/user-attachments/assets/689c4be4-1661-4b9e-ba98-036dc3d3dfc5)
+![изображение](https://github.com/user-attachments/assets/66237539-0521-49cd-b1b4-14c868243921)
+
 
 3. Configure new Jetty Webapp run configuration. Here are screenshots:
 ![изображение](https://github.com/user-attachments/assets/b98c31db-45b9-424f-b8c4-8a2f50b649dd)
@@ -39,8 +40,9 @@ This section shows how to run Fido2 server, for example
 
 
 ## Expected result
-![изображение](https://github.com/user-attachments/assets/463097a6-e4a6-4ec6-8098-bbea2066d220)
+![изображение](https://github.com/user-attachments/assets/fa86fa36-732a-438f-9967-6033409c8832)
 
-![изображение](https://github.com/user-attachments/assets/c55dfaa4-525f-481c-87ba-ee446bd72c94)
+![изображение](https://github.com/user-attachments/assets/5eedc7da-c71e-47fb-80e8-540f61321bff)
+
  
 
