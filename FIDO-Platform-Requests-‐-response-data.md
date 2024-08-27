@@ -64,3 +64,15 @@
   "authenticatorAttachment": "platform"
 }
 ```
+
+### Authentication options
+
+```
+{
+  "challenge": "3jd6jPT-oL5Dw10BT8EAdrxky2QRduqjRBUBeEgeLcC-0NbsRRoSd92Y0Cz7Ah7ISa7CfcXK2pzE8rRGuXwdtQ",
+  "timeout": 60000,
+  "rpId": "webauthn.io",
+  "allowCredentials": [],
+  "userVerification": "preferred"
+}
+```
