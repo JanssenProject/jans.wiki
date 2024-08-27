@@ -38,3 +38,29 @@
   }
 }
 ```
+
+### Registration response
+
+```
+{
+  "id": "f41BebMgcmMJ9RcyfwaYEdT7bHf2LfaK_k4JbXdA9fo",
+  "rawId": "f41BebMgcmMJ9RcyfwaYEdT7bHf2LfaK_k4JbXdA9fo",
+  "response": {
+    "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikdKbqkhPJnC90siSSsyDPQCYqlMGpUKA5fyklC2CEHvBFAAAAAAAAAAAAAAAAAAAAAAAAAAAAIH-NQXmzIHJjCfUXMn8GmBHU-2x39i32iv5OCW13QPX6pQECAyYgASFYIE7mmEipxDsQDI9g58J4B6sgI5zU3ImV-FIWuBNMIBEqIlgg7erW9BKbDFhdp9iTyWDAsza-xo3PB3jRowp0sKDktNo",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiRWU3REtLYzE5ZWFFN2xac2JUS0k5c1NLN1pUczFUWC1ZbXIzdWlCWVpCSm9kVDRFbHNMN0VnSmJZaXpMbHo1dEM3MVRlMFF4NHo3TzRvTk00aWhBZ1EiLCJvcmlnaW4iOiJodHRwczovL3dlYmF1dGhuLmlvIiwiY3Jvc3NPcmlnaW4iOmZhbHNlLCJvdGhlcl9rZXlzX2Nhbl9iZV9hZGRlZF9oZXJlIjoiZG8gbm90IGNvbXBhcmUgY2xpZW50RGF0YUpTT04gYWdhaW5zdCBhIHRlbXBsYXRlLiBTZWUgaHR0cHM6Ly9nb28uZ2wveWFiUGV4In0",
+    "transports": [
+      "internal"
+    ],
+    "publicKeyAlgorithm": -7,
+    "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETuaYSKnEOxAMj2DnwngHqyAjnNTciZX4Uha4E0wgESrt6tb0EpsMWF2n2JPJYMCzNr7Gjc8HeNGjCnSwoOS02g",
+    "authenticatorData": "dKbqkhPJnC90siSSsyDPQCYqlMGpUKA5fyklC2CEHvBFAAAAAAAAAAAAAAAAAAAAAAAAAAAAIH-NQXmzIHJjCfUXMn8GmBHU-2x39i32iv5OCW13QPX6pQECAyYgASFYIE7mmEipxDsQDI9g58J4B6sgI5zU3ImV-FIWuBNMIBEqIlgg7erW9BKbDFhdp9iTyWDAsza-xo3PB3jRowp0sKDktNo"
+  },
+  "type": "public-key",
+  "clientExtensionResults": {
+    "credProps": {
+      "rk": true
+    }
+  },
+  "authenticatorAttachment": "platform"
+}
+```
