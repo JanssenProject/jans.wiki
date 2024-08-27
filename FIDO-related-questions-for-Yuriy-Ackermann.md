@@ -2,5 +2,5 @@
 
 2. "usb", "ble", "nfc", "internal", "net", "qr" - Line 462, AttestationService
 
-3. 
+3. platform attestation - direct / indirect? 
 
