@@ -76,3 +76,20 @@
   "userVerification": "preferred"
 }
 ```
+
+Authentication response
+
+```
+{
+  "id": "f41BebMgcmMJ9RcyfwaYEdT7bHf2LfaK_k4JbXdA9fo",
+  "rawId": "f41BebMgcmMJ9RcyfwaYEdT7bHf2LfaK_k4JbXdA9fo",
+  "response": {
+    "authenticatorData": "dKbqkhPJnC90siSSsyDPQCYqlMGpUKA5fyklC2CEHvAFAAAAAg",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiM2pkNmpQVC1vTDVEdzEwQlQ4RUFkcnhreTJRUmR1cWpSQlVCZUVnZUxjQy0wTmJzUlJvU2Q5MlkwQ3o3QWg3SVNhN0NmY1hLMnB6RThyUkd1WHdkdFEiLCJvcmlnaW4iOiJodHRwczovL3dlYmF1dGhuLmlvIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+    "signature": "MEUCIQC_Hcrt63OZ6xzaYm4M8_H0jGRO3fSy_Q4QXPsjjqGiWAIgEQy2MwRHTqNoT-WPGYKSq_kWZR76PqzGDC3ejxp7iKA",
+    "userHandle": "s0QY0JEMuqUXlPUREJwc9QFE3MpOfFI2-plJln_S0Bs"
+  },
+  "type": "public-key",
+  "clientExtensionResults": {},
+  "authenticatorAttachment": "platform"
+}
