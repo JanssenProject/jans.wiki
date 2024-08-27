@@ -77,7 +77,7 @@
 }
 ```
 
-Authentication response
+### Authentication response
 
 ```
 {
