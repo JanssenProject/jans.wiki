@@ -2,5 +2,9 @@
 
 2. "usb", "ble", "nfc", "internal", "net", "qr" - Line 462, AttestationService
 
-3. platform attestation - direct / indirect? 
+3. platform attestation -  indirect? remove?
+
+4. https://github.com/JanssenProject/jans/issues/8909 - Hybrid (attestation + non-attestation) - direct + none?
+
+
 
