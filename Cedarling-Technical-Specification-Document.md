@@ -68,9 +68,11 @@ input = {
 decision_result = authz(input);
 ```
 
+![diagram for auth jwt tokens](https://docs.jans.io/head/assets/lock-cedarling-diagram-2.jpg)
+
 Core schema:
 
-```json
+```
 namespace Jans {
     // ******  TYPES  ******
     type Url = {
