@@ -17,22 +17,34 @@ Key features of the `Cedarling` include:
 `Cedarling` consists of several engines as summarized below:
 
 - **Init Engine**
+  - From Log Engine, enable logging
   - Read bootstrap properties
-  - In Cedar Engine:
+  - From Cedar Engine:
     - Load Schema
     - Load policy store
 - **Authz Engine**
-  - Map JWT and resource to Cedar entities and evaluate policies
-  - In Cedar Engine:
-    - Evaluate if User allowed
-    - Evaluate if Client allowed
+  - From Log Engine, enable logging
+  - From JWT Engine:
+    - Extract data JWTs
+    - Validate JWTs
+    - Map JWTs into entities
+  - From Cedar Engine:
+    - Evaluate policies
+       - Evaluate if User allowed
+       - Evaluate if Client allowed
+  - From Lock Engine:
+    - Insert evaluation into logs `/audit`
 - **JWT Engine**
-  - Business logic to extract data from JWTs
+  - Extract data from JSON (JWTs)
   - Validate JWT signature and status
+  - Construct Entities and context
 - **Log Engine**
   - Log all authz and init events
 - **Cedar Engine**
-  - AWS Cedar Engine
+  - Communicate with Cedar instance
+  - Load Schema 
+  - From Lock Engine, Load policy store `/config`
+  - Evaluate policies
 - **Lock Engine**
   - Dynamic Client Registration
   - Get policy store from `/config`
@@ -160,13 +172,110 @@ namespace Jans {
 
 ### Main Models
 
-- InputRequest
-- IdToken
-- AccessToken
+- InputRequest: input sent to `Cedarling` WASM
+```rust
+ pub struct InputRequest {
+   pub access_token: AccessToken,
+   pub id_token: IdToken,
+   pub userinfo_token: UserInfoToken,
+   pub tx_token: TxToken,
+   pub action: Entity,
+   pub resource: Entity,
+   pub context: Entity,
+ }
+
+```
+- IdToken: containing user information
+```rust
+pub struct IdToken {
+    pub acr: Vec<String>,
+    pub amr: String,
+    pub aud: String,
+    pub azp: String,
+    pub birthdate: String,
+    pub email: String,
+    pub exp: i64,
+    pub iat: i64,
+    pub iss: TrustedIssuer,
+    pub jti: String,
+    pub name: String,
+    pub phone_number: Option<String>,
+    pub role: Vec<String>,
+    pub sub: String,
+}
+
+```
+- AccessToken: Represents an access token
+```rust
+pub struct AccessToken {
+    pub aud: String,
+    pub exp: i64,
+    pub iat: i64,
+    pub iss: TrustedIssuer,
+    pub jti: String,
+    pub scope: String,
+}
+```
 - UserInfoToken
-- TxToken (Transaction Token)
-- Action
-- Resource
-- Context
+
+```rust
+pub struct UserInfoToken {
+    pub aud: String,
+    pub birthdate: String,
+    pub email: String,
+    pub exp: i64,
+    pub iat: i64,
+    pub iss: TrustedIssuer,
+    pub jti: String,
+    pub name: String,
+    pub phone_number: String,
+    pub role: Vec<String>,
+    pub sub: String,
+}
+```
+- TxToken (Transaction Token): //TODO
+- Entity: A principal, an action, or a resource that is part of your application are all represented in Cedar as entities. Entities are referenced by their type and identifier, together called the entity’s unique identifier (UID).
+```rust
+pub struct Entity {
+    type: String, //TODO: type to be changed
+    Identifier: String, //TODO: type to be changed
+}
+```
+- Context: used to provide details specific to a request, such as the date and time the request was sent, the IP address the request originated from, or whether the user was authenticated using a multi-factor authentication device.
+```rust
+pub struct Context {
+    pub ip_address: IpAddr,
+    pub network_type: String,
+    pub user_agent: String,
+    pub operating_system: String,
+    pub device_health: Vec<String>,
+    pub current_time: i64,
+    pub geolocation: Vec<String>,
+    pub fraud_indicators: Vec<String>,
+}
+```
 - User
+```rust
+pub struct User {
+    pub sub: String,
+    pub username: String,
+    pub email: String,
+    pub phone_number: String,
+    pub role: String,
+}
+```
 - Client
+```rust
+pub struct Client {
+    pub client_id: String,
+    pub iss: TrustedIssuer,
+}
+```
+
+
+
+## References
+- https://docs.cedarpolicy.com/
+- https://docs.cedarpolicy.com/overview/terminology.html
+- https://docs.jans.io/v1.1.4/admin/lock/cedarling/
+- https://github.com/cedar-policy
