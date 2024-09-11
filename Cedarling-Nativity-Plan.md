@@ -1,6 +1,6 @@
 ## Topology Diagram
 
-![lock-topology_6_23](https://github.com/JanssenProject/jans/assets/3717101/ca3e2fb5-5848-402a-9ff0-0423fd0d6040)
+![nativity-graphic](https://github.com/user-attachments/assets/917b2e3b-f808-4b85-8889-2bcdddf178cd)
 
 ## JS App
 
