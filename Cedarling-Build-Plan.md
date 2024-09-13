@@ -13,6 +13,6 @@ Each of these should be a single PR
 * Evaluate negative authz request if User is not allowed and diagnostics are returned
 * Evaluate positive authz request if Client is allowed and return result
 * Evaluate negative authz request if Client is not allowed and diagnostics are returned
-* Make sure all combinations of results are correct: (user ok, client ok), (user ok, client not ok), (user not ok, client ok), (user not ok, client not ok)
+* Test all authz combinations of results are correct: (user ok, client ok), (user ok, client not ok), (user not ok, client ok), (user not ok, client not ok)
 
 
