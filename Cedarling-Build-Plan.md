@@ -2,6 +2,7 @@
 
 Each of these should be a single PR
 
+* Define `init`, `authz`, and `log` interfaces which return `True`
 * Log Startup message
 * Read bootrap properties
 * Parse Policies - both valid and invalid
