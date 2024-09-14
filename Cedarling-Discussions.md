@@ -212,5 +212,36 @@ impl Repository for InMemoryRepository {
 ```
 **Why:** Traits allow for decoupling implementation details from high-level logic. This makes your code more extensible and easier to test by enabling dependency injection and mock implementations.
 
+# Clarity in Error Handling
 
+Custom error types: Use custom error types for clear and descriptive error handling. Create a centralized [error.rs](https://error.rs/) file to define common error types across the project.
+Result and Option: Leverage Rust’s Result and Option types extensively to handle potential errors and absence of values in a type-safe way.
+Error propagation: Use ? for concise error propagation and implement the std::error::Error trait on custom error types.
 
+**Example custom error type:**
+
+```
+#[derive(Debug)]
+pub enum MyError {
+    NotFound,
+    DatabaseError(String),
+}
+
+impl std::fmt::Display for MyError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            MyError::NotFound => write!(f, "Item not found"),
+            MyError::DatabaseError(e) => write!(f, "Database error: {}", e),
+        }
+    }
+}
+```
+
+impl std::error::Error for MyError {}
+
+**Why:** Well-defined error types and clear handling make it easier to debug, test, and maintain the project.
+
+# Organize Tests Effectively
+
+**Unit tests:** Place unit tests inside the same module they are testing using a #[cfg(test)] block.
+**Integration tests: **Use the root tests/ directory for integration tests that test the interaction between multiple modules or crates.
