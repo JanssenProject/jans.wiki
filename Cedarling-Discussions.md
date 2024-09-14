@@ -33,7 +33,7 @@ src/
 
 Proper documentation in a large Rust project is crucial to ensure that the codebase is maintainable, understandable, and usable by other developers. Rust provides several tools and conventions that encourage good documentation practices, including rustdoc for generating API documentation from comments and other markdown-based approaches.
 
-## 1. Use Rustdoc for API Documentation
+### 1. Use Rustdoc for API Documentation
 
 - Document every public item: Use /// comments to generate documentation for all public structs, enums, functions, traits, and modules. These comments are extracted by rustdoc to create comprehensive API documentation.
 - Keep documentation up to date: When code changes, update the associated documentation. Outdated documentation can be worse than no documentation.
@@ -61,7 +61,7 @@ impl User {
 ```
 **Why:** This ensures that documentation is closely tied to the code, easy to generate, and always current with the codebase.
 
-## 2. Module-level Documentation
+### 2. Module-level Documentation
 
 - **Provide overviews for each module**: In the `mod.rs` or the top of a module file, use `//!` comments to document the purpose of the module, its design, and how it interacts with other parts of the project. This is particularly useful for explaining the higher-level organization and structure of your code.
 
@@ -78,7 +78,7 @@ pub mod permissions;
 
 **Why**: It gives developers a high-level understanding of what the module is responsible for, making it easier to navigate the code.
 
-## 3. Crate-level Documentation
+### 3. Crate-level Documentation
 
 - **Document the crate root**: In the `lib.rs` or `main.rs` file, include crate-level documentation using `//!`. This documentation should provide an overview of the entire project, its goals, its structure, and any important usage notes. For libraries, this is where you document how to use the crate.
 
@@ -102,23 +102,23 @@ Example:
 
 **Why**: This helps new users or contributors quickly understand the purpose and usage of the entire crate.
 
-## 4. Consistent Markdown Conventions
+### 4. Consistent Markdown Conventions
 
 - **Use markdown for formatting**: Rust documentation comments support markdown, so you can use it for headings, lists, bold/italic text, and code blocks. Use markdown to structure documentation clearly and consistently.
 - **Use code fences**: For code examples, use triple backticks (```) to enclose code snippets. This ensures they are displayed properly when rendered by `rustdoc`.
 
-## 5. Writing Style
+### 5. Writing Style
 
 - **Be concise but descriptive**: Documentation should explain what the code does, why it exists, and how to use it, but it doesn’t need to repeat what the code itself makes obvious.
 - **Avoid technical jargon**: Keep explanations simple and avoid unnecessary jargon. The goal is clarity.
 - **Document the *why***: Beyond describing what a function or module does, document the design decisions and why certain choices were made. This is particularly important in complex systems.
 
-## 6. Use `cargo doc` and `cargo test` Regularly
+### 6. Use `cargo doc` and `cargo test` Regularly
 
 - **Generate docs**: Run `cargo doc --open` to generate and review your project’s documentation. This ensures that your docs are formatted properly and are complete.
 - **Test code examples**: Since Rust's doc examples are integrated with the testing framework, run `cargo test` to ensure that all examples in the documentation are accurate and functioning.
 
-## 7. Examples and Tutorials
+### 7. Examples and Tutorials
 
 - **Create an `examples/` directory**: Rust supports the `examples/` directory, where you can include real-world examples that demonstrate how to use the various parts of your project. This is particularly helpful for large projects.
 - **Link to examples in the documentation**: When writing the API documentation, link to specific examples for more detailed use cases.
@@ -134,12 +134,12 @@ examples/
 
 **Why**: It allows users to learn by exploring real examples without cluttering the main codebase.
 
-## 8. Documentation for Contributors
+### 8. Documentation for Contributors
 
 - **CONTRIBUTING.md**: Include a `CONTRIBUTING.md` file in the root of your project. This should describe the guidelines for contributing to the project, such as how to set up the development environment, coding conventions, and how to write and run tests.
 - **Explain the project’s structure**: For large projects, it’s helpful to include documentation that explains the project’s overall architecture, key modules, and design patterns. This helps new contributors get up to speed quickly.
 
-## 9. Use Doc Comments for Private Functions
+### 9. Use Doc Comments for Private Functions
 
 - **Private functions and internal modules**: While `rustdoc` only generates documentation for public items, it's a good practice to document private functions and modules using `//` comments. This helps internal developers understand the purpose and usage of private code.
 
@@ -154,11 +154,11 @@ fn parse_user_input(input: &str) -> Result<UserInput, ParseError> {
 
 **Why**: Proper internal documentation ensures that team members can work with the code more effectively and minimizes the learning curve for new developers.
 
-## 10. Project-Level README
+### 10. Project-Level README
 
 - **README.md**: Every large project should have a well-written `README.md` file that provides an overview of the project, how to install/use it, and key links (like API documentation, tutorials, etc.). This file should be concise but provide enough information for developers to understand the project’s purpose and start using it.
 
-## 11. Use Rustdoc Lints (`deny(missing_docs)`)
+### 11. Use Rustdoc Lints (`deny(missing_docs)`)
 
 In large Rust projects, it's useful to enforce documentation standards by adding the following at the top of your `lib.rs` or `main.rs`:
 
@@ -168,14 +168,49 @@ In large Rust projects, it's useful to enforce documentation standards by adding
 
 This ensures that all public items are documented, and the compiler will emit warnings if you forget to document something.
 
----
+# Multiple Crates
 
-By following these practices, you can ensure that your large Rust project is well-documented, easy to maintain, and accessible to both users and contributors. Good documentation in Rust projects, when combined with tools like `rustdoc` and tested examples, can significantly improve the developer experience and the overall quality of the project.
+- The one thing we may want to split into a different crate is the "lock" functionality.
+- A developer who is just using the cedarling for a single application may not care about Lock--which is only needed by an organization who has a few applications.
+- Perhaps this would also give the developer the option to ship a smaller cedarling binary
+
+# Use Traits for Abstraction and Extensibility
+
+Trait-based design: Traits allow you to define shared behavior across different types. This is useful for defining abstract interfaces that can be implemented by multiple structs or enums.
+Trait objects and generics: For large projects, using traits with generics or trait objects (dyn Trait) can help create flexible and extensible codebases.
+**Example:**
+
 ```
+pub trait Repository {
+    fn get(&self, id: u32) -> Option<User>;
+    fn save(&self, user: User);
+}
 
+pub struct PostgresRepository;
 
+impl Repository for PostgresRepository {
+    fn get(&self, id: u32) -> Option<User> {
+        // Postgres-specific logic
+    }
 
+    fn save(&self, user: User) {
+        // Postgres-specific logic
+    }
+}
 
+pub struct InMemoryRepository;
+
+impl Repository for InMemoryRepository {
+    fn get(&self, id: u32) -> Option<User> {
+        // In-memory logic
+    }
+
+    fn save(&self, user: User) {
+        // In-memory logic
+    }
+}
+```
+**Why:** Traits allow for decoupling implementation details from high-level logic. This makes your code more extensible and easier to test by enabling dependency injection and mock implementations.
 
 
 
