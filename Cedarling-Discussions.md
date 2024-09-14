@@ -33,7 +33,7 @@ src/
 
 Proper documentation in a large Rust project is crucial to ensure that the codebase is maintainable, understandable, and usable by other developers. Rust provides several tools and conventions that encourage good documentation practices, including rustdoc for generating API documentation from comments and other markdown-based approaches.
 
-1. **Use Rustdoc for API Documentation**
+## 1. Use Rustdoc for API Documentation
 
 - Document every public item: Use /// comments to generate documentation for all public structs, enums, functions, traits, and modules. These comments are extracted by rustdoc to create comprehensive API documentation.
 - Keep documentation up to date: When code changes, update the associated documentation. Outdated documentation can be worse than no documentation.
