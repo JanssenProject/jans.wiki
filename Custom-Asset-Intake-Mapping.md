@@ -42,10 +42,10 @@ Listing of custom asset types that each Janssen Server module accepts:
 
 | Path | Asset Type |
 | ------------- | ------------- |
-| /etc/jans/conf/fido2/authenticator_cert    |  |
-| /etc/jans/conf/fido2/mds/cert              |  |
-| /etc/jans/conf/fido2/mds/toc    |  |
-| /etc/jans/conf/fido2/server_metadata    |  |
+| /etc/jans/conf/fido2/authenticator_cert    | *.pem, *.crt |
+| /etc/jans/conf/fido2/mds/cert              | *.crt |
+| /etc/jans/conf/fido2/mds/toc    | *.jwt |
+| /etc/jans/conf/fido2/server_metadata    | *.json |
 
 
 
