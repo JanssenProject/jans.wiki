@@ -168,13 +168,13 @@ In large Rust projects, it's useful to enforce documentation standards by adding
 
 This ensures that all public items are documented, and the compiler will emit warnings if you forget to document something.
 
-# Multiple Crates
+## Multiple Crates
 
 - The one thing we may want to split into a different crate is the "lock" functionality.
 - A developer who is just using the cedarling for a single application may not care about Lock--which is only needed by an organization who has a few applications.
 - Perhaps this would also give the developer the option to ship a smaller cedarling binary
 
-# Use Traits for Abstraction and Extensibility
+## Use Traits for Abstraction and Extensibility
 
 Trait-based design: Traits allow you to define shared behavior across different types. This is useful for defining abstract interfaces that can be implemented by multiple structs or enums.
 Trait objects and generics: For large projects, using traits with generics or trait objects (dyn Trait) can help create flexible and extensible codebases.
@@ -212,7 +212,7 @@ impl Repository for InMemoryRepository {
 ```
 **Why:** Traits allow for decoupling implementation details from high-level logic. This makes your code more extensible and easier to test by enabling dependency injection and mock implementations.
 
-# Clarity in Error Handling
+## Clarity in Error Handling
 
 Custom error types: Use custom error types for clear and descriptive error handling. Create a centralized [error.rs](https://error.rs/) file to define common error types across the project.
 Result and Option: Leverage Rust’s Result and Option types extensively to handle potential errors and absence of values in a type-safe way.
@@ -241,7 +241,7 @@ impl std::error::Error for MyError {}
 
 **Why:** Well-defined error types and clear handling make it easier to debug, test, and maintain the project.
 
-# Organize Tests Effectively
+## Organize Tests Effectively
 
 **Unit tests:** Place unit tests inside the same module they are testing using a #[cfg(test)] block.
 **Integration tests: **Use the root tests/ directory for integration tests that test the interaction between multiple modules or crates.
