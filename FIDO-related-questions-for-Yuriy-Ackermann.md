@@ -7,5 +7,7 @@ net, qr are for super Gluu
 
 4. https://github.com/JanssenProject/jans/issues/8909 - Hybrid (attestation + non-attestation) - direct + none?
 
+5. https://github.com/JanssenProject/jans/tree/main/jans-linux-setup/jans_setup/static/fido2/authenticator_cert
+
 
 
