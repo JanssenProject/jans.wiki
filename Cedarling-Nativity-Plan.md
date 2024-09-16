@@ -42,9 +42,9 @@ decision_result = authz(input)
 
 * **`CEDARLING_LOG_LEVEL`** : Controls the verbosity of Cedar logging.
 
-* **`CEDARLING_LOG_TYPE`** : `off`, `darkbird`, `std_out`, `lock`
+* **`CEDARLING_LOG_TYPE`** : `off`, `memory`, `std_out`, `lock`
 
-* **`CEDARLING_LOG_EXP_TIME`** : in seconds default to `60`
+* **`CEDARLING_LOG_CACHE_SIZE`** : in case of `memory` store, size of entities in *circular buffer*
 
 The following bootstrap properties are only needed for enterprise deployments.
 
