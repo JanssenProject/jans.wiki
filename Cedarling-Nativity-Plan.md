@@ -44,6 +44,8 @@ decision_result = authz(input)
 
 * **`CEDARLING_LOG_TYPE`** : `lock`
 
+* **`CEDARLING_LOG_EXP_TIME`** : in seconds default to `60`
+
 The following bootstrap properties are only needed for enterprise deployments.
 
 * **`CEDARLING_LOCK`** : Enabled | Disabled. If Enabled, the Cedarling will connect to the Lock Master for policies, and subscribe for SSE events. 
