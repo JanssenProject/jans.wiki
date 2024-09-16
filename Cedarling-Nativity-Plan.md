@@ -42,7 +42,7 @@ decision_result = authz(input)
 
 * **`CEDARLING_LOG_LEVEL`** : Controls the verbosity of Cedar logging.
 
-* **`CEDARLING_LOG_TYPE`** : `lock`
+* **`CEDARLING_LOG_TYPE`** : `off`, `in_memory`, `std_out`, `lock`
 
 * **`CEDARLING_LOG_EXP_TIME`** : in seconds default to `60`
 
