@@ -18,6 +18,7 @@ Listing of custom asset types that each Janssen Server module accepts:
 | /opt/jans/jetty/jans-auth/custom/libs   | *.jars |
 | /opt/jans/jetty/jans-auth/custom/pages    | *.xhtml |
 | /opt/jans/jetty/jans-auth/custom/static    | *.js, *.css, *.png, *.gif, *.jpg, *.jpeg |
+| /etc/certs/jans-auth-keys.pkcs12           | *.pkcs12 |
 
 ## Casa
 
