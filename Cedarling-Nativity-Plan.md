@@ -42,7 +42,7 @@ decision_result = authz(input)
 
 * **`CEDARLING_LOG_LEVEL`** : Controls the verbosity of Cedar logging.
 
-* **`CEDARLING_LOG_TYPE`** : `file`, `STD_OUT`, `lock`
+* **`CEDARLING_LOG_TYPE`** : `lock`
 
 The following bootstrap properties are only needed for enterprise deployments.
 
