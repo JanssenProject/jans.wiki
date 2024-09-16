@@ -42,6 +42,8 @@ decision_result = authz(input)
 
 * **`CEDARLING_LOG_LEVEL`** : Controls the verbosity of Cedar logging.
 
+* **`CEDARLING_LOG_TYPE`** : `file`, `STD_OUT`, `lock`
+
 The following bootstrap properties are only needed for enterprise deployments.
 
 * **`CEDARLING_LOCK`** : Enabled | Disabled. If Enabled, the Cedarling will connect to the Lock Master for policies, and subscribe for SSE events. 
