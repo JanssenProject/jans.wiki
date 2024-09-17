@@ -22,7 +22,7 @@
 | Name          | Description   | Type | 
 | ------------- |---------------| ----- |
 | **time**     | Time of decision | integer |
-| **logtype** | `audit`, `system` | string | 
+| **logkind** | `audit`, `system` | string | 
 | **request_id** | unique id of the request | string | 
 | **pdp_id**  | unique id of cedarling | string |
 | **application_id** | name of application from bootstrap properties | string | 
