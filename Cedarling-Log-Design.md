@@ -1,6 +1,6 @@
 ## Goals
 * Automatic memory mangement (expiration)
-* Does block authz decisions
+* Does not block authz decisions
 * Filterable
 
 ## Possible Solutions
