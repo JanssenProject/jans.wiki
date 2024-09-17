@@ -55,7 +55,7 @@ For now, in the configuration, we have these log types:
 
 * Off
 * InMemory
-* StdOut
+* StdOut -- will be implemented later
 * Lock -- will be implemented later
 
 `Off` means that we don't want to log anything. So the implementation of this logger is trivial.
