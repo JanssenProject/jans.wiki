@@ -21,16 +21,16 @@
 
 | Name          | Description   | Type | 
 | ------------- |---------------| ----- |
-| timestamp     | Time of decision | integer |
-| request_id | unique id of the request | string | 
-| pdp_id  | unique id of cedarling | string |
-| application_id | name of application | string | 
-| decision | `ALLOW` or `DENY` | string | 
-| Principal | Cedar principal | string |
-| Action | Cedar Action | string | 
-| Resource | Cedar Resource | string | 
-| Context | Cedar Context | string | 
-| diagnostics | Any resulting diagnostics | string | 
+| **timestamp**     | Time of decision | integer |
+| **request_id** | unique id of the request | string | 
+| **pdp_id**  | unique id of cedarling | string |
+| **application_id** | name of application | string | 
+| **decision** | `ALLOW` or `DENY` | string | 
+| **Principal** | Cedar principal | string |
+| **Action** | Cedar Action | string | 
+| **Resource** | Cedar Resource | string | 
+| **Context** | Cedar Context | string | 
+| **diagnostics** | Any resulting diagnostics | string | 
 
 ___
 
