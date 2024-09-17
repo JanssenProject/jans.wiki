@@ -70,7 +70,7 @@ This type of logger implements the `Log` trait from `log` crate. When `log` meth
 
 Also, the `InMemory` logger has a method that retrieves accumulated logs from the buffer and resets them. This method named `pop_logs`
 
-`LoggerFacade` that wraps all loggers also has the method `pop_logs`. When we call this method, we get all accumulated logs logger. But when initialized not the `InMemory` logger, we will get only an empty vector.
+`LoggerFacade` that wraps all loggers also has the method `pop_logs`. When we call this method, we get all accumulated logs in logger. But when initialized not the `InMemory` logger, we will get only an empty vector.
 
 In the `log` module, we have a function `pop_logs`. It calls `pop_logs` of `GLOBAL_LOGGER` (`LoggerFacade` type), and returns accumulated logs if we have.
 
