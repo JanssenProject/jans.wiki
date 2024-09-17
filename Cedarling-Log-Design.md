@@ -11,3 +11,7 @@
 ## Persistence
 * rust4j
 * log interface (send logs to external program like Log4j)
+
+## Bootstrap properties
+
+* **cedarling_log_type**
