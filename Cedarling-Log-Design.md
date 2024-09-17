@@ -24,7 +24,7 @@
 | **timestamp**     | Time of decision | integer |
 | **request_id** | unique id of the request | string | 
 | **pdp_id**  | unique id of cedarling | string |
-| **application_id** | name of application | string | 
+| **application_id** | name of application from bootstrap properties | string | 
 | **decision** | `ALLOW` or `DENY` | string | 
 | **Principal** | Cedar principal | string |
 | **Action** | Cedar Action | string | 
