@@ -3,8 +3,9 @@
 * Does not block authz decisions
 * Searchable / Filterable
 
-## Possible Solutions
+## Possible Database backends
 * **Darkbird**
+* Nebari
 * Sled
 * Circular Queue
 
