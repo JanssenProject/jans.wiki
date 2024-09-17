@@ -60,7 +60,7 @@ For now, in the configuration, we have these log types:
 
 `Off` means that we don't want to log anything. So the implementation of this logger is trivial.
 
-`StdOut` means that we want to log in to the `stdout`. And we can get the existing implementation.
+`StdOut` means that we want to log to `stdout`. And we can get the existing implementation.
 
 `InMemory` means that we want to store logs in memory and pop them when the user wants.
 
