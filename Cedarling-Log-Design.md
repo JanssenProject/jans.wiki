@@ -21,7 +21,7 @@
 
 | Name          | Description   | Type | 
 | ------------- |---------------| ----- |
-| **timestamp**     | Time of decision | integer |
+| **time**     | Time of decision | integer |
 | **request_id** | unique id of the request | string | 
 | **pdp_id**  | unique id of cedarling | string |
 | **application_id** | name of application from bootstrap properties | string | 
