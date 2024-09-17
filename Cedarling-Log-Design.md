@@ -22,6 +22,7 @@
 | Name          | Description   | Type | 
 | ------------- |---------------| ----- |
 | **time**     | Time of decision | integer |
+| **Type** | `audit`, `system` | string | 
 | **request_id** | unique id of the request | string | 
 | **pdp_id**  | unique id of cedarling | string |
 | **application_id** | name of application from bootstrap properties | string | 
@@ -31,7 +32,7 @@
 | **Resource** | Cedar Resource | string | 
 | **Context** | Cedar Context | string | 
 | **diagnostics** | Any resulting diagnostics | string | 
-
+| **msg** | Any other message | string | 
 ___
 
 # Cedarling Log design
