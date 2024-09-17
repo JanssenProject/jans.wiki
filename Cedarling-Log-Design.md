@@ -1,14 +1,14 @@
 ## Goals
 * Automatic memory mangement (expiration)
 * Does not block authz decisions
-* Filterable
+* Searchable / Filterable
 
 ## Possible Solutions
+* **Darkbird**
 * Sled
-* Darkbird
 * Circular Queue
 
-## Persistence
+## Persistence (for stdout)
 * rust4j
 * log interface (send logs to external program like Log4j)
 
@@ -16,6 +16,21 @@
 
 * **cedarling_log_type**
 
+## Log Schema
+
+
+| Name          | Description   | Type | 
+| ------------- |---------------| ----- |
+| timestamp     | Time of decision | integer |
+| request_id | unique id of the request | string | 
+| pdp_id  | unique id of cedarling | string |
+| application_id | name of application | string | 
+| decision | `ALLOW` or `DENY` | string | 
+| Principal | Cedar principal | string |
+| Action | Cedar Action | string | 
+| Resource | Cedar Resource | string | 
+| Context | Cedar Context | string | 
+| diagnostics | Any resulting diagnostics | string | 
 
 ___
 
@@ -85,4 +100,6 @@ Was implemented json encoder for log messages. It allows us to use same json log
 
 ## Visual structure
 ![image](https://github.com/user-attachments/assets/53fd99d9-a799-4b4b-ae86-3fa15637b803)
+
+
 
