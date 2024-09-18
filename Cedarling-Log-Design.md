@@ -169,7 +169,7 @@ Watching logs interface:
 * `register_watcher(watcher: func(&LogRequest))`
   * watcher is a function that will be called every time when new authorization request will be logged.
   * is used for tracking authorization requests in real time
-  * _probably we need return wrapped srtucture with some ID to unregister watcher_
+  * _probably we need return wrapped structure with some ID to unregister watcher_
 * `pop_logs() -> Vec<LogRequest>`
   * return all authorization requests that was logged and not evicted.
 
