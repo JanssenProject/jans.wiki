@@ -22,7 +22,6 @@
 * subscribeToLogStream() - Enables real-time log streaming, where developers can subscribe to a stream of logs as they are generated.
 * getLogById(id: String) - get specific log
 * getLogIds() - returns a list of all log ids.
-* filterLogs(field, value) - for example, decision = DENY, or action = view ...
 
 ## Cedarling log types
 
