@@ -5,6 +5,7 @@
 | **id**     | unique identifier for this event | string |
 | **time**     | Time of decision | integer |
 | **logkind** | `decision`, `system`, `metric` | string | 
+| **request_id** | unique id of the request | string | 
 | **pdp_id**  | unique id of cedarling | string |
 | **application_id** | name of application from bootstrap properties | string | 
 | **decision** | `ALLOW` or `DENY` | string | 
