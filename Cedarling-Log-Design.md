@@ -143,6 +143,7 @@ ___
 
 | Name          | Description   | Type | 
 | ------------- |---------------| ----- |
+| **logid**     | unique identifier for log message | string |
 | **time**     | Time of decision | integer |
 | **logkind** | `decision`, `system`, `metric` | string | 
 | **request_id** | unique id of the request | string | 
