@@ -156,6 +156,23 @@ ___
 | **diagnostics** | Any resulting diagnostics | string | 
 | **msg** | Any other message | string | 
 ___
+# Cedarling log interface
+
+Logging interface:
+
+* `log_request(request: LogRequest)
+  * LogRequest it is a struct that holds all information about authorization request, [Log Schema section](.#log-schema)
+  * is used for log authorization request
+
+Watching logs interface:
+
+* `register_watcher(watcher: func(&LogRequest))`
+  * watcher is a function that will be called every time when new authorization request will be logged.
+  * is used for tracking authorization requests in real time
+  * _probably we need return wrapped srtucture with some ID to unregister watcher_
+* `pop_logs() -> Vec<LogRequest>`
+  * return all authorization requests that was logged and not evicted.
+
 
 # Cedarling Log design
 
