@@ -19,7 +19,7 @@
 
 ## Log Interface
 
-* subscribeToLogStream() - Enables real-time log streaming, where developers can subscribe to a stream of logs as they are generated.
+* popLogs() - Return logs and remove them from the Cedarling DB
 * getLogById(id: String) - get specific log
 * getLogIds() - returns a list of all log ids.
 * filterLogs(field, value) - for example, decision = DENY, or action = view ...
