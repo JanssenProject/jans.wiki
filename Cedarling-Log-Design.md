@@ -160,7 +160,7 @@ ___
 
 Logging interface:
 
-* `log_request(request: LogRequest)
+* `log_request(request: LogRequest)`
   * LogRequest it is a struct that holds all information about authorization request, [Log Schema section](.#log-schema)
   * is used for log authorization request
 
