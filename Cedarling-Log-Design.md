@@ -4,10 +4,108 @@
 * Searchable / Filterable
 
 ## Possible Database backends
+
 * **Darkbird**
 * Nebari
 * Sled
 * Circular Queue
+
+### Advantages and disadvantages of Database backends
+
+#### [Darkbird](https://github.com/Rustixir/darkbird)  
+
+##### Advantages
+
+* Expiration: from vsn 6.0.0 support key expiry.
+
+* In-memory: Data is stored in memory, with two modes (DiskCopies, RamCopies), the first persisting data to disk and reloading the data into memory after restart.
+  * probably allows us to use it with WASM
+
+* Concurrency: Uses a high-concurrent HashMap (DashMap) and doesn't require Mutex/RwLock for thread synchronization.
+
+* Indexing: Supports indexing, allowing for dynamic decision-making about which document fields to index.
+
+##### Disadvantages
+
+* The developer from Iran, so we need to fork project.
+
+#### [Nebari](https://github.com/khonsulabs/nebari)
+
+##### Advantages
+
+* Key-value storage: Keys can be any arbitrary byte sequence up to 65,535 bytes long. For efficiency, keys should be kept to smaller lengths. Values can be up to 4 gigabytes (2^32 bytes) in size.
+
+* Flexible query options: Fetch records one key at a time, multiple keys at once, or ranges of keys.
+
+* Pluggable low-level modifications: The Vault trait allows you to bring your own encryption, compression, or other functionality to this format. Each independently-addressible chunk of data that is written to the file passes through the vault.
+
+* ACID-compliance
+
+##### Disadvantages
+
+* On start we need to specify database folder, It means, not compatible with WASM (browser)
+
+``` rust
+use nebari::{
+    tree::{Root, Versioned},
+    Config,
+};
+
+let database_folder = tempfile::tempdir().unwrap();
+let roots = Config::default_for(database_folder.path())
+    .open()
+    .unwrap();
+let tree = roots.tree(Versioned::tree("a-tree")).unwrap();
+tree.set("hello", "world").unwrap();
+```
+
+* No key expiration.
+
+#### [Sled](https://github.com/khonsulabs/nebari)
+
+##### Advantages
+
+* Key-value storage.
+
+* Serializable (ACID) transactions.
+
+* Has subscribing to Events that happen to keys that have the specified prefix. [link to method](https://docs.rs/sled/latest/sled/struct.Tree.html#method.watch_prefix).
+
+* Durability: sled automatically fsyncs every 500ms by default.
+
+* All reads and writes are non-blocking and async-friendly.
+
+##### Disadvantages
+
+* On start we need to specify database folder, It means, not compatible with WASM (browser).
+
+```rust
+let sled = sled::open("my_db").unwrap();
+```
+
+* No key expiration.
+
+* Only Key-Value access.
+
+#### Circular Queue / Circular Buffer
+
+##### Advantages
+
+* Stupid simple.
+
+* Entities expiration based on the buffer capacity.
+
+* Constant memory usage.
+
+* In memory, compatible with WASM (browser).
+
+##### Disadvantages
+
+* Stupid simple.
+
+* Access to entities by index in the buffer, not by key.
+
+* Buffer capacity is constant.
 
 ## Persistence (for stdout)
 * rust4j
