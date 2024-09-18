@@ -173,6 +173,36 @@ Watching logs interface:
 * `pop_logs() -> Vec<LogRequest>`
   * return all authorization requests that was logged and not evicted.
 
+# Cedarling log types
+
+In [Cedarling-Nativity-Plan Bootstrap properties](https://github.com/JanssenProject/jans/wiki/Cedarling-Nativity-Plan#bootstrap-properties) we have variable `CEDARLING_LOG_TYPE` that may contain next values:
+
+* off
+* memory
+* std_out
+* lock
+
+## Log type `off`
+
+This log type is do nothing. It means that all logs will be ignored.
+
+## Log type `memory`
+
+This log type holds all logs in database (in memory/or not) with some eviction policy.
+
+## Log type `std_out`
+
+This log type writes all logs to `stdout` or `stderr` (It should be discussed). Without storing or additional handling log messages.
+
+For [note](https://www.gnu.org/software/libc/manual/html_node/Standard-Streams.html):
+
+* **stdout** - _The standard output stream, which is used for normal output from the program._
+* **stderr** - _The standard error stream, which is used for error messages and diagnostics issued by the program._
+
+## Log type `lock`
+
+This log type will send logs to the server (corporate feature). Will be discussed later.
+
 
 # Cedarling Log design
 
@@ -182,9 +212,9 @@ When we initialize the Cedarling application, we also initialize the log system.
 
 The log system is a singleton. We also use the `log` crate to handle the logs.
 
-In the root of the project `cedarling/src/lib.rs` we have the function `init` that initializes the whole application by calling appropriate `init` functions for each module.
+In the root of the project, `cedarling/src/lib.rs` we have the function `init` that initializes the whole application by calling appropriate `init` functions for each module.
 
-In the Cedarling log system, we use the `log` module to handle the logs. And this module has `init_log` function which is called in `init` function in the `cedarling` root module.
+In the Cedarling log system, we use the `log` module to handle the logs. And this module has `init_log` function, which is called in `init` function in the `cedarling` root module.
 
 The function `init_log` takes a configuration struct as an argument and initializes the log system according to it.
 
@@ -204,7 +234,7 @@ After initialization of the `GLOBAL_LOGGER` we register it in the `log` crate.
     log::set_logger(logger_ref)?;
 ```
 
-Our custom logger (`GLOBAL_LOGGER`, with type `LoggerFacade`) is a wrapper (*Facade pattern*) that allows to use of different loggers depending on the configuration and has the same interface for all of the loggers.
+Our custom logger (`GLOBAL_LOGGER`, with type `LoggerFacade`) is a wrapper (*Facade pattern*) that allows to use of different loggers depending on the configuration and has the same interface for all the loggers.
 
 For now, in the configuration, we have these log types:
 
