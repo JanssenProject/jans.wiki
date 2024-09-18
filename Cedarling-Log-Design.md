@@ -29,6 +29,7 @@
 ##### Disadvantages
 
 * The developer from Iran, so we need to fork project.
+* Uses asyncio which can bloat the size
 
 #### [Nebari](https://github.com/khonsulabs/nebari)
 
@@ -116,7 +117,9 @@ let sled = sled::open("my_db").unwrap();
 
 * Key-value storage.
 
-* Has support for keys expiration.
+* Support key expiration
+
+* No external depenencies -- very small footprint
 
 ##### Disadvantages
 
