@@ -9,6 +9,7 @@
 * Nebari
 * Sled
 * Circular Queue
+* [SparKV](https://github.com/uzyn/sparkv)
 
 ### Advantages and disadvantages of Database backends
 
@@ -106,6 +107,28 @@ let sled = sled::open("my_db").unwrap();
 * Access to entities by index in the buffer, not by key.
 
 * Buffer capacity is constant.
+
+#### [SparKV](https://github.com/uzyn/sparkv)
+
+##### Advantages
+
+* In memory
+
+* Key-value storage.
+
+* Has support for keys expiration.
+
+##### Disadvantages
+
+* Has only one star in GitHub.
+
+* Last commit 4 months ago (likely abandoned).
+
+* TODO section has:
+  * Documentations.
+  * Support generic data types.
+
+___
 
 ## Persistence (for stdout)
 * rust4j
