@@ -44,7 +44,7 @@ decision_result = authz(input)
 
 * **`CEDARLING_LOG_TYPE`** : `off`, `memory`, `std_out`, `lock`
 
-* **`CEDARLING_LOG_CACHE_SIZE`** : in case of `memory` store, size of entities in *circular buffer*
+* **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
 
 The following bootstrap properties are only needed for enterprise deployments.
 
