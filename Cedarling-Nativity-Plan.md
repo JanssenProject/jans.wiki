@@ -40,8 +40,6 @@ decision_result = authz(input)
 
 * **`CEDARLING_ROLE_MAPPING`** : Default: `{"id_token": "role", "userinfo_token": "role"}` but the role may be sent as an access token, or with a different identifier. For example, for Ping Identity, you might see `{"userinfo_token": "memberOf"}`.
 
-* **`CEDARLING_LOG_LEVEL`** : Controls the verbosity of Cedar logging.
-
 * **`CEDARLING_LOG_TYPE`** : `off`, `memory`, `std_out`, `lock`
 
 * **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
