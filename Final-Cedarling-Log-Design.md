@@ -22,7 +22,7 @@
 * popLogs() - Return logs and remove them from the Cedarling DB
 * getLogById(id: String) - get specific log
 * getLogIds() - returns a list of all log ids.
-* filterLogs(field, value) - for example, decision = DENY, or action = view ... (we will implement it later)
+* filterLogs(field, value) - for example, decision = DENY, or action = view .
 
 ## Cedarling log types
 
