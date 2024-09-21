@@ -1,9 +1,9 @@
 ## MVP 
 
 Each of these should be a single PR
-1. Define `init`, `authz`, and `log` interfaces which return `True`
-1. Log Startup message
-1. Read bootrap properties
+1. ~~Define `init`, `authz`, and `log` interfaces which return `True`~~
+1. ~~Log Startup message~~
+1. ~~Read bootrap properties~~
 1. Parse Policies - both valid and invalid
 1. Parse Schema - both valid and invalid
 1. Parse access_token -- create access token and Client entity
