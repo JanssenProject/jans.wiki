@@ -9,5 +9,7 @@ net, qr are for super Gluu
 
 5. https://github.com/JanssenProject/jans/tree/main/jans-linux-setup/jans_setup/static/fido2/authenticator_cert
 
+6. Transports.HYBRID
+
 
 
