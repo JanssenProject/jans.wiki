@@ -93,3 +93,12 @@
   "clientExtensionResults": {},
   "authenticatorAttachment": "platform"
 }
+
+________________________________________________________
+
+![image](https://github.com/user-attachments/assets/c8befae4-6b94-4e56-86a6-7af6e466c667)
+
+
+____________________________________________________________
+![image](https://github.com/user-attachments/assets/8cea4ae1-2a05-450d-b702-06048a17dca5)
+
