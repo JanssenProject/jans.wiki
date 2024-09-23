@@ -147,7 +147,7 @@ namespace Jans {
     entity TrustedIssuer = {
         issuer_entity_id: Url,
     };
-    entity Client  = {
+    entity Workload  = {
         client_id: String,
         iss: TrustedIssuer,
     };
