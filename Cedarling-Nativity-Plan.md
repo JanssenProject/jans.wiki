@@ -153,7 +153,7 @@ namespace Jans {
     };
     entity Application = {
         name: String,
-        client: Client,
+        workload: Workload,
     };
     entity Role;
     entity User in [Role] {
@@ -253,7 +253,7 @@ namespace Jans {
 ## Entity Mapping 
 
 * **TrustedIssuer**: Created on startup from Policy Store
-* **Client**: Created from access token 
+* **Workload**: Created from access token client_id 
 * **Application**: Created if input supplies an Application name
 * **Role**: Created for each `role` claim value in the joined id_token and userinfo token
 * **User**: Created based on the joined id_token and userinfo token. `sub` is the entity identifier
