@@ -93,7 +93,34 @@
   "clientExtensionResults": {},
   "authenticatorAttachment": "platform"
 }
+________________________________________________________
 
+Registration data 
+
+```
+{
+    "createdDate": 1726852159277,
+    "updatedDate": 1726852192567,
+    "createdBy": "madhu2",
+    "updatedBy": "madhu2",
+    "username": "madhu2",
+    "domain": "maduvena-topical-pup.gluu.info",
+    "userId": "v_7YelfpNCniposniazbrvNRf1Pb8yCfkzDGIaB8HfE",
+    "challenge": "unjGtyCg8MMZrTKnEv9OJYbntbouUUDXqxKrnbIqoDY",
+    "attestationRequest": "{\"username\":\"madhu2\",\"displayName\":\"madhu2\",\"attestation\":\"direct\"}",
+    "attestationResponse": "{\"id\":\"-uWSj_4MYugebEExfiQJYF9xLeE\",\"type\":\"public-key\",\"response\":{\"attestationObject\":\"o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YViYY3AxIf3SgxC0l1umI-jcikMaqN52IrkWj_GolqVIhepdAAAAAPv8MAcVTk7MjAtuAgVX170AFPrlko_-DGLoHmxBMX4kCWBfcS3hpQECAyYgASFYICv4sbCe0rV28WqxRGCAGRuia-YOQdrRE1ypPUSQ0huUIlggKLiNgTmoFOlYdzKMVBZHfoEry4-lMmVJYuJslk9Cumw\",\"clientDataJSON\":\"eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidW5qR3R5Q2c4TU1aclRLbkV2OU9KWWJudGJvdVVVRFhxeEtybmJJcW9EWSIsIm9yaWdpbiI6Imh0dHBzOi8vbWFkdXZlbmEtdG9waWNhbC1wdXAuZ2x1dS5pbmZvIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ\",\"clientExtensionResults\":null,\"deviceData\":null}}",
+    "uncompressedECPoint": "pQECAyYgASFYICv4sbCe0rV28WqxRGCAGRuia-YOQdrRE1ypPUSQ0huUIlggKLiNgTmoFOlYdzKMVBZHfoEry4-lMmVJYuJslk9Cumw",
+    "publicKeyId": "-uWSj_4MYugebEExfiQJYF9xLeE",
+    "type": "public-key",
+    "status": "registered",
+    "counter": 0,
+    "attestationType": "none",
+    "signatureAlgorithm": 0,
+    "applicationId": "maduvena-topical-pup.gluu.info",
+    "backupStateFlag": true,
+    "backupEligibilityFlag": true
+}
+```
 ________________________________________________________
 
 [[(https://github.com/user-attachments/assets/c8befae4-6b94-4e56-86a6-7af6e466c667)]]
