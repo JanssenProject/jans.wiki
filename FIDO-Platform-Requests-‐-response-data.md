@@ -93,7 +93,8 @@
   "clientExtensionResults": {},
   "authenticatorAttachment": "platform"
 }
-________________________________________________________
+```
+_______________________________________________________
 
 ### Registration data 
 
