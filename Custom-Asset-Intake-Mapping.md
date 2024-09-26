@@ -48,6 +48,20 @@ Listing of custom asset types that each Janssen Server module accepts:
 | /etc/jans/conf/fido2/server_metadata    | *.json |
 
 
+## Lock
 
+| Path | Asset Type |
+| ------------- | ------------- |
+| /opt/jans/jetty/jans-lock/custom-libs    | *.jar |
+
+## KeyCloak-link
+
+Waiting for Shekhar's return
+
+## Link
+
+| Path | Asset Type |
+| ------------- | ------------- |
+| /opt/jans/jetty/jans-link/custom-libs    | *.jar |
 
 
