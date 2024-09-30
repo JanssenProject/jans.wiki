@@ -288,3 +288,27 @@ Original design goals of Jans Lock and the Cedarling:
 they need to protect.
 * Centralilze audit and health data collection
 * Send updates to the Cedarlings from the Lock Master to enable realtime attack mitigation
+
+## Cedarling logger
+
+Cedarling application has internal logger.
+
+### Configuration
+
+Using configuration parameter `CEDARLING_LOG_TYPE` you can set up:
+
+- off - disabled
+- memory - store log entry in memory
+- std_out - write log entry data to std output stream
+- lock - the logger sends log data to the server (corporate feature).
+
+Using the `memory` logger, we can set time to live entry in memory using `CEDARLING_LOG_TTL`.
+
+### Entry types
+
+Each log entry marked with log type. In field `log_kind`. 
+Possible variants:
+
+- `Decision`
+- `System`
+- `Metric`
