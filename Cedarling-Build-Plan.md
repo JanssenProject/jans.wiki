@@ -5,7 +5,7 @@ Each of these should be a single PR
 1. ~~Log Startup message~~
 1. ~~Read bootrap properties~~
 1. ~~Policy Store: Parse Schema - both valid and invalid~~
-1. Policy Store: Parse Policies - both valid and invalid
+1. ~~Policy Store: Parse Policies - both valid and invalid~~
 1. Parse access_token -- create access token and Client entity
 1. Parse id_token -- create id_token and User entity (or update User entity if it exists)
 1. Parse userinfo_token -- create userinfo and User entity (or update User entity)
