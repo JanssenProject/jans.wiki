@@ -312,3 +312,18 @@ Possible variants:
 - `Decision`
 - `System`
 - `Metric`
+
+### Log Strage interface
+
+```
+pub trait LogStorage {
+    /// return logs and remove them from the storage
+    fn pop_logs(&self) -> Vec<LogEntry>;
+
+    /// get specific log entry
+    fn get_log_by_id(&self, id: &str) -> Option<LogEntry>;
+
+    /// returns a list of all log ids
+    fn get_log_ids(&self) -> Vec<String>;
+}
+```
