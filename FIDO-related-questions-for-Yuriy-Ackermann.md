@@ -11,5 +11,9 @@ net, qr are for super Gluu
 
 6. Transports.HYBRID
 
+7. Pin - Windows Hello and pin length
+
+8. Windows TPM - PACKED
+
 
 
