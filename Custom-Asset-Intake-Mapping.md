@@ -56,12 +56,16 @@ Listing of custom asset types that each Janssen Server module accepts:
 
 ## KeyCloak-link
 
-Waiting for Shekhar's return
+| Path | Asset Type |
+| ------------- | ------------- |
+| /opt/jans/jetty/jans-keycloak-link/custom/libs/    | *.jar |
+| /var/jans/keycloak-link-snapshots/    | *.txt |
 
 ## Link
 
 | Path | Asset Type |
 | ------------- | ------------- |
 | /opt/jans/jetty/jans-link/custom-libs    | *.jar |
+| /var/jans/link-snapshots/    | *.txt |
 
 
