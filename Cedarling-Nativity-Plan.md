@@ -144,26 +144,11 @@ namespace Jans {
     };
 
     // ******  Entities  ******
-    entity TrustedIssuer = {
-        issuer_entity_id: Url,
-    };
     entity Workload  = {
         client_id: String,
         iss: TrustedIssuer,
-    };
-    entity Application = {
         name: String,
-        workload: Workload,
     };
-    entity Role;
-    entity User in [Role] {
-        sub: String,
-        username: String,
-        email: email_address,
-        phone_number: String,
-        role: Set<String>,
-    };
-
     entity Access_token  = {
         aud: String,
         exp: Long,
@@ -172,6 +157,17 @@ namespace Jans {
         jti: String,
         nbf: Long,
         scope: String,
+    };
+    entity TrustedIssuer = {
+        issuer_entity_id: Url,
+    };
+    entity Role;
+    entity User in [Role] {
+        sub: String,
+        username: String,
+        email: email_address,
+        phone_number: String,
+        role: Set<String>,
     };
     entity id_token  = {
         acr: Set<String>,
