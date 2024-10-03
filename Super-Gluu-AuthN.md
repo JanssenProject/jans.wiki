@@ -2,8 +2,6 @@
 ## One step flow
 
 ![One](https://github.com/user-attachments/assets/66909faa-fd2d-44b5-844d-bd5e3845a174)
-![Uploading Super Gluu One Step flow with FIDO.svg…]()
-
 
 ```
 title Super Gluu One Step flow with FIDO
