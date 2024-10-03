@@ -201,7 +201,7 @@ end
      *             {"status":"success","challenge":"raPfmqZOHlHF4gXbprd29uwX-bs3Ff5v03quxBD4FkM"}
 ```
 
-### One step sample assertion request/response
+### Two step sample assertion request/response
 ```
 /start endpoint
      *  - request:
