@@ -17,17 +17,40 @@ permit(
     {
         "uid": { "type": "User", "id": "john_doe" },
         "attrs": {
-            "roles": ["aui-admin"]
+            "role": ["aui-admin"]
         },
         "parents": []
     },
     {
         "uid": { "type": "User", "id": "ahmad"},
         "attrs" : {
-             "roles": ["aui-viewer"]
+             "role": ["aui-viewer"]
         },
         "parents": []
     }
 ]
 
+```
+
+## Schema
+
+```
+    entity Role {
+        permission: Set<String>
+    };
+
+    entity User in [Role] {
+        sub: String,
+        username: String,
+        email: email_address,
+        phone_number: String,
+        role: Set<String>,
+    };
+    entity Application = {
+        feature: Set<String>,
+    };
+    entity Feature= {
+        permission: Set<String>,
+    };
+    
 ```
