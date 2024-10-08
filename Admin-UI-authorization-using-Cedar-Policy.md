@@ -17,16 +17,30 @@ permit(
     {
         "uid": { "type": "User", "id": "john_doe" },
         "attrs": {
-            "role": ["aui-admin"]
+            "role": [
+                { "__entity": { "type": "Role", "id": "api-admin" } }
+            ]
         },
-        "parents": []
+        "parents": [
+             {
+                "type": "Role",
+                "id": "api-admin"
+            }
+        ]
     },
     {
         "uid": { "type": "User", "id": "ahmad"},
         "attrs" : {
-             "role": ["aui-viewer"]
+             "role": [
+                { "__entity": { "type": "Role", "id": "api-viewer" } }
+             ]
         },
-        "parents": []
+        "parents": [
+            {
+                "type": "Role",
+                "id": "api-viewer"
+            }
+        ]
     }
 ]
 
