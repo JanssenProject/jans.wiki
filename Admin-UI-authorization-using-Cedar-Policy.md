@@ -1,5 +1,15 @@
 ## Policy Template
 ```
+@id("ViewOIDCClient")
+permit(
+    principal == ?principal,
+    action
+    resource == ?resource
+) when {
+  principal.role.permission.contains(resource.permission)
+};
+
+@id("EditOIDCClient")
 permit(
     principal == ?principal,
     action
@@ -9,17 +19,39 @@ permit(
 };
 ```
 
+## linked
+
+```
+[
+    {
+        "template_id": "ViewOIDCClient",
+        "link_id": "ViewOIDCClientJohn",
+        "args": {
+            "?principal": "User::\"John\"",
+            "?resource": "Feature::\"oidc_client\""
+        }
+    },
+    {
+        "template_id": "EditOIDCClient",
+        "link_id": "EditOIDCClientJohn",
+        "args": {
+            "?principal": "User::\"John\"",
+            "?resource": "Feature::\"oidc_client\""
+        }
+    },
+```
+
 ## Entities
 
 ```
 [
     {
-        "uid": { "type": "User", "id": "john_doe" },
+        "uid": { "type": "User", "id": "John" },
         "attrs": {
             "role": [
                 { "__entity": { "type": "Role", "id": "api-admin" } }
             ],
-            "username": "john_doe"
+            "username": "John"
         },
         "parents": [
              {
@@ -29,7 +61,7 @@ permit(
         ]
     },
     {
-        "uid": { "type": "User", "id": "ahmad"},
+        "uid": { "type": "User", "id": "Ahmad"},
         "attrs" : {
              "role": [
                 { "__entity": { "type": "Role", "id": "api-viewer" } }
