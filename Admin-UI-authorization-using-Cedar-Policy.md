@@ -1,13 +1,12 @@
 ## Policy Template
 ```
 permit(
-    actor in User::"{{user_id}}",
-    action in Action::"{{action_id}}",
-    resource == Resource::"{{resource_id}}",
-    if role_assignment(actor, Role::"{{role_id}}") &&
-       permission_assignment(Role::"{{role_id}}", Permission::"{{permission_id}}") &&
-       resource_action(Permission::"{{permission_id}}", action)
-);
+    principal == ?principal,
+    action
+    resource == ?resource
+) when {
+  principal.role.permission.contains(resource.permission)
+};
 ```
 
 ## Entities
@@ -19,7 +18,8 @@ permit(
         "attrs": {
             "role": [
                 { "__entity": { "type": "Role", "id": "api-admin" } }
-            ]
+            ],
+            "username": "john_doe"
         },
         "parents": [
              {
@@ -33,7 +33,8 @@ permit(
         "attrs" : {
              "role": [
                 { "__entity": { "type": "Role", "id": "api-viewer" } }
-             ]
+             ],
+             "username": "ahmad"
         },
         "parents": [
             {
@@ -41,7 +42,54 @@ permit(
                 "id": "api-viewer"
             }
         ]
-    }
+    },
+    {
+        "uid": { "type": "Role", "id": "api-admin"},
+        "attrs" : {
+             "permission": [
+                "oidc_clients_view",
+                "oidc_clients_edit",
+                "oidc_clients_delete",
+                "scope_view",
+                "scope_edit",
+                "scope_delete"
+             ],
+             "name": "api-admin"
+        },
+        "parents": []
+    },
+    {
+        "uid": { "type": "Role", "id": "api-viewer"},
+        "attrs" : {
+             "permission": [
+                "oidc_clients_view",
+                "scope_view"
+             ],
+             "name": "api-viewer"
+        },
+        "parents": []
+    },
+    {
+        "uid": { "type": "Role", "id": "api-viewer"},
+        "attrs" : {
+             "permission": [
+                "oidc_clients_view",
+                "scope_view"
+             ],
+             "name": "api-viewer"
+        },
+        "parents": []
+    },
+    {
+        "uid": { "type": "Feature", "id": "oidc_client"},
+        "attrs" : {
+             "permission": [
+                "oidc_clients_view",
+                "scope_view"
+             ]
+        },
+        "parents": []
+    },
 ]
 
 ```
