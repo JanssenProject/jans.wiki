@@ -52,5 +52,20 @@ permit(
     entity Feature= {
         permission: Set<String>,
     };
-    
+//actions
+    action Read appliesTo {
+        principal: [User, Role],
+        resource: Application,
+        context: Context,
+    };
+    action Write appliesTo {
+        principal: [User, Role],
+        resource: Application,
+        context: Context,
+    };
+    action Delete appliesTo {
+        principal: [User, Role],
+        resource: Application,
+        context: Context,
+    };
 ```
