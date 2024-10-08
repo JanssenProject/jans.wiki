@@ -13,31 +13,21 @@ permit(
 ## Entities
 
 ```
-{
-  "users": [
-    { "id": "john_doe", "roles": ["aui-admin"] },
-    { "id": "jane_smith", "roles": ["aui-manager"] },
-    { "id": "viewer_user", "roles": ["aui-viewer"] },
-    { "id": "custom_user", "roles": ["custom_role"] }
-  ],
-  "roles": [
-    { "id": "aui-admin", "permissions": ["view_clients", "edit_clients", "delete_clients"] },
-    { "id": "aui-manager", "permissions": ["view_clients", "edit_clients"] },
-    { "id": "aui-viewer", "permissions": ["view_clients"] },
-    { "id": "custom_role", "permissions": ["view_clients", "delete_clients"] }
-  ],
-  "permissions": [
-    { "id": "view_clients" },
-    { "id": "edit_clients" },
-    { "id": "delete_clients" }
-  ],
-  "resources": [
-    { "id": "oidc_clients" }
-  ],
-  "actions": [
-    { "id": "view_clients" },
-    { "id": "edit_clients" },
-    { "id": "delete_clients" }
-  ]
-}
+[
+    {
+        "uid": { "type": "User", "id": "john_doe" },
+        "attrs": {
+            "roles": ["aui-admin"]
+        },
+        "parents": []
+    },
+    {
+        "uid": { "type": "User", "id": "ahmad"},
+        "attrs" : {
+             "roles": ["aui-viewer"]
+        },
+        "parents": []
+    }
+]
+
 ```
