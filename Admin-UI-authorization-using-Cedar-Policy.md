@@ -3,7 +3,7 @@
 @id("ViewOIDCClient")
 permit(
     principal == ?principal,
-    action
+    action,
     resource == ?resource
 ) when {
   principal.role.permission.contains(resource.permission)
@@ -12,7 +12,7 @@ permit(
 @id("EditOIDCClient")
 permit(
     principal == ?principal,
-    action
+    action,
     resource == ?resource
 ) when {
   principal.role.permission.contains(resource.permission)
