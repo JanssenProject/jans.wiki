@@ -38,7 +38,8 @@ permit(
             "?principal": "User::\"John\"",
             "?resource": "Feature::\"oidc_client\""
         }
-    },
+    }
+]
 ```
 
 ## Entities
