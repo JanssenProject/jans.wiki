@@ -5,7 +5,8 @@ permit(
     principal == ?principal,
     action,
     resource == ?resource
-) when {
+) 
+when {
   principal.role.permission.contains(resource.permission)
 };
 
@@ -14,7 +15,8 @@ permit(
     principal == ?principal,
     action,
     resource == ?resource
-) when {
+) 
+when {
   principal.role.permission.contains(resource.permission)
 };
 ```
@@ -141,7 +143,7 @@ permit(
 ## Schema
 
 ```
-    entity Role {
+ entity Role {
         name: String,
         permission: Set<String>
     };
@@ -152,9 +154,6 @@ permit(
         email: email_address,
         phone_number: String,
         role: Set<Role>,
-    };
-    entity Application = {
-        feature: Set<Feature>,
     };
     entity Feature= {
         permission: Set<String>,
