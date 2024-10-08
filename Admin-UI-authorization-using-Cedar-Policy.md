@@ -117,13 +117,24 @@ permit(
         "attrs" : {
              "permission": [
                 "oidc_clients_view",
-                "scope_view"
+                "oidc_clients_edit",
+                "oidc_clients_delete"
+             ]
+        },
+        "parents": []
+    },
+    {
+        "uid": { "type": "Feature", "id": "scope"},
+        "attrs" : {
+             "permission": [
+                "scope_view",
+                "scope_edit",
+                "scope_delete"
              ]
         },
         "parents": []
     },
 ]
-
 ```
 
 ## Schema
