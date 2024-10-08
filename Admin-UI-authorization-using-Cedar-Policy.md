@@ -36,6 +36,7 @@ permit(
 
 ```
     entity Role {
+        name: String,
         permission: Set<String>
     };
 
@@ -44,10 +45,10 @@ permit(
         username: String,
         email: email_address,
         phone_number: String,
-        role: Set<String>,
+        role: Set<Role>,
     };
     entity Application = {
-        feature: Set<String>,
+        feature: Set<Feature>,
     };
     entity Feature= {
         permission: Set<String>,
