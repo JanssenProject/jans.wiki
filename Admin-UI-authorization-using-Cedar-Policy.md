@@ -190,10 +190,19 @@ type Context = {
 
 ## `test.json`
 ```
+//ALLOW
 {
     "principal":"User::\"John\"",
     "action":"Action::\"Read\"",
     "resource":"Feature::\"oidc_client_view\"",
+    "context":{ }
+}
+
+//DENY
+{
+    "principal":"User::\"John\"",
+    "action":"Action::\"Write\"",
+    "resource":"Feature::\"oidc_client_edit\"",
     "context":{ }
 }
 ```
