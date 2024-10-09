@@ -187,3 +187,13 @@ type Context = {
         resource: Feature
     };
 ```
+
+## `test.json`
+```
+{
+    "principal":"User::\"John\"",
+    "action":"Action::\"Read\"",
+    "resource":"Feature::\"oidc_client_view\"",
+    "context":{ }
+}
+```
