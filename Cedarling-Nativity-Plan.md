@@ -88,7 +88,7 @@ The Cedarling Policy Store is a JSON file that contains all the data the Cedarli
 
 ### Trusted Issuer Schema
 
-Because it's out of scope of Cedar, we need to define this: 
+This record contains the information needed to validate tokens from this issuer:
 
 ```
 {"name": "Google", 
