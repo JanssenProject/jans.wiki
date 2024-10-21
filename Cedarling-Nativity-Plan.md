@@ -103,7 +103,7 @@ This record contains the information needed to validate tokens from this issuer:
 
 ```
 { "type": id_token | userinfo | access | transaction
-  "id": "..."},                    <-- could be jti, email, sub, etc...
+  "user_id": "..."},                    <-- could be jti, email, sub, etc...
   "role_mapping": "..."},          <-- whether to create roles from this token
 }
 ```
