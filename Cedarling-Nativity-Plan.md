@@ -94,12 +94,18 @@ Because it's out of scope of Cedar, we need to define this:
 {"name": "Google", 
  "Description": "Consumer IDP", 
  "openid_configuration_endpoint": "https://accounts.google.com/.well-known/openid-configuration",
- "access_tokens": {"trusted": True}, 
- "id_tokens": {"trusted":True, "principal_identifier": "email"},
- "userinfo_tokens": {"trusted": True, "role_mapping": "role"},  
- "tx_tokens": {"trusted": True}
+ "token_metadata": [token1, token2... ]
 },
 ...
+```
+
+### Token Entity Schema
+
+```
+{ "type": id_token | userinfo | access | transaction
+  "id": "..."},                    <-- could be jti, email, sub, etc...
+  "role_mapping": "..."},          <-- whether to create roles from this token
+}
 ```
 
 ## Cedarling Modules
