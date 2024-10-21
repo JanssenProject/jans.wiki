@@ -108,10 +108,6 @@ This record contains the information needed to validate tokens from this issuer:
 }
 ```
 
-## Cedarling Modules
-
-![cedarling_modules](https://github.com/JanssenProject/jans/assets/3717101/3fa3ccf1-69c2-4536-b5b1-ff08eb1516c5)
-
 ## Startup Sequence Diagram
 
 ![Cedarling_Startup_Sequence](https://github.com/JanssenProject/jans/assets/3717101/6705d4f8-3cf4-44ca-a54d-6a0797fb91f1)
