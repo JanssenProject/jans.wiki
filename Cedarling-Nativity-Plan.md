@@ -138,6 +138,8 @@ namespace Jans {
         client_id: String,
         iss: TrustedIssuer,
         name: String,
+        spiffe_id: String,
+        rp_id: String
     };
     entity Access_token  = {
         aud: String,
@@ -188,53 +190,83 @@ namespace Jans {
         role: Set<String>,
         sub: String,
     };
+    entity HTTP_Request = {
+        "url": Url,
+        "header": Set<String>,
+        "accept": Set<String>,
+    };
 
     // ******  Actions  ******
     action Compare appliesTo {
         principal: [User, Role],
-        resource: Application,
+        resource: Workload,
         context: Context,
     };
     action Execute appliesTo {
         principal: [User, Role],
-        resource: Application,
+        resource: Workload,
         context: Context,
     };
     action Monitor appliesTo {
         principal: [User, Role],
-        resource: Application,
+        resource: Workload,
         context: Context,
     };
     action Read appliesTo {
         principal: [User, Role],
-        resource: Application,
+        resource: Workload,
         context: Context,
     };
     action Search appliesTo {
         principal: [User, Role],
-        resource: Application,
+        resource: Workload,
         context: Context,
     };
     action Share appliesTo {
         principal: [User, Role],
-        resource: Application,
+        resource: Workload,
         context: Context,
     };
     action Tag appliesTo {
         principal: [User, Role],
-        resource: Application,
+        resource: Workload,
         context: Context,
     };
     action Write appliesTo {
         principal: [User, Role],
-        resource: Application,
+        resource: Workload,
+        context: Context,
+    };
+    action GET appliesTo {
+          principal: Workload,
+          resource: HTTP_Request,
+          context: Context,
+    };
+    action PUT appliesTo {
+        principal: Workload,
+        resource: HTTP_Request,
+        context: Context,
+    };
+    action DELETE appliesTo {
+        principal: Workload,
+        resource: HTTP_Request,
+        context: Context,
+    };
+    action HEAD appliesTo {
+        principal: Workload,
+        resource: HTTP_Request,
+        context: Context,
+    };
+    action PATCH appliesTo {
+        principal: Workload,
+        resource: HTTP_Request,
         context: Context,
     };
 }
 
 ```
 
-[JSON Format](https://raw.githubusercontent.com/nynymike/cedar-playground/main/cedarling-schema.json)
+[JSON Format](https://raw.githubusercontent.com/JanssenProject/jans/refs/heads/main/jans-cedarling/schema/cedarling_core.json)
 
 ## Entity Mapping 
 
