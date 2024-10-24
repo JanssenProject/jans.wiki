@@ -1,6 +1,5 @@
-## Topology Diagram
 
-![nativity-graphic](https://github.com/user-attachments/assets/917b2e3b-f808-4b85-8889-2bcdddf178cd)
+
 
 ## JS App
 
@@ -359,4 +358,10 @@ Note: no JWT status check
 ![cedarling-authz-sequence-diagram](https://github.com/JanssenProject/jans/assets/3717101/1c098bf3-f2c3-44c4-bbcd-030d7502e00b)
 
 [Source](https://sequencediagram.org/index.html#initialData=IYVwLg9gdiC2BGBTATgAgFBgJZgDaNQGFEATYZXLKAc1QEFwALAL1QCVEBHERAZzFQBlLjygBjAgBEswasmCx06YGMhoADil7R0iKNjABPVPGQQA7rxS79OYwCteAWmDr1Ng8YlkKVah7tUb3InPWoqRACjVAB5AAUlZEQAM1QIADcUVE1kbSgAGniALnomKFRGV00oXgA6evR4pwA+Rxc3IpUJXl4AfUgAaz0AHSgsEn6IIahRgFUrZCpkiFQAFSmRqFX5GpVsaDWNqHQcvJbTCwWSkhXtWEQwRj90C8sUFraqkvRPtw-nL5ECC4fCqVBUdTgIqjQZ6Xj5UZiaBgRAADzACKgSW0IGQEkxeywOl+6hawV8NBKoEezAAFBDwABKdDkyg0Mmkchs6glAASwF4jHyqFwECmIHU4KgkIEsJq6FFEEliBUjFQICgAygFnKACkAOqrFmcinUDk+bklABqwEoZBRqANq1QvCw1CgwDAuMirL85q5fhKgjUBDlFQFavStp4MJW91gEGQXlVkT0JGNFr9zXJoRoERKouAJCCJtQ9uAqGSZlgqCS3D4YAzAfZ2ZNufCUEQJSsUGL1JYqHrScridG2IguIkqCpqiJxxzYQi-tNJTiKFgOFQAHpUJI9IYm6b-u11Kv15ud3uoAegA)
+
+## Topology Diagram
+
+![cedarling-lock-topology-concept](https://github.com/user-attachments/assets/0982e039-9aee-43f4-a60c-2df23680a3a6)
+
+
 
