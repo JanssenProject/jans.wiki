@@ -31,7 +31,7 @@ Listing of custom asset types that each Janssen Server module accepts:
 
 | Path | Asset Type |
 | ------------- | ------------- |
-| /opt/jans/jetty/jans-auth/agama    | engine templates and associated resources |
+| /opt/jans/jetty/jans-auth/agama    | engine templates and associated resources (*.ftl, *.ftlh) |
 
 
 
