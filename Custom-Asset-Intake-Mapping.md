@@ -31,10 +31,7 @@ Listing of custom asset types that each Janssen Server module accepts:
 
 | Path | Asset Type |
 | ------------- | ------------- |
-| /opt/jans/jetty/jans-auth/agama    | engine templates |
-| /opt/jans/jetty/jans-auth/agama/fl    | *.js, *.css, *.png, *.gif, *.jpg, *.jpeg |
-| /opt/jans/jetty/jans-auth/agama/ftl    | *.ftl, *.ftlh |
-| /opt/jans/jetty/jans-auth/agama/scripts    | *.java *.groovy, *.gvy, *.gy, *.gsh |
+| /opt/jans/jetty/jans-auth/agama    | engine templates and associated resources |
 
 
 
