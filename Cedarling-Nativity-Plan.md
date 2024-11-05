@@ -77,8 +77,8 @@ The Cedarling Policy Store is a JSON file that contains all the data the Cedarli
 
 ```
 {
-    "cedar_version": "",
     "some_random_id": {
+        "cedar_version": "",
         "name": "",
         "description": "",
         "policies": {...}
@@ -94,12 +94,19 @@ The Cedarling Policy Store is a JSON file that contains all the data the Cedarli
 This record contains the information needed to validate tokens from this issuer:
 
 ```
-{"name": "Google", 
- "Description": "Consumer IDP", 
+{
+ "name": "Google", 
+ "description": "Consumer IDP", 
  "openid_configuration_endpoint": "https://accounts.google.com/.well-known/openid-configuration",
- "token_metadata": [token1, token2... ]
-},
-...
+ "access_tokens": {
+    "trusted": true,
+    "principal_identifier": "jti",
+    "role_mapping": ""
+  },
+ "id_tokens": {...},
+ "userinfo_tokens": {...},
+ "tx_tokens": {...}
+}
 ```
 
 ### Token Entity Schema
