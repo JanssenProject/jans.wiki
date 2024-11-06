@@ -124,8 +124,9 @@ This record contains the information needed to validate tokens from this issuer:
                          "parser": "regex", 
                          "type": "Acme::Email",  
                          "regex_expression" : "^(?P<UID>[^@]+)@(?P<DOMAIN>.+)$", 
-                         "UID": "uid", 
-                         "DOMAIN":"domain" } , 
+                         "UID": {"attr": "uid", "type":"string"}, 
+                         "DOMAIN": {"attr": "domain", "type":"string"} 
+                         }, 
                       "associatedOrder": {
                           "parser": "json", 
                           "type": "Acme::Order"}, 
