@@ -126,11 +126,12 @@ This record contains the information needed to validate tokens from this issuer:
                          "regex_expression" : "^(?P<UID>[^@]+)@(?P<DOMAIN>.+)$", 
                          "UID": {"attr": "uid", "type":"string"}, 
                          "DOMAIN": {"attr": "domain", "type":"string"} 
-                         }, 
+                      }, 
                       "dolphin": {
                           "parser": "json", 
-                          "type": "Acme::Dolphin"}, 
-                }
+                          "type": "Acme::Dolphin"}
+                      }
+                   }
 }
 ```
 
