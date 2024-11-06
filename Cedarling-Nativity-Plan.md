@@ -43,6 +43,8 @@ decision_result = authz(input)
 
 * **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
 
+* **`CEDARLING_LOCAL_JWKS`** : JWKS file with public keys
+
 The following bootstrap properties are only needed for enterprise deployments.
 
 * **`CEDARLING_LOCK`** : Enabled | Disabled. If Enabled, the Cedarling will connect to the Lock Master for policies, and subscribe for SSE events. 
