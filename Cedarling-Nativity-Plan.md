@@ -116,9 +116,20 @@ This record contains the information needed to validate tokens from this issuer:
 ### Token Entity Schema
 
 ```
-{ "type": id_token | userinfo | access | transaction
-  "user_id": "..."},                    <-- could be jti, email, sub, etc...
-  "role_mapping": "..."},          <-- whether to create roles from this token
+{ "type": "...",                        <-- id_token | userinfo | access | transaction
+  "user_id": "..."},                    <-- e.g. email, sub, uid
+  "role_mapping": "..."},               <-- e.g. role, memberOf
+  "claim_mapping": {  
+                      "email": {
+                         "parser": "regex", 
+                         "type": "Acme::Email",  
+                         "regex_expression" : "^(?P<UID>[^@]+)@(?P<DOMAIN>.+)$", 
+                         "UID": "uid", 
+                         "DOMAIN":"domain" } , 
+                      "associatedOrder": {
+                          "parser": "json", 
+                          "type": "Acme::Order"}, 
+                }
 }
 ```
 
