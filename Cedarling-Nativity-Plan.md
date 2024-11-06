@@ -127,7 +127,7 @@ This record contains the information needed to validate tokens from this issuer:
                          "UID": {"attr": "uid", "type":"string"}, 
                          "DOMAIN": {"attr": "domain", "type":"string"} 
                          }, 
-                      "associatedOrder": {
+                      "dolphin": {
                           "parser": "json", 
                           "type": "Acme::Order"}, 
                 }
