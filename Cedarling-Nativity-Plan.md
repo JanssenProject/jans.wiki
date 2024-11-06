@@ -129,7 +129,7 @@ This record contains the information needed to validate tokens from this issuer:
                          }, 
                       "dolphin": {
                           "parser": "json", 
-                          "type": "Acme::Order"}, 
+                          "type": "Acme::Dolphin"}, 
                 }
 }
 ```
