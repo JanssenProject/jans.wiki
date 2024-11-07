@@ -89,7 +89,7 @@ The Cedarling Policy Store is a JSON file that contains all the data the Cedarli
 ```
 
 
-### Trusted Issuer Schema
+### Trusted Issuer Metadata Schema
 
 This record contains the information needed to validate tokens from this issuer:
 
@@ -109,7 +109,7 @@ This record contains the information needed to validate tokens from this issuer:
 }
 ```
 
-### Token Entity Schema
+### Token Entity Metadata Schema
 
 ```
 { "type": "...",                        <-- id_token | userinfo | access | transaction
