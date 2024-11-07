@@ -117,9 +117,9 @@ This record contains the information needed to validate tokens from this issuer:
 
 ```
 { "type": "...",                        <-- id_token | userinfo | access | transaction
-  "user_id": "..."},                    <-- e.g. email, sub, uid
-  "role_mapping": "..."},               <-- e.g. role, memberOf
-  "claim_mapping": {  
+  "user_id": "..."},                    <-- OPTIONAL e.g. email, sub, uid
+  "role_mapping": "..."},               <-- OPTIONAL e.g. role, memberOf
+  "claim_mapping": {                    <-- OPTIONAL
                       "email": {
                          "parser": "regex", 
                          "type": "Acme::Email",  
