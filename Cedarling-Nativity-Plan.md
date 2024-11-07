@@ -112,7 +112,7 @@ This record contains the information needed to validate tokens from this issuer:
 ### Token Entity Metadata Schema
 
 ```
-{ "type": "...",                        <-- id_token | userinfo | access | transaction
+{
   "user_id": "..."},                    <-- OPTIONAL e.g. email, sub, uid
   "role_mapping": "..."},               <-- OPTIONAL e.g. role, memberOf
   "claim_mapping": {                    <-- OPTIONAL
