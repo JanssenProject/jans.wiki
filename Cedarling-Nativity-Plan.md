@@ -1,6 +1,3 @@
-
-
-
 ## JS App
 
 * Needs to call the WASM component using a few javascript lines of code (ideally 1-2)
@@ -41,9 +38,9 @@ decision_result = authz(input)
 
 * **`CEDARLING_AT_JTI_VALIDATION`** : When enabled, the `jti` claim must be present in access token
 
-* **`CEDARLING_AT_NBF_VALIDATION`** : When enabled, the `nbf` claim must be present in access token
+* **`CEDARLING_AT_NBF_VALIDATION`** : When enabled, the `nbf` claim must be present in access token and the Cedarling should verify that the current date is after the `nbf`. 
 
-* **`CEDARLING_AT_EXP_VALIDATION`** : When enabled, the `exp` claim must be present in access token
+* **`CEDARLING_AT_EXP_VALIDATION`** : When enabled, the `exp` claim must be present and not past the date specified.
 
 * **`CEDARLING_IDT_ISS_VALIDATION`** : When enabled, the `iss` claim must be present in id_token
 
@@ -61,7 +58,11 @@ decision_result = authz(input)
 
 * **`CEDARLING_USERINFO_AUD_VALIDATION`** : When enabled, the `aud` claim must be present in Userinfo JWT
 
-* **`CEDARLING_ID_TOKEN_TRUST_MODE`** :  `String` | `Lax` | `None`. Varying levels of validations based on the preference of the developer.
+* **`CEDARLING_USERINFO_EXP_VALIDATION`** : When enabled, the `exp` claim must be present and not past the date specified.
+
+
+* **`CEDARLING_ID_TOKEN_TRUST_MODE`** :  `Strict` | `Lax` | `None`. Varying levels of validations based on the preference of the developer. 
+`Strict` mode requires the id_token `aud` to match the access_token `client_id`. 
 
 * **`CEDARLING_ROLE_MAPPING`** : Default: `{"id_token": "role", "userinfo_token": "role"}` but the role may be sent as an access token, or with a different identifier. For example, for Ping Identity, you might see `{"userinfo_token": "memberOf"}`.
 
