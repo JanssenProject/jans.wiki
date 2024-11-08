@@ -83,7 +83,7 @@ The Cedarling Policy Store is a JSON file that contains all the data the Cedarli
     "name": "",
     "description": "",
     "policies": {...}
-    "trusted_issuers": {...},
+    "identity_source": {...},
     "schema": ""
 }
 ```
