@@ -31,11 +31,31 @@ decision_result = authz(input)
 
 * **`CEDARLING_POLICY_STORE_URI`** : Location of policy store JSON, used if policy store is not local, or retreived from Lock Master.
 
-* **`CEDARLING_JWT_VALIDATION`** : Enabled | Disabled 
+* **`CEDARLING_JWT_SIG_VALIDATION`** : Whether to check the signature against either a trusted JWKS keystore
 
-* **`CEDARLING_JWT_SIGNATURE_ALGORITHMS_SUPPORTED`** : ....
+* **`CEDARLING_JWT_STATUS_VALIDATION`** : Whether to check the status of the JWT 
 
-* **`CEDARLING_REQUIRE_AUD_VALIDATION`** : Enabled | Disabled. Controls if Cedarling will discard id_token without an access token with the corresponding client_id.
+* **`CEDARLING_JWT_SIGNATURE_ALGORITHMS_SUPPORTED`** : Only tokens signed with these algorithms are acceptable to the Cedarling
+
+* **`CEDARLING_AT_ISS_VALIDATION`** : When enabled, the `iss` claim must be present in access token
+
+* **`CEDARLING_AT_JTI_VALIDATION`** : When enabled, the `jti` claim must be present in access token
+
+* **`CEDARLING_AT_NBF_VALIDATION`** : When enabled, the `nbf` claim must be present in access token
+
+* **`CEDARLING_AT_EXP_VALIDATION`** : When enabled, the `exp` claim must be present in access token
+
+* **`CEDARLING_IDT_ISS_VALIDATION`** : When enabled, the `iss` claim must be present in id_token
+
+* **`CEDARLING_IDT_SUB_VALIDATION`** : When enabled, the `sub` claim must be present in id_token
+
+* **`CEDARLING_IDT_EXP_VALIDATION`** : When enabled, the `exp` claim must be present in id_token
+
+* **`CEDARLING_IDT_IAT_VALIDATION`** : When enabled, the `iat` claim must be present in id_token
+
+* **`CEDARLING_IDT_AUD_VALIDATION`** : When enabled, the `aud` claim must be present in id_token
+
+* **`CEDARLING_ID_TOKEN_TRUST_MODE`** :  `String` | `Lax` | `None`. Varying levels of validations based on the preference of the developer.
 
 * **`CEDARLING_ROLE_MAPPING`** : Default: `{"id_token": "role", "userinfo_token": "role"}` but the role may be sent as an access token, or with a different identifier. For example, for Ping Identity, you might see `{"userinfo_token": "memberOf"}`.
 
