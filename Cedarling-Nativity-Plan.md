@@ -46,7 +46,7 @@ decision_result = authz(input)
 
 * **`CEDARLING_IDT_SUB_VALIDATION`** : When enabled, the `sub` claim must be present in id_token
 
-* **`CEDARLING_IDT_EXP_VALIDATION`** : When enabled, the `exp` claim must be present in id_token
+* **`CEDARLING_IDT_EXP_VALIDATION`** : When enabled, the `exp` claim must be present and not past the date specified.
 
 * **`CEDARLING_IDT_IAT_VALIDATION`** : When enabled, the `iat` claim must be present in id_token
 
