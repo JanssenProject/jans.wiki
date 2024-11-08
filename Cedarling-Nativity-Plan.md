@@ -55,6 +55,12 @@ decision_result = authz(input)
 
 * **`CEDARLING_IDT_AUD_VALIDATION`** : When enabled, the `aud` claim must be present in id_token
 
+* **`CEDARLING_USERINFO_ISS_VALIDATION`** : When enabled, the `iss` claim must be present in Userinfo JWT
+
+* **`CEDARLING_USERINFO_SUB_VALIDATION`** : When enabled, the `sub` claim must be present in Userinfo JWT
+
+* **`CEDARLING_USERINFO_AUD_VALIDATION`** : When enabled, the `aud` claim must be present in Userinfo JWT
+
 * **`CEDARLING_ID_TOKEN_TRUST_MODE`** :  `String` | `Lax` | `None`. Varying levels of validations based on the preference of the developer.
 
 * **`CEDARLING_ROLE_MAPPING`** : Default: `{"id_token": "role", "userinfo_token": "role"}` but the role may be sent as an access token, or with a different identifier. For example, for Ping Identity, you might see `{"userinfo_token": "memberOf"}`.
