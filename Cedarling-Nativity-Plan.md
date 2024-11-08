@@ -92,6 +92,9 @@ The Cedarling Policy Store is a JSON file that contains all the data the Cedarli
 }
 ```
 
+Currently `cedarling` support only one `policy_store` in `policy_stores` map.  
+We have `policy_stores` map to avoid incompatible change in future.
+
 
 ### Trusted Issuer Metadata Schema
 
