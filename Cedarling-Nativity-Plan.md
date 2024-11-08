@@ -146,8 +146,8 @@ This record contains the information needed to validate tokens from this issuer:
 
 ```
 {
-  "user_id": "..."},                    <-- OPTIONAL e.g. email, sub, uid
-  "role_mapping": "..."},               <-- OPTIONAL e.g. role, memberOf
+  "user_id": "...",                     <-- OPTIONAL e.g. email, sub, uid
+  "role_mapping": "...",                <-- OPTIONAL e.g. role, memberOf
   "claim_mapping": {                    <-- OPTIONAL
                       "email": {
                          "parser": "regex", 
