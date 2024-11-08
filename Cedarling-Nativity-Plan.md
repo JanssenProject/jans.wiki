@@ -28,7 +28,7 @@ decision_result = authz(input)
 
 * **`CEDARLING_POLICY_STORE_URI`** : Location of policy store JSON, used if policy store is not local, or retreived from Lock Master.
 
-* **`CEDARLING_JWT_SIG_VALIDATION`** : Whether to check the signature against either a trusted JWKS keystore
+* **`CEDARLING_JWT_SIG_VALIDATION`** : Whether to check the signature against a trusted local or remote JWKS keystore
 
 * **`CEDARLING_JWT_STATUS_VALIDATION`** : Whether to check the status of the JWT 
 
