@@ -61,7 +61,7 @@ decision_result = authz(input)
 * **`CEDARLING_USERINFO_EXP_VALIDATION`** : When enabled, the `exp` claim must be present and not past the date specified.
 
 * **`CEDARLING_ID_TOKEN_TRUST_MODE`** :  `Strict` | `None`. Varying levels of validations based on the preference of the developer. 
-`Strict` mode requires the id_token `aud` to match the access_token `client_id`. If a Userinfo token is presented, it also checks to make sure the `sub` matches the id_token, and that the `aud` matches the access token client_id. 
+`Strict` mode requires (1) id_token `aud` matches the access_token `client_id`; (2) if a Userinfo token is presented, the `sub` matches the id_token, and that the `aud` matches the access token client_id.
 
 * **`CEDARLING_LOG_TYPE`** : `off`, `memory`, `std_out`, `lock`
 
