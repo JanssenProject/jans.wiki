@@ -352,26 +352,6 @@ namespace Jans {
 
 [Swagger UI](https://gluu.org/swagger-ui/?url=https://raw.githubusercontent.com/JanssenProject/jans/main/jans-lock/lock-master.yaml)
 
-## Cedarling token validation
-
-* Validate signature from Trusted Issuer (if hash not found in cache)
-* If bootstrap property CEDARLING_REQUIRE_AUD_VALIDATION is true... discard id_token if `aud` does not match access_token `client_id` 
-* Discard any Userinfo token not associated with a `sub` from the id_token
-* If Cedarling is Locked, check token status
-* Check access token and id_token `exp` and `nbf` claims if time sent in Context
-
-## Lock Design Goals
-
-Original design goals of Jans Lock and the Cedarling:
-
-* Move the PDP to the edge of the network--the browser itself.
-* Make the PDP performant and deterministic (i.e. milliseond statup time and always return a 
-  PERMIT/DENY response).
-* Empower application developers to author policies appropriate for the resources and actions 
-they need to protect.
-* Centralilze audit and health data collection
-* Send updates to the Cedarlings from the Lock Master to enable realtime attack mitigation
-
 ## Cedarling logger
 
 Cedarling application has internal logger.
