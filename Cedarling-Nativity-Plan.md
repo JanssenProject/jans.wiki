@@ -28,13 +28,19 @@ decision_result = authz(input)
 
 * **`CEDARLING_POLICY_STORE_URI`** : Location of policy store JSON, used if policy store is not local, or retreived from Lock Master.
 
-* **`CEDARLING_JWT_SIG_VALIDATION`** : Whether to check the signature against a trusted local or remote JWKS keystore
+* **`CEDARLING_LOG_TYPE`** : `off`, `memory`, `std_out`, `lock`
+
+* **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
+
+* **`CEDARLING_LOCAL_JWKS`** : JWKS file with public keys
+
+* **`CEDARLING_JWT_SIG_VALIDATION`** : Whether to check the signature  of all JWT tokens. This requires an `iss` is present.
 
 * **`CEDARLING_JWT_STATUS_VALIDATION`** : Whether to check the status of the JWT 
 
 * **`CEDARLING_JWT_SIGNATURE_ALGORITHMS_SUPPORTED`** : Only tokens signed with these algorithms are acceptable to the Cedarling
 
-* **`CEDARLING_AT_ISS_VALIDATION`** : When enabled, the `iss` claim must be present in access token
+* **`CEDARLING_AT_ISS_VALIDATION`** : When enabled, the `iss` claim must be present in access token and the scheme must be `https`.
 
 * **`CEDARLING_AT_JTI_VALIDATION`** : When enabled, the `jti` claim must be present in access token
 
@@ -42,7 +48,7 @@ decision_result = authz(input)
 
 * **`CEDARLING_AT_EXP_VALIDATION`** : When enabled, the `exp` claim must be present and not past the date specified.
 
-* **`CEDARLING_IDT_ISS_VALIDATION`** : When enabled, the `iss` claim must be present in id_token
+* **`CEDARLING_IDT_ISS_VALIDATION`** : When enabled, the `iss` claim must be present in id_token and the scheme must be `https`.
 
 * **`CEDARLING_IDT_SUB_VALIDATION`** : When enabled, the `sub` claim must be present in id_token
 
@@ -52,7 +58,7 @@ decision_result = authz(input)
 
 * **`CEDARLING_IDT_AUD_VALIDATION`** : When enabled, the `aud` claim must be present in id_token
 
-* **`CEDARLING_USERINFO_ISS_VALIDATION`** : When enabled, the `iss` claim must be present in Userinfo JWT
+* **`CEDARLING_USERINFO_ISS_VALIDATION`** : When enabled, the `iss` claim must be present and the scheme must be `https`.
 
 * **`CEDARLING_USERINFO_SUB_VALIDATION`** : When enabled, the `sub` claim must be present in Userinfo JWT
 
@@ -62,12 +68,6 @@ decision_result = authz(input)
 
 * **`CEDARLING_ID_TOKEN_TRUST_MODE`** :  `Strict` | `None`. Varying levels of validations based on the preference of the developer. 
 `Strict` mode requires (1) id_token `aud` matches the access_token `client_id`; (2) if a Userinfo token is presented, the `sub` matches the id_token, and that the `aud` matches the access token client_id.
-
-* **`CEDARLING_LOG_TYPE`** : `off`, `memory`, `std_out`, `lock`
-
-* **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
-
-* **`CEDARLING_LOCAL_JWKS`** : JWKS file with public keys
 
 The following bootstrap properties are only needed for enterprise deployments.
 
