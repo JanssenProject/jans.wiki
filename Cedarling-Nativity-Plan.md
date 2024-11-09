@@ -129,16 +129,14 @@ This record contains the information needed to validate tokens from this issuer:
  "name": "Google", 
  "description": "Consumer IDP", 
  "openid_configuration_endpoint": "https://accounts.google.com/.well-known/openid-configuration",
- "access_tokens": {
-    "trusted": true,
-    "principal_identifier": "jti",
-    "role_mapping": ""
-  },
+ "access_tokens": {...},
  "id_tokens": {...},
  "userinfo_tokens": {...},
  "tx_tokens": {...}
 }
 ```
+
+see [below](#token-entity-metadata-schema) for the `"access_tokens"`, `"id_tokens"`, `"userinfo_tokens"`, and `"tx_tokens"` schema.
 
 ### Token Entity Metadata Schema
 
