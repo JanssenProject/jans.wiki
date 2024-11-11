@@ -352,7 +352,7 @@ namespace Jans {
 
 ## Lock Master Swagger
 
-[Swagger UI](https://gluu.org/swagger-ui/?url=https://raw.githubusercontent.com/JanssenProject/jans/main/jans-lock/lock-master.yaml)
+[Swagger UI](https://gluu.org/swagger-ui/?url=https://raw.githubusercontent.com/JanssenProject/jans/refs/heads/main/jans-lock/lock-server.yaml)
 
 ## Lock Master `.well-known` metadata 
 
