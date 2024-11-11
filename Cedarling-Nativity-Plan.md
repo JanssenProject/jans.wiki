@@ -352,6 +352,27 @@ namespace Jans {
 
 [Swagger UI](https://gluu.org/swagger-ui/?url=https://raw.githubusercontent.com/JanssenProject/jans/main/jans-lock/lock-master.yaml)
 
+## Lock Master `.well-known` metadata 
+
+```
+{
+  "version": "1.0",
+  "issuer": "yurem-evolved-woodcock.gluu.info",
+  "audit": {
+    "health_endpoint": "https://yurem-evolved-woodcock.gluu.info/jans-lock/v1/audit/health",
+    "log_endpoint": "https://yurem-evolved-woodcock.gluu.info/jans-lock/v1/audit/log",
+    "telemetry_endpoint": "https://yurem-evolved-woodcock.gluu.info/jans-lock/v1/audit/telemetry"
+  },
+  "config": {
+    "config_endpoint": "https://yurem-evolved-woodcock.gluu.info/jans-lock/v1/config",
+    "issuers_endpoint": "https://yurem-evolved-woodcock.gluu.info/jans-lock/v1/config/issuers",
+    "policy_endpoint": "https://yurem-evolved-woodcock.gluu.info/jans-lock/v1/config/policy",
+    "schema_endpoint": "https://yurem-evolved-woodcock.gluu.info/jans-lock/v1/config/schema",
+    "sse_endpoint": "https://yurem-evolved-woodcock.gluu.info/jans-lock/v1/sse"
+  }
+}
+```
+
 ## Cedarling logger
 
 Cedarling application has internal logger.
