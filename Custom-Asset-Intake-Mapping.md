@@ -26,6 +26,7 @@ Listing of custom asset types that each Janssen Server module accepts:
 | ------------- | ------------- |
 | /opt/jans/jetty/jans-casa/plugins    | *.jar |
 | /opt/jans/jetty/jans-casa/static    | *.js, *.css, *.png, *.gif, *.jpg, *.jpeg |
+| /opt/jans/jetty/jans-casa/static/i18n    | *.properties |
 
 ## Agama
 
