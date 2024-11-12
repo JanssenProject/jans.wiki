@@ -134,7 +134,8 @@ This record contains the information needed to validate tokens from this issuer:
  "access_tokens": {
     "trusted": true,
     "principal_identifier": "jti",
-    "role_mapping": ""
+    "role_mapping": "",
+    ... <- `Token Entity Metadata Schema` values
   },
  "id_tokens": {...},
  "userinfo_tokens": {...},
