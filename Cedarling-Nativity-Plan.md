@@ -151,14 +151,14 @@ This record contains the information needed to validate tokens from this issuer:
   "claim_mapping": {                    <-- OPTIONAL
                       "email": {
                          "parser": "regex", 
-                         "type": "Acme::Email",  
+                         "type": "Jans::email_address",  
                          "regex_expression" : "^(?P<UID>[^@]+)@(?P<DOMAIN>.+)$", 
                          "UID": {"attr": "uid", "type":"string"}, 
                          "DOMAIN": {"attr": "domain", "type":"string"} 
                       }, 
                       "profile": {
                          "parser": "regex", 
-                         "type": "Acme::URI", 
+                         "type": "Jans::Url", 
                          "regex_expression": "(?x) ^(?P<SCHEME>[a-zA-Z][a-zA-Z0-9+.-]*):\/\/ (?P<HOST>[^\/:#?]+) (?::(?P<PORT>\d+))?  (?P<PATH>\/[^?#]*)? (?:\?(?P<QUERY>[^#]*))?  (?:#(?P<FRAGMENT>.*))?$",
                          "SCHEME": {"attr": "scheme", "type":"string"}, 
                          "HOST": {"attr": "host", "type":"string"}, 
