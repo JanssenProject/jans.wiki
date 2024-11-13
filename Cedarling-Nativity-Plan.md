@@ -174,6 +174,10 @@ This record contains the information needed to validate tokens from this issuer:
                    }
 }
 ```
+`user_id` - the field in the JWT payload that should be used to retrieve the `id` of the `User` entity.
+
+`role_mapping` - This field in the JWT payload specifies which field(s) should be used to retrieve the `id` of the `Role` entity. It can be either a string or an array. If an array is provided, multiple `Role` entities will be created, and authorization will be attempted for each one until a permit status is achieved.
+
 
 `claim_mapping` - is used for mapping JWT payload values to types defined in the `cedar-policy` `schema`. Mapping fields (`"attr"`) should be the same as type in `cedar-policy` `schema`. It is very important to use correct `namespace` and `typename` to proper mapping.
 
