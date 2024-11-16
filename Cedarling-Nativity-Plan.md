@@ -181,6 +181,12 @@ This record contains the information needed to validate tokens from this issuer:
 
 `claim_mapping` - is used for mapping JWT payload values to types defined in the `cedar-policy` `schema`. Mapping fields (`"attr"`) should be the same as type in `cedar-policy` `schema`. It is very important to use correct `namespace` and `typename` to proper mapping.
 
+In regex attribute mapping `"UID": {"attr": "uid", "type":"String"}, ` type field can contain possible variants:
+- `String` - to string without transformation,
+- `Number` -  parse string to float64 (JSON number) if error returns default value
+- `Boolean` - if string NOT empty map to true else false
+
+
 Note use of regex **named capture groups** which is more readable by referring to parts of a regex match by descriptive names rather than numbers. For example, `(?P<name>...)` defines a named capture group where name is the identifier, and ... is the regex pattern for what you want to capture.
 
 ## Cedar Schema
