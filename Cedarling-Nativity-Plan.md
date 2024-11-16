@@ -153,19 +153,19 @@ This record contains the information needed to validate tokens from this issuer:
                          "parser": "regex", 
                          "type": "Jans::email_address",  
                          "regex_expression" : "^(?P<UID>[^@]+)@(?P<DOMAIN>.+)$", 
-                         "UID": {"attr": "uid", "type":"string"}, 
-                         "DOMAIN": {"attr": "domain", "type":"string"} 
+                         "UID": {"attr": "uid", "type":"String"}, 
+                         "DOMAIN": {"attr": "domain", "type":"String"} 
                       }, 
                       "profile": {
                          "parser": "regex", 
                          "type": "Jans::Url", 
                          "regex_expression": "(?x) ^(?P<SCHEME>[a-zA-Z][a-zA-Z0-9+.-]*):\/\/ (?P<HOST>[^\/:#?]+) (?::(?P<PORT>\d+))?  (?P<PATH>\/[^?#]*)? (?:\?(?P<QUERY>[^#]*))?  (?:#(?P<FRAGMENT>.*))?$",
-                         "SCHEME": {"attr": "scheme", "type":"string"}, 
-                         "HOST": {"attr": "host", "type":"string"}, 
-                         "PORT": {"attr": "port", "type":"string"}, 
-                         "PATH": {"attr": "path", "type":"string"}, 
-                         "QUERY": {"attr": "query", "type":"string"}, 
-                         "FRAGMENT": {"attr": "fragment", "type":"string"}
+                         "SCHEME": {"attr": "scheme", "type":"String"}, 
+                         "HOST": {"attr": "host", "type":"String"}, 
+                         "PORT": {"attr": "port", "type":"String"}, 
+                         "PATH": {"attr": "path", "type":"String"}, 
+                         "QUERY": {"attr": "query", "type":"String"}, 
+                         "FRAGMENT": {"attr": "fragment", "type":"String"}
                       },
                       "dolphin": {
                           "parser": "json", 
