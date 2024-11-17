@@ -189,6 +189,8 @@ In regex attribute mapping `"UID": {"attr": "uid", "type":"String"}, ` type fiel
 
 Note use of regex **named capture groups** which is more readable by referring to parts of a regex match by descriptive names rather than numbers. For example, `(?P<name>...)` defines a named capture group where name is the identifier, and ... is the regex pattern for what you want to capture.
 
+When you use `(?x)` modifier in regexp, ensure that you escaped character `#` => `\#`.
+
 ## Cedar Schema
 
 ```
