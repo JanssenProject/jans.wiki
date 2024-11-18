@@ -14,6 +14,9 @@ To include the claims to token
 3. Note `oxAuth claim name`. This is the claim-name used inside token.
 ![image](https://github.com/user-attachments/assets/4b50f22c-f34f-4821-926a-51333926f7e8)
 
-4. Now go to `Users` menu and open the user and the claim and its value.
+4. Now go to `Users` menu and open the user and add the claim and its value.
+
+![image](https://github.com/user-attachments/assets/ad8217fa-6a4a-4f4f-b994-dd3ba7eef680)
+
 
 
