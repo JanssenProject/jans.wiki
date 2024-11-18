@@ -18,5 +18,10 @@ To include the claims to token
 
 ![image](https://github.com/user-attachments/assets/ad8217fa-6a4a-4f4f-b994-dd3ba7eef680)
 
+5. To include the claims in the token we will include them in the profile scope. 
+ 5.a. Enable `profile` as the `Default Scope`
+5.b. Include the the claims in the claim field.
+
+![image](https://github.com/user-attachments/assets/2c57acb2-f46d-4709-be2a-886541150ff0)
 
 
