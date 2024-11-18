@@ -10,6 +10,10 @@
 
 To include the claims to token
 1. Go to `Schema ---> person`
-2. Change the `Status` of the attribute to `Acive`.
+2. Change the `Status` of the attribute to `Active`.
+3. Note `oxAuth claim name`. This is the claim-name used inside token.
+![image](https://github.com/user-attachments/assets/4b50f22c-f34f-4821-926a-51333926f7e8)
 
-![image](https://github.com/user-attachments/assets/8f27452e-25dd-43ca-8ea3-936f5ebbdc3b)
+4. Now go to `Users` menu and open the user and the claim and its value.
+
+
