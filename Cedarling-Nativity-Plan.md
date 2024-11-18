@@ -159,7 +159,7 @@ This record contains the information needed to validate tokens from this issuer:
                       "profile": {
                          "parser": "regex", 
                          "type": "Jans::Url", 
-                         "regex_expression": "(?x) ^(?P<SCHEME>[a-zA-Z][a-zA-Z0-9+.-]*):\/\/ (?P<HOST>[^\/:#?]+) (?::(?P<PORT>\d+))?  (?P<PATH>\/[^?#]*)? (?:\?(?P<QUERY>[^#]*))?  (?:#(?P<FRAGMENT>.*))?$",
+                         "regex_expression": "(?x) ^(?P<SCHEME>[a-zA-Z][a-zA-Z0-9+.-]*):\\/\\/(?P<HOST>[^\\/:\\#?]+)(?::(?<PORT>\\d+))?(?P<PATH>\\/[^?\\#]*)?(?:\\?(?P<QUERY>[^\\#]*))?(?:(?P<FRAGMENT>.*))?",
                          "SCHEME": {"attr": "scheme", "type":"String"}, 
                          "HOST": {"attr": "host", "type":"String"}, 
                          "PORT": {"attr": "port", "type":"String"}, 
