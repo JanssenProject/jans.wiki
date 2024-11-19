@@ -440,6 +440,82 @@ pub trait LogStorage {
 
 [Source](https://sequencediagram.org/index.html#initialData=IYVwLg9gdiC2BGBTATgAgFBgJZgDaNQGFEATYZXLKAc1QGUxywQAHexARxESgGNF06HtjABPVPzIUq1dCyZZeWeVDATS5ALQ9qVAfOTYlKtQHkWPAJIARVAAVkEAG5YSKOQuPBVqAEqIWCABnHAhkUQ9DRWVvNQAZCF4Aa1QAWWAgsHd0SXJKGk0APlzpGgAuVATgElR4CAgwTORgNl5oADMsahBm7GgMKAaCZxR1KW0aPQqqmrsISl5xBjCBCBY1QgBRawBBXzjLADkAcQB9ONNCHbjTu1MDwgBNU7oAFVNfTdQAH3t7yyeL3en1OAFVfJYfpVLgBpU6pHZvTa+U6EUyHABilmO4J2r0s6LBEJyGlK1AAPJp-IEQpBwhVAgtxJkVqgAFZBaAkqT5ClFEoTXRQRAVABqwEoZCy9F4AAtELBgKgAPT2ebRRBBIRQEjoQbSkZoAU6KaoY6IMwWKA2eyOFxuNCpC3VYCMdBrNQgEI0VDmKy2J2MKVK7l5GRFP3W2wOZyuFAVY6bV4qtkAdySQVOPSw6EjNpj9pQ-NJvIqACkAOowuihsnFnkyMUS1yugiV6uobw1QjAOUCEq8iNW-N2uPIBNJ1CZV1e06UTKnHgkQJUMC54fR0cO+th8r0RheypYTKoSuvWuD4olxuocWS1uoV4QJI8fczoKoAA6UDix7UZ87HUiF7eVtV1fVhicUZjUmYUKlBb1aASZJ2GQKDkHddZUC9GRoUIOEESRFE0UxbFcXxQlwUsC9wyvBs9ycZspQIOg6B2U8K3PAdaLzTdYwdCo7jeFVkEQXRMhQAB+b8pwgdowFTchEFOacslgYQAF4z2-XhKGERcAA8WCwXosGgDSAEZZXXf1bX4otCl4uzC3HW8mNbb86DkhSlLfNThAAbm-QhRIfQg9J8TZVBwCInILMcdzJCoACYAAYLNQABqCQIrAU5XBogpHI3Zyx0E0xhOVSAXygb9qGaVRTjECwNPCrBhCIUS3GiiUzQatc4q3BzuL3Xt+CCTNqp4QrqCKZCUnSCTXMTZNlTaKBOmoMpvx2cBZQALwqMbNUm59X1THBZSnNoLFQDTUAAIhG6gHvQea0gyLJkES0tUEZRRmTpAgOS5Z7KUKd7Fq+8rKtAEgcDKGbwchz743oOgvmVXBEiSFSggICpRK4TU1BYL0rtYZitRRpbNB+m9WK+OxydQdSJuAahNUEJdBCAA)
 
+## Log schema
+
+(Enter all fields and quick description.
+
+### Sample logs
+
+#### Startup Message
+
+```
+{
+  "id": "01929b39-b7d9-7e58-8abb-329e91d2b37f",
+  "time": 1729181104,
+  "log_kind": "System",
+  "pdp_id": "1039a067-88de-4e8b-8d5f-421fc912b94f",
+  "msg": "Cedarling Authz initialized successfully",
+  "application_id": "TestApp"
+}
+
+##### Decision Log
+```
+{
+  "id": "0193414e-9676-7d8a-b55b-3f0097355851",
+  "time": 1731967489,
+  "log_kind": "Decision",
+  "pdp_id": "c0ec33ff-9482-4bdc-83f6-2925a41a3280",
+  "msg": "Result of authorize.",
+  "application_id": "TestApp",
+  "action": "Jans::Action::\"Read\"",
+  "resource": "Jans::Application::\"some_id\"",
+  "context": {
+    "user_agent": "Linux",
+    "operating_system": "Linux",
+    "network_type": "Local",
+    "network": "127.0.0.1",
+    "geolocation": [
+      "America"
+    ],
+    "fraud_indicators": [
+      "Allowed"
+    ],
+    "device_health": [
+      "Healthy"
+    ],
+    "current_time": 1731967489
+  },
+  "person_principal": "Jans::User::\"qzxn1Scrb9lWtGxVedMCky-Ql_ILspZaQA6fyuYktw0\"",
+  "person_diagnostics": {
+    "reason": [
+      "840da5d85403f35ea76519ed1a18a33989f855bf1cf8"
+    ],
+    "errors": []
+  },
+  "person_decision": "ALLOW",
+  "workload_principal": "Jans::Workload::\"d7f71bea-c38d-4caf-a1ba-e43c74a11a62\"",
+  "workload_diagnostics": {
+    "reason": [
+      "444da5d85403f35ea76519ed1a18a33989f855bf1cf8"
+    ],
+    "errors": []
+  },
+  "workload_decision": "ALLOW",
+  "role_authorize_info": [
+    {
+      "role_principal": "Jans::Role::\"CasaAdmin\"",
+      "role_diagnostics": {
+        "reason": [],
+        "errors": []
+      },
+      "role_decision": "DENY"
+    }
+  ],
+  "authorized": true
+}
+
+```
+
 ## Authz Sequence Diagram
 
 Note: no JWT status check
