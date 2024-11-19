@@ -515,6 +515,13 @@ pub trait LogStorage {
 
 ```
 
+In diagnostic information 
+```
+"reason": [
+      "444da5d85403f35ea76519ed1a18a33989f855bf1cf8"
+    ]
+```
+- `444da5d85403f35ea76519ed1a18a33989f855bf1cf8` - shows policy ID (from policy store) that was executed. 
 
 ## Cedarling Startup Sequence
 ![cedarling-startup](https://github.com/user-attachments/assets/c4102256-7cac-4d38-a477-8eafa88c6b27)
