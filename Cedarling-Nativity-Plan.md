@@ -453,8 +453,12 @@ pub trait LogStorage {
   "application_id": "TestApp"
 }
 
-##### Decision Log
 ```
+
+##### Decision Log
+
+```
+
 {
   "id": "0193414e-9676-7d8a-b55b-3f0097355851",
   "time": 1731967489,
