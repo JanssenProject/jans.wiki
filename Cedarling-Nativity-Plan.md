@@ -34,6 +34,12 @@ decision_result = authz(input)
 
 * **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
 
+* **`CEDARLING_USER_AUTHZ`** : When `enabled`, the Cedar engine authorization is queried for a User principal
+
+* **`CEDARLING_WORKLOAD_AUTHZ`** : When `enabled`, the Cedar engine authorization is queried for a Workload principal
+
+* **`CEDARLING_USER_WORKLOAD_BOOLEAN_OPERATION`** :  `AND`, `OR`
+
 The following bootstrap properties are needed to configure JWT and cryptographic behavior:
 
 * **`CEDARLING_LOCAL_JWKS`** : JWKS file with public keys
