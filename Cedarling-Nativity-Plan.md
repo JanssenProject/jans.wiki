@@ -34,6 +34,8 @@ decision_result = authz(input)
 
 * **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
 
+The following bootstrap properties are needed to configure JWT and cryptographic behavior:
+
 * **`CEDARLING_LOCAL_JWKS`** : JWKS file with public keys
 
 * **`CEDARLING_LOCAL_POLICY_STORE`** : JSON object with policy store
