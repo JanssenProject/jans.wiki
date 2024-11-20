@@ -13,5 +13,5 @@ Each of these should be a single PR
 1. ~~Evaluate positive authz request if User is allowed and return result~~
 1. ~~Evaluate negative authz request if User is not allowed and diagnostics are returned~~
 1. ~~Evaluate negative authz request if Workload is not allowed and diagnostics are returned~~
-1. believe it covers RP#10016 - Test all authz combinations of results are correct: (user ok, workload ok), (user ok, workload not ok), (user not ok, workload ok), (user not ok, workload not ok), also added for role
+1. ~~Test all authz combinations of results are correct: (user ok, workload ok), (user ok, workload not ok), (user not ok, workload ok), (user not ok, workload not ok), also added for role~~
 1. WASM binding
