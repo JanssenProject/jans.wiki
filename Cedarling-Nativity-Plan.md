@@ -532,6 +532,69 @@ In diagnostic information
 ```
 - `444da5d85403f35ea76519ed1a18a33989f855bf1cf8` - shows policy ID (from policy store) that was executed. 
 
+##### Current log result example
+
+```
+{
+    "id": "019368da-f38e-7f52-8911-bcfab248922d",
+    "time": 1732630999,
+    "log_kind": "System",
+    "pdp_id": "cdd0ce34-2cc8-4bdc-bd45-615dab6dfcbe",
+    "msg": "configuration parsed successfully"
+}
+{
+    "id": "019368da-f38f-7696-902b-2f754e7effc7",
+    "time": 1732630999,
+    "log_kind": "System",
+    "pdp_id": "cdd0ce34-2cc8-4bdc-bd45-615dab6dfcbe",
+    "msg": "Cedarling Authz initialized successfully",
+    "application_id": "TestApp"
+}        
+{
+    "id": "019368da-f394-795e-b5a4-28a59f432525",
+    "time": 1732630999,
+    "log_kind": "Decision",
+    "pdp_id": "cdd0ce34-2cc8-4bdc-bd45-615dab6dfcbe",
+    "msg": "Result of authorize.",
+    "application_id": "TestApp",
+    "action": "Jans::Action::\"Read\"",
+    "resource": "Jans::Application::\"some_id\"",
+    "context": {
+        "user_agent": "Linux",
+        "operating_system": "Linux",
+        "network_type": "Local",
+        "network": "127.0.0.1",
+        "geolocation": [
+            "America"
+        ],
+        "fraud_indicators": [
+            "Allowed"
+        ],
+        "device_health": [
+            "Healthy"
+        ],
+        "current_time": 1732630999
+    },
+    "person_principal": "Jans::User::\"qzxn1Scrb9lWtGxVedMCky-Ql_ILspZaQA6fyuYktw0\"",
+    "person_diagnostics": {
+        "reason": [
+            "840da5d85403f35ea76519ed1a18a33989f855bf1cf8"
+        ],
+        "errors": []
+    },
+    "person_decision": "ALLOW",
+    "workload_principal": "Jans::Workload::\"d7f71bea-c38d-4caf-a1ba-e43c74a11a62\"",
+    "workload_diagnostics": {
+        "reason": [
+            "444da5d85403f35ea76519ed1a18a33989f855bf1cf8"
+        ],
+        "errors": []
+    },
+    "workload_decision": "ALLOW",
+    "authorized": true
+}
+```
+
 ## Cedarling Startup Sequence
 ![cedarling-startup](https://github.com/user-attachments/assets/c4102256-7cac-4d38-a477-8eafa88c6b27)
 
