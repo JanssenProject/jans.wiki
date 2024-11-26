@@ -523,8 +523,7 @@ pub trait LogStorage {
 }
 
 ```
-
-In diagnostic information 
+##### In diagnostic information 
 ```
 "reason": [
       "444da5d85403f35ea76519ed1a18a33989f855bf1cf8"
