@@ -420,10 +420,9 @@ Using configuration parameter `CEDARLING_LOG_TYPE` you can set up:
 
 Using the `memory` logger, we can set time to live entry in memory using `CEDARLING_LOG_TTL`.
 
-### Entry types
+### Log types
 
-Each log entry marked with log type. In field `log_kind`. 
-Possible variants:
+Possible values for field `log_kind`:
 
 - `Decision`
 - `System`
