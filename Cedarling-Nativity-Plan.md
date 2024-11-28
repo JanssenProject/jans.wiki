@@ -453,14 +453,15 @@ pub trait LogStorage {
 
 ```
 {
-  "id": "01929b39-b7d9-7e58-8abb-329e91d2b37f",
-  "time": 1729181104,
-  "log_kind": "System",
-  "pdp_id": "1039a067-88de-4e8b-8d5f-421fc912b94f",
-  "msg": "Cedarling Authz initialized successfully",
-  "application_id": "TestApp"
+    "id": "01937359-8968-766e-bc4a-82df4aa1f4bf",
+    "time": 1732807068,
+    "log_kind": "System",
+    "pdp_id": "b862f21f-bcb1-4618-995d-ba7041e9bd16",
+    "msg": "Cedarling Authz initialized successfully",
+    "application_id": "TestApp",
+    "cedar_lang_version": "4.1.0",
+    "cedar_sdk_version": "4.2.2"
 }
-
 ```
 
 ##### Decision Log
