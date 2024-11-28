@@ -424,6 +424,7 @@ Using the `memory` logger, we can set time to live entry in memory using `CEDARL
 
 Possible values for field `log_kind`:
 
+- `Debug`
 - `Decision`
 - `System`
 - `Metric`
