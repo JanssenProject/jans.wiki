@@ -468,8 +468,9 @@ pub trait LogStorage {
   "pdp_id": "20939sdf9s89021304958",
   "policystore_id": "564lk460gdlfkg340",
   "policystore_version": "1.2.1",
-  "principal": {"type":"User", "email":"foo@acme.com", "sub":"qzxn1Scrb9lWtGxVedMCky-Ql_ILspZaQA6fyuYktw0"}   <-- claims set in Bootstrap properties
-    or ("type":"Workload", "client_id":"123456"}           <-- claims set in Bootstrap properties
+  "principal": "User" | "Workload", 
+  "User": {"email":"foo@acme.com", "sub":"qzxn1Scrb9lWtGxVedMCky-Ql_ILspZaQA6fyuYktw0"}   <-- claims set in Bootstrap properties | could be empty
+  "Workload" {"client_id":"123456"}                                                       <-- claims set in Bootstrap properties | could be empty
   "action": ""Jans::Action::Read",
   "resource": "Jans::Application::\"some_id\"",
   "decision": "ALLOW",
@@ -479,7 +480,6 @@ pub trait LogStorage {
              }
  "decision_time_ms": 1,
 }
-
 
 ```
 
