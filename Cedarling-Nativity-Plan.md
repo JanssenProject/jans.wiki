@@ -443,13 +443,7 @@ pub trait LogStorage {
 }
 ```
 
-## Log schema
-
-(Enter all fields and quick description.
-
 ### Sample logs
-
-#### Startup Message
 
 ```
 {
