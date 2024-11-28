@@ -424,7 +424,7 @@ Using the `memory` logger, we can set time to live entry in memory using `CEDARL
 
 Possible values for field `log_kind`:
 
-- `Debug`
+- `DEBUG`
 - `Decision`
 - `System`
 - `Metric`
@@ -459,7 +459,31 @@ pub trait LogStorage {
 }
 ```
 
-##### Decision Log
+##### Decision Log 
+
+```
+{
+  "id": "01937015-4649-7aad-8df8-4976e4bd8565",
+  "timestamp": "2024-11-27T10:10:50.654Z",
+  "pdp_id": "20939sdf9s89021304958",
+  "policystore_id": "564lk460gdlfkg340",
+  "policystore_version": "1.2.1",
+  "principal": {"type":"User", "email":"foo@acme.com", "sub":"qzxn1Scrb9lWtGxVedMCky-Ql_ILspZaQA6fyuYktw0"}   <-- claims set in Bootstrap properties
+    or ("type":"Workload", "client_id":"123456"}           <-- claims set in Bootstrap properties
+  "action": ""Jans::Action::Read",
+  "resource": "Jans::Application::\"some_id\"",
+  "decision": "ALLOW",
+  "tokens": {"id_token": {"jti": "ijLZO1ooRyWrgIn7cIdNyA"}, 
+             "Userinfo": {"jti": "huKL87hhQuQcnhd5dQqZaZ"},
+             "access": {"jti": "PiLYppReSD2Ldkuyd72KPI"}
+             }
+ "decision_time_ms": 1,
+}
+
+
+```
+
+##### DEBUG Log
 
 ```
 
