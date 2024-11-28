@@ -468,91 +468,10 @@ pub trait LogStorage {
 ```
 
 {
-  "id": "0193414e-9676-7d8a-b55b-3f0097355851",
-  "time": 1731967489,
-  "log_kind": "Decision",
-  "pdp_id": "c0ec33ff-9482-4bdc-83f6-2925a41a3280",
-  "msg": "Result of authorize.",
-  "application_id": "TestApp",
-  "action": "Jans::Action::\"Read\"",
-  "resource": "Jans::Application::\"some_id\"",
-  "context": {
-    "user_agent": "Linux",
-    "operating_system": "Linux",
-    "network_type": "Local",
-    "network": "127.0.0.1",
-    "geolocation": [
-      "America"
-    ],
-    "fraud_indicators": [
-      "Allowed"
-    ],
-    "device_health": [
-      "Healthy"
-    ],
-    "current_time": 1731967489
-  },
-  "person_principal": "Jans::User::\"qzxn1Scrb9lWtGxVedMCky-Ql_ILspZaQA6fyuYktw0\"",
-  "person_diagnostics": {
-    "reason": [
-      "840da5d85403f35ea76519ed1a18a33989f855bf1cf8"
-    ],
-    "errors": []
-  },
-  "person_decision": "ALLOW",
-  "workload_principal": "Jans::Workload::\"d7f71bea-c38d-4caf-a1ba-e43c74a11a62\"",
-  "workload_diagnostics": {
-    "reason": [
-      "444da5d85403f35ea76519ed1a18a33989f855bf1cf8"
-    ],
-    "errors": []
-  },
-  "workload_decision": "ALLOW",
-  "role_authorize_info": [
-    {
-      "role_principal": "Jans::Role::\"CasaAdmin\"",
-      "role_diagnostics": {
-        "reason": [],
-        "errors": []
-      },
-      "role_decision": "DENY"
-    }
-  ],
-  "authorized": true
-}
-
-```
-##### In diagnostic information 
-```
-"reason": [
-      "444da5d85403f35ea76519ed1a18a33989f855bf1cf8"
-    ]
-```
-- `444da5d85403f35ea76519ed1a18a33989f855bf1cf8` - shows policy ID (from policy store) that was executed. 
-
-##### Current log result example
-
-```
-{
-    "id": "019368da-f38e-7f52-8911-bcfab248922d",
-    "time": 1732630999,
-    "log_kind": "System",
-    "pdp_id": "cdd0ce34-2cc8-4bdc-bd45-615dab6dfcbe",
-    "msg": "configuration parsed successfully"
-}
-{
-    "id": "019368da-f38f-7696-902b-2f754e7effc7",
-    "time": 1732630999,
-    "log_kind": "System",
-    "pdp_id": "cdd0ce34-2cc8-4bdc-bd45-615dab6dfcbe",
-    "msg": "Cedarling Authz initialized successfully",
-    "application_id": "TestApp"
-}        
-{
-    "id": "019368da-f394-795e-b5a4-28a59f432525",
-    "time": 1732630999,
+    "id": "01937015-4649-7aad-8df8-4976e4bd8565",
+    "time": 1732752262,
     "log_kind": "Decision",
-    "pdp_id": "cdd0ce34-2cc8-4bdc-bd45-615dab6dfcbe",
+    "pdp_id": "75f0dc93-0a90-4076-95fa-dc16d3f00375",
     "msg": "Result of authorize.",
     "application_id": "TestApp",
     "action": "Jans::Action::\"Read\"",
@@ -571,12 +490,268 @@ pub trait LogStorage {
         "device_health": [
             "Healthy"
         ],
-        "current_time": 1732630999
+        "current_time": 1732752262
     },
+    "entities": [
+        {
+            "uid": {
+                "type": "Jans::Action",
+                "id": "PUT"
+            },
+            "attrs": {},
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Action",
+                "id": "Share"
+            },
+            "attrs": {},
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Action",
+                "id": "PATCH"
+            },
+            "attrs": {},
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Action",
+                "id": "HEAD"
+            },
+            "attrs": {},
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Action",
+                "id": "Monitor"
+            },
+            "attrs": {},
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Action",
+                "id": "Compare"
+            },
+            "attrs": {},
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::User",
+                "id": "qzxn1Scrb9lWtGxVedMCky-Ql_ILspZaQA6fyuYktw0"
+            },
+            "attrs": {
+                "sub": "qzxn1Scrb9lWtGxVedMCky-Ql_ILspZaQA6fyuYktw0",
+                "role": [
+                    "CasaAdmin"
+                ],
+                "email": {
+                    "domain": "jans.test",
+                    "uid": "admin"
+                }
+            },
+            "parents": [
+                {
+                    "type": "Jans::Role",
+                    "id": "CasaAdmin"
+                }
+            ]
+        },
+        {
+            "uid": {
+                "type": "Jans::id_token",
+                "id": "ijLZO1ooRyWrgIn7cIdNyA"
+            },
+            "attrs": {
+                "sub": "qzxn1Scrb9lWtGxVedMCky-Ql_ILspZaQA6fyuYktw0",
+                "acr": "simple_password_auth",
+                "exp": 1731956630,
+                "jti": "ijLZO1ooRyWrgIn7cIdNyA",
+                "amr": [],
+                "aud": "d7f71bea-c38d-4caf-a1ba-e43c74a11a62",
+                "iss": {
+                    "__entity": {
+                        "type": "Jans::TrustedIssuer",
+                        "id": "https://account.gluu.org"
+                    }
+                },
+                "iat": 1731953030
+            },
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Action",
+                "id": "Test"
+            },
+            "attrs": {},
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Workload",
+                "id": "d7f71bea-c38d-4caf-a1ba-e43c74a11a62"
+            },
+            "attrs": {
+                "iss": {
+                    "__entity": {
+                        "type": "Jans::TrustedIssuer",
+                        "id": "https://account.gluu.org"
+                    }
+                },
+                "client_id": "d7f71bea-c38d-4caf-a1ba-e43c74a11a62"
+            },
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Action",
+                "id": "Write"
+            },
+            "attrs": {},
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Action",
+                "id": "Read"
+            },
+            "attrs": {},
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Role",
+                "id": "CasaAdmin"
+            },
+            "attrs": {},
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Action",
+                "id": "Search"
+            },
+            "attrs": {},
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Application",
+                "id": "some_id"
+            },
+            "attrs": {
+                "name": "Some Application",
+                "app_id": "application_id",
+                "url": {
+                    "host": "jans.test",
+                    "path": "/protected-endpoint",
+                    "protocol": "http"
+                }
+            },
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Action",
+                "id": "GET"
+            },
+            "attrs": {},
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Action",
+                "id": "Execute"
+            },
+            "attrs": {},
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Access_token",
+                "id": "uZUh1hDUQo6PFkBPnwpGzg"
+            },
+            "attrs": {
+                "nbf": 1731953030,
+                "scope": [
+                    "email",
+                    "openid",
+                    "profile",
+                    "role"
+                ],
+                "exp": 1732121460,
+                "aud": "d7f71bea-c38d-4caf-a1ba-e43c74a11a62",
+                "iss": {
+                    "__entity": {
+                        "type": "Jans::TrustedIssuer",
+                        "id": "https://account.gluu.org"
+                    }
+                },
+                "jti": "uZUh1hDUQo6PFkBPnwpGzg",
+                "iat": 1731953030
+            },
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Userinfo_token",
+                "id": "OIn3g1SPSDSKAYDzENVoug"
+            },
+            "attrs": {
+                "aud": "d7f71bea-c38d-4caf-a1ba-e43c74a11a62",
+                "jti": "OIn3g1SPSDSKAYDzENVoug",
+                "email": {
+                    "dost",
+                    "uid": "admst",
+                    "uid": "admst",
+                    "uid": "admst",
+                    "uid": "admin"
+                },
+                "name": "Default Admin User",
+                "iss": {
+                    "__entity": {
+                        "type": "Jans::TrustedIssuer",
+                        "id": "https://account.gluu.org"
+                    }
+                },
+                "role": [
+                    "CasaAdmin"
+                ],
+                "sub": "qzxn1Scrb9lWtGxVedMCky-Ql_ILspZaQA6fyuYktw0"
+            },
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Action",
+                "id": "DELETE"
+            },
+            "attrs": {},
+            "parents": []
+        },
+        {
+            "uid": {
+                "type": "Jans::Action",
+                "id": "Tag"
+            },
+            "attrs": {},
+            "parents": []
+        }
+    ],
     "person_principal": "Jans::User::\"qzxn1Scrb9lWtGxVedMCky-Ql_ILspZaQA6fyuYktw0\"",
     "person_diagnostics": {
         "reason": [
-            "840da5d85403f35ea76519ed1a18a33989f855bf1cf8"
+            {
+                "id": "840da5d85403f35ea76519ed1a18a33989f855bf1cf8",
+                "description": "simple policy example for principal user"
+            }
         ],
         "errors": []
     },
@@ -584,14 +759,31 @@ pub trait LogStorage {
     "workload_principal": "Jans::Workload::\"d7f71bea-c38d-4caf-a1ba-e43c74a11a62\"",
     "workload_diagnostics": {
         "reason": [
-            "444da5d85403f35ea76519ed1a18a33989f855bf1cf8"
+            {
+                "id": "444da5d85403f35ea76519ed1a18a33989f855bf1cf8",
+                "description": "simple policy example for principal workload"
+            }
         ],
         "errors": []
     },
     "workload_decision": "ALLOW",
     "authorized": true
 }
+
 ```
+##### In diagnostic information 
+```
+"reason": [
+    {
+        "id": "444da5d85403f35ea76519ed1a18a33989f855bf1cf8",
+        "description": "simple policy example for principal workload"
+    }
+],
+```
+- "id": "444da5d85403f35ea76519ed1a18a33989f855bf1cf8" - shows policy ID (from policy store) that was executed.
+- "description": "simple policy example for principal workload" - description of policy in `policy store`
+
+
 
 ## Cedarling Startup Sequence
 ![cedarling-startup](https://github.com/user-attachments/assets/c4102256-7cac-4d38-a477-8eafa88c6b27)
