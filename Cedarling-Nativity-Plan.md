@@ -463,7 +463,7 @@ pub trait LogStorage {
 
 ```
 {
-  "id": "01937015-4649-7aad-8df8-4976e4bd8565",
+  "request_id": "01937015-4649-7aad-8df8-4976e4bd8565",
   "timestamp": "2024-11-27T10:10:50.654Z",
   "pdp_id": "20939sdf9s89021304958",
   "policystore_id": "564lk460gdlfkg340",
