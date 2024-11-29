@@ -32,7 +32,7 @@ decision_result = authz(input)
 
 * **`CEDARLING_LOG_STORAGE`** : `off`, `memory`, `std_out`
 
-* **`CEDARLING_LOG_LEVEL`** : See [below](.)
+* **`CEDARLING_LOG_LEVEL`** : See [below](#log-levels)
 
 * **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
 
