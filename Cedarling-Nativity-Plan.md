@@ -34,6 +34,10 @@ decision_result = authz(input)
 
 * **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
 
+* **`CEDARLING_DECISION_LOG_USER_CLAIMS`** : List of claims to map from user entity, such as ["sub", "email", "usaername", ...]
+
+* **`CEDARLING_DECISION_LOG_WORKLOAD_CLAIMS`** : List of claims to map from user entity, such as ["client_id", "rp_id", ...]
+
 * **`CEDARLING_USER_AUTHZ`** : When `enabled`, Cedar engine authorization is queried for a User principal.
 
 * **`CEDARLING_WORKLOAD_AUTHZ`** : When `enabled`, Cedar engine authorization is queried for a Workload principal.
@@ -276,7 +280,8 @@ namespace Acme {
         phone_number?: String,
         role: Set<String>,
         sub: String,
-        "username"?: String
+        username
+: String
     };
     entity id_token = {
         acr: String,
