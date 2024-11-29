@@ -226,30 +226,20 @@ namespace Jans {
         domain: String,
         uid: String
     };
-    entity Role;
+
     entity HTTP_Request = {
         accept: Set<String>,
         header: Set<String>,
         url: Url
     };
-
+    entity Role;
 ```
 
-## Cedar Schema
+## Sample Cedar Schema
 
 ```
-namespace Jans {
+namespace Acme {
     // ******  TYPES  ******
-    type Url = {
-        host: String,
-        domain: String,
-        path: String,
-        protocol: String
-    };
-    type email_address = {
-        domain: String,
-        uid: String
-    };
     type Context = {
         network: String,
         network_type: String,
@@ -281,8 +271,7 @@ namespace Jans {
     entity TrustedIssuer = {
         issuer_entity_id: Url
     };
-    entity Role;
-    entity User in [Role] = {
+    entity User in [Jans::Role] = {
         email: email_address,
         phone_number?: String,
         role: Set<String>,
@@ -318,81 +307,71 @@ namespace Jans {
         role?: Set<String>,
         sub: String
     };
-    entity HTTP_Request = {
-        accept: Set<String>,
-        header: Set<String>,
-        url: Url
-    };
-    entity Application = {
-        app_id: String,
-        name: String,
-        url: Url
-    };
 
     // ******  Actions  ******
     action Compare appliesTo {
-      principal: [User, Role, Workload],
+      principal: [User, Jans::Role, Workload],
       resource: [Application],
       context: Context
     };
     action Execute appliesTo {
-      principal: [User, Role, Workload],
+      principal: [User, Jans::Role, Workload],
       resource: [Application],
       context: Context
     };
     action Monitor appliesTo {
-      principal: [User, Role, Workload],
+      principal: [User, Jans::Role, Workload],
       resource: [Application],
       context: Context
     };
     action Read appliesTo {
-      principal: [User, Role, Workload],
+      principal: [User, Jans::Role, Workload],
       resource: [Application],
       context: Context
     };
     action Search appliesTo {
-      principal: [User, Role, Workload],
+      principal: [User, Jans::Role, Workload],
       resource: [Application],
       context: Context
     };
     action Share appliesTo {
-      principal: [User, Role, Workload],
+      principal: [User, Jans::Role, Workload],
       resource: [Application],
       context: Context
     };
     action Tag appliesTo {
-      principal: [User, Role, Workload],
+      principal: [User, Jans::Role, Workload],
       resource: [Application],
       context: Context
     };
     action Write appliesTo {
-      principal: [User, Role, Workload],
+      principal: [User, Jans::Role, Workload],
       resource: [Application],
       context: Context
     };
     action GET appliesTo {
       principal: [Workload],
-      resource: [HTTP_Request],
+      resource: [Jans::HTTP_Request],
       context: Context
     };
     action PUT appliesTo {
       principal: [Workload],
-      resource: [HTTP_Request],
+      resource: [Jans::HTTP_Request],
       context: Context
     };
     action DELETE appliesTo {
       principal: [Workload],
-      resource: [HTTP_Request],
+      resource: [Jans::HTTP_Request],
       context: Context
     };
     action HEAD appliesTo {
       principal: [Workload],
-      resource: [HTTP_Request],
+      resource: [Jans::HTTP_Request],
       context: Context
     };
     action PATCH appliesTo {
       principal: [Workload],
-      resource: [HTTP_Request],
+      resource: [Jans::HTTP_Request],
       context: Context
     };
 }
