@@ -1062,12 +1062,12 @@ pub trait LogStorage {
     "Uuid": {
       "description": "version 7 uuid",
       "type": "string",
-      "format": "n.n.n"
+      "format": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
     },
     "Version": {
       "description": "SemVer version as defined by <https://semver.org>.",
       "type": "string",
-      "format": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+      "format": "n.n.n"
     }
   }
 }
