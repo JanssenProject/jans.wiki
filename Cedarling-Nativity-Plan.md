@@ -838,7 +838,240 @@ pub trait LogStorage {
 - "id": "444da5d85403f35ea76519ed1a18a33989f855bf1cf8" - shows policy ID (from policy store) that was executed.
 - "description": "simple policy example for principal workload" - description of policy in `policy store`
 
-
+##### `LogEntry` json schema generated from `LogEntry` struct using `schemars` crate
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LogEntry",
+  "description": "LogEntry is a struct that encapsulates all relevant data for logging events.",
+  "type": "object",
+  "required": [
+    "id",
+    "log_kind",
+    "msg",
+    "pdp_id",
+    "time"
+  ],
+  "properties": {
+    "action": {
+      "description": "cedar-policy action",
+      "type": "string"
+    },
+    "application_id": {
+      "description": "name of application from [bootstrap properties](https://github.com/JanssenProject/jans/wiki/Cedarling-Nativity-Plan#bootstrap-properties)",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/ApplicationName"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "authorized": {
+      "description": "is authorized",
+      "type": "boolean"
+    },
+    "cedar_lang_version": {
+      "description": "cedar-policy language  version",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/Version"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cedar_sdk_version": {
+      "description": "cedar-policy sdk  version",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/Version"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "context": {
+      "description": "cedar-policy context"
+    },
+    "error_msg": {
+      "description": "error message",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "description": "unique identifier for this event",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Uuid"
+        }
+      ]
+    },
+    "log_kind": {
+      "description": "kind of log entry",
+      "allOf": [
+        {
+          "$ref": "#/definitions/LogType"
+        }
+      ]
+    },
+    "msg": {
+      "description": "message of the event",
+      "type": "string"
+    },
+    "pdp_id": {
+      "description": "unique id of cedarling",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Uuid"
+        }
+      ]
+    },
+    "person_decision": {
+      "description": "cedar-policy user/person decision",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Decision"
+        }
+      ]
+    },
+    "person_diagnostics": {
+      "description": "cedar-policy user/person diagnostics information",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Diagnostics"
+        }
+      ]
+    },
+    "person_principal": {
+      "description": "cedar-policy user/person principal",
+      "type": "string"
+    },
+    "resource": {
+      "description": "cedar-policy resource",
+      "type": "string"
+    },
+    "time": {
+      "description": "Time of decision, in unix time",
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0.0
+    },
+    "workload_decision": {
+      "description": "cedar-policy workload decision",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Decision"
+        }
+      ]
+    },
+    "workload_diagnostics": {
+      "description": "cedar-policy workload diagnostics information",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Diagnostics"
+        }
+      ]
+    },
+    "workload_principal": {
+      "description": "cedar-policy workload principal",
+      "type": "string"
+    }
+  },
+  "definitions": {
+    "ApplicationName": {
+      "description": "Name of application from configuration",
+      "type": "string"
+    },
+    "Decision": {
+      "description": "Cedar-policy decision of the authorization",
+      "oneOf": [
+        {
+          "description": "Determined that the request should be allowed",
+          "type": "string",
+          "enum": [
+            "ALLOW"
+          ]
+        },
+        {
+          "description": "Determined that the request should be denied.",
+          "type": "string",
+          "enum": [
+            "DENY"
+          ]
+        }
+      ]
+    },
+    "Diagnostics": {
+      "description": "Diagnostics providing more information on how a `Decision` was reached",
+      "type": "object",
+      "required": [
+        "errors",
+        "reason"
+      ],
+      "properties": {
+        "errors": {
+          "description": "Errors that occurred during authorization. The errors should be treated as unordered, since policies may be evaluated in any order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PolicyEvaluationError"
+          }
+        },
+        "reason": {
+          "description": "`PolicyId`s of the policies that contributed to the decision. If no policies applied to the request, this set will be empty.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "LogType": {
+      "description": "Type of log entry",
+      "type": "string",
+      "enum": [
+        "Decision",
+        "System",
+        "Metric"
+      ]
+    },
+    "PolicyEvaluationError": {
+      "description": "An error occurred when evaluating a policy",
+      "type": "object",
+      "required": [
+        "error",
+        "id"
+      ],
+      "properties": {
+        "error": {
+          "description": "Underlying evaluation error string representation",
+          "type": "string"
+        },
+        "id": {
+          "description": "Id of the policy with an error",
+          "type": "string"
+        }
+      }
+    },
+    "Uuid": {
+      "description": "version 7 uuid",
+      "type": "string",
+      "format": "n.n.n"
+    },
+    "Version": {
+      "description": "SemVer version as defined by <https://semver.org>.",
+      "type": "string",
+      "format": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    }
+  }
+}
+```
 
 ## Cedarling Startup Sequence
 ![cedarling-startup](https://github.com/user-attachments/assets/c4102256-7cac-4d38-a477-8eafa88c6b27)
