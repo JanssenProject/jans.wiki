@@ -30,7 +30,7 @@ decision_result = authz(input)
 
 * **`CEDARLING_POLICY_STORE_ID`** : The identifier of the policy store in case there is more then one policy_store_id in the policy store.
 
-* **`CEDARLING_LOG_TYPE`** : `off`, `memory`, `std_out`, `lock`
+* **`CEDARLING_LOG_TYPE`** : `off`, `memory`, `std_out`, `lock`, `DEBUG`
 
 * **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
 
