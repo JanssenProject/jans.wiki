@@ -211,6 +211,29 @@ Note use of regex **named capture groups** which is more readable by referring t
 
 When you use `(?x)` modifier in regexp, ensure that you escaped character `#` => `\#`.
 
+## Jans Cedar schema
+
+```
+namespace Jans {
+    // ******  TYPES  ******
+    type Url = {
+        host: String,
+        path: String,
+        protocol: String
+    };
+    type email_address = {
+        domain: String,
+        uid: String
+    };
+    entity Role;
+    entity HTTP_Request = {
+        accept: Set<String>,
+        header: Set<String>,
+        url: Url
+    };
+
+```
+
 ## Cedar Schema
 
 ```
