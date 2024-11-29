@@ -236,6 +236,7 @@ namespace Jans {
         header: Set<String>,
         url: Url
     };
+    // ******  Entities  ******
     entity Role;
 ```
 
