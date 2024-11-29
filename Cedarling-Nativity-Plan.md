@@ -40,19 +40,17 @@ decision_result = authz(input)
 
 * **`CEDARLING_USER_WORKLOAD_BOOLEAN_OPERATION`** :  `AND`, `OR`
 
-* **`CEDARLING_MAPPING_USER`** : Name of Cedar schema entity
+* **`CEDARLING_MAPPING_USER`** : Name of Cedar User schema entity
 
-* **`CEDARLING_MAPPING_WORKLOAD`** : Name of Cedar schema entity
+* **`CEDARLING_MAPPING_WORKLOAD`** : Name of Cedar Workload schema entity
 
-* **`CEDARLING_MAPPING_ID_TOKEN`** : Name of Cedar schema entity
+* **`CEDARLING_MAPPING_ID_TOKEN`** : Name of Cedar id_token schema entity
 
-* **`CEDARLING_MAPPING_ACCESS_TOKEN`** : Name of Cedar schema entity
+* **`CEDARLING_MAPPING_ACCESS_TOKEN`** : Name of Cedar access_token schema entity
 
-* **`CEDARLING_MAPPING_USERINFO_TOKEN`** : Name of Cedar schema entity
+* **`CEDARLING_MAPPING_USERINFO_TOKEN`** : Name of Cedar userinfo schema entity
 
-* **`CEDARLING_MAPPING_CONTEXT`** : Name of Cedar schema entity
-
-* **`CEDARLING_MAPPING_`** : Name of Cedar schema entity
+* **`CEDARLING_MAPPING_CONTEXT`** : Name of Cedar Context schema entity
 
 The following bootstrap properties are needed to configure JWT and cryptographic behavior:
 
