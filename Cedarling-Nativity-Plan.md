@@ -241,6 +241,7 @@ namespace Jans {
     // ******  TYPES  ******
     type Url = {
         host: String,
+        domain: String,
         path: String,
         protocol: String
     };
