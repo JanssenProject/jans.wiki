@@ -486,7 +486,7 @@ pub trait LogStorage {
   "policystore_version": "1.2.1",
   "principal": "User" | "Workload", 
   "User": {"email":"foo@acme.com", "sub":"qzxn1Scrb9lWtGxVedMCky-Ql_ILspZaQA6fyuYktw0"},   <-- claims set in Bootstrap properties | could be empty
-  "Workload" {"client_id":"123456"},                                                       <-- claims set in Bootstrap properties | could be empty
+  "Workload" {"client_id":"123456", "rp_id": "5478963214"},                                                       <-- claims set in Bootstrap properties | could be empty
   "lock_client_id": "987654",
   "action": ""Jans::Action::Read",
   "resource": "Jans::Application::\"some_id\"",
