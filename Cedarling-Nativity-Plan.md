@@ -30,16 +30,6 @@ decision_result = authz(input)
 
 * **`CEDARLING_POLICY_STORE_ID`** : The identifier of the policy store in case there is more then one policy_store_id in the policy store.
 
-* **`CEDARLING_LOG_STORAGE`** : `off`, `memory`, `std_out`
-
-* **`CEDARLING_LOG_LEVEL`** : See [below](#log-levels)
-
-* **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
-
-* **`CEDARLING_DECISION_LOG_USER_CLAIMS`** : List of claims to map from user entity, such as ["sub", "email", "username", ...]
-
-* **`CEDARLING_DECISION_LOG_WORKLOAD_CLAIMS`** : List of claims to map from user entity, such as ["client_id", "rp_id", ...]
-
 * **`CEDARLING_USER_AUTHZ`** : When `enabled`, Cedar engine authorization is queried for a User principal.
 
 * **`CEDARLING_WORKLOAD_AUTHZ`** : When `enabled`, Cedar engine authorization is queried for a Workload principal.
@@ -57,6 +47,19 @@ decision_result = authz(input)
 * **`CEDARLING_MAPPING_USERINFO_TOKEN`** : Name of Cedar userinfo schema entity
 
 * **`CEDARLING_MAPPING_CONTEXT`** : Name of Cedar Context schema entity
+
+The following bootstrap properties are needed to configure log behavior:
+
+* **`CEDARLING_DECISION_LOG_USER_CLAIMS`** : List of claims to map from user entity, such as ["sub", "email", "username", ...]
+
+* **`CEDARLING_DECISION_LOG_WORKLOAD_CLAIMS`** : List of claims to map from user entity, such as ["client_id", "rp_id", ...]
+
+* **`CEDARLING_LOG_STORAGE`** : `off`, `memory`, `std_out`
+
+* **`CEDARLING_LOG_LEVEL`** : See [below](#log-levels)
+
+* **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
+
 
 The following bootstrap properties are needed to configure JWT and cryptographic behavior:
 
