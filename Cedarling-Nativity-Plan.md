@@ -30,7 +30,9 @@ decision_result = authz(input)
 
 * **`CEDARLING_POLICY_STORE_ID`** : The identifier of the policy store in case there is more then one policy_store_id in the policy store.
 
-* **`CEDARLING_LOG_TYPE`** : `off`, `memory`, `std_out`, `lock`, `DEBUG`
+* **`CEDARLING_LOG_STORAGE`** : `off`, `memory`, `std_out`
+
+* **`CEDARLING_LOG_LEVEL`** : See [below](.)
 
 * **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
 
@@ -116,6 +118,16 @@ The following bootstrap properties are only needed for enterprise deployments.
 * **`CEDARLING_AUDIT_TELEMETRY_INTERVAL`** : How often to send telemetry messages to Lock Master (0 to turn off transmission).
 
 * **`CEDARLING_LISTEN_SSE`** :  Enabled | Disabled: controls whether Cedarling should listen for updates from the Lock Server.
+
+### Log Levels
+
+* `FATAL`: Indicates very severe error events that will likely lead the application to abort. These are the most critical issues.
+* `ERROR`: Designates error events that might still allow the application to continue running but indicate a significant problem.
+* `WARN`: Designates potentially harmful situations that should be addressed to prevent future issues.
+* `INFO`: Provides informational messages that highlight the progress of the application at a coarse-grained level.
+* `DEBUG`: Designates fine-grained informational events useful for debugging the application.
+* `TRACE`: Provides finer-grained informational events than DEBUG. It is often used for detailed tracing of program execution.
+
 
 ## Cedarling Policy Store
 
