@@ -296,8 +296,7 @@ namespace Acme {
         phone_number?: String,
         role: Set<String>,
         sub: String,
-        username
-: String
+        username?: String
     };
     entity id_token = {
         acr: String,
