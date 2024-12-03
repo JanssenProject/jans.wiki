@@ -48,11 +48,11 @@ decision_result = authz(input)
 
 * **`CEDARLING_MAPPING_CONTEXT`** : Name of Cedar Context schema entity
 
-The following bootstrap properties are needed to configure log behavior:
+**The following bootstrap properties are needed to configure log behavior:**
 
 * **`CEDARLING_LOG_STORAGE`** : `off`, `memory`, `std_out`
 
-* **`CEDARLING_LOG_LEVEL`** : See [below](#log-levels)
+* **`CEDARLING_LOG_LEVEL`** : System Log Level [See below](#system-log-levels)
 
 * **`CEDARLING_DECISION_LOG_USER_CLAIMS`** : List of claims to map from user entity, such as ["sub", "email", "username", ...]
 
@@ -60,11 +60,9 @@ The following bootstrap properties are needed to configure log behavior:
 
 * **`CEDARLING_DECISION_LOG_DEFAULT_JWT_ID`** : Default is `jti`, but perhaps some other claim is needed. 
 
-
 * **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
 
-
-The following bootstrap properties are needed to configure JWT and cryptographic behavior:
+**The following bootstrap properties are needed to configure JWT and cryptographic behavior:**
 
 * **`CEDARLING_LOCAL_JWKS`** : JWKS file with public keys
 
