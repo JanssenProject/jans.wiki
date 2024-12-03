@@ -124,16 +124,6 @@ The following bootstrap properties are only needed for enterprise deployments.
 
 * **`CEDARLING_LISTEN_SSE`** :  Enabled | Disabled: controls whether Cedarling should listen for updates from the Lock Server.
 
-### Log Levels
-
-* `FATAL`: Indicates very severe error events that will likely lead the application to abort. These are the most critical issues.
-* `ERROR`: Designates error events that might still allow the application to continue running but indicate a significant problem.
-* `WARN`: Designates potentially harmful situations that should be addressed to prevent future issues.
-* `INFO`: Provides informational messages that highlight the progress of the application at a coarse-grained level.
-* `DEBUG`: Designates fine-grained informational events useful for debugging the application.
-* `TRACE`: Provides finer-grained informational events than DEBUG. It is often used for detailed tracing of program execution.
-
-
 ## Cedarling Policy Store
 
 The Cedarling Policy Store is a JSON file that contains all the data the Cedarling needs to verify JWT tokens and evaluate policies:
@@ -462,10 +452,18 @@ Using the `memory` logger, we can set time to live entry in memory using `CEDARL
 
 Possible values for field `log_kind`:
 
-- `DEBUG`
 - `Decision`
 - `System`
 - `Metric`
+
+#### System Log Levels
+
+* `FATAL`: Indicates very severe error events that will likely lead the application to abort. These are the most critical issues.
+* `ERROR`: Designates error events that might still allow the application to continue running but indicate a significant problem.
+* `WARN`: Designates potentially harmful situations that should be addressed to prevent future issues.
+* `INFO`: Provides informational messages that highlight the progress of the application at a coarse-grained level.
+* `DEBUG`: Designates fine-grained informational events useful for debugging the application.
+* `TRACE`: Provides finer-grained informational events than DEBUG. It is often used for detailed tracing of program execution.
 
 ### Log Storage interface
 
