@@ -52,7 +52,9 @@ decision_result = authz(input)
 
 * **`CEDARLING_LOG_STORAGE`** : `off`, `memory`, `std_out`
 
-* **`CEDARLING_LOG_LEVEL`** : System Log Level [See below](#system-log-levels)
+* **`CEDARLING_LOG_LEVEL`** : System Log Level [See below](#system-log-levels). Default to `WARN`
+
+* **`CEDARLING_LOG_STDOUT_TYPE`** : Either `System`, `Metric`, or `Decision`. Default to System. 
 
 * **`CEDARLING_DECISION_LOG_USER_CLAIMS`** : List of claims to map from user entity, such as ["sub", "email", "username", ...]
 
