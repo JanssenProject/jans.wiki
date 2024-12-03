@@ -54,6 +54,8 @@ The following bootstrap properties are needed to configure log behavior:
 
 * **`CEDARLING_DECISION_LOG_WORKLOAD_CLAIMS`** : List of claims to map from user entity, such as ["client_id", "rp_id", ...]
 
+* **`CEDARLING_DECISION_LOG_DEFAULT_JWT_ID`** : Default is `jti`, but perhaps some other claim is needed. 
+
 * **`CEDARLING_LOG_STORAGE`** : `off`, `memory`, `std_out`
 
 * **`CEDARLING_LOG_LEVEL`** : See [below](#log-levels)
