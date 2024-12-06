@@ -255,14 +255,14 @@ namespace Jans {
 namespace Acme {
     // ******  TYPES  ******
     type Context = {
-        network: String,
-        network_type: String,
-        user_agent: String,
-        operating_system: String,
-        device_health: Set<String>,
-        current_time: Long,
-        geolocation: Set<String>,
-        fraud_indicators: Set<String>,
+        network?: String,
+        network_type?: String,
+        user_agent?: String,
+        operating_system?: String,
+        device_health?: Set<String>,
+        current_time?: Long,
+        geolocation?: Set<String>,
+        fraud_indicators?: Set<String>,
     };
 
     // ******  Entities  ******
@@ -278,48 +278,48 @@ namespace Acme {
         exp: Long,
         iat: Long,
         iss: TrustedIssuer,
-        jti: String,
-        nbf: Long,
-        scope: Set<String>
+        jti?: String,
+        nbf?: Long,
+        scope?: Set<String>
     };
     entity TrustedIssuer = {
         issuer_entity_id: Url
     };
     entity User in [Jans::Role] = {
-        email: email_address,
-        phone_number?: String,
-        role: Set<String>,
         sub: String,
+        email?: email_address,
+        phone_number?: String,
         username?: String
     };
     entity id_token = {
-        acr: String,
-        amr: Set<String>,
+        sub: String,
         aud: String,
-        azp?: String,
-        birthdate?: String,
-        email?: email_address,
         exp: Long,
         iat: Long,
         iss: TrustedIssuer,
-        jti: String,
-        name?: String,
-        phone_number?: String,
-        role?: Set<String>,
-        sub: String
-    };
-    entity Userinfo_token = {
-        aud: String,
+        jti?: String,
+        acr?: String,
+        amr?: Set<String>,
+        azp?: String,
         birthdate?: String,
         email?: email_address,
-        exp?: Long,
-        iat?: Long,
-        iss: TrustedIssuer,
-        jti: String,
         name?: String,
         phone_number?: String,
-        role?: Set<String>,
+        role?: Set<String>
+
+    };
+    entity Userinfo_token = {
         sub: String
+        iss: TrustedIssuer,
+        aud: String,
+        exp: Long,
+        iat: Long,
+        jti?: String,
+        birthdate?: String,
+        email?: email_address,
+        name?: String,
+        phone_number?: String,
+        role?: Set<String>
     };
 
     // ******  Actions  ******
