@@ -224,7 +224,9 @@ Note use of regex **named capture groups** which is more readable by referring t
 
 When you use `(?x)` modifier in regexp, ensure that you escaped character `#` => `\#`.
 
-## Jans Cedar schema
+## Cedarling schema
+
+Currently the Cedarling only supports one Namespace. All types and entities must be in the same Namespace. 
 
 ```
 namespace Jans {
