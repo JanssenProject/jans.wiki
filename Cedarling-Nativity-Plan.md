@@ -199,10 +199,6 @@ This record contains the information needed to validate tokens from this issuer:
                          "PATH": {"attr": "path", "type":"String"}, 
                          "QUERY": {"attr": "query", "type":"String"}, 
                          "FRAGMENT": {"attr": "fragment", "type":"String"}
-                      },
-                      "dolphin": {
-                          "parser": "json", 
-                          "type": "Acme::Dolphin"}
                       }
                    }
 }
