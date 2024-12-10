@@ -26,6 +26,10 @@ decision_result = authz(input)
 
 * **`CEDARLING_APPLICATION_NAME`** : Human friendly identifier for this application
 
+* **`CEDARLING_LOCAL_POLICY_STORE`** : JSON object with policy store
+
+* **`CEDARLING_POLICY_STORE_LOCAL_FN`** : Local file with JSON object with policy store
+
 * **`CEDARLING_POLICY_STORE_URI`** : Location of policy store JSON, used if policy store is not local, or retreived from Lock Master.
 
 * **`CEDARLING_POLICY_STORE_ID`** : The identifier of the policy store in case there is more then one policy_store_id in the policy store.
@@ -67,10 +71,6 @@ decision_result = authz(input)
 **The following bootstrap properties are needed to configure JWT and cryptographic behavior:**
 
 * **`CEDARLING_LOCAL_JWKS`** : JWKS file with public keys
-
-* **`CEDARLING_LOCAL_POLICY_STORE`** : JSON object with policy store
-
-* **`CEDARLING_POLICY_STORE_LOCAL_FN`** : Local file with JSON object with policy store
 
 * **`CEDARLING_JWT_SIG_VALIDATION`** : `Enabled` | `Disabled` -- Whether to check the signature  of all JWT tokens. This requires an `iss` is present.
 
