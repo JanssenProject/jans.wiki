@@ -7,9 +7,9 @@ input = {
            "resource": {"id": "12345", "type": "Ticket", "creator": "mike@gluu.org", "organization": "gluu"},
            "action": "View",
            "context": {
-                      "access_token": "...", 
-                      "id_token": "...", 
-                      "tx_token": "...",
+                       "access_token": "...", 
+                       "id_token": "...", 
+                       "tx_token": "...",
                        "userinfo_token": "...", 
                        "ip_address": "54.9.21.201",
                        "network_type": "VPN",
