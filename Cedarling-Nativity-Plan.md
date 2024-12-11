@@ -3,8 +3,7 @@
 * Needs to call the WASM component using a few javascript lines of code (ideally 1-2)
 * Input from JS component is object 
 ```
-input = { 
-           "resource": {"id": "12345", "type": "Ticket", "creator": "mike@gluu.org", "organization": "gluu"},
+input = { "resource": {"id": "12345", "type": "Ticket", "creator": "mike@gluu.org", "organization": "gluu"},
            "action": "View",
            "context": {
                        "access_token": "...", 
