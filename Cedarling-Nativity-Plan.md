@@ -3,13 +3,14 @@
 * Needs to call the WASM component using a few javascript lines of code (ideally 1-2)
 * Input from JS component is object 
 ```
-input = { "resource": {"id": "12345", "type": "Ticket", "creator": "mike@gluu.org", "organization": "gluu"},
+input = { 
+           "tokens": {"access_token": "...", 
+                       "id_token": "...", 
+                       "userinfo_token": "...", 
+                       "tx_token": "..." },
+           "resource": {"id": "12345", "type": "Ticket", "creator": "mike@gluu.org", "organization": "gluu"},
            "action": "View",
            "context": {
-                       "access_token": "...", 
-                       "id_token": "...", 
-                       "tx_token": "...",
-                       "userinfo_token": "...", 
                        "ip_address": "54.9.21.201",
                        "network_type": "VPN",
                        "user_agent": "Chrome 125.0.6422.77 (Official Build) (arm64)",
