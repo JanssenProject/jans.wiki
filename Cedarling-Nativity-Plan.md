@@ -229,31 +229,6 @@ namespace Jans {
     // ******  TYPES  ******
     type Url = {
         host: String,
-        domain: String,
-        path: String,
-        protocol: String
-    };
-    type email_address = {
-        domain: String,
-        uid: String
-    };
-
-    entity HTTP_Request = {
-        accept: Set<String>,
-        header: Set<String>,
-        url: Url
-    };
-    // ******  Entities  ******
-    entity Role;
-```
-
-## Sample Full Cedar Schema
-
-```
-namespace Acme {
-    // ******  TYPES  ******
-    type Url = {
-        host: String,
         path: String,
         protocol: String
     };
@@ -320,8 +295,8 @@ namespace Acme {
         aud: String,
         birthdate?: String,
         email?: email_address,
-        exp: Long,
-        iat: Long,
+        exp?: Long,
+        iat?: Long,
         iss: TrustedIssuer,
         jti?: String,
         name?: String,
@@ -342,42 +317,42 @@ namespace Acme {
 
     // ******  Actions  ******
     action Compare appliesTo {
-      principal: [User, Workload],
+      principal: [User, Workload, Role],
       resource: [Application],
       context: Context
     };
     action Execute appliesTo {
-      principal: [User, Workload],
+      principal: [User, Workload, Role],
       resource: [Application],
       context: Context
     };
     action Monitor appliesTo {
-      principal: [User, Workload],
+      principal: [User, Workload, Role],
       resource: [Application],
       context: Context
     };
     action Read appliesTo {
-      principal: [User, Workload],
+      principal: [User, Workload, Role],
       resource: [Application],
       context: Context
     };
     action Search appliesTo {
-      principal: [User, Workload],
+      principal: [User, Workload, Role],
       resource: [Application],
       context: Context
     };
     action Share appliesTo {
-      principal: [User, Workload],
+      principal: [User, Workload, Role],
       resource: [Application],
       context: Context
     };
     action Tag appliesTo {
-      principal: [User, Workload],
+      principal: [User, Workload, Role],
       resource: [Application],
       context: Context
     };
     action Write appliesTo {
-      principal: [User, Workload],
+      principal: [User, Workload, Role],
       resource: [Application],
       context: Context
     };
@@ -407,6 +382,7 @@ namespace Acme {
       context: Context
     };
 }
+
 
 ```
 
