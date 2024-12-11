@@ -4,13 +4,13 @@
 * Input from JS component is object 
 ```
 input = { 
-           "access_token": "...", 
-           "id_token": "...", 
-           "userinfo_token": "...", 
            "tx_token": "...",
            "resource": {"id": "12345", "type": "Ticket", "creator": "mike@gluu.org", "organization": "gluu"},
            "action": "View",
            "context": {
+                     "access_token": "...", 
+                    "id_token": "...", 
+                     "userinfo_token": "...", 
                        "ip_address": "54.9.21.201",
                        "network_type": "VPN",
                        "user_agent": "Chrome 125.0.6422.77 (Official Build) (arm64)",
