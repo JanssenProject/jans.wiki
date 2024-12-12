@@ -445,7 +445,7 @@ Using the `memory` logger, we can set time to live entry in memory using `CEDARL
 
 ### Log types
 
-Possible values for field `log_kind`:
+Possible values for field `log_type`:
 
 - `Decision`
 - `System`
@@ -479,12 +479,13 @@ pub trait LogStorage {
 
 ```
 {
-    "id": "01937359-8968-766e-bc4a-82df4aa1f4bf",
-    "time": 1732807068,
+    "request_id": "0193b8a1-03ce-788d-8721-43b94d01f7f5",
+    "timestamp": "2024-12-12T04:09:40.302Z",
     "log_kind": "System",
-    "pdp_id": "b862f21f-bcb1-4618-995d-ba7041e9bd16",
+    "pdp_id": "ecf15fdf-4b8d-4374-a41f-a47c470585c7",
+    "level": "INFO",
     "msg": "Cedarling Authz initialized successfully",
-    "application_id": "TestApp",
+    "application_id": "My App",
     "cedar_lang_version": "4.1.0",
     "cedar_sdk_version": "4.2.2"
 }
