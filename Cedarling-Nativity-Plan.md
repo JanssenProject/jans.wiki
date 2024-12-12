@@ -21,6 +21,11 @@ input = {
 decision_result = authz(input)
 
 ```
+tokens
+* **`tokens`** : Object with token_type as key.
+* **`resource`** : Cedar syntax resource  
+* **`action`** : Cedar syntax action
+* **`context`** : Object
 
 ## Bootstrap properties
 
