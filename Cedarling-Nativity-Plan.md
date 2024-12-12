@@ -22,7 +22,7 @@ decision_result = authz(input)
 
 ```
 
-* **`tokens`** : Object with token_type as key.
+* **`tokens`** : Object with token_type as key. At least one token is required -- could be any of `access_token`, `id_token`, or `userinfo_token` 
 * **`resource`** : Cedar syntax resource  
 * **`action`** : Cedar syntax action
 * **`context`** : Object
