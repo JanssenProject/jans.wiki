@@ -187,14 +187,14 @@ This record contains the information needed to validate tokens from this issuer:
   "user_id": "...",                     <-- OPTIONAL e.g. email, sub, uid
   "role_mapping": "...",                <-- OPTIONAL e.g. role, memberOf
   "claim_mapping": {                    <-- OPTIONAL
-                      "email": {
+                      "email_address": {
                          "parser": "regex", 
                          "type": "Jans::email_address",  
                          "regex_expression" : "^(?P<UID>[^@]+)@(?P<DOMAIN>.+)$", 
                          "UID": {"attr": "uid", "type":"String"}, 
                          "DOMAIN": {"attr": "domain", "type":"String"} 
                       }, 
-                      "profile": {
+                      "picture_url": {
                          "parser": "regex", 
                          "type": "Jans::Url", 
                          "regex_expression": "(?x) ^(?P<SCHEME>[a-zA-Z][a-zA-Z0-9+.-]*):\\/\\/(?P<HOST>[^\\/:\\#?]+)(?::(?<PORT>\\d+))?(?P<PATH>\\/[^?\\#]*)?(?:\\?(?P<QUERY>[^\\#]*))?(?:(?P<FRAGMENT>.*))?",
