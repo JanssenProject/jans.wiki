@@ -24,6 +24,10 @@ Gateway->User: 403 Forbidden
 end
 ```
 
+### Sample Authzen request
+
+![authzen-request](https://github.com/user-attachments/assets/31d90d8b-73df-491e-a581-6b1ec63d02b2)
+
 ## Prerequisites
 
 - [Docker](https://docs.docker.com/engine/install/) and [docker compose](https://docs.docker.com/compose/install/)
