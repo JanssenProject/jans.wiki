@@ -52,7 +52,58 @@ To begin, we will need to set up a policy store that can be downloaded and loade
 - Run `docker compose up`
 - The sidecar is now running on http://127.0.0.1:5000
 
-## Setup gateway
+### Setup gateway
 
-For this example we will be using [Flask](https://flask.palletsprojects.com/en/stable/). For ease of use we recommend setting up a virtual environment.
-TBI
+For this example we will be using [Flask](https://flask.palletsprojects.com/en/stable/). For ease of use we recommend setting up a virtual environment. 
+
+- Create a folder named `demo` and navigate to it
+- Create a virtual environment: `python -m venv venv` and activate it: `source venv/bin/activate`
+- Install flask and requests: `pip install flask requests`
+- Create a file called `gateway.py` and paste in the following content: 
+```python
+from flask import Flask, abort, json, request
+import requests
+
+app = Flask(__name__)
+
+@app.route("/protected")
+def protected():
+	token = request.headers.get("Authorization")
+	if token is None:
+		abort(403)
+	token_jwt = token.split(" ")[1]
+	payload = {
+		"subject": {
+			"type": "JWT",
+			"id": "cedarling",
+			"properties": {
+				"access_token": token_jwt
+			}
+		},
+		"resource": {
+			"type": "Jans::HTTP_Request",
+			"id": "some_id",
+			"properties": {
+				"accept": ["*/*"],
+				"header": [],
+				"url": {
+					"host": "protected.host",
+					"path": "/protected",
+					"protocol": "http"
+				}
+			}
+		},
+		"action": {
+			"name": "Jans::Action::\"GET\""
+		},
+		"context": {}
+	}
+	response = requests.post("http://127.0.0.1:5000/cedarling/evaluation", json=payload)
+	if response.ok and response.json()["decision"] == True:
+		return {"protected_content": "secret"}
+	abort(403)
+
+```
+- Run the gateway: `flask --app gateway --port 5001 run`
+- Access the protected endpoint on your browser: http://127.0.0.1:5001/protected. You should get a 403
+- Access the protected endpoint via curl with a JWT: `curl http://127.0.0.1:5001/protected -H "Authorization: Bearer <JWT>"`. This should return a successful response.
