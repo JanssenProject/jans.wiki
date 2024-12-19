@@ -33,8 +33,8 @@ end
 
 To begin, we will need to set up a policy store that can be downloaded and loaded by the sidecar. This process is simplified by using [Agama Lab](https://cloud.gluu.org/agama-lab).
 
-- Go to [Agama Lab](https://cloud.gluu.org/agama-lab)
-- Sign in using Github, and grant permissions to Agama Lab. Then, navigate to "Policy Designer" on the left hand pane:
+- Navigate to [Agama Lab](https://cloud.gluu.org/agama-lab) `<------ Sign in using Github` 
+- Navigate to "Policy Designer":
 
     ![image](https://github.com/user-attachments/assets/604c9187-d2d0-4d21-be09-4143a517d812)
 - Select a repository you want to use to store cedarling policies and schemas. The repository must have at least one commit on the default branch.
