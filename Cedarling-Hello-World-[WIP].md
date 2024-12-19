@@ -26,7 +26,34 @@ end
 
 ### Sample Authzen request
 
-![authzen-request](https://github.com/user-attachments/assets/31d90d8b-73df-491e-a581-6b1ec63d02b2)
+```json
+{
+	"subject": {
+		"type": "JWT",
+		"id": "cedarling",
+		"properties": {
+			"access_token": ""
+		}
+	},
+	"resource": {
+		"type": "Jans::HTTP_Request",
+		"id": "some_id",
+		"properties": {
+			"header": [],
+			"url": {
+				"host": "protected.host",
+				"path": "/protected",
+				"protocol": "http"
+			}
+		}
+	},
+	"action": {
+		"name": "Jans::Action::\"GET\""
+	},
+	"context": {}
+}
+
+```
 
 ## Prerequisites
 
