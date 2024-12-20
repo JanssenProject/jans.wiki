@@ -39,7 +39,7 @@ end
 		"type": "Jans::HTTP_Request",
 		"id": "some_id",
 		"properties": {
-			"header": [],
+			"header": {},
 			"url": {
 				"host": "protected.host",
 				"path": "/protected",
