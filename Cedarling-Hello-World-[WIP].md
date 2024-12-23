@@ -66,17 +66,41 @@ To begin, we will need to set up a policy store that can be downloaded and loade
 
 - Navigate to [Agama Lab](https://cloud.gluu.org/agama-lab) `<------ Sign in using Github` 
 
-![image](https://github.com/user-attachments/assets/3ebe8a17-3ba7-45a6-86cf-a29f67ee6d17)
+    ![image](https://github.com/user-attachments/assets/3ebe8a17-3ba7-45a6-86cf-a29f67ee6d17)
 
 - Select a repository you want to use to store cedarling policies and schemas. The repository must have at least one commit on the default branch.
 
     ![image](https://github.com/user-attachments/assets/33ddef5f-4614-4aa9-9fb1-4aa9f9e810a6)
 - Once initialization is done, create a policy store: 
-
     ![image](https://github.com/user-attachments/assets/e46a9568-3b2b-4264-9e35-033912601e93)
 - Open the policy store by clicking the arrow next to it
 - Click on "Policies"
-- TBI
+- Click on "Add Policy"
+- In the next screen, there are three sections for different parts of the cedar policy.
+    - **Policy Effect**: Leave as "Permit"
+    - **Principal scope**: Select "Match any principal of the specified type". On the dropdown, select "testStore::Workload"
+    ![image](https://github.com/user-attachments/assets/505839f7-ae91-4bcc-bfa9-a7ab88e35d04)
+    - **Resources scope**: Select "Match any resource of the specified type". On the dropdown, select "testStore::HTTP_Request"
+    ![image](https://github.com/user-attachments/assets/c53f9159-11dc-4c5f-a732-2e296c8aa9f7)
+    - **Actions scope**: Select "Match one specific action". On the dropdown, select "testStore::Action::GET"
+    ![image](https://github.com/user-attachments/assets/5a41d418-83ee-441a-b3e5-e26b08e6b95c)
+- In the section "Policy Conditions", paste this snippet:
+    ```
+    when {context.access_token.scope.contains("secret.scope")};
+    ```
+    ![image](https://github.com/user-attachments/assets/d81f252b-7a4a-4486-b47b-2f9da6acf8e2)
+
+- Click "Check" to make sure the syntax is correct
+- Click "Preview" and then click "Text policy".
+- Your policy should be identical to this:
+    ```
+    permit(principal is testStore::Workload, action == testStore::Action::"GET", resource is testStore::HTTP_Request) when { ((context["access_token"])["scope"]).contains("secret.scope") };
+    ```
+- Click Save
+- Trusted issuer setup: TBD
+- Back on the policy store list, find your policy store and click on the `Link` icon
+    ![image](https://github.com/user-attachments/assets/d3cce14c-ad5b-4b48-9873-8bdb3a55afe0)
+- This will copy the URL for your policy store. You will need this for the sidecar setup
 
 ### Setup sidecar
 - Clone the [Janssen](https://github.com/JanssenProject/jans) repository
@@ -98,6 +122,7 @@ from flask import Flask, abort, json, request
 import requests
 
 app = Flask(__name__)
+token_jwt = "" # TODO
 
 @app.route("/protected")
 def protected():
@@ -117,8 +142,7 @@ def protected():
 			"type": "Jans::HTTP_Request",
 			"id": "some_id",
 			"properties": {
-				"accept": ["*/*"],
-				"header": [],
+				"header": {},
 				"url": {
 					"host": "protected.host",
 					"path": "/protected",
