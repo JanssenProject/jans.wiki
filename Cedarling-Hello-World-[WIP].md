@@ -97,7 +97,15 @@ To begin, we will need to set up a policy store that can be downloaded and loade
     permit(principal is testStore::Workload, action == testStore::Action::"GET", resource is testStore::HTTP_Request) when { ((context["access_token"])["scope"]).contains("secret.scope") };
     ```
 - Click Save
-- Trusted issuer setup: TBD
+- On the top navigation pane, click on "Trusted Issuers"
+    ![image](https://github.com/user-attachments/assets/ca7ddbdb-a6b8-4414-9aa1-7626bf1edbfa)
+- Click "Add Issuer"
+- On the next page, add in the following details:
+    - Name: Test IDP
+    - Description: Test IDP
+    - OpenID Configuration Endpoint: TBD
+    - TBD
+    - Click Save
 - Back on the policy store list, find your policy store and click on the `Link` icon
     ![image](https://github.com/user-attachments/assets/d3cce14c-ad5b-4b48-9873-8bdb3a55afe0)
 - This will copy the URL for your policy store. You will need this for the sidecar setup
