@@ -55,8 +55,6 @@ decision_result = authz(input)
 
 * **`CEDARLING_MAPPING_USERINFO_TOKEN`** : Name of Cedar userinfo schema entity
 
-* **`CEDARLING_MAPPING_CONTEXT`** : Name of Cedar Context schema entity
-
 **The following bootstrap properties are needed to configure log behavior:**
 
 * **`CEDARLING_LOG_STORAGE`** : `off`, `memory`, `std_out`
