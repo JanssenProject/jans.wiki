@@ -45,6 +45,10 @@ decision_result = authz(input)
 
 * **`CEDARLING_USER_WORKLOAD_BOOLEAN_OPERATION`** :  `AND`, `OR`
 
+* **`CEDARLING_USER_IDENTIFIER`** : default sub-- uses the specified claim of the id_token or userinfo_token as the Cedar User entity identifier. If none present, ignores token.
+
+* **`CEDARLING_WORKLOAD_IDENTIFIER`** : default client_id-- uses the specified claim of the access_token as the Cedar Workcload entity identifier. If none present, ignores token.
+
 * **`CEDARLING_MAPPING_USER`** : Name of Cedar User schema entity
 
 * **`CEDARLING_MAPPING_WORKLOAD`** : Name of Cedar Workload schema entity
