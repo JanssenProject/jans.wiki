@@ -168,13 +168,22 @@ This record contains the information needed to validate tokens from this issuer:
  "description": "Consumer IDP", 
  "openid_configuration_endpoint": "https://accounts.google.com/.well-known/openid-configuration",
  "access_tokens": {
-    "trusted": true,                    <---- Need these claims for all tokens -- id_tokens, userinfo, txt, and any future...
-    "principal_identifier": "jti",      <---- Need these claims for all tokens -- id_tokens, userinfo, txt, and any future...
+    "trusted": true,                    <---- Allows to toggle configuration without deleting it
+    "principal_identifier": "jti",      <---- Maps to Cedar entity identifier
     ... <- `Token Entity Metadata Schema` values
-  },
- "id_tokens": {...},
- "userinfo_tokens": {...},
- "tx_tokens": {...}
+ },
+ "id_tokens": {
+    "principal_identifier": "jti",
+   ...
+ },
+ "userinfo_tokens": {
+    "principal_identifier": "sub",
+    ...
+ },
+ "tx_tokens": {
+    "principal_identifier": "jti",
+    ...
+ }
 }
 ```
 
