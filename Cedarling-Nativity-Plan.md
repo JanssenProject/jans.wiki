@@ -75,6 +75,8 @@ decision_result = authz(input)
 
 * **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
 
+* **`CEDARLING_LOG_SEND_TELEMETRY_TO_IMPROVE_PROJECT`** : Default is `enabled`. Whether to send back non PII usage information to the Janssen Project, used by the developers to improve the Cedarling. 
+
 **The following bootstrap properties are needed to configure JWT and cryptographic behavior:**
 
 * **`CEDARLING_LOCAL_JWKS`** : JWKS file with public keys
