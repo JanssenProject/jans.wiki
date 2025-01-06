@@ -271,7 +271,8 @@ namespace Jans {
         iss: TrustedIssuer,
         name?: String,
         rp_id?: String,
-        spiffe_id?: String
+        spiffe_id?: String,
+        access_token?: Access_token,
     };
     entity Access_token = {
         aud: String,
@@ -291,7 +292,9 @@ namespace Jans {
         phone_number?: String,
         role: Set<String>,
         sub: String,
-        "username"?: String
+        "username"?: String,
+        id_token?: id_token,
+        userinfo_token?: Userinfo_token,     
     };
     entity id_token = {
         acr?: String,
