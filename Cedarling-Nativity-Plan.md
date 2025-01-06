@@ -266,6 +266,16 @@ namespace Jans {
     };
 
     // ******  Entities  ******
+    entity Role;
+    entity User in [Role] = {
+        email?: email_address,
+        phone_number?: String,
+        role: Set<String>,
+        sub: String,
+        "username"?: String,
+        id_token?: id_token,
+        userinfo_token?: Userinfo_token,     
+    };
     entity Workload = {
         client_id: String,
         iss: TrustedIssuer,
@@ -282,19 +292,6 @@ namespace Jans {
         jti?: String,
         nbf?: Long,
         scope?: Set<String>
-    };
-    entity TrustedIssuer = {
-        issuer_entity_id: Url
-    };
-    entity Role;
-    entity User in [Role] = {
-        email?: email_address,
-        phone_number?: String,
-        role: Set<String>,
-        sub: String,
-        "username"?: String,
-        id_token?: id_token,
-        userinfo_token?: Userinfo_token,     
     };
     entity id_token = {
         acr?: String,
@@ -330,6 +327,9 @@ namespace Jans {
         "Accept"?: String
         }, 
         "url": Url
+    };
+    entity TrustedIssuer = {
+        issuer_entity_id: Url
     };
     entity Application = {
         app_id: String,
