@@ -113,7 +113,9 @@ To begin, we will need to set up a policy store that can be downloaded and loade
 ### Setup sidecar
 - Clone the [Janssen](https://github.com/JanssenProject/jans) repository
 - Navigate to `jans/jans-cedarling/flask-sidecar`
-- Modify `secrets/bootstrap.json` to your specifications. In particular, set `CEDARLING_POLICY_STORE_URI` to the URL you copied from Agama Lab. Save the file.
+- Modify `secrets/bootstrap.json` to your specifications.
+    - Set `CEDARLING_POLICY_STORE_URI` to the URL you copied from Agama Lab. Save the file.
+    - Set `CEDARLING_USER_AUTHZ` to "disabled"
 - Run `docker compose up`
 - The sidecar is now running on http://127.0.0.1:5000
 
