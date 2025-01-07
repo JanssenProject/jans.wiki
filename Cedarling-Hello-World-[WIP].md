@@ -86,25 +86,25 @@ To begin, we will need to set up a policy store that can be downloaded and loade
     ![image](https://github.com/user-attachments/assets/5a41d418-83ee-441a-b3e5-e26b08e6b95c)
 - In the section "Policy Conditions", paste this snippet:
     ```
-    when {context.access_token.scope.contains("secret.scope")};
+    when {context.access_token.scope.contains("profile")};
     ```
-    ![image](https://github.com/user-attachments/assets/d81f252b-7a4a-4486-b47b-2f9da6acf8e2)
+    ![image](https://github.com/user-attachments/assets/4a3f01d0-e1c7-4431-a058-61fcdc734dac)
+
 
 - Click "Check" to make sure the syntax is correct
 - Click "Preview" and then click "Text policy".
 - Your policy should be identical to this:
     ```
-    permit(principal is testStore::Workload, action == testStore::Action::"GET", resource is testStore::HTTP_Request) when { ((context["access_token"])["scope"]).contains("secret.scope") };
+    permit(principal is testStore::Workload, action == testStore::Action::"GET", resource is testStore::HTTP_Request) when { ((context["access_token"])["scope"]).contains("profile") };
     ```
 - Click Save
 - On the top navigation pane, click on "Trusted Issuers"
     ![image](https://github.com/user-attachments/assets/ca7ddbdb-a6b8-4414-9aa1-7626bf1edbfa)
 - Click "Add Issuer"
 - On the next page, add in the following details:
-    - Name: Test IDP
-    - Description: Test IDP
-    - OpenID Configuration Endpoint: TBD
-    - TBD
+    - Name: Gluu
+    - Description: Gluu
+    - OpenID Configuration Endpoint: `https://account.gluu.org/.well-known/openid-configuration`
     - Click Save
 - Back on the policy store list, find your policy store and click on the `Link` icon
     ![image](https://github.com/user-attachments/assets/d3cce14c-ad5b-4b48-9873-8bdb3a55afe0)
@@ -126,11 +126,10 @@ For this example we will be using [Flask](https://flask.palletsprojects.com/en/s
 - Install flask and requests: `pip install flask requests`
 - Create a file called `gateway.py` and paste in the following content: 
 ```python
-from flask import Flask, abort, json, request
+from flask import Flask, abort, request
 import requests
 
 app = Flask(__name__)
-token_jwt = "" # TODO
 
 @app.route("/protected")
 def protected():
@@ -169,6 +168,14 @@ def protected():
 	abort(403)
 
 ```
-- Run the gateway: `flask --app gateway --port 5001 run`
+- Run the gateway: `flask --app gateway run --port 5001`
 - Access the protected endpoint on your browser: http://127.0.0.1:5001/protected. You should get a 403
-- Access the protected endpoint via curl with a JWT: `curl http://127.0.0.1:5001/protected -H "Authorization: Bearer <JWT>"`. This should return a successful response.
+- Access the protected endpoint via curl with the provided JWT: 
+```
+curl http://127.0.0.1:5001/protected -H "Authorization: Bearer eyJraWQiOiJjb25uZWN0X2Y5YTAwN2EyLTZkMGItNDkyYS05MGNkLWYwYzliMWMyYjVkYl9zaWdfcnMyNTYiLCJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJxenhuMVNjcmI5bFd0R3hWZWRNQ2t5LVFsX0lMc3BaYVFBNmZ5dVlrdHcwIiwiY29kZSI6IjNlMmEyMDEyLTA5OWMtNDY0Zi04OTBiLTQ0ODE2MGMyYWIyNSIsImlzcyI6Imh0dHBzOi8vYWNjb3VudC5nbHV1Lm9yZyIsInRva2VuX3R5cGUiOiJCZWFyZXIiLCJjbGllbnRfaWQiOiJkN2Y3MWJlYS1jMzhkLTRjYWYtYTFiYS1lNDNjNzRhMTFhNjIiLCJhdWQiOiJkN2Y3MWJlYS1jMzhkLTRjYWYtYTFiYS1lNDNjNzRhMTFhNjIiLCJhY3IiOiJzaW1wbGVfcGFzc3dvcmRfYXV0aCIsIng1dCNTMjU2IjoiIiwibmJmIjoxNzMxOTUzMDMwLCJzY29wZSI6WyJyb2xlIiwib3BlbmlkIiwicHJvZmlsZSIsImVtYWlsIl0sImF1dGhfdGltZSI6MTczMTk1MzAyNywiZXhwIjoxNzMyMTIxNDYwLCJpYXQiOjE3MzE5NTMwMzAsImp0aSI6InVaVWgxaERVUW82UEZrQlBud3BHemciLCJ1c2VybmFtZSI6IkRlZmF1bHQgQWRtaW4gVXNlciIsInN0YXR1cyI6eyJzdGF0dXNfbGlzdCI6eyJpZHgiOjMwNiwidXJpIjoiaHR0cHM6Ly9qYW5zLnRlc3QvamFucy1hdXRoL3Jlc3R2MS9zdGF0dXNfbGlzdCJ9fX0.Pt-Y7F-hfde_WP7ZYwyvvSS11rKYQWGZXTzjH_aJKC5VPxzOjAXqI3Igr6gJLsP1aOd9WJvOPchflZYArctopXMWClbX_TxpmADqyCMsz78r4P450TaMKj-WKEa9cL5KtgnFa0fmhZ1ZWolkDTQ_M00Xr4EIvv4zf-92Wu5fOrdjmsIGFot0jt-12WxQlJFfs5qVZ9P-cDjxvQSrO1wbyKfHQ_txkl1GDATXsw5SIpC5wct92vjAVm5CJNuv_PE8dHAY-KfPTxOuDYBuWI5uA2Yjd1WUFyicbJgcmYzUSVt03xZ0kQX9dxKExwU2YnpDorfwebaAPO7G114Bkw208g"
+```
+
+This should return a successful response:
+```
+{"protected_content":"secret"}
+```
