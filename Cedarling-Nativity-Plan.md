@@ -524,6 +524,15 @@ pub trait LogStorage {
   "principal": "User" | "Workload", 
   "User": {"email":"foo@acme.com", "sub":"qzxn1Scrb9lWtGxVedMCky-Ql_ILspZaQA6fyuYktw0"},   <-- claims set in Bootstrap properties | could be empty
   "Workload" {"client_id":"123456", "rp_id": "5478963214"},                                                       <-- claims set in Bootstrap properties | could be empty
+  "diagnostics": {
+    "reason": [
+      {
+        "id": "840da5d85403f35ea76519ed1a18a33989f855bf1cf8",
+        "description": "simple policy example for principal user"
+      }
+    ],
+    "errors": []
+  },
   "lock_client_id": "987654",
   "action": ""Jans::Action::Read",
   "resource": "Jans::Application::\"some_id\"",
