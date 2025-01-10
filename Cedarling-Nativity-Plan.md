@@ -528,7 +528,7 @@ pub trait LogStorage {
     "reason": [
       {
         "id": "840da5d85403f35ea76519ed1a18a33989f855bf1cf8",
-        "description": "simple policy example for principal user"
+        "description": "simple policy for user"
       }
     ],
     "errors": []
