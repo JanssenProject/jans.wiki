@@ -116,6 +116,8 @@ decision_result = authz(input)
 * **`CEDARLING_ID_TOKEN_TRUST_MODE`** :  `Strict` | `None`. Varying levels of validations based on the preference of the developer. 
 `Strict` mode requires (1) id_token `aud` matches the access_token `client_id`; (2) if a Userinfo token is present, the `sub` matches the id_token, and that the `aud` matches the access token client_id.
 
+* **`CEDARLING_TOKEN_ENTITY_MAPPER`** : A JSON `Object` which allows users to configure if token entities are added into principal entities. See [below](#token-entity-mapper) for more information.
+
 **The following bootstrap properties are only needed for enterprise deployments.**
 
 * **`CEDARLING_LOCK`** : Enabled | Disabled. If Enabled, the Cedarling will connect to the Lock Master for policies, and subscribe for SSE events. 
@@ -419,6 +421,30 @@ namespace Jans {
 * **Access_token**: 1:1 mapping from claims in token
 * **id_token**: 1:1 mapping from claims in token
 * **Userinfo_token**: 1:1 mapping from claims in token
+
+## Token Entity Mapper
+
+The bootstrap property `CEDARLING_TOKEN_ENTITY_MAPPER` allows the user to define on which principal a token entity will be included in. Token entities that do not have a mapping will not be automatically included into the principal entities.
+
+### Example
+
+Consider the following configuration that maps various tokens to specific principal entities:
+
+- access_token → Jans::Workload
+- userinfo_token → Jans::User
+- id_token → Jans::User
+- customer1_token → Customer::Widget
+
+This configuration can be set in the `CEDARLING_TOKEN_ENTITY_MAPPER` as follows:
+
+```json
+{
+    "id_token": "Jans::User",
+    "userinfo_token": "Jans::User",
+    "access_token": "Jans::Workload",
+    "customer1_token": "Customer::Widget"
+}
+```
 
 ## Cederling Agama Lab / AdminUI Mockups
 
