@@ -111,6 +111,8 @@ To begin, we will need to set up a policy store that can be downloaded and loade
 - This will copy the URL for your policy store. You will need this for the sidecar setup
 
 ### Setup sidecar
+
+#### Docker instructions
 - Clone the [Janssen](https://github.com/JanssenProject/jans) repository
 - Navigate to `jans/jans-cedarling/flask-sidecar`
 - Modify `secrets/bootstrap.json` to your specifications.
@@ -119,6 +121,29 @@ To begin, we will need to set up a policy store that can be downloaded and loade
 - Run `docker compose up`
 - The sidecar is now running on http://127.0.0.1:5000
 
+#### Python instructions (if docker is unavailable)
+- Ensure [python3.10 or greater](https://www.python.org/downloads/) is installed
+- Install [pipx](https://pipx.pypa.io/stable/installation/) and [poetry](https://python-poetry.org/docs/#installing-with-pipx)
+- Clone the [Janssen](https://github.com/JanssenProject/jans) repository
+- Navigate to `jans/jans-cedarling/flask-sidecar`
+- Run `poetry install` to install the dependencies
+- Download the latest cedarling nightly wheel:
+    ```
+    wget https://github.com/JanssenProject/jans/releases/download/nightly/cedarling_python-0.0.0-cp310-cp310-manylinux_2_31_x86_64.whl
+    ```
+- Install the nightly wheel: `poetry run pip install cedarling_python-0.0.0-cp310-cp310-manylinux_2_31_x86_64.whl`
+- Modify `secrets/bootstrap.json` to your specifications.
+    - Set `CEDARLING_POLICY_STORE_URI` to the URL you copied from Agama Lab.
+    - Set `CEDARLING_USER_AUTHZ` to "disabled"
+- Navigate to `jans/jans-cedarling/flask-sidecar/main`
+- Create a file called `.env` and paste in the following content. Alternatively, set the following environment variables:
+    ```
+    APP_MODE=development
+    CEDARLING_BOOTSTRAP_CONFIG_FILE=../secrets/bootstrap.json
+    SIDECAR_DEBUG_RESPONSE=False
+    ```
+- Run the sidecar: `poetry run flask run`
+- The sidecar is now running on http://127.0.0.1:5000
 ### Setup gateway
 
 For this example we will be using [Flask](https://flask.palletsprojects.com/en/stable/). For ease of use we recommend setting up a virtual environment. 
