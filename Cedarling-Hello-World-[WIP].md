@@ -120,7 +120,7 @@ To begin, we will need to set up a policy store that can be downloaded and loade
     ```
     docker pull ghcr.io/janssenproject/jans/cedarling-flask-sidecar:0.0.0-nightly
     ```
-- Run the docker image: 
+- Run the docker image, replacing `</absolute/path/to/bootstrap.json>` with the absolute path to your bootstrap file: 
     ```
     docker run -e APP_MODE='development' -e CEDARLING_BOOTSTRAP_CONFIG_FILE=/bootstrap.json -e SIDECAR_DEBUG_RESPONSE=True --mount type=bind,src=</absolute/path/to/bootstrap.json>,dst=/bootstrap.json -p 5000:5000 -d ghcr.io/janssenproject/jans/cedarling-flask-sidecar:0.0.0-nightly
     ```
