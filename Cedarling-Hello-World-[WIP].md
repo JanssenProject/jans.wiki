@@ -57,7 +57,7 @@ end
 
 ## Prerequisites
 
-- [Docker](https://docs.docker.com/engine/install/) and [docker compose](https://docs.docker.com/compose/install/)
+- [Docker](https://docs.docker.com/engine/install/)
 - Python 3.10 or higher
 
 ### Setup Policy Store
@@ -86,16 +86,25 @@ To begin, we will need to set up a policy store that can be downloaded and loade
     ![image](https://github.com/user-attachments/assets/5a41d418-83ee-441a-b3e5-e26b08e6b95c)
 - In the section "Policy Conditions", paste this snippet:
     ```
-    when {context.access_token.scope.contains("profile")};
+    when { (principal["client_id"]) == "d7f71bea-c38d-4caf-a1ba-e43c74a11a62" };
     ```
-    ![image](https://github.com/user-attachments/assets/4a3f01d0-e1c7-4431-a058-61fcdc734dac)
+![image](https://github.com/user-attachments/assets/cc81d885-4ec0-4bbe-a769-a8e74a2738d4)
+
 
 
 - Click "Check" to make sure the syntax is correct
 - Click "Preview" and then click "Text policy".
 - Your policy should be identical to this:
     ```
-    permit(principal is testStore::Workload, action == testStore::Action::"GET", resource is testStore::HTTP_Request) when { ((context["access_token"])["scope"]).contains("profile") };
+    @id("allow_one")
+    permit(
+      principal is testStore::Workload,
+      action == testStore::Action::"GET",
+      resource is testStore::HTTP_Request
+    )
+    when {
+       (principal["client_id"]) == "d7f71bea-c38d-4caf-a1ba-e43c74a11a62"
+    };
     ```
 - Click Save
 - On the top navigation pane, click on "Trusted Issuers"
@@ -178,7 +187,7 @@ def protected():
 			}
 		},
 		"resource": {
-			"type": "Jans::HTTP_Request",
+			"type": "gatewayDemo::HTTP_Request",
 			"id": "some_id",
 			"properties": {
 				"header": {},
@@ -190,7 +199,7 @@ def protected():
 			}
 		},
 		"action": {
-			"name": "Jans::Action::\"GET\""
+			"name": "gatewayDemo::Action::\"GET\""
 		},
 		"context": {}
 	}
