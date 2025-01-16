@@ -113,20 +113,17 @@ To begin, we will need to set up a policy store that can be downloaded and loade
 ### Setup sidecar
 
 #### Docker instructions
-- Clone the sidecar folder from the Janssen repo:
+- Create a file named `bootstrap.json`. You may use the [sample](https://github.com/JanssenProject/jans/blob/main/jans-cedarling/flask-sidecar/secrets/bootstrap.json) file. 
+    - Set `CEDARLING_POLICY_STORE_URI` to the URL you copied from Agama Lab.
+    - Set `CEDARLING_USER_AUTHZ` to "disabled" 
+- Pull the docker image: 
     ```
-    git clone --filter blob:none --no-checkout https://github.com/JanssenProject/jans
-    cd jans
-    git sparse-checkout init --cone
-    git checkout main
-    git sparse-checkout set jans-cedarling
+    docker pull ghcr.io/janssenproject/jans/cedarling-flask-sidecar:0.0.0-nightly
     ```
-- Navigate to `jans-cedarling/flask-sidecar`
-- Modify `secrets/bootstrap.json` to your specifications.
-    - Set `CEDARLING_POLICY_STORE_URI` to the URL you copied from Agama Lab. Save the file.
-    - Set `CEDARLING_USER_AUTHZ` to "disabled"
-- (Optional) If you want the bleeding edge code, modify the Dockerfile on line 34 and set `JANS_SOURCE_VERSION=main`
-- Run `docker compose up -d`
+- Run the docker image: 
+    ```
+    docker run -e APP_MODE='development' -e CEDARLING_BOOTSTRAP_CONFIG_FILE=/bootstrap.json -e SIDECAR_DEBUG_RESPONSE=True --mount type=bind,src=</absolute/path/to/bootstrap.json>,dst=/bootstrap.json -p 5000:5000 -d ghcr.io/janssenproject/jans/cedarling-flask-sidecar:0.0.0-nightly
+    ```
 - The sidecar is now running on http://127.0.0.1:5000
 
 #### Python instructions (if docker is unavailable)
