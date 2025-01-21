@@ -71,19 +71,22 @@ To begin, we will need to set up a policy store that can be downloaded and loade
 - Select a repository you want to use to store cedarling policies and schemas. The repository must have at least one commit on the default branch.
 
     ![image](https://github.com/user-attachments/assets/33ddef5f-4614-4aa9-9fb1-4aa9f9e810a6)
-- Once initialization is done, create a policy store: 
-    ![image](https://github.com/user-attachments/assets/e46a9568-3b2b-4264-9e35-033912601e93)
+- Once initialization is done, create a policy store named `gatewayDemo`. This will be your cedar namespace. 
+    
+    ![image](https://github.com/user-attachments/assets/d64b9208-f83b-4013-9f25-8586f42a09e4)
+
 - Open the policy store by clicking the arrow next to it
 - Click on "Policies"
 - Click on "Add Policy"
 - In the next screen, there are three sections for different parts of the cedar policy.
     - **Policy Effect**: Leave as "Permit"
-    - **Principal scope**: Select "Match any principal of the specified type". On the dropdown, select "testStore::Workload"
-    ![image](https://github.com/user-attachments/assets/505839f7-ae91-4bcc-bfa9-a7ab88e35d04)
-    - **Resources scope**: Select "Match any resource of the specified type". On the dropdown, select "testStore::HTTP_Request"
-    ![image](https://github.com/user-attachments/assets/c53f9159-11dc-4c5f-a732-2e296c8aa9f7)
-    - **Actions scope**: Select "Match one specific action". On the dropdown, select "testStore::Action::GET"
-    ![image](https://github.com/user-attachments/assets/5a41d418-83ee-441a-b3e5-e26b08e6b95c)
+    - **Principal scope**: Select "Match any principal of the specified type". On the dropdown, select "gatewayDemo::Workload"
+    ![image](https://github.com/user-attachments/assets/8dfb7966-1775-4936-9a7c-4cc0e3b30c3b)
+    - **Resources scope**: Select "Match any resource of the specified type". On the dropdown, select "gatewayDemo::HTTP_Request"
+    ![image](https://github.com/user-attachments/assets/83db67bf-4456-47b4-a4ed-2fa39920aaef)
+    - **Actions scope**: Select "Match one specific action". On the dropdown, select "gatewayDemo::Action::GET"
+    ![image](https://github.com/user-attachments/assets/5470a6f1-d2fa-4362-9e66-bf5532cafe4d)
+
 - In the section "Policy Conditions", paste this snippet:
     ```
     when { (principal["client_id"]) == "d7f71bea-c38d-4caf-a1ba-e43c74a11a62" };
@@ -98,9 +101,9 @@ To begin, we will need to set up a policy store that can be downloaded and loade
     ```
     @id("allow_one")
     permit(
-      principal is testStore::Workload,
-      action == testStore::Action::"GET",
-      resource is testStore::HTTP_Request
+      principal is gatewayDemo::Workload,
+      action == gatewayDemo::Action::"GET",
+      resource is gatewayDemo::HTTP_Request
     )
     when {
        (principal["client_id"]) == "d7f71bea-c38d-4caf-a1ba-e43c74a11a62"
@@ -108,15 +111,14 @@ To begin, we will need to set up a policy store that can be downloaded and loade
     ```
 - Click Save
 - On the top navigation pane, click on "Trusted Issuers"
-    ![image](https://github.com/user-attachments/assets/ca7ddbdb-a6b8-4414-9aa1-7626bf1edbfa)
 - Click "Add Issuer"
 - On the next page, add in the following details:
     - Name: Gluu
     - Description: Gluu
     - OpenID Configuration Endpoint: `https://account.gluu.org/.well-known/openid-configuration`
     - Click Save
-- Back on the policy store list, find your policy store and click on the `Link` icon
-    ![image](https://github.com/user-attachments/assets/d3cce14c-ad5b-4b48-9873-8bdb3a55afe0)
+- Near the top, click on `Copy Link`
+![image](https://github.com/user-attachments/assets/22ea7814-5ed2-40c7-ade5-89d154ceb2fe)
 - This will copy the URL for your policy store. You will need this for the sidecar setup
 
 ### Setup sidecar
