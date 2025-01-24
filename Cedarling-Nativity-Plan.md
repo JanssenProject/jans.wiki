@@ -55,12 +55,6 @@ decision_result = authz(input)
 
 * **`CEDARLING_MAPPING_ROLE`** : Name of Cedar Role schema entity
 
-* **`CEDARLING_MAPPING_ID_TOKEN`** : Name of Cedar id_token schema entity
-
-* **`CEDARLING_MAPPING_ACCESS_TOKEN`** : Name of Cedar access_token schema entity
-
-* **`CEDARLING_MAPPING_USERINFO_TOKEN`** : Name of Cedar userinfo schema entity
-
 **The following bootstrap properties are needed to configure log behavior:**
 
 * **`CEDARLING_LOG_STORAGE`** : `off`, `memory`, `std_out`
@@ -89,36 +83,12 @@ decision_result = authz(input)
 
 * **`CEDARLING_JWT_SIGNATURE_ALGORITHMS_SUPPORTED`** : Only tokens signed with these algorithms are acceptable to the Cedarling.
 
-* **`CEDARLING_AT_ISS_VALIDATION`** : When enabled, the `iss` claim must be present in access token and the scheme must be `https`.
-
-* **`CEDARLING_AT_JTI_VALIDATION`** : When enabled, the `jti` claim must be present in access token.
-
-* **`CEDARLING_AT_NBF_VALIDATION`** : When enabled, the `nbf` claim must be present in access token and the Cedarling should verify that the current date is after the `nbf`. 
-
-* **`CEDARLING_AT_EXP_VALIDATION`** : When enabled, the `exp` claim must be present and not past the date specified.
-
-* **`CEDARLING_IDT_ISS_VALIDATION`** : When enabled, the `iss` claim must be present in id_token and the scheme must be `https`.
-
-* **`CEDARLING_IDT_SUB_VALIDATION`** : When enabled, the `sub` claim must be present in id_token.
-
-* **`CEDARLING_IDT_EXP_VALIDATION`** : When enabled, the `exp` claim must be present and not past the date specified.
-
-* **`CEDARLING_IDT_IAT_VALIDATION`** : When enabled, the `iat` claim must be present in id_token.
-
-* **`CEDARLING_IDT_AUD_VALIDATION`** : When enabled, the `aud` claim must be present in id_token.
-
-* **`CEDARLING_USERINFO_ISS_VALIDATION`** : When enabled, the `iss` claim must be present and the scheme must be `https`.
-
-* **`CEDARLING_USERINFO_SUB_VALIDATION`** : When enabled, the `sub` claim must be present in Userinfo JWT.
-
-* **`CEDARLING_USERINFO_AUD_VALIDATION`** : When enabled, the `aud` claim must be present in Userinfo JWT.
-
-* **`CEDARLING_USERINFO_EXP_VALIDATION`** : When enabled, the `exp` claim must be present and not past the date specified.
-
 * **`CEDARLING_ID_TOKEN_TRUST_MODE`** :  `Strict` | `None`. Varying levels of validations based on the preference of the developer. 
 `Strict` mode requires (1) id_token `aud` matches the access_token `client_id`; (2) if a Userinfo token is present, the `sub` matches the id_token, and that the `aud` matches the access token client_id.
 
-* **`CEDARLING_TOKEN_ENTITY_MAPPER`** : A JSON `Object` which allows users to configure if token entities are added into principal entities. See [below](#token-entity-mapper) for more information.
+**The following bootstrap property is used to define tokens and validation settings**
+
+* **`CEDARLING_LOCAL_POLICY_STORE`** : JSON object containing token specific configs. See: [Token Configs](#token-configs).
 
 **The following bootstrap properties are only needed for enterprise deployments.**
 
@@ -167,6 +137,71 @@ The Cedarling Policy Store is a JSON file that contains all the data the Cedarli
 Currently `cedarling` support only one `policy_store` in `policy_stores` map.  
 We have `policy_stores` map to avoid incompatible change in future.
 
+### Token Configs
+
+The `CEDARLING_TOKEN_CONFIGS` bootstrap property sets the entity type name of a token and it's validation settings. Below is an example of the `CEDARLING_TOKEN_CONFIGS`:
+
+```js
+CEDARLING_TOKEN_CONFIGS = {
+  "access_token": {
+    "entity_type_name": "Access_token",
+    "iss": "enabled",
+    "aud": "enabled",
+    "sub": "enabled",
+    "jti": "enabled",
+    "nbf": "enabled",
+    "iat": "enabled",
+    "exp": "enabled",
+  },
+  "id_token": {
+    "entity_type_name": "id_token",
+    "exp": "enabled",
+  },
+  "userinfo_token": {
+    "entity_type_name": "Userinfo_token",
+    "exp": "enabled",
+  },
+  "custom_token1": {
+    "entity_type_name": "SomeCustom_token",
+    "exp": "enabled",
+  },
+  "custom_token2": {
+    "entity_type_name": "AnotherCustom_token",
+    "exp": "enabled",
+  },
+  // more custom tokens can be added here
+}
+```
+
+- The `access_token` in the example shows all the possible claims that could be validated
+- If a validation setting is missing (e.g. `jti`, `exp`, etc.), it defaults to "disabled".
+- Only tokens defined in this bootstrap property gets validated.
+- If the bootstrap property is not set, it defaults to the following:
+
+```js
+CEDARLING_TOKEN_CONFIGS = {
+  "access_token": {
+    "entity_type_name": "Access_token",
+    "iss": "enabled",
+    "jti": "enabled",
+    "exp": "enabled",
+  },
+  "id_token": {
+    "entity_type_name": "id_token",
+    "iss": "enabled",
+    "aud": "enabled",
+    "sub": "enabled",
+    "exp": "enabled",
+  },
+  "userinfo_token": {
+    "entity_type_name": "Userinfo_token",
+    "iss": "enabled",
+    "aud": "enabled",
+    "sub": "enabled",
+    "exp": "enabled",
+  },
+}
+```  
 
 ### Trusted Issuer Metadata Schema
 
@@ -177,23 +212,29 @@ This record contains the information needed to validate tokens from this issuer:
  "name": "Google", 
  "description": "Consumer IDP", 
  "openid_configuration_endpoint": "https://accounts.google.com/.well-known/openid-configuration",
- "access_tokens": {
-    "trusted": true,                    <---- Allows to toggle configuration without deleting it
-    "principal_identifier": "jti",      <---- Maps to Cedar entity identifier
-    ... <- `Token Entity Metadata Schema` values
- },
- "id_tokens": {
-    "principal_identifier": "jti",
-   ...
- },
- "userinfo_tokens": {
-    "principal_identifier": "sub",
-    ...
- },
- "tx_tokens": {
-    "principal_identifier": "jti",
-    ...
- }
+ "tokens_metadata": {
+     "access_tokens": {
+         "trusted": true,                    <---- Allows to toggle configuration without deleting it
+         "principal_identifier": "jti",      <---- Maps to Cedar entity identifier
+         ... <- `Token Entity Metadata Schema` values
+     },
+     "id_tokens": {
+         "principal_identifier": "jti",
+         ...
+     },
+     "userinfo_tokens": {
+         "principal_identifier": "sub",
+         ...
+     },
+     "tx_tokens": {
+         "principal_identifier": "jti",
+         ...
+     },
+     "custom_tokens": {                     <---- More tokens can be added by just adding new entries here
+         "principal_identifier": "jti",
+         ...
+     }
+  },
 }
 ```
 
