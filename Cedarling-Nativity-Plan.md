@@ -53,6 +53,8 @@ decision_result = authz(input)
 
 * **`CEDARLING_MAPPING_WORKLOAD`** : Name of Cedar Workload schema entity
 
+* **`CEDARLING_MAPPING_ROLE`** : Name of Cedar Role schema entity
+
 * **`CEDARLING_MAPPING_ID_TOKEN`** : Name of Cedar id_token schema entity
 
 * **`CEDARLING_MAPPING_ACCESS_TOKEN`** : Name of Cedar access_token schema entity
