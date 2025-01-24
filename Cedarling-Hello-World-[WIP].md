@@ -89,11 +89,9 @@ To begin, we will need to set up a policy store that can be downloaded and loade
 
 - In the section "Policy Conditions", paste this snippet:
     ```
-    when { (principal["client_id"]) == "d7f71bea-c38d-4caf-a1ba-e43c74a11a62" };
+    when {principal has access_token && principal.access_token has scope && principal.access_token.scope.contains("profile")};
     ```
-![image](https://github.com/user-attachments/assets/cc81d885-4ec0-4bbe-a769-a8e74a2738d4)
-
-
+    ![image](https://github.com/user-attachments/assets/9a6ccb61-f945-4f16-b55a-4795288d4bc0)
 
 - Click "Check" to make sure the syntax is correct
 - Click "Preview" and then click "Text policy".
@@ -106,7 +104,7 @@ To begin, we will need to set up a policy store that can be downloaded and loade
       resource is gatewayDemo::HTTP_Request
     )
     when {
-       (principal["client_id"]) == "d7f71bea-c38d-4caf-a1ba-e43c74a11a62"
+       ((principal has "access_token") && ((principal["access_token"]) has "scope")) && (((principal["access_token"]["scope"]).contains("profile"))
     };
     ```
 - Click Save
