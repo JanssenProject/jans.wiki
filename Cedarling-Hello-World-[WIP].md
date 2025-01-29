@@ -125,6 +125,39 @@ To begin, we will need to set up a policy store that can be downloaded and loade
 - Create a file named `bootstrap.json`. You may use the [sample](https://github.com/JanssenProject/jans/blob/main/jans-cedarling/flask-sidecar/secrets/bootstrap.json) file. 
     - Set `CEDARLING_POLICY_STORE_URI` to the URL you copied from Agama Lab.
     - Set `CEDARLING_USER_AUTHZ` to "disabled" 
+    - Set `CEDARLING_TOKEN_CONFIGS` to the following value:
+```json
+{
+  "access_token": {
+    "entity_type_name": "gatewayDemo::Access_token",
+    "iss": "disabled",
+    "aud": "disabled",
+    "sub": "disabled",
+    "nbf": "disabled",
+    "exp": "disabled",
+    "jti": "disabled"
+  },
+  "id_token": {
+    "entity_type_name": "gatewayDemo::id_token",
+    "iss": "disabled",
+    "aud": "disabled",
+    "sub": "disabled",
+    "nbf": "disabled",
+    "exp": "disabled",
+    "jti": "disabled"
+  },
+  "userinfo_token": {
+    "entity_type_name": "gatewayDemo::Userinfo_token",
+    "iss": "disabled",
+    "aud": "disabled",
+    "sub": "disabled",
+    "nbf": "disabled",
+    "exp": "disabled",
+    "jti": "disabled"
+  }
+}
+```
+    - Set `CEDARLING_MAPPING_WORKLOAD` to `gatewayDemo::Workload`
 - Pull the docker image: 
     ```
     docker pull ghcr.io/janssenproject/jans/cedarling-flask-sidecar:0.0.0-nightly
@@ -147,8 +180,6 @@ To begin, we will need to set up a policy store that can be downloaded and loade
     ```
 - Install the nightly wheel: `poetry run pip install cedarling_python-0.0.0-cp310-cp310-manylinux_2_31_x86_64.whl`
 - Modify `secrets/bootstrap.json` to your specifications.
-    - Set `CEDARLING_POLICY_STORE_URI` to the URL you copied from Agama Lab.
-    - Set `CEDARLING_USER_AUTHZ` to "disabled"
 - Navigate to `jans/jans-cedarling/flask-sidecar/main`
 - Create a file called `.env` and paste in the following content. Alternatively, set the following environment variables:
     ```
