@@ -158,6 +158,7 @@ To begin, we will need to set up a policy store that can be downloaded and loade
 }
 ```
     - Set `CEDARLING_MAPPING_WORKLOAD` to `gatewayDemo::Workload`
+    - Set `CEDARLING_ID_TOKEN_TRUST_MODE` to `"none"` 
 - Pull the docker image: 
     ```
     docker pull ghcr.io/janssenproject/jans/cedarling-flask-sidecar:0.0.0-nightly
