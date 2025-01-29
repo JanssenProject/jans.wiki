@@ -81,17 +81,21 @@ To begin, we will need to set up a policy store that can be downloaded and loade
 - In the next screen, there are three sections for different parts of the cedar policy.
     - **Policy Effect**: Leave as "Permit"
     - **Principal scope**: Select "Match any principal of the specified type". On the dropdown, select "gatewayDemo::Workload"
-    ![image](https://github.com/user-attachments/assets/8dfb7966-1775-4936-9a7c-4cc0e3b30c3b)
+    ![image](https://github.com/user-attachments/assets/f55e33bc-caad-430e-92be-d04216ee64d5)
     - **Resources scope**: Select "Match any resource of the specified type". On the dropdown, select "gatewayDemo::HTTP_Request"
-    ![image](https://github.com/user-attachments/assets/83db67bf-4456-47b4-a4ed-2fa39920aaef)
+    ![image](https://github.com/user-attachments/assets/9f0e5ec2-46b7-4f09-bec1-dd65636e66db)
     - **Actions scope**: Select "Match one specific action". On the dropdown, select "gatewayDemo::Action::GET"
-    ![image](https://github.com/user-attachments/assets/5470a6f1-d2fa-4362-9e66-bf5532cafe4d)
+    ![image](https://github.com/user-attachments/assets/acaf615f-ed33-4dbd-a68f-c56f75dd64bd)
+
 
 - In the section "Policy Conditions", paste this snippet:
     ```
-    when {principal has access_token && principal.access_token has scope && principal.access_token.scope.contains("profile")};
+    when {
+      principal has access_token && 
+      principal.access_token has scope 
+      && principal.access_token.scope.contains("profile")
+    };
     ```
-    ![image](https://github.com/user-attachments/assets/9a6ccb61-f945-4f16-b55a-4795288d4bc0)
 
 - Click "Check" to make sure the syntax is correct
 - Click "Preview" and then click "Text policy".
