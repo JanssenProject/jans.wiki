@@ -60,7 +60,7 @@ end
 - [Docker](https://docs.docker.com/engine/install/)
 - Python 3.10 or higher
 
-### Setup Policy Store
+## 1. Author Policies
 
 To begin, we will need to set up a policy store that can be downloaded and loaded by the sidecar. This process is simplified by using [Agama Lab](https://cloud.gluu.org/agama-lab).
 
@@ -104,46 +104,48 @@ To begin, we will need to set up a policy store that can be downloaded and loade
     ![image](https://github.com/user-attachments/assets/22ea7814-5ed2-40c7-ade5-89d154ceb2fe)
 - This will copy the URL for your policy store. You will need this for the sidecar setup
 
-### Setup sidecar
+## 2. Deploy Cedarling Sidecar
 
-#### Docker instructions
+### Docker instructions
 - Create a file named `bootstrap.json`. You may use the [sample](https://github.com/JanssenProject/jans/blob/main/jans-cedarling/flask-sidecar/secrets/bootstrap.json) file. 
     - Set `CEDARLING_POLICY_STORE_URI` to the URL you copied from Agama Lab.
     - Set `CEDARLING_USER_AUTHZ` to "disabled" 
     - Set `CEDARLING_TOKEN_CONFIGS` to the following value:
-```json
-{
-  "access_token": {
-    "entity_type_name": "gatewayDemo::Access_token",
-    "iss": "disabled",
-    "aud": "disabled",
-    "sub": "disabled",
-    "nbf": "disabled",
-    "exp": "disabled",
-    "jti": "disabled"
-  },
-  "id_token": {
-    "entity_type_name": "gatewayDemo::id_token",
-    "iss": "disabled",
-    "aud": "disabled",
-    "sub": "disabled",
-    "nbf": "disabled",
-    "exp": "disabled",
-    "jti": "disabled"
-  },
-  "userinfo_token": {
-    "entity_type_name": "gatewayDemo::Userinfo_token",
-    "iss": "disabled",
-    "aud": "disabled",
-    "sub": "disabled",
-    "nbf": "disabled",
-    "exp": "disabled",
-    "jti": "disabled"
-  }
-}
-```
+    ```json
+    {
+      "access_token": {
+        "entity_type_name": "gatewayDemo::Access_token",
+        "iss": "disabled",
+        "aud": "disabled",
+        "sub": "disabled",
+        "nbf": "disabled",
+        "exp": "disabled",
+        "jti": "disabled"
+       },
+      "id_token": {
+        "entity_type_name": "gatewayDemo::id_token",
+        "iss": "disabled",
+        "aud": "disabled",
+        "sub": "disabled",
+        "nbf": "disabled",
+        "exp": "disabled",
+        "jti": "disabled"
+      },
+      "userinfo_token": {
+        "entity_type_name": "gatewayDemo::Userinfo_token",
+        "iss": "disabled",
+        "aud": "disabled",
+        "sub": "disabled",
+        "nbf": "disabled",
+        "exp": "disabled",
+        "jti": "disabled"
+      }
+    }
+    ```
+
     - Set `CEDARLING_MAPPING_WORKLOAD` to `gatewayDemo::Workload`
     - Set `CEDARLING_ID_TOKEN_TRUST_MODE` to `"none"` 
+
 - Pull the docker image: 
     ```
     docker pull ghcr.io/janssenproject/jans/cedarling-flask-sidecar:0.0.0-nightly
@@ -152,9 +154,9 @@ To begin, we will need to set up a policy store that can be downloaded and loade
     ```
     docker run -e APP_MODE='development' -e CEDARLING_BOOTSTRAP_CONFIG_FILE=/bootstrap.json -e SIDECAR_DEBUG_RESPONSE=True --mount type=bind,src=</absolute/path/to/bootstrap.json>,dst=/bootstrap.json -p 5000:5000 -d ghcr.io/janssenproject/jans/cedarling-flask-sidecar:0.0.0-nightly
     ```
-- The sidecar is now running on http://127.0.0.1:5000
+- The sidecar is now running on http://127.0.0.1:5000. Keep track of the output of the previous command, it is your docker container ID.
 
-#### Python instructions (if docker is unavailable)
+### Python instructions (if docker is unavailable)
 - Ensure [python3.10 or greater](https://www.python.org/downloads/) is installed
 - Install [pipx](https://pipx.pypa.io/stable/installation/) and [poetry](https://python-poetry.org/docs/#installing-with-pipx)
 - Clone the [Janssen](https://github.com/JanssenProject/jans) repository
@@ -175,7 +177,8 @@ To begin, we will need to set up a policy store that can be downloaded and loade
     ```
 - Run the sidecar: `poetry run flask run`
 - The sidecar is now running on http://127.0.0.1:5000
-### Setup gateway
+
+## 3. Setup Test Gateway
 
 For this example we will be using [Flask](https://flask.palletsprojects.com/en/stable/). For ease of use we recommend setting up a virtual environment. 
 
@@ -236,4 +239,13 @@ curl http://127.0.0.1:5001/protected -H "Authorization: Bearer eyJraWQiOiJjb25uZ
 This should return a successful response:
 ```
 {"protected_content":"secret"}
+```
+
+The cedarling decision log will be outputted by the docker container or directly by the API to stdout. In case of docker, this can be retrieved like so:
+
+```
+$ docker logs <container ID>
+...
+{"request_id":"0194cdbc-b8c7-798d-8cc8-fb483448e6fa","timestamp":"2025-02-03T21:34:44.935Z","log_kind":"Decision","pdp_id":"e122cc37-14f7-4033-a547-6791f339218b","policystore_id":"c92b24bb010b772e7702811ae0725986bf7d3b39656e","policystore_version":"undefined","principal":"Workload","Workload":{},"diagnostics":{"reason":[],"errors":[]},"action":"gatewayDemo::Action::\"GET\"","resource":"gatewayDemo::HTTP_Request::\"some_id\"","decision":"ALLOW","tokens":{"access_token":{"jti":"uZUh1hDUQo6PFkBPnwpGzg"}},"decision_time_ms":0}
+...
 ```
