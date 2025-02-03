@@ -64,9 +64,9 @@ end
 
 To begin, we will need to set up a policy store that can be downloaded and loaded by the sidecar. This process is simplified by using [Agama Lab](https://cloud.gluu.org/agama-lab).
 
-- Navigate to [Agama Lab](https://cloud.gluu.org/agama-lab) `<------ Sign in using Github` 
+- Navigate to [Agama Lab](https://cloud.gluu.org/agama-lab), **Sign in with Github**, and click on Policy Designer
 
-    ![image](https://github.com/user-attachments/assets/3ebe8a17-3ba7-45a6-86cf-a29f67ee6d17)
+    ![image](https://github.com/user-attachments/assets/3bb14417-4613-40db-b138-ab429c479f70)
 
 - Select a repository you want to use to store cedarling policies and schemas. The repository must have at least one commit on the default branch.
 
@@ -77,29 +77,10 @@ To begin, we will need to set up a policy store that can be downloaded and loade
 
 - Open the policy store by clicking the arrow next to it
 - Click on "Policies"
-- Click on "Add Policy"
-- In the next screen, there are three sections for different parts of the cedar policy.
-    - **Policy Effect**: Leave as "Permit"
-    - **Principal scope**: Select "Match any principal of the specified type". On the dropdown, select "gatewayDemo::Workload"
-    ![image](https://github.com/user-attachments/assets/f55e33bc-caad-430e-92be-d04216ee64d5)
-    - **Resources scope**: Select "Match any resource of the specified type". On the dropdown, select "gatewayDemo::HTTP_Request"
-    ![image](https://github.com/user-attachments/assets/9f0e5ec2-46b7-4f09-bec1-dd65636e66db)
-    - **Actions scope**: Select "Match one specific action". On the dropdown, select "gatewayDemo::Action::GET"
-    ![image](https://github.com/user-attachments/assets/acaf615f-ed33-4dbd-a68f-c56f75dd64bd)
+- Click on "Add Policy" and then "Form Editor"
+    ![image](https://github.com/user-attachments/assets/1cb8ef88-0314-4df1-900e-3c4b14c9644b)
 
-
-- In the section "Policy Conditions", paste this snippet:
-    ```
-    when {
-      principal has access_token && 
-      principal.access_token has scope 
-      && principal.access_token.scope.contains("profile")
-    };
-    ```
-
-- Click "Check" to make sure the syntax is correct
-- Click "Preview" and then click "Text policy".
-- Your policy should be identical to this:
+- Paste the following cedar policy code:
     ```
     @id("allow_one")
     permit(
@@ -108,10 +89,10 @@ To begin, we will need to set up a policy store that can be downloaded and loade
       resource is gatewayDemo::HTTP_Request
     )
     when {
-       ((principal has "access_token") && ((principal["access_token"]) has "scope")) && (((principal["access_token"]["scope"]).contains("profile"))
+   ((principal has "access_token") && ((principal["access_token"]) has "scope")) && (((principal["access_token"])["scope"]).contains("profile"))
     };
     ```
-- Click Save
+- Click `Save`. Agama Lab will validate your policy syntax and entities.
 - On the top navigation pane, click on "Trusted Issuers"
 - Click "Add Issuer"
 - On the next page, add in the following details:
@@ -120,7 +101,7 @@ To begin, we will need to set up a policy store that can be downloaded and loade
     - OpenID Configuration Endpoint: `https://account.gluu.org/.well-known/openid-configuration`
     - Click Save
 - Near the top, click on `Copy Link`
-![image](https://github.com/user-attachments/assets/22ea7814-5ed2-40c7-ade5-89d154ceb2fe)
+    ![image](https://github.com/user-attachments/assets/22ea7814-5ed2-40c7-ade5-89d154ceb2fe)
 - This will copy the URL for your policy store. You will need this for the sidecar setup
 
 ### Setup sidecar
