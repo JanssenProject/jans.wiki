@@ -57,7 +57,7 @@ decision_result = authz(input)
 
 **The following bootstrap properties are needed to configure log behavior:**
 
-* **`CEDARLING_LOG_STORAGE`** : `off`, `memory`, `std_out`
+* **`CEDARLING_LOG_TYPE`** : `off`, `memory`, `std_out`
 
 * **`CEDARLING_LOG_LEVEL`** : System Log Level [See below](#system-log-levels). Default to `WARN`
 
