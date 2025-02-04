@@ -78,6 +78,7 @@ To begin, we will need to set up a policy store that can be downloaded and loade
 - Open the policy store by clicking the arrow next to it
 - Click on "Policies"
 - Click on "Add Policy" and then "Form Editor"
+
     ![image](https://github.com/user-attachments/assets/1cb8ef88-0314-4df1-900e-3c4b14c9644b)
 
 - Paste the following cedar policy code:
