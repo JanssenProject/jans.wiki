@@ -90,7 +90,8 @@ To begin, we will need to set up a policy store that can be downloaded and loade
       resource is gatewayDemo::HTTP_Request
     )
     when {
-      ((principal["access_token"])["scope"]).contains("profile")
+      principal has access_token.scope &&
+      principal.access_token.scope.contains("profile")
     };
     ```
 - Click `Save`. Agama Lab will validate your policy syntax and entities.
