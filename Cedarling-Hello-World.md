@@ -202,8 +202,8 @@ def protected():
 	token_jwt = token.split(" ")[1]
 	payload = {
 		"subject": {
-			"type": "JWT",
-			"id": "cedarling",
+			"type": "token_bundle",
+			"id": "some_id",
 			"properties": {
 				"access_token": token_jwt
 			}
