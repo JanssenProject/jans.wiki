@@ -29,8 +29,8 @@ end
 ```json
 {
 	"subject": {
-		"type": "JWT",
-		"id": "cedarling",
+		"type": "token_bundle",
+		"id": "some_id",
 		"properties": {
 			"access_token": ""
 		}
