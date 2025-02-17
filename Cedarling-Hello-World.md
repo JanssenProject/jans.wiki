@@ -41,9 +41,9 @@ end
 		"properties": {
 			"header": {},
 			"url": {
-				"host": "protected.host",
-				"path": "/protected",
-				"protocol": "http"
+				"protocol": "http",
+				"host": "acme.com",
+				"path": "/protected"
 			}
 		}
 	},
@@ -214,9 +214,9 @@ def protected():
 			"properties": {
 				"header": {},
 				"url": {
-					"host": "protected.host",
-					"path": "/protected",
-					"protocol": "http"
+					"protocol": "http",
+					"host": "acme.com",
+					"path": "/protected"
 				}
 			}
 		},
