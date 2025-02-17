@@ -248,6 +248,28 @@ The cedarling decision log will be outputted by the docker container or directly
 ```
 $ docker logs <container ID>
 ...
-{"request_id":"0194cdbc-b8c7-798d-8cc8-fb483448e6fa","timestamp":"2025-02-03T21:34:44.935Z","log_kind":"Decision","pdp_id":"e122cc37-14f7-4033-a547-6791f339218b","policystore_id":"c92b24bb010b772e7702811ae0725986bf7d3b39656e","policystore_version":"undefined","principal":"Workload","Workload":{},"diagnostics":{"reason":[],"errors":[]},"action":"gatewayDemo::Action::\"GET\"","resource":"gatewayDemo::HTTP_Request::\"some_id\"","decision":"ALLOW","tokens":{"access_token":{"jti":"uZUh1hDUQo6PFkBPnwpGzg"}},"decision_time_ms":0}
+{
+  "request_id": "0194cdbc-b8c7-798d-8cc8-fb483448e6fa",
+  "timestamp": "2025-02-03T21:34:44.935Z",
+  "log_kind": "Decision",
+  "pdp_id": "e122cc37-14f7-4033-a547-6791f339218b",
+  "policystore_id": "c92b24bb010b772e7702811ae0725986bf7d3b39656e",
+  "policystore_version": "undefined",
+  "principal": "Workload",
+  "Workload": {},
+  "diagnostics": {
+    "reason": [],
+    "errors": []
+  },
+  "action": "gatewayDemo::Action::\"GET\"",
+  "resource": "gatewayDemo::HTTP_Request::\"some_id\"",
+  "decision": "ALLOW",
+  "tokens": {
+    "access_token": {
+      "jti": "uZUh1hDUQo6PFkBPnwpGzg"
+    }
+  },
+  "decision_time_ms": 0
+}
 ...
 ```
