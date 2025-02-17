@@ -42,7 +42,7 @@ end
 			"header": {},
 			"url": {
 				"protocol": "http",
-				"host": "www.acme.com",
+				"host": "www.acme.tld",
 				"path": "/protected"
 			}
 		}
@@ -215,7 +215,7 @@ def protected():
 				"header": {},
 				"url": {
 					"protocol": "http",
-					"host": "www.acme.com",
+					"host": "www.acme.tld",
 					"path": "/protected"
 				}
 			}
