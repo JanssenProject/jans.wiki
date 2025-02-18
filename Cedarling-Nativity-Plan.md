@@ -225,7 +225,7 @@ This record contains the information needed to validate tokens from this issuer:
          ...
      },
      "userinfo_tokens": {
-         "principal_identifier": "sub",
+         "principal_identifier": "jti",
          ...
      },
      "tx_tokens": {
