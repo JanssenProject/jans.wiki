@@ -258,7 +258,7 @@ $ docker logs <container ID>
   "principal": "Workload",
   "Workload": {},
   "diagnostics": {
-    "reason": [],
+    "reason": ["840da5d85403f35ea76519ed1a18a33989f855bf1cf8"],
     "errors": []
   },
   "action": "gatewayDemo::Action::\"GET\"",
