@@ -53,6 +53,8 @@ decision_result = authz(input)
 
 * **`CEDARLING_MAPPING_WORKLOAD`** : Name of Cedar Workload schema entity
 
+* **`CEDARLING_TOKEN_ENTITY_MAPPER`** : Defines to which principal a token is added. See [below](.)
+
 * **`CEDARLING_MAPPING_ROLE`** : Name of Cedar Role schema entity
 
 **The following bootstrap properties are needed to configure log behavior:**
