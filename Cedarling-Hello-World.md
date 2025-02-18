@@ -254,7 +254,7 @@ $ docker logs <container ID>
   "log_kind": "Decision",
   "pdp_id": "e122cc37-14f7-4033-a547-6791f339218b",
   "policystore_id": "c92b24bb010b772e7702811ae0725986bf7d3b39656e",
-  "policystore_version": "undefined",
+  "policystore_version": "1.6.15",
   "principal": "Workload",
   "Workload": {},
   "diagnostics": {
