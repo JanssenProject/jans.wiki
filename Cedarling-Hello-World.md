@@ -256,7 +256,7 @@ $ docker logs <container ID>
   "policystore_id": "c92b24bb010b772e7702811ae0725986bf7d3b39656e",
   "policystore_version": "1.6.15",
   "principal": "Workload",
-  "Workload": {},
+  "Workload": {"client_id": "slkacm3cv5-vat1u~elog"},
   "diagnostics": {
     "reason": ["840da5d85403f35ea76519ed1a18a33989f855bf1cf8"],
     "errors": []
