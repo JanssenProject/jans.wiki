@@ -85,14 +85,8 @@ decision_result = authz(input)
 
 * **`CEDARLING_JWT_SIGNATURE_ALGORITHMS_SUPPORTED`** : Only tokens signed with these algorithms are acceptable to the Cedarling.
 
-* **`CEDARLING_TOKEN_CONFIGS`** : JSON object containing token specific configs. See: [Token Configs](#token-configs).
-
 * **`CEDARLING_ID_TOKEN_TRUST_MODE`** :  `Strict` | `None`. Varying levels of validations based on the preference of the developer. 
 `Strict` mode requires (1) id_token `aud` matches the access_token `client_id`; (2) if a Userinfo token is present, the `sub` matches the id_token, and that the `aud` matches the access token client_id.
-
-**The following bootstrap property is used to define tokens and validation settings**
-
-* **`CEDARLING_LOCAL_POLICY_STORE`** : JSON object containing token specific configs. See: [Token Configs](#token-configs).
 
 **The following bootstrap properties are only needed for enterprise deployments.**
 
@@ -141,147 +135,94 @@ The Cedarling Policy Store is a JSON file that contains all the data the Cedarli
 Currently `cedarling` support only one `policy_store` in `policy_stores` map.  
 We have `policy_stores` map to avoid incompatible change in future.
 
-### Token Configs
-
-The `CEDARLING_TOKEN_CONFIGS` bootstrap property sets the entity type name of a token and it's validation settings. Below is an example of the `CEDARLING_TOKEN_CONFIGS`:
-
-```js
-CEDARLING_TOKEN_CONFIGS = {
-  "access_token": {
-    "entity_type_name": "Access_token",
-    "iss": "enabled",
-    "aud": "enabled",
-    "sub": "enabled",
-    "jti": "enabled",
-    "nbf": "enabled",
-    "iat": "enabled",
-    "exp": "enabled",
-  },
-  "id_token": {
-    "entity_type_name": "id_token",
-    "exp": "enabled",
-  },
-  "userinfo_token": {
-    "entity_type_name": "Userinfo_token",
-    "exp": "enabled",
-  },
-  "custom_token1": {
-    "entity_type_name": "SomeCustom_token",
-    "exp": "enabled",
-  },
-  "custom_token2": {
-    "entity_type_name": "AnotherCustom_token",
-    "exp": "enabled",
-  },
-  // more custom tokens can be added here
-}
-```
-
-- The `access_token` in the example shows all the possible claims that could be validated
-- If a validation setting is missing (e.g. `jti`, `exp`, etc.), it defaults to "disabled".
-- Only tokens defined in this bootstrap property gets validated.
-- If the bootstrap property is not set, it defaults to the following:
-
-```js
-CEDARLING_TOKEN_CONFIGS = {
-  "access_token": {
-    "entity_type_name": "Access_token",
-    "iss": "enabled",
-    "jti": "enabled",
-    "exp": "enabled",
-  },
-  "id_token": {
-    "entity_type_name": "id_token",
-    "iss": "enabled",
-    "aud": "enabled",
-    "sub": "enabled",
-    "exp": "enabled",
-  },
-  "userinfo_token": {
-    "entity_type_name": "Userinfo_token",
-    "iss": "enabled",
-    "aud": "enabled",
-    "sub": "enabled",
-    "exp": "enabled",
-  },
-}
-```  
 
 ### Trusted Issuer Metadata Schema
 
 This record contains the information needed to validate tokens from this issuer:
 
-```
+```json
 {
  "name": "Google", 
  "description": "Consumer IDP", 
  "openid_configuration_endpoint": "https://accounts.google.com/.well-known/openid-configuration",
  "tokens_metadata": {
      "access_token": {
-         "trusted": true,                    <---- Allows to toggle configuration without deleting it
+         "trusted": true,                    <---- Allows to toggling configuration without deleting it (defaults to true)
          "principal_identifier": "jti",      <---- Maps to Cedar entity identifier
-         ... <- `Token Entity Metadata Schema` values
+         "entity_type_name": "Jans::AccessToken",        <-- Cedar Object of token
+         "principal_mapping": ["Jans::Workload"],          <-- Where to put this token
+         "token_id": "jti",                            <-- Should always be jti 
+         "user_id": "email | sub | uid",               <--- OPTIONAL
+         "role_mapping": "role | group | memberOf",       <--- OPTIONAL
+         "workload_id" : "client_id | rp_id",               <--- OPTIONAL 
+         "claim_mapping": { ... },
+         "required_claims": ["jti", "iss", "aud", "sub", "exp", "nbf", "some_custom_claim"]
      },
-     "id_token": {
-         "principal_identifier": "jti",
-         ...
-     },
-     "userinfo_token": {
-         "principal_identifier": "jti",
-         ...
-     },
-     "tx_tokens": {
-         "principal_identifier": "jti",
-         ...
-     },
-     "custom_token": {                     <---- More tokens can be added by just adding new entries here
-         "principal_identifier": "jti",
-         ...
-     }
+     "id_token": { ... },
+     "userinfo_token": { ... },
+     "tx_tokens": { ... },
+     "custom_token": { ... },                 <---- More tokens can be added by just adding new entries here
   },
 }
 ```
 
+- `"name"` (String): A user-defined human-readable identifier for the trusted issuer.
+- `"description"` (String): A short description for the trusted issuer.
+- `"openid_configuration_endpoint"` (String): URI containing the OpenID configuration of the trusted issuer. By convention, this is the `/.well-known/openid-configuration` endpoint as described in [OpenID Connect Discovery 1.0 section 4](https://openid.net/specs/openid-connect-discovery-1_0.html).
+- `"tokens_metadata"` (Object): Contains information on how tokens will be mapped to a Cedar entity. Each name/key in this object will be used to identify each token within Cedarling. Each entry in this Object represents a [Token Entity Metadata Schema](#token-enitty-metadata-schema) which is used by Cedarling as a guide to build the Cedar entity associated with the token.
+
 ### Token Entity Metadata Schema
 
-```
+```json
 {
-  "user_id": "...",                     <-- OPTIONAL e.g. email, sub, uid
-  "role_mapping": "...",                <-- OPTIONAL e.g. role, memberOf
-  "claim_mapping": {                    <-- OPTIONAL
-                      "email_address": {
-                         "parser": "regex", 
-                         "type": "Jans::email_address",  
-                         "regex_expression" : "^(?P<UID>[^@]+)@(?P<DOMAIN>.+)$", 
-                         "UID": {"attr": "uid", "type":"String"}, 
-                         "DOMAIN": {"attr": "domain", "type":"String"} 
-                      }, 
-                      "picture_url": {
-                         "parser": "regex", 
-                         "type": "Jans::Url", 
-                         "regex_expression": "(?x) ^(?P<SCHEME>[a-zA-Z][a-zA-Z0-9+.-]*):\\/\\/(?P<HOST>[^\\/:\\#?]+)(?::(?<PORT>\\d+))?(?P<PATH>\\/[^?\\#]*)?(?:\\?(?P<QUERY>[^\\#]*))?(?:(?P<FRAGMENT>.*))?",
-                         "SCHEME": {"attr": "scheme", "type":"String"}, 
-                         "HOST": {"attr": "host", "type":"String"}, 
-                         "PORT": {"attr": "port", "type":"String"}, 
-                         "PATH": {"attr": "path", "type":"String"}, 
-                         "QUERY": {"attr": "query", "type":"String"}, 
-                         "FRAGMENT": {"attr": "fragment", "type":"String"}
-                      }
-                   }
+    "trusted": true,
+    "entity_type_name": "Jans::AccessToken",
+    "principal_mapping": ["Jans::Workload"],
+    "token_id": "jti",
+    "user_id": "email | sub | uid",
+    "role_mapping": "role | group | memberOf",
+    "workload_id" : "client_id | rp_id",
+    "required_claims": ["jti", "iss", "aud", "sub", "exp", "nbf", "some_custom_claim"]
+    "claim_mapping": {
+            "email_address": {
+            "parser": "regex", 
+            "type": "Jans::email_address",  
+            "regex_expression" : "^(?P<UID>[^@]+)@(?P<DOMAIN>.+)$", 
+            "UID": {"attr": "uid", "type":"String"}, 
+            "DOMAIN": {"attr": "domain", "type":"String"} 
+        }, 
+        "picture_url": {
+            parser": "regex", 
+            "type": "Jans::Url", 
+            "regex_expression": "(?x) ^(?P<SCHEME>[a-zA-Z][a-zA-Z0-9+.-]*):\\/\\/(?P<HOST>[^\\/:\\#?]+)(?::(?<PORT>\\d+))?(?P<PATH>\\/[^?\\#]*)?(?:\\?(?P<QUERY>[^\\#]*))?(?:(?P<FRAGMENT>.*))?",
+            "SCHEME": {"attr": "scheme", "type":"String"}, 
+            "HOST": {"attr": "host", "type":"String"}, 
+            "PORT": {"attr": "port", "type":"String"}, 
+            "PATH": {"attr": "path", "type":"String"}, 
+            "QUERY": {"attr": "query", "type":"String"}, 
+            "FRAGMENT": {"attr": "fragment", "type":"String"}
+        }
+    },
 }
 ```
-`user_id` - the field in the JWT payload that should be used to retrieve the `id` of the `User` entity.
 
-`role_mapping` - This field in the JWT payload specifies which field(s) should be used to retrieve the `id` of the `Role` entity. It can be either a string or an array. If an array is provided, multiple `Role` entities will be created, and authorization will be attempted for each one until a permit status is achieved.
+A Token Entity Metadata Schema is used to describe how a token or principal entity will be created by Cedarling. A Token Entity Metadata Schema contains the following names:
 
-
-`claim_mapping` - is used for mapping JWT payload values to types defined in the `cedar-policy` `schema`. Mapping fields (`"attr"`) should be the same as type in `cedar-policy` `schema`. It is very important to use correct `namespace` and `typename` to proper mapping.
+- "`trusted`" (bool, Default: `true`): Allows to toggling configuration without deleting the object.
+- "`entity_type_name`" (string, *required*): The type name of the Cedar Entity that will be created from the token; for example: `"Jans::Access_token"`.
+- "`principal_mapping`" (array[string], Default: `[]`): Describes where references of the created token entity should be included.
+- "`token_id`" (string, Default: `"jti"`): The JWT claim that will be used as the ID for the **Token** Entity.
+- "`user_id`" (string, Default: `"sub"`): The JWT claim that will be used as the ID for the **User** Entity.
+- "`role_mapping`" (string, Default: `"role"`): The JWT claim that will be used as the ID for any **Role** Entities.
+- "`workload_id`" (string, Default: "`aud`"): The JWT claim that will be used as the ID for the **Workload** Entity.
+- `"required_claims"` (array[string], Default: `[]`): A list of claims that must be present within the JWT to be considered valid. Additionally, if a required claim is a registered claim name under [RFC 7519 Section 4.1](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1), the claim will also be validated.
+- `"claim_mapping"` (object, Default: `{}`): Applies a transformation on a JWT's claim to types defined in the Cedar schema before creating the Token Entity's attribute. This enables creating a Cedar Type that has multiple attributes from a single JWT claim.
 
 In regex attribute mapping `"UID": {"attr": "uid", "type":"String"}, ` type field can contain possible variants:
+
 - `String` - to string without transformation,
 - `Number` -  parse string to float64 (JSON number) if error returns default value
 - `Boolean` - if string NOT empty map to true else false
-
 
 Note use of regex **named capture groups** which is more readable by referring to parts of a regex match by descriptive names rather than numbers. For example, `(?P<name>...)` defines a named capture group where name is the identifier, and ... is the regex pattern for what you want to capture.
 
@@ -468,30 +409,6 @@ namespace Jans {
 * **Access_token**: 1:1 mapping from claims in token
 * **id_token**: 1:1 mapping from claims in token
 * **Userinfo_token**: 1:1 mapping from claims in token
-
-## Token Entity Mapper
-
-The bootstrap property `CEDARLING_TOKEN_ENTITY_MAPPER` allows the user to define on which principal a token entity will be included in. Token entities that do not have a mapping will not be automatically included into the principal entities.
-
-### Example
-
-Consider the following configuration that maps various tokens to specific principal entities:
-
-- access_token → Jans::Workload
-- userinfo_token → Jans::User
-- id_token → Jans::User
-- customer1_token → Customer::Widget
-
-This configuration can be set in the `CEDARLING_TOKEN_ENTITY_MAPPER` as follows:
-
-```json
-{
-    "id_token": "Jans::User",
-    "userinfo_token": "Jans::User",
-    "access_token": "Jans::Workload",
-    "customer1_token": "Customer::Widget"
-}
-```
 
 ## Cederling Agama Lab / AdminUI Mockups
 
