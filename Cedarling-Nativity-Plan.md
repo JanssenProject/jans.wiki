@@ -192,7 +192,7 @@ This record contains the information needed to validate tokens from this issuer:
             "DOMAIN": {"attr": "domain", "type":"String"} 
         }, 
         "picture_url": {
-            parser": "regex", 
+            "parser": "regex", 
             "type": "Jans::Url", 
             "regex_expression": "(?x) ^(?P<SCHEME>[a-zA-Z][a-zA-Z0-9+.-]*):\\/\\/(?P<HOST>[^\\/:\\#?]+)(?::(?<PORT>\\d+))?(?P<PATH>\\/[^?\\#]*)?(?:\\?(?P<QUERY>[^\\#]*))?(?:(?P<FRAGMENT>.*))?",
             "SCHEME": {"attr": "scheme", "type":"String"}, 
