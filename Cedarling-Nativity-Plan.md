@@ -63,20 +63,17 @@ decision_result = authz(input)
 
 * **`CEDARLING_LOG_LEVEL`** : System Log Level [See below](#system-log-levels). Default to `WARN`
 
-* **`CEDARLING_LOG_STDOUT_TYPE`** : Either `System`, `Metric`, or `Decision`. Default to System.
+* **`CEDARLING_LOG_STDOUT_TYPE`** : Either `System`, `Metric`, or `Decision`. Default to System. 
 
 * **`CEDARLING_DECISION_LOG_USER_CLAIMS`** : List of claims to map from user entity, such as ["sub", "email", "username", ...]
 
 * **`CEDARLING_DECISION_LOG_WORKLOAD_CLAIMS`** : List of claims to map from user entity, such as ["client_id", "rp_id", ...]
 
-* **`CEDARLING_DECISION_LOG_DEFAULT_JWT_ID`** : Default is `jti`, but perhaps some other claim is needed.
+* **`CEDARLING_DECISION_LOG_DEFAULT_JWT_ID`** : Default is `jti`, but perhaps some other claim is needed. 
 
 * **`CEDARLING_LOG_TTL`** : in case of `memory` store, TTL (time to live) of log entities in seconds.
 
-* **`CEDARLING_LOG_MAX_ITEMS`** : Maximum number of log entities that can be stored using Memory logger. If used `0` value means no limit. And If missed or None, default value is applied.
-* **`CEDARLING_LOG_MAX_ITEM_SIZE`** : Maximum size of a single log entity in bytes using Memory logger. If used `0` value means no limit. And If missed or None, default value is applied.
-
-* **`CEDARLING_LOG_SEND_TELEMETRY_TO_IMPROVE_PROJECT`** : Default is `enabled`. Whether to send back non PII usage information to the Janssen Project, used by the developers to improve the Cedarling.
+* **`CEDARLING_LOG_SEND_TELEMETRY_TO_IMPROVE_PROJECT`** : Default is `enabled`. Whether to send back non PII usage information to the Janssen Project, used by the developers to improve the Cedarling. 
 
 **The following bootstrap properties are needed to configure JWT and cryptographic behavior:**
 
