@@ -531,7 +531,7 @@ pub trait LogStorage {
              "Userinfo": {"jti": "huKL87hhQuQcnhd5dQqZaZ"},
              "access": {"jti": "PiLYppReSD2Ldkuyd72KPI"}
              }
- "decision_time_ms": 1,
+ "decision_time_micro_sec": 999,
 }
 
 ```
