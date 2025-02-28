@@ -158,7 +158,7 @@ This record contains the information needed to validate tokens from this issuer:
          "token_id": "jti",                            <-- Should always be jti 
          "user_id": "email | sub | uid",               <--- OPTIONAL
          "role_mapping": "role | group | memberOf",       <--- OPTIONAL
-         "workload_id" : "client_id | rp_id",               <--- OPTIONAL 
+         "workload_id" : "client_id | aud",               <--- OPTIONAL 
          "claim_mapping": { ... },
          "required_claims": ["jti", "iss", "aud", "sub", "exp", "nbf", "some_custom_claim"]
      },
