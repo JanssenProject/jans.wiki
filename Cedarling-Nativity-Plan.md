@@ -415,8 +415,6 @@ namespace Jans {
 * **id_token**: 1:1 mapping from claims in token
 * **Userinfo_token**: 1:1 mapping from claims in token
 
-### W
-
 ## Cederling Agama Lab / AdminUI Mockups
 
 [Here](https://github.com/GluuFederation/private/wiki/Agama-Lab-Policy-Mockup)
