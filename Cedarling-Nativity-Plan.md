@@ -271,8 +271,9 @@ namespace Jans {
         userinfo_token?: Userinfo_token,     
     };
     entity Workload = {
-        client_id: String,
         iss: TrustedIssuer,
+        client_id?: String,
+        aud?: String,
         name?: String,
         rp_id?: String,
         spiffe_id?: String,
