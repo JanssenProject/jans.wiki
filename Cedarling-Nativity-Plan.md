@@ -409,7 +409,7 @@ namespace Jans {
 * **TrustedIssuer**: Created on startup from Policy Store
 * **Workload**: The Workload's entity id will either be the `aud` or `client_id` claim from the `access_token` (unless configured differently through the [token entity metadata schema](#token-entity-metadata-schema)). Additionally, if the `access_token` contains the following claims: `name`, `rp_id`, or `spiffe_id`, they will be added to the Workload's attributes.
 * **Application**: Created if input supplies an Application name
-* **Role**: Created for each `role` claim value in the joined id_token and userinfo token
+* **Role**: Created for each claim value defined as the [role_mapping](#token-entity-metadata-schema) in the joined id_token and userinfo token. Note that the role mapping defaults to `role`.
 * **User**: The User's entity id will be either the `userinfo_token` or `id_token`'s `sub` (unless configured differently through the [token entity metadata schema](#token-entity-metadata-schema)). The User entity's attributes will be created from the joined `sub`, `email`, `phone_number`, `role`, `username` claims from the `id_token` and `userinfo_token`.
 * **Access_token**: 1:1 mapping from claims in token
 * **id_token**: 1:1 mapping from claims in token
