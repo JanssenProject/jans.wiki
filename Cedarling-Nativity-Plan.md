@@ -152,7 +152,6 @@ This record contains the information needed to validate tokens from this issuer:
  "tokens_metadata": {
      "access_token": {
          "trusted": true,                    <---- Allows to toggling configuration without deleting it (defaults to true)
-         "principal_identifier": "jti",      <---- Maps to Cedar entity identifier
          "entity_type_name": "Jans::AccessToken",        <-- Cedar Object of token
          "principal_mapping": ["Jans::Workload"],          <-- Where to put this token
          "token_id": "jti",                            <-- Should always be jti 
