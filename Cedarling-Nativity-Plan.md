@@ -31,7 +31,7 @@ decision_result = authz(input)
 
 * **`CEDARLING_APPLICATION_NAME`** : Human friendly identifier for this application
 
-* **`CEDARLING_LOCAL_POLICY_STORE`** : JSON object with policy store
+* **`CEDARLING_POLICY_STORE_LOCAL`** : JSON object as string with policy store. You can use [this](https://jsontostring.com/) converter.
 
 * **`CEDARLING_POLICY_STORE_LOCAL_FN`** : Local file with JSON object with policy store
 
