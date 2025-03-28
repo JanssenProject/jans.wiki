@@ -41,5 +41,10 @@ Lock Server->ITDR: Call ITDR API with identity-key corrolated data
 
 * [View Sequence Diagram here](https://sequencediagram.org/index.html#initialData=C4S2BsFMAIBEHsBuIYEECSdIFt4C5oAFSAJ2xAGcKR4A7SAE2gGEALAQ2GgCF5gAoQewDGweCWgBVCqX4AHdiVDCQC2l24B5ACrzFy1e3VZIcmZADWepSBVquqAMrWD96KkLoXtw8c1zIWkdIRWFWbzsjLlhKKwUbSONCcABXAHMQWgjfLn9A6GDQ1hZGRXBMtOy3ABl4YQsC0kRZeNco6HRtWAAlQX52FLFaFOwAI1JoAEZBaVIAHgBaAD4tbQJ0WkR4CxheAVH4AA9oJAnVggRkSAA6dhAAHSDgfQroFLkAQn5VxaWnAm6kAyFGAsh+y3+0AA4pAuAApADq2ncwmEkCo0G020C3x0EM8BBhXGwMHY4HA0AYnHY0AAZuJoKDaO1UMISQB9DbCaBGJis4TwFLGABi8Hg7O4in4HnQyzyQRCJDCANhKRItB55Mp1LpDKZUQAvCIOZlhPx5YUlaxfjEKBYCLTYWFoKMwBRzQEFUVlsl0pkCMKQOBQRJBVwhQNgKxxCAAF6MbXPfi+jK0X7yxpFEpUkjlWhpAioQbRkhxmBU548tJ3Wgg6ByeDlFTo5OpVNyz2W5WJ9gewJd1j49AECu9mXLc493HaG2QUzme2Mkg16fLWYkAjMIwdaCsSDgOTQACegoA-H2NQPs2UKstavVGiRmhvGrQmLU0u77w1gk-SMtOh6TcyQpQDuncTxoAAdzAYoQAYQJQGAI8Fh2I9oAFEgSEbTgE1HIA)
 
-Note: although the diagram above only shows the Open Search Cedarling sending logs to the Lock Server, BOT, AS, and API also have Cedarling policy stores and logs. This is how we get a chain of custody from the device to the database (i.e. Zero Trust). 
+### Notes
+
+* Although the diagram above only shows the Open Search Cedarling sending logs to the Lock Server, BOT, AS, and API also have Cedarling policy stores and logs. This is how we get a chain of custody from the device to the database (i.e. Zero Trust). 
+
+* What if certain documents for tenant Acme are labeled confidential, and there is a policy that no confidential information should be returned to the bot. 
+
  
