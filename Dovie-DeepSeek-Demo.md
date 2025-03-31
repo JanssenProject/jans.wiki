@@ -47,4 +47,5 @@ Lock Server->ITDR: Call ITDR API with identity-key corrolated data
 
 * What if certain records for tenant Acme are labeled confidential, and there is a policy that no confidential information should be returned to the bot. 
 
- 
+ ### Some basic reference documents:
+1. Opensearch lingo - https://www.instaclustr.com/blog/learning-opensearch-from-scratch-part-1/
