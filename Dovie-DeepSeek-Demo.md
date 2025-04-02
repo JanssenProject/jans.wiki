@@ -49,3 +49,6 @@ Lock Server->ITDR: Call ITDR API with identity-key corrolated data
 
  ### Some basic reference documents:
 1. Opensearch lingo - https://www.instaclustr.com/blog/learning-opensearch-from-scratch-part-1/
+
+2. Deepseek - Opensearch connector + BOT
+https://opensearch.org/blog/OpenSearch-Now-Supports-DeepSeek-Chat-Models/
