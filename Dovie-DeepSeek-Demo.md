@@ -69,7 +69,7 @@ permit(
 )
 when {
   principal.tenant == resource.tenant &&
-  principal.type = BOT && principal.trusted == true
+  principal.type = Workload && principal.trusted == true
 };
 
 
@@ -90,4 +90,19 @@ Resource has metadata like
   "tenant": "acme_inc"
 }
 
+```
+ *Policy for BOT / User*
+```
+permit(
+  principal in [User, Workload],
+  action in [Action::"ReadData", Action::"TrainModel"],
+  resource is Data
+)
+when {
+  principal.tenant == resource.tenant &&
+  (
+    principal.role in resource.allowedRoles ||
+    (principal is Workload && principal.trusted == true)
+  )
+};
 ```
