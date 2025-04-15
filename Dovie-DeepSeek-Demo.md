@@ -52,3 +52,6 @@ Lock Server->ITDR: Call ITDR API with identity-key corrolated data
 
 2. Deepseek - Opensearch connector + BOT
 https://opensearch.org/blog/OpenSearch-Now-Supports-DeepSeek-Chat-Models/
+
+
+### Cedarling schema
