@@ -55,3 +55,8 @@ https://opensearch.org/blog/OpenSearch-Now-Supports-DeepSeek-Chat-Models/
 
 
 ### Cedarling schema
+
+Pricipal : AI BOT
+Action : Read
+Rescource :  tickets
+Context : tenent = ABC, account = PQR, level = 1
