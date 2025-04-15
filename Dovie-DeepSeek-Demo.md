@@ -60,3 +60,34 @@ https://opensearch.org/blog/OpenSearch-Now-Supports-DeepSeek-Chat-Models/
 - *Action* : Read
 - *Rescource* :  tickets
 - *Context* : tenent = ABC, account = PQR, level = 1
+
+```
+permit(
+  principal == Workload::"Dovie",
+  action in [Action::"ReadData", Action::"TrainModel"],
+  resource == Data::"acme_inc/foo_bar"
+)
+when {
+  principal.tenant == resource.tenant &&
+  principal.type = BOT && principal.trusted == true
+};
+
+
+
+
+Bot has metadata like: 
+
+{
+  "id": "Dovie 1",
+  "tenant": "acme_inc",
+  "type": "BOT"
+}
+
+Resource has metadata like 
+
+{
+  "id": "foo_bar",
+  "tenant": "acme_inc"
+}
+
+```
