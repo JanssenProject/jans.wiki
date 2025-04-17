@@ -137,3 +137,86 @@ Ticket::"ticket:456" {
 |users | Store user metadata|
 |tickets | Store ticket metadata & questions|
 |ticket_answers | Store support answers|
+
+**Index: Tickets**
+```
+PUT tickets
+{
+  "settings": {
+    "number_of_shards": 1
+  },
+  "mappings": {
+    "properties": {
+      "id": { "type": "keyword" },
+      "title": { "type": "text" },
+      "description": { "type": "text" },
+      "status": { "type": "keyword" },
+      "is_deleted": { "type": "boolean" },
+      "date_added": { "type": "date" },
+      "date_modified": { "type": "date" },
+      "assigned_to_id": { "type": "keyword" },
+      "created_by_id": { "type": "keyword" },
+      "modified_by_id": { "type": "keyword" },
+      "is_private": { "type": "boolean" },
+      "link_url": { "type": "keyword" },
+      "answers_no": { "type": "integer" },
+      "send_copy": { "type": "boolean" },
+
+      "os_type": { "type": "keyword" },
+      "os_version": { "type": "keyword" },
+      "ram": { "type": "keyword" },
+      "gluu_server_version_id": { "type": "keyword" },
+      "gluu_server_version_comments": { "type": "text" },
+      "created_for_id": { "type": "keyword" },
+      "issue_type": { "type": "keyword" },
+      "last_notification_sent": { "type": "date" },
+      "ticket_category": { "type": "keyword" },
+      "company_association_id": { "type": "keyword" },
+      "visits": { "type": "integer" },
+
+      "os_version_name": { "type": "text" },
+      "meta_keywords": { "type": "text" },
+      "set_default_gluu": { "type": "boolean" },
+      "os_name": { "type": "keyword" },
+      "container_management": { "type": "keyword" },
+      "deployment_architecture": { "type": "keyword" },
+      "gluu_edition": { "type": "keyword" },
+
+      "company": { "type": "keyword" },       <-- for tenant filtering
+      "account": { "type": "keyword" },
+      "full_text": { "type": "text" }         <-- optional field for RAG/chatbot search
+    }
+  }
+}
+
+```
+
+**Index: Ticket_answer** 
+```
+PUT ticket_answers
+{
+  "settings": {
+    "number_of_shards": 1
+  },
+  "mappings": {
+    "properties": {
+      "id": { "type": "keyword" },
+      "ticket_id": { "type": "keyword" },
+      "answer": { "type": "text" },
+      "link_url": { "type": "keyword" },
+      "privacy": { "type": "keyword" },
+      "is_deleted": { "type": "boolean" },
+      "date_added": { "type": "date" },
+      "date_modified": { "type": "date" },
+      "created_by_id": { "type": "keyword" },
+      "send_copy": { "type": "boolean" },
+      "is_from_email": { "type": "boolean" },
+
+      "company": { "type": "keyword" },
+      "account": { "type": "keyword" },
+      "full_text": { "type": "text" }         <-- useful for search/RAG
+    }
+  }
+}
+
+```
