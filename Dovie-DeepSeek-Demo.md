@@ -61,6 +61,37 @@ https://opensearch.org/blog/OpenSearch-Now-Supports-DeepSeek-Chat-Models/
 - *Rescource* :  tickets
 - *Context* : tenent = ABC, account = PQR, level = 1
 
+
+**Entity Types**:
+1. User (e.g. a support agent or bot)
+2. Tenant (e.g. Acme_Inc)
+3. Account (e.g. Foo_Bar under Acme_Inc)
+4. Ticket (a support ticket)
+
+```
+schema {
+  entity User {
+    roles: set<string>,
+    tenant: Tenant,
+    account: Account
+  }
+
+  entity Tenant {}
+
+  entity Account {
+    tenant: Tenant
+  }
+
+  entity Ticket {
+    tenant: Tenant,
+    account: Account
+  }
+
+  action ViewTicket {}
+}
+
+```
+
 ```
 permit(
   principal == Workload::"Dovie",
