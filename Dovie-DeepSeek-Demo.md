@@ -131,3 +131,11 @@ Ticket::"ticket:456" {
 }
 
 ```
+### Indices in Opensearch
+
+
+|Index | Purpose|
+|--|--|
+|users | Store user metadata|
+|tickets | Store ticket metadata & questions|
+|ticket_answers | Store support answers|
