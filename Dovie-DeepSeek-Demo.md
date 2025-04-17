@@ -137,4 +137,3 @@ Ticket::"ticket:456" {
 |users | Store user metadata|
 |tickets | Store ticket metadata & questions|
 |ticket_answers | Store support answers|
-|--|--|
