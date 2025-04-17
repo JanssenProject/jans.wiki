@@ -63,10 +63,11 @@ https://opensearch.org/blog/OpenSearch-Now-Supports-DeepSeek-Chat-Models/
 
 
 **Entity Types**:
-1. User (e.g. a support agent or bot)
-2. Tenant (e.g. Acme_Inc)
-3. Account (e.g. Foo_Bar under Acme_Inc)
-4. Ticket (a support ticket)
+1. User: the human making the request
+2. Bot: the software service (e.g. bot:SupportBot)
+3. Tenant (e.g. Acme_Inc)
+4. Account (e.g. Foo_Bar under Acme_Inc)
+5. Ticket (a support ticket)
 
 ```
 schema {
@@ -74,6 +75,11 @@ schema {
     roles: set<string>,
     tenant: Tenant,
     account: Account
+  }
+
+  entity Bot {
+    // bots may be allowed to act on behalf of users
+    authorized_users: set<User>
   }
 
   entity Tenant {}
@@ -87,53 +93,41 @@ schema {
     account: Account
   }
 
-  action ViewTicket {}
+  action ViewTicket
 }
 
-```
 
+```
+### Policy
 ```
 permit(
-  principal == Workload::"Dovie",
-  action in [Action::"ReadData", Action::"TrainModel"],
-  resource == Data::"acme_inc/foo_bar"
+  principal: Bot,
+  action == Action::"ViewTicket",
+  resource: Ticket
 )
 when {
-  principal.tenant == resource.tenant &&
-  principal.type = Workload && principal.trusted == true
+  // Acting on behalf of some user
+  some user in principal.authorized_users
+  if user.tenant == resource.tenant &&
+     user.account == resource.account;
 };
+````
 
-
-
-
-Bot has metadata like: 
-
-{
-  "id": "Dovie 1",
-  "tenant": "acme_inc",
-  "type": "BOT"
+### Example:
+```
+User::"user:agent_1" {
+  roles: ["support_agent"],
+  tenant: Tenant::"tenant:Acme_Inc",
+  account: Account::"account:Foo_Bar"
 }
 
-Resource has metadata like 
-
-{
-  "id": "foo_bar",
-  "tenant": "acme_inc"
+Bot::"bot:SupportBot" {
+  authorized_users: [User::"user:agent_1"]
 }
 
-```
- *Policy for BOT / User*
-```
-permit(
-  principal in [User, Workload],
-  action in [Action::"ReadData", Action::"TrainModel"],
-  resource is Data
-)
-when {
-  principal.tenant == resource.tenant &&
-  (
-    principal.role in resource.allowedRoles ||
-    (principal is Workload && principal.trusted == true)
-  )
-};
+Ticket::"ticket:456" {
+  tenant: Tenant::"tenant:Acme_Inc",
+  account: Account::"account:Foo_Bar"
+}
+
 ```
