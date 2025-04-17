@@ -220,3 +220,42 @@ PUT ticket_answers
 }
 
 ```
+
+**Index: Users**
+
+```
+PUT users
+{
+  "mappings": {
+    "properties": {
+      "id": { "type": "keyword" },
+      "username": { "type": "keyword" },
+      "email": { "type": "keyword" },
+      "first_name": { "type": "text" },
+      "last_name": { "type": "text" },
+      "is_active": { "type": "boolean" },
+      "is_superuser": { "type": "boolean" },
+      "is_staff": { "type": "boolean" },
+      "last_login": { "type": "date" },
+      "date_joined": { "type": "date" },
+      "modified": { "type": "date" },
+
+      "company": { "type": "keyword" },
+      "is_company_admin": { "type": "boolean" },
+      "job_title": { "type": "text" },
+      "mobile_number": { "type": "keyword" },
+      "idp_uuid": { "type": "keyword" },
+      "company_association_id": { "type": "keyword" },
+      "timezone": { "type": "keyword" },
+
+      "receive_all_notifications": { "type": "boolean" },
+      "crm_uuid": { "type": "keyword" },
+      "get_email_notification": { "type": "boolean" },
+      "all_ticket_permission": { "type": "boolean" },
+      "is_from_registration": { "type": "boolean" },
+      "is_onboarding_email_sent": { "type": "boolean" }
+    }
+  }
+}
+
+```
