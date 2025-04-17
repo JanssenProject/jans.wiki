@@ -259,3 +259,72 @@ PUT users
 }
 
 ```
+
+### Steps in Opensearch
+1. Create indices
+2. import data from mysql
+```
+from opensearchpy import OpenSearch, helpers
+import pymysql
+from tqdm import tqdm
+
+# --- Config ---
+MYSQL_CONFIG = {
+    "host": "localhost",
+    "user": "your_user",
+    "password": "your_password",
+    "db": "your_db",
+    "cursorclass": pymysql.cursors.DictCursor
+}
+
+OPENSEARCH_CONFIG = {
+    "hosts": [{"host": "localhost", "port": 9200}],
+    "http_auth": ("admin", "admin"),  # if using basic auth
+    "use_ssl": False
+}
+
+# --- Connect to MySQL ---
+mysql_conn = pymysql.connect(**MYSQL_CONFIG)
+os_client = OpenSearch(**OPENSEARCH_CONFIG)
+
+# --- Helper to bulk index ---
+def bulk_index(index_name, docs):
+    actions = [
+        {
+            "_index": index_name,
+            "_source": doc
+        }
+        for doc in docs
+    ]
+    helpers.bulk(os_client, actions)
+
+# --- Read Tickets ---
+def get_tickets():
+    with mysql_conn.cursor() as cursor:
+        cursor.execute("SELECT * FROM tickets")
+        return cursor.fetchall()
+
+# --- Read Ticket Answers ---
+def get_ticket_answers():
+    with mysql_conn.cursor() as cursor:
+        cursor.execute("SELECT * FROM ticket_answers")
+        return cursor.fetchall()
+
+# --- Main ---
+if __name__ == "__main__":
+    print("Fetching tickets...")
+    tickets = get_tickets()
+    print(f"Fetched {len(tickets)} tickets")
+
+    print("Indexing tickets...")
+    bulk_index("tickets", tickets)
+
+    print("Fetching ticket answers...")
+    answers = get_ticket_answers()
+    print(f"Fetched {len(answers)} answers")
+
+    print("Indexing answers...")
+    bulk_index("ticket_answers", answers)
+
+    print("✅ Done.")
+```
