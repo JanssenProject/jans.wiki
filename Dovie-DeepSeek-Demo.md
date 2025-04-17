@@ -328,5 +328,19 @@ if __name__ == "__main__":
 
     print("✅ Done.")
 ```
+3. Query on the lines of :
+```
+GET tickets/_search
+{
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "company": "Acme_Inc" }},
+        { "term": { "account": "Foo_Bar" }}
+      ]
+    }
+  }
+}
 
+```
 3. Integration with DeepSeek embeddings for vector search 
