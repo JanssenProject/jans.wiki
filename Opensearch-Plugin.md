@@ -33,11 +33,9 @@ API->BOT: data
 
 * [View Sequence Diagram here](https://sequencediagram.org/index.html?presentationMode=readOnly&shrinkToFit=true#initialData=C4S2BsFMAIHkAdIDsDOkCGAnAxgC2gMKQAmW4ISA5tAArgCulFAUK+tsAPabQCqamZvCyhsIYUmDQAQrAAqQkSDESpAQQDKizKPHpJ0NTQCS23ariIkGjDlxnlegwBEQKANYOV+qXUYthHUcLBGRoGyw8QhIyCkpWNnouJHoAWwAjSB4ARlZ+LIAeAFoAPlk5AC5oYyQAN053GGlOYGZ0zgAPaE5arJl5KucekEgAOnQQAB1rYCUqaHp4AEJmcuKSzSqAJUgmFGAs1fl1zegAcUgpACkAdTlDbGxIFBRoOQbkI7lSo2Mqi6kqRg6HA4GgpFm0AAZtxoAckD4HkCAPo1bDQfTEB7YTj0AwAMU4nGR0iwzF+pVC1lseG2l3omCQGNB4PQkJhPHhPgAvOwURRsMwqRE7OtXB4qlDLlF0mAUEKrCK8KU-EwkFV8SBwAceLipHj0ElcNwQAAvEis2bMVUUdZU8I0-BEUiYchUKpqI0m82W9AYygTVBSeCcchiZ7WhhqymKx1VCHoBXIJW4H4meNsxMUsoDX2sIA)
 
-### Notes
+### Potential Addition to the Problem statement
 
-* Although the diagram above only shows the Open Search Cedarling sending logs to the Lock Server, BOT, AS, and API also have Cedarling policy stores and logs. This is how we get a chain of custody from the device to the database (i.e. Zero Trust). 
-
-* What if certain records for tenant Acme are labeled confidential, and there is a policy that no confidential information should be returned to the bot. 
+* Certain records for tenant Acme are labeled confidential, and there is a policy that no confidential information should be returned to the bot. 
 
  ### Some basic reference documents:
 1. Opensearch lingo - https://www.instaclustr.com/blog/learning-opensearch-from-scratch-part-1/
