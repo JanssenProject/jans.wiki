@@ -333,4 +333,4 @@ GET tickets/_search
 }
 
 ```
-3. Integration with DeepSeek embeddings for vector search 
+3. Integration with DeepSeek embeddings for vector search - We're leaving out this step (AI)
