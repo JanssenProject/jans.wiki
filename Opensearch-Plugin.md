@@ -46,6 +46,7 @@ https://opensearch.org/blog/OpenSearch-Now-Supports-DeepSeek-Chat-Models/
 ### Notes for Puja
 1. Use this java program - https://github.com/JanssenProject/jans/blob/main/jans-auth-server/client/src/test/java/io/jans/as/client/ws/rs/DcrDemo.java
 2. Use this document, Replicate in java - https://github.com/GluuFederation/tutorials/blob/master/cedarling/react/react-cedarling-rbac-integration-authorization.md
+3. Cedar syntax and rules - https://docs.cedarpolicy.com/
 
 ### Cedarling schema
 
