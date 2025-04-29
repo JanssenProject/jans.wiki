@@ -93,13 +93,14 @@ schema {
 permit(
   principal: Bot,
   action == Action::"ViewTicket",
-  resource: Ticket
+  resource: Ticket::"acme_inc/foo_bar"
 )
 when {
   // Acting on behalf of some user
   some user in principal.authorized_users
-  if user.tenant == resource.tenant &&
-     user.account == resource.account;
+  if principal.tenant == resource.tenant &&
+     principal.type = Workload && principal.trusted == true &&
+
 };
 ````
 
