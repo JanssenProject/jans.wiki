@@ -1,23 +1,16 @@
-
-![dovie](https://github.com/user-attachments/assets/20990d4a-79ed-44b8-829f-f3be587f19e1)
-
-
 ```
-title Dovie AI Demo: Permissioned Chat Bot
+
+title Opensearch Cedarling Plugin
 
 
 actor User
 participant BOT
-participant Deepseek
 participant AS
 participant API
 participant OpenSearch
 participant Disk
 participant Plugin
 participant Open Search Cedarling
-participant Lock Server
-participant ITDR
-
 
 autonumber 1
 
@@ -33,10 +26,7 @@ Plugin<->Open Search Cedarling: Authorize data against policies
 Plugin->OpenSearch: data
 OpenSearch->API: data
 API->BOT: data
-BOT<->Deepseek: train
-BOT->User: Can I help you?
-Open Search Cedarling->Lock Server: Send Logs
-Lock Server->ITDR: Call ITDR API with identity-key corrolated data
+
 ```
 
 * [View Sequence Diagram here](https://sequencediagram.org/index.html#initialData=C4S2BsFMAIBEHsBuIYEECSdIFt4C5oAFSAJ2xAGcKR4A7SAE2gGEALAQ2GgCF5gAoQewDGweCWgBVCqX4AHdiVDCQC2l24B5ACrzFy1e3VZIcmZADWepSBVquqAMrWD96KkLoXtw8c1zIWkdIRWFWbzsjLlhKKwUbSONCcABXAHMQWgjfLn9A6GDQ1hZGRXBMtOy3ABl4YQsC0kRZeNco6HRtWAAlQX52FLFaFOwAI1JoAEZBaVIAHgBaAD4tbQJ0WkR4CxheAVH4AA9oJAnVggRkSAA6dhAAHSDgfQroFLkAQn5VxaWnAm6kAyFGAsh+y3+0AA4pAuAApADq2ncwmEkCo0G020C3x0EM8BBhXGwMHY4HA0AYnHY0AAZuJoKDaO1UMISQB9DbCaBGJis4TwFLGABi8Hg7O4in4HnQyzyQRCJDCANhKRItB55Mp1LpDKZUQAvCIOZlhPx5YUlaxfjEKBYCLTYWFoKMwBRzQEFUVlsl0pkCMKQOBQRJBVwhQNgKxxCAAF6MbXPfi+jK0X7yxpFEpUkjlWhpAioQbRkhxmBU548tJ3Wgg6ByeDlFTo5OpVNyz2W5WJ9gewJd1j49AECu9mXLc493HaG2QUzme2Mkg16fLWYkAjMIwdaCsSDgOTQACegoA-H2NQPs2UKstavVGiRmhvGrQmLU0u77w1gk-SMtOh6TcyQpQDuncTxoAAdzAYoQAYQJQGAI8Fh2I9oAFEgSEbTgE1HIA)
