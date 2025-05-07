@@ -1,3 +1,8 @@
+
+**NOTE:** _Cache refresh was refactored to become jans-link. Jans-link is also in maintenance mode. So keeping the this wiki content here and remove this later if not required._
+
+-------------------------------
+
 Cache Refresh is a service built-in to oxTrust. With the move to Janssen, we need to factor out this code. This presents an opportunity to improve Cache Refresh. 
 
 # Gluu 4 Current Functionality
