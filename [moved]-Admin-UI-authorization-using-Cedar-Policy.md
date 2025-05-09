@@ -1,1 +1,0 @@
-Contents moved under [Flex issue](https://github.com/GluuFederation/flex/issues/2057) and it's sub-issue for ease of tracking.
