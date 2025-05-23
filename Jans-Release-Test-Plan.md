@@ -62,12 +62,11 @@
 | --- | --------------------------------  | -------------------------------------------------------------------------------|
 | 1   |  Attribute                        |     1 Gets a list of attributes	                                           | 
 |     |                                   |	2 Add/update/delete/partially modify a new attribute                       |
-| 2   |  Default                          |     1 Gets default authentication method                                       |
-|     |Authentication Method              | 2 Updates default authentication method                                        |
-|3    | Configuration - Properties 	  | 1 Gets all Jans authorization server configuration properties                  |
-|     |                                   |  2 Partially modifies Jans authorization  server Application                   |
-|     |                                   |                  configurationproperties                                       |
-|     |                                   |  3 Returns persistence type configured for  Jans authorization server          |
+| 2   |  Default Authentication Method    |     1 Gets default authentication method                                       |
+|     |                                   |     2 Updates default authentication method                                    |
+|3    | Configuration - Properties 	  |     1 Gets all Jans authorization server configuration properties              |
+|     |                                   |     2 Partially modifies Jans authorization  server Application  configuration properties|
+|     |                                   |     3 Returns persistence type configured for  Jans authorization server       |
 |4    | Configuration - Fido2             |	1 Gets Jans Authorization Server Fido2 configuration properties            |
 |     |                                   |	 2 Updates Fido2 configuration properties                                  |
 |5   | Configuration - SMTP              |	1 Returns SMTP server configuration                                        |
@@ -77,29 +76,25 @@
 |     |                                   |		5 Test SMTP server configuration                                   |
 |6   | Configuration - Logging           |	1 Returns Jans Authorization Server logging settings                       |
 |     |                                   |	2 Updates Jans Authorization Server logging settings                       |
-|7   | Custom Scripts		          |   1 Gets a list of custom scripts                                              |
+|7    | Custom Scripts		          |   1 Gets a list of custom scripts                                              |
 |     |                                   |	2 Adds a new custom script                                                 |
 |     |                                   |	3 Updates a custom script                                                  |
 |     |                                   |	4 Deletes a custom script                                                  |
-|8   | OAuth - OpenID Connect - Clients  |	1 Gets list of OpenID Connect clients                                      |
+|8    | OAuth - OpenID Connect - Clients  |	1 Gets list of OpenID Connect clients                                      |
 |     |                                   |	2 Create new OpenId connect client                                         |
 |     |                                   |	3 Update OpenId Connect client                                             |
 |     |                                   |	4 Get OpenId Connect Client by Inum                                        |
 |     |                                   |	5 Delete OpenId Connect client                                             |
 |     |                                   |	6 Update modified properties of OpenId Connect client by Inum              |
-|9   |  OAuth - Scopes	                  |     1 Gets list of Scopes                                                      |      |                                         |     2 Create Scope                                                             |
-|     |                                   |	3 Updates existing Scope                                                   |       |                                         |	4 Get Scope by Inum                                                        |
+|9    |  OAuth - Scopes	                  |     1 Gets list of Scopes                                                      |                                     |     |                                   |     2 Create Scope                                                             |
+|     |                                   |	3 Updates existing Scope                                                   |                                                |     |                                   |     4 Get Scope by Inum                                                        |
 |     |                                   |	5 Delete Scope                                                             |
-|     |                                   |	6 Update modified attributes of existing Scope by Inum                     |
-|10   | SCIM - User Management	          |	1 Gets list of SCIM users                                                  |
-|     |                                   |	2 Create a SCIM user                                                       |
-|     |                                   |	3 Retrieves SCIM user by Id                                                |
-|     |                                   |	4 Updates an SCIM user                                                     |
-|     |                                   |	5 Deletes a SCIM user                                                      |
-|     |                                   |	6 Patches SCIM User attributes                                             |
-|     |                                   |	7 Search SCIM user                                                         |
-|11   | SCIM - Config Management          |	1 Retrieves SCIM App configuration                                         |
-|     |                                   |	2 Partially modifies SCIM App configuration                                |
+|10   |  User Management	          |	1 Gets list of  users                                                      |
+|     |                                   |	2 Create a  user                                                           |
+|     |                                   |	3 Retrieves  user by Id                                                    |
+|     |                                   |	4 Updates an  user                                                         |
+|     |                                   |	5 Deletes a  user                                                          |
+|     |                                   |	6 Search SCIM user                                                         |
 ----------------------------------------------------------------------------------------------------------------------------
 
 2) E2E testing Flow:
