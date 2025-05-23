@@ -3,19 +3,19 @@ For the following operating systems
   * RHEL 8
   * Ubuntu 20
   * Ubuntu 22
+  * Ubuntu 24
 
 For the following database:
-  * OpenDJ
   * MySQL
   * Postgres
 
 This implies we need to do 12 test installations...
 
   * Install software according to the docs, including running setup
-  * Review .well-known config files: openid, fido, uma, scim 
+  * Review .well-known config files: openid, fido, uma, scim, lock-server 
   * Start the TUI and use device-flow for login
   * Jans Tent: test login using password authentication, `acr=simple_password_auth`
-  * Jans Tent: test Agama Project deployment, `acr=agama&agama_flow=qa1`
+  * Jans Tent: test Agama Project deployment, `acr=agama_org.gluu.agama.smtp.main`
 
 The QA team needs to follow writing in a journal the day to day activities and commands run. With several iterations this should help us automate as much as possible to make their job easier.
 
