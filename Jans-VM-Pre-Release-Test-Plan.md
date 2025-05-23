@@ -3,7 +3,7 @@ For the following operating systems
   * RHEL 8
   * Ubuntu 20
   * Ubuntu 22
-  * Ubuntu 24
+ 
 
 For the following database:
   * MySQL
