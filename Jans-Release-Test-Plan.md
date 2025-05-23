@@ -93,8 +93,9 @@
 |     |                                   |	2 Create a  user                                                           |
 |     |                                   |	3 Retrieves  user by Id                                                    |
 |     |                                   |	4 Updates an  user                                                         |
-|     |                                   |	5 Deletes a  user                                                          |
-|     |                                   |	6 Search SCIM user                                                         |
+|     |                                   |	5 Deletes a user                                                           |
+|     |                                   |	6 Search  user                                                             |
+| 11  | service                           |     start/stop/restart all the services and container                          |
 ----------------------------------------------------------------------------------------------------------------------------
 
 2) E2E testing Flow:
@@ -102,13 +103,12 @@
 ----------------------------------------------------------------------------------------------------------------------------
 | \#  | Flows to Test                      |        Test Description                                                       |
 | --- | --------------------------------  | -------------------------------------------------------------------------------|
-| 1   |  enable fido2                     |                                	                                           | 
-|2    | enable 2FA                        |                                                                                |
-| 3   | enable otp                        |                                                                                |
-| 4   | auth server  client  test         |           test  auth server client                                             |
-| 5   | Services                          | start/stop/restart all the services and container                              |
-| 6   | deploy agama                      | deploy agama flow and test it using jans-tarp
-----------------------------------------------------------------------------------------------------------------------------
+| 1   |  enable fido2                     |  enable fido2 and test using jans-tarp                                         | 
+| 2   | enable otp                        |   enable fido2 and test using jans-tarp                                        |
+| 3   | enable  2FA                       |    enable 2FA and test in jans-casa                                            |
+| 4   | auth server  client  test         |           test device auth server  flow                                        |
+| 5   | deploy agama                      | deploy agama flow and test it using jans-tarp                                  |                      
+--------------------------------------------------------------------------------------------------------------------------
 
  3) JANS-CLI testing
 
@@ -118,7 +118,11 @@ Test JANS-CLI with All command line options for all products
 ```
 4) API testing
 
+```
+Test API's with curl command
+API test cases will be updated soon
 
+```
                           
 
 
