@@ -102,7 +102,7 @@
 |     |                                   |	2 Partially modifies SCIM App configuration                                |
 ----------------------------------------------------------------------------------------------------------------------------
 
-2) Integration testing Flow:
+2) E2E testing Flow:
 
 ----------------------------------------------------------------------------------------------------------------------------
 | \#  | Flows to Test                      |        Test Description                                                       |
@@ -111,7 +111,8 @@
 |2    | enable 2FA                        |                                                                                |
 | 3   | enable otp                        |                                                                                |
 | 4   | auth server  client  test         |           test  auth server client                                             |
-| 5   | Services                          | start/stop/restart all the services and container                              | 
+| 5   | Services                          | start/stop/restart all the services and container                              |
+| 6   | deploy agama                      | deploy agama flow and test it using jans-tarp
 ----------------------------------------------------------------------------------------------------------------------------
 
  3) JANS-CLI testing
