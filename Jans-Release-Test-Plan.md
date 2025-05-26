@@ -28,7 +28,7 @@
 - [Appendix B](#appendix_B)
 
 
-## Product Name: JANS-CLI
+## Product Name: JANSSEN
 - **Product Line Portfolio:** Identity and Access Management Platform
 
 ## Introduction
@@ -44,19 +44,19 @@
 	hardware.Compatibility testing is carried out to check the applications compatibility
 	with different operating systems such as EL8,Ubuntu,Suse etc  using VM’s ,K8s.
 	
-------------------------------------------------------------------------------
+
 | \#  | Item to Test | Test Description                     | Responsibility |
 | --- | ------------ | ----------------------------------   | ---------------|
 | 1   |  RHEL8       | install/configure JANSSEN on RHEL8   |           |
 | 2   |  SUSE 15     | Install/configure JANSSEN on SUSE    |           |
 | 3   |  UBUNTU(20,22,24)      | Install/configure JANSSEN on UBUNTU  |           |
 | 4   |  Installation Verification| Installation Verification|           |
-------------------------------------------------------------------------------
+
 
 ###  FUNCTIONAL TESTS
 
 1) JANS-CLI-TUI
----------------------------------------------------------------------------------------------------------------------------
+
 | \#  | Item to Test                      |        Test Description                                                        |
 | --- | --------------------------------  | -------------------------------------------------------------------------------|
 | 1   |  Attribute                        |     1 Gets a list of attributes	                                           | 
@@ -95,9 +95,9 @@
 |     |                                   |	5 Deletes a user                                                           |
 |     |                                   |	6 Search  user                                                             |
 | 11  | service                           |     start/stop/restart all the services and container                          |
-----------------------------------------------------------------------------------------------------------------------------
 
- 2) JANS-CLI testing
+
+2) JANS-CLI testing
 
 ```
 Test JANS-CLI with All command line options for all products
@@ -110,8 +110,9 @@ Test API's with curl command
 API test cases will be updated soon
 
 ```
-4)jans-casa testing 
-   ---------------------------------------------------------------------------------------------------------------------------
+4) JANS-CASA testing 
+
+
 | \#  | Item to Test                      |        Test Description                                                        |
 | --- | --------------------------------  | -------------------------------------------------------------------------------|
 |  1   | Enable scripts                    |     enable otp/fido scripts                                                   |
@@ -119,7 +120,7 @@ API test cases will be updated soon
 |  3   |  chang preferred method          |   change preferred method in 2FA and try to login and test                     |
 |  4   | change passwd                    | change casa user passwd                                                        | 
 |  5   |  upload plugins                   |      upload casa plugins  and test it                                         |
-----------------------------------------------------------------------------------------------------------------------------
+
               
 ###  Test Approach(s)
 	Follow instructions given on wiki page to install and configuration
@@ -160,7 +161,7 @@ API test cases will be updated soon
         Run JANS-CLI commands on terminal
 ###  SYSTEM / E2E testing Flows:
 
-----------------------------------------------------------------------------------------------------------------------------
+
 | \#  | Flows to Test                      |        Test Description                                                       |
 | --- | --------------------------------  | -------------------------------------------------------------------------------|
 | 1   |  enable fido2                     |  enable fido2 and test using jans-tarp                                         | 
@@ -168,7 +169,7 @@ API test cases will be updated soon
 | 3   | enable  2FA                       |    enable 2FA and test in jans-casa                                            |
 | 4   | auth server  client  test         |           test device auth server  flow                                        |
 | 5   | deploy agama                      | deploy agama flow and test it using jans-tarp                                  |                      
---------------------------------------------------------------------------------------------------------------------------
+
 ###  Test Regulatory / Mandate Criteria
 
 ###  Test Pass / Fail Criteria
