@@ -49,14 +49,13 @@
 | --- | ------------ | ----------------------------------   | ---------------|
 | 1   |  RHEL8       | install/configure JANSSEN on RHEL8   |           |
 | 2   |  SUSE 15     | Install/configure JANSSEN on SUSE    |           |
-| 3   |  UBUNTU      | Install/configure JANSSEN on UBUNTU  |           |
-| 4   |  Installation| Installation Verification            |           |
-|     |Verification  |                                      |           |
+| 3   |  UBUNTU(20,22,24)      | Install/configure JANSSEN on UBUNTU  |           |
+| 4   |  Installation Verification| Installation Verification|           |
 ------------------------------------------------------------------------------
 
-###  SANITY TEST
+###  FUNCTIONAL TESTS
 
-1) JANS - TUI
+1) JANS-CLI-TUI
 ---------------------------------------------------------------------------------------------------------------------------
 | \#  | Item to Test                      |        Test Description                                                        |
 | --- | --------------------------------  | -------------------------------------------------------------------------------|
@@ -98,35 +97,30 @@
 | 11  | service                           |     start/stop/restart all the services and container                          |
 ----------------------------------------------------------------------------------------------------------------------------
 
-2) E2E testing Flow:
-
-----------------------------------------------------------------------------------------------------------------------------
-| \#  | Flows to Test                      |        Test Description                                                       |
-| --- | --------------------------------  | -------------------------------------------------------------------------------|
-| 1   |  enable fido2                     |  enable fido2 and test using jans-tarp                                         | 
-| 2   | enable otp                        |   enable fido2 and test using jans-tarp                                        |
-| 3   | enable  2FA                       |    enable 2FA and test in jans-casa                                            |
-| 4   | auth server  client  test         |           test device auth server  flow                                        |
-| 5   | deploy agama                      | deploy agama flow and test it using jans-tarp                                  |                      
---------------------------------------------------------------------------------------------------------------------------
-
- 3) JANS-CLI testing
+ 2) JANS-CLI testing
 
 ```
 Test JANS-CLI with All command line options for all products
 
 ```
-4) API testing
+3) API testing
 
 ```
 Test API's with curl command
 API test cases will be updated soon
 
 ```
-                          
-
-
-
+4)jans-casa testing 
+   ---------------------------------------------------------------------------------------------------------------------------
+| \#  | Item to Test                      |        Test Description                                                        |
+| --- | --------------------------------  | -------------------------------------------------------------------------------|
+|  1   | Enable scripts                    |     enable otp/fido scripts                                                   |
+|  2   | enable 2FA                       |     enable 2 scripts and enable 2FA                                            |
+|  3   |  chang preferred method          |   change preferred method in 2FA and try to login and test                     |
+|  4   | change passwd                    | change casa user passwd                                                        | 
+|  5   |  upload plugins                   |      upload casa plugins  and test it                                         |
+----------------------------------------------------------------------------------------------------------------------------
+              
 ###  Test Approach(s)
 	Follow instructions given on wiki page to install and configuration
 	of JANSSEN application on different operating system.
@@ -148,7 +142,7 @@ API test cases will be updated soon
 
 ###  Test Environmental
 
-##   SYSTEM AND INTEGRATION TESTING
+##   SYSTEM / E2E TESTING
 
 ###  Test Risks / Issues
 	It ensures that internal modules and components communicate properly.
@@ -156,14 +150,25 @@ API test cases will be updated soon
 	
 ###  Items to be Tested / Not Tested
 		
-	ITEMS TO BE TESTED: JANS-CLI
+	ITEMS TO BE TESTED: JANS-CLI, JANS-CLI-TUI, JANS-CONFIG-API, JANS-CASA
 	
 ###  Test Approach(s)
-	Install JANS-CLI on differenct OS.
+	Install JANS on different OS.
 	Configure setup.
 	Run above all Test scenarios manually.
-	Run above Test scenarios using menu driven interaction mode.
+	Run above Test scenarios using TUI mode.
+        Run JANS-CLI commands on terminal
+###  SYSTEM / E2E testing Flows:
 
+----------------------------------------------------------------------------------------------------------------------------
+| \#  | Flows to Test                      |        Test Description                                                       |
+| --- | --------------------------------  | -------------------------------------------------------------------------------|
+| 1   |  enable fido2                     |  enable fido2 and test using jans-tarp                                         | 
+| 2   | enable otp                        |   enable fido2 and test using jans-tarp                                        |
+| 3   | enable  2FA                       |    enable 2FA and test in jans-casa                                            |
+| 4   | auth server  client  test         |           test device auth server  flow                                        |
+| 5   | deploy agama                      | deploy agama flow and test it using jans-tarp                                  |                      
+--------------------------------------------------------------------------------------------------------------------------
 ###  Test Regulatory / Mandate Criteria
 
 ###  Test Pass / Fail Criteria
@@ -180,7 +185,7 @@ API test cases will be updated soon
 ###  Test Suspension / Resumption Criteria
 	Errors occurred during testing
 ###  Test Environmental	
-	VM machine with different OS ( ubuntu20, suse 15, RHEL8).
+	VM machine with different OS ( ubuntu20,ubuntu 22,ubuntu 24, suse 15, RHEL8).
 	K8s/Minikube.
 
 ##  Test Plan Approval
