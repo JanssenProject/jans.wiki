@@ -6,6 +6,7 @@
 -  [CONFIGURATION/COMPATIBILITY Testing](#CONFIGURATION/COMPATIBILITY_Testing)
    -	[Test Risks / Issues](#Test_Risks/Issues)
    -    [Items to be Tested / Not Tested](#Items-to-be-Tested/Not-Tested)
+   -    [FUNCTIONAL TESTS](#Functinal_Test)
    -	[Test Approach(s)](#Test-Approach(s))
    -	[Test Regulatory / Mandate Criteria](#Test-Regulatory/Mandate-Criteria)
    -	[Test Pass / Fail Criteria](#Test-Pass/Fail-Criteria)	
