@@ -10,7 +10,7 @@ For the following database:
   * MySQL
   * Postgres
 
-This implies we need to do 12 test installations...
+This implies we need to do 14 test installations...
 
   * Install software according to the docs, including running setup
   * Review .well-known config files: openid, fido, uma, scim, lock-server 
