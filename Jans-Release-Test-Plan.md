@@ -3,9 +3,7 @@
 
 - [Introduction](#Introduction)
 -  [Purpose of The Test Plan Document](#Purpose-of-The-Test-Plan-Document)
--  [CONFIGURATION/COMPATIBILITY Testing](#CONFIGURATION/COMPATIBILITY_Testing)
-   -	[Test Risks / Issues](#Test_Risks/Issues)
-   -    [Items to be Tested / Not Tested](#Items-to-be-Tested/Not-Tested)
+-  [SMOKE/CONFIGURATION/COMPATIBILITY Testing](#SMOKE/CONFIGURATION/COMPATIBILITY_Testing)
    -    [FUNCTIONAL TESTS](#Functinal_Test)
    -	[Test Approach(s)](#Test-Approach(s))
    -	[Test Regulatory / Mandate Criteria](#Test-Regulatory/Mandate-Criteria)
@@ -14,9 +12,10 @@
    -	[Test Deliverables](#Test-Deliverables)
    -	[Test Suspension / Resumption Criteria](#Test-Suspension/Resumption-Criteria)
    -	[Test Environmental](#Test-Environment)
--  [SYSTEM AND INTEGRATION TESTING](#SYSTEM-AND-INTEGRATION-TESTING)
+-  [SYSTEM / E2E TESTING](#SYSTEM-AND-E2E-TESTING)
    -	[Test Risks / Issues](#Test_Risks/Issues)	
-   -	[Items to be Tested / Not Tested](#Items-to-be-Tested/Not-Tested)	
+   -	[Items to be Tested / Not Tested](#Items-to-be-Tested/Not-Tested)
+   -    [SYSTEM / E2E testing Flows](#System_E2E_test)	
    -  	[Test Approach(s)](#Test-Approach(s))
    -	[Test Regulatory / Mandate Criteria](#Test-Regulatory/Mandate-Criteria)	
    -	[Test Pass / Fail Criteria](#est-Pass/Fail-Criteria)	
@@ -160,7 +159,7 @@ API test cases will be updated soon
 	Run above all Test scenarios manually.
 	Run above Test scenarios using TUI mode.
         Run JANS-CLI commands on terminal
-###  SYSTEM / E2E testing Flows:
+###  SYSTEM / E2E testing Flows
 
 
 | \#  | Flows to Test                      |        Test Description                                                       |
