@@ -36,7 +36,7 @@
 
 ###  Types of Testing
 
-1) Installation Testing
+**1) Installation Testing**
 
 
 	installation process and ensures that the software is installed correctly on various 
@@ -53,9 +53,9 @@
 | 4   |  Installation Verification| Installation Verification|          |
 
 
-2) Functional Testing
+**2) Functional Testing**
 
-     2a) jans-cli-tui
+     2a) **jans-cli-tui**
 
 | \#  | Item to Test                      |        Test Description                                                        |
 | --- | --------------------------------  | -------------------------------------------------------------------------------|
@@ -97,13 +97,13 @@
 | 11  | service                           |     start/stop/restart all the services and container                          |
 
       
-2b) jans-cli testing
+**2b) jans-cli testing**
 
 ```
 Test JANS-CLI with All command line options for all products
 
 ```
-2c) jans-casa Functional Testing 
+**2c) jans-casa Functional Testing **
 
 
 | \#  | Item to Test                      |        Test Description                                                        |
@@ -115,7 +115,7 @@ Test JANS-CLI with All command line options for all products
 |  5   |  upload plugins                   |      upload casa plugins  and test it                                         |
 
 
-3) SYSTEM / E2E testing Flows
+**3) SYSTEM / E2E testing Flows**
 
 
 | \#  | Flows to Test                      |        Test Description                                                       |
