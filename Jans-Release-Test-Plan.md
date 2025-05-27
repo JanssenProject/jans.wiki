@@ -37,6 +37,9 @@
 	Purpose of test plan document is to provide details on how testing process
 	will be conducted for a given project.Its intended audience is the project manager,
 	project team, and testing team.
+###  Items to be Tested / Not Tested
+		
+	ITEMS TO BE TESTED: JANS-CLI, JANS-CLI-TUI, JANS-CONFIG-API, JANS-CASA
 
 ## INSTALLATION/CONFIGURATION Testing
 	installation process and ensures that the software is installed correctly on various 
@@ -103,14 +106,8 @@
 Test JANS-CLI with All command line options for all products
 
 ```
-3) API testing
 
-```
-Test All Jans-config API's with curl command
-API test cases will be updated soon
-
-```
-4) JANS-CASA Functinal Testing 
+3) JANS-CASA Functinal Testing 
 
 
 | \#  | Item to Test                      |        Test Description                                                        |
@@ -121,44 +118,7 @@ API test cases will be updated soon
 |  4   | change passwd                    | change casa user passwd                                                        | 
 |  5   |  upload plugins                   |      upload casa plugins  and test it                                         |
 
-              
-###  Test Approach(s)
-	Follow instructions given on wiki page to install and configuration
-	of JANSSEN application on different operating system.
-        Install application on VM server with given hardware size.
 
-###  Test Regulatory / Mandate Criteria
-
-###  Test Pass / Fail Criteria	
-	test passed without any error.
-
-###  Test Entry / Exit Criteria
-	Installation and configuration is Successful
-
-###  Test Deliverables
-	Test case PASS/FAIL
-	
-###  Test Suspension / Resumption Criteria
-	Installation and configuration successful.
-
-###  Test Environmental
-
-##   SYSTEM / E2E TESTING
-
-###  Test Risks / Issues
-	It ensures that internal modules and components communicate properly.
-	It performs regression testing on important connection points.
-	
-###  Items to be Tested / Not Tested
-		
-	ITEMS TO BE TESTED: JANS-CLI, JANS-CLI-TUI, JANS-CONFIG-API, JANS-CASA
-	
-###  Test Approach(s)
-	Install JANS on different OS.
-	Configure setup.
-	Run above all Test scenarios manually.
-	Run above Test scenarios using TUI mode.
-        Run JANS-CLI commands on terminal
 ###  SYSTEM / E2E testing Flows
 
 
@@ -170,14 +130,32 @@ API test cases will be updated soon
 | 4   | auth server  client  test         |           test device auth server  flow                                        |
 | 5   | deploy agama                      | deploy agama flow and test it using jans-tarp                                  |                      
 
+
+### API testing
+
+```
+Test All Jans-config API's with curl command
+
+```.
+            
+###  Test Approach(s)
+	Follow instructions given on wiki page to install and configuration
+	of JANSSEN application on different operating system.
+        Install application on VM server with given hardware size.
+        Run above all Test scenarios manually.
+	Run above Test scenarios using TUI mode.
+        Run JANS-CLI commands on terminal
+
 ###  Test Regulatory / Mandate Criteria
 
-###  Test Pass / Fail Criteria
-	Test case PASS
+###  Test Pass / Fail Criteria	
+	test passed without any error.
 
 ###  Test Entry / Exit Criteria
+
 	Entry: New Jenkins build passed
 	Exit: test case pass
+	Installation and configuration is Successful
 
 ###  Test Deliverables
 
@@ -187,7 +165,8 @@ API test cases will be updated soon
 	Errors occurred during testing
 ###  Test Environmental	
 	VM machine with different OS ( ubuntu20,ubuntu 22,ubuntu 24, suse 15, RHEL8).
-	K8s/Minikube.
+	Docker , K8s/Minikube.
+
 
 ##  Test Plan Approval
 	The undersigned acknowledge they have reviewed the document and agree with
