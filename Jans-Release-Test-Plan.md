@@ -3,7 +3,7 @@
 
 - [Introduction](#Introduction)
 -  [Purpose of The Test Plan Document](#Purpose-of-The-Test-Plan-Document)
--  [SMOKE/CONFIGURATION/COMPATIBILITY Testing](#smokeconfigurationcompatibility-testing)
+-  [INSTALLATION/CONFIGURATION Testing](#installationconfiguration-testing)
    -    [FUNCTIONAL TESTS](#functional-tests)
    -	[Test Approach(s)](#Test-Approach(s))
    -	[Test Regulatory / Mandate Criteria](#Test-Regulatory/Mandate-Criteria)
@@ -38,19 +38,19 @@
 	will be conducted for a given project.Its intended audience is the project manager,
 	project team, and testing team.
 
-## SMOKE/CONFIGURATION/COMPATIBILITY Testing
-	Compatibility test is an assessment used to ensure a software application is 
-	properly working across different databases,operating systems (OS), networks and 
-	hardware.Compatibility testing is carried out to check the applications compatibility
-	with different operating systems such as EL8,Ubuntu,Suse etc  using VM’s ,K8s.
+## INSTALLATION/CONFIGURATION Testing
+	installation process and ensures that the software is installed correctly on various 
+        systems and configurations. It is a critical aspect of the software testing process 
+        and helps ensure that the software can be easily installed, configured, and uninstalled
+        without any issues on different operating systems such as EL8,Ubuntu,Suse etc  using VM’s ,K8s.
 	
 
-| \#  | Item to Test | Test Description                     | Responsibility |
+| \#  | Item to Test | Test Description                     | database |
 | --- | ------------ | ----------------------------------   | ---------------|
-| 1   |  RHEL8       | install/configure JANSSEN on RHEL8   |           |
-| 2   |  SUSE 15     | Install/configure JANSSEN on SUSE    |           |
-| 3   |  UBUNTU(20,22,24)      | Install/configure JANSSEN on UBUNTU  |           |
-| 4   |  Installation Verification| Installation Verification|           |
+| 1   |  RHEL8       | install/configure JANSSEN on RHEL8   |   PGSQL/MYSQL        |
+| 2   |  SUSE 15     | Install/configure JANSSEN on SUSE    |    PGSQL/MYSQL        |
+| 3   |  UBUNTU(20,22,24)      | Install/configure JANSSEN on UBUNTU  |  PGSQL/MYSQL          |
+| 4   |  Installation Verification| Installation Verification|          |
 
 
 ###  FUNCTIONAL TESTS
@@ -69,13 +69,13 @@
 |4    | Configuration - Fido2             |	1 Gets Jans Authorization Server Fido2 configuration properties            |
 |     |                                   |	 2 Updates Fido2 configuration properties                                  |
 |5   | Configuration - SMTP              |	1 Returns SMTP server configuration                                        |
-|     |                                   |   2 Adds SMTP server configuration                                             |
-|     |                                   |		3 Updates SMTP server configuration                                |
-|     |                                   |		4 Deletes SMTP server configuration                                |
-|     |                                   |		5 Test SMTP server configuration                                   |
+|     |                                   |     2 Adds SMTP server configuration                                             |
+|     |                                   |	3 Updates SMTP server configuration                                |
+|     |                                   |	4 Deletes SMTP server configuration                                |
+|     |                                   |	5 Test SMTP server configuration                                   |
 |6   | Configuration - Logging           |	1 Returns Jans Authorization Server logging settings                       |
 |     |                                   |	2 Updates Jans Authorization Server logging settings                       |
-|7    | Custom Scripts		          |   1 Gets a list of custom scripts                                              |
+|7    | Custom Scripts		          |     1 Gets a list of custom scripts                                              |
 |     |                                   |	2 Adds a new custom script                                                 |
 |     |                                   |	3 Updates a custom script                                                  |
 |     |                                   |	4 Deletes a custom script                                                  |
@@ -86,7 +86,7 @@
 |     |                                   |	5 Delete OpenId Connect client                                             |
 |     |                                   |	6 Update modified properties of OpenId Connect client by Inum              |
 |9    |  OAuth - Scopes	                  |     1 Gets list of Scopes                                                      |                                     |     |                                   |     2 Create Scope                                                             |
-|     |                                   |	3 Updates existing Scope                                                   |                                                |     |                                   |     4 Get Scope by Inum                                                        |
+|     |                                   |	3 Updates existing Scope                                                   |                                                |     |                                   |     4 search Scope by Inum/name                                                        |
 |     |                                   |	5 Delete Scope                                                             |
 |10   |  User Management	          |	1 Gets list of  users                                                      |
 |     |                                   |	2 Create a  user                                                           |
@@ -106,11 +106,11 @@ Test JANS-CLI with All command line options for all products
 3) API testing
 
 ```
-Test API's with curl command
+Test All Jans-config API's with curl command
 API test cases will be updated soon
 
 ```
-4) JANS-CASA testing 
+4) JANS-CASA Functinal Testing 
 
 
 | \#  | Item to Test                      |        Test Description                                                        |
