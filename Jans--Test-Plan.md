@@ -3,8 +3,9 @@
 
 - [Introduction](#Introduction)
 -  [Purpose of The Test Plan Document](#Purpose-of-The-Test-Plan-Document)
--  [INSTALLATION/CONFIGURATION Testing](#installationconfiguration-testing)
-   -    [FUNCTIONAL TESTS](#functional-tests)
+-  [Test Strategy](#installationconfiguration-testing)
+   -    [Types of Testing](#TypesofTesting)
+   -    [Installation Testing](#functional-tests)
    -	[Test Approach(s)](#Test-Approach(s))
    -	[Test Regulatory / Mandate Criteria](#Test-Regulatory/Mandate-Criteria)
    -	[Test Pass / Fail Criteria](#Test-Pass/Fail-Criteria)	
@@ -12,17 +13,7 @@
    -	[Test Deliverables](#Test-Deliverables)
    -	[Test Suspension / Resumption Criteria](#Test-Suspension/Resumption-Criteria)
    -	[Test Environmental](#Test-Environment)
--  [SYSTEM / E2E TESTING](#system--e2e-testing)
-   -	[Test Risks / Issues](#Test_Risks/Issues)	
-   -	[Items to be Tested / Not Tested](#Items-to-be-Tested/Not-Tested)
-   -    [SYSTEM / E2E testing Flows](#system--e2e-testing-flows)	
-   -  	[Test Approach(s)](#Test-Approach(s))
-   -	[Test Regulatory / Mandate Criteria](#Test-Regulatory/Mandate-Criteria)	
-   -	[Test Pass / Fail Criteria](#est-Pass/Fail-Criteria)	
-   -	[Test Entry / Exit Criteria](#Test-Entry/Exit-Criteria)	
-   -    [Test Deliverables](#Test-Deliverables)	
-   -	[Test Suspension / Resumption Criteria](#Test-Suspension/Resumption-Criteria)
-   -	[Test Environmental](#Test-Environment)	
+
 - [Test Plan Approval](#Test_Plan_Approval)
 - [Appendix A](#appendix_A)
 - [Appendix B](#appendix_B)
@@ -41,7 +32,13 @@
 		
 	ITEMS TO BE TESTED: JANS-CLI, JANS-CLI-TUI, JANS-CONFIG-API, JANS-CASA
 
-## INSTALLATION/CONFIGURATION Testing
+## Testing Strategy
+
+###  Types of Testing
+
+1) Installation Testing
+
+
 	installation process and ensures that the software is installed correctly on various 
         systems and configurations. It is a critical aspect of the software testing process 
         and helps ensure that the software can be easily installed, configured, and uninstalled
@@ -56,9 +53,9 @@
 | 4   |  Installation Verification| Installation Verification|          |
 
 
-###  FUNCTIONAL TESTS
+2) Functional Testing
 
-1) JANS-CLI-TUI
+     2a) jans-cli-tui
 
 | \#  | Item to Test                      |        Test Description                                                        |
 | --- | --------------------------------  | -------------------------------------------------------------------------------|
@@ -99,15 +96,14 @@
 |     |                                   |	6 Search  user                                                             |
 | 11  | service                           |     start/stop/restart all the services and container                          |
 
-
-2) JANS-CLI testing
+      
+2b) jans-cli testing
 
 ```
 Test JANS-CLI with All command line options for all products
 
 ```
-
-3) JANS-CASA Functinal Testing 
+2c) jans-casa Functional Testing 
 
 
 | \#  | Item to Test                      |        Test Description                                                        |
@@ -119,7 +115,7 @@ Test JANS-CLI with All command line options for all products
 |  5   |  upload plugins                   |      upload casa plugins  and test it                                         |
 
 
-###  SYSTEM / E2E testing Flows
+3) SYSTEM / E2E testing Flows
 
 
 | \#  | Flows to Test                      |        Test Description                                                       |
@@ -131,12 +127,6 @@ Test JANS-CLI with All command line options for all products
 | 5   | deploy agama                      | deploy agama flow and test it using jans-tarp                                  |                      
 
 
-### API testing
-
-```
-Test All Jans-config API's with curl command
-
-```.
             
 ###  Test Approach(s)
 	Follow instructions given on wiki page to install and configuration
