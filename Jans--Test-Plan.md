@@ -4,8 +4,13 @@
 - [Introduction](#Introduction)
 -  [Purpose of The Test Plan Document](#Purpose-of-The-Test-Plan-Document)
 -  [Test Strategy](#installationconfiguration-testing)
-   -    [Types of Testing](#TypesofTesting)
-   -    [Installation Testing](#functional-tests)
+   -    [Types of Testing](#types-of-testing)
+        -    [Installation Testing](#functional-tests)
+             -    [jans-cli-tui](#functional-tests)
+             -    [jans-cli testing](#functional-tests)
+             -    [jans-casa Functional Testing](#functional-tests)
+        -    [Functional Testing](#functional-tests)
+        -    [SYSTEM / E2E testing Flows](#functional-tests)
    -	[Test Approach(s)](#Test-Approach(s))
    -	[Test Regulatory / Mandate Criteria](#Test-Regulatory/Mandate-Criteria)
    -	[Test Pass / Fail Criteria](#Test-Pass/Fail-Criteria)	
@@ -103,7 +108,8 @@
 Test JANS-CLI with All command line options for all products
 
 ```
-**2c) jans-casa Functional Testing **
+
+**2c) jans-casa Functional Testing**
 
 
 | \#  | Item to Test                      |        Test Description                                                        |
