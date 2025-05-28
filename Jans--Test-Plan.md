@@ -3,29 +3,31 @@
 
 - [Introduction](#Introduction)
 -  [Purpose of The Test Plan Document](#Purpose-of-The-Test-Plan-Document)
--  [Test Strategy](#installationconfiguration-testing)
-   -    [Types of Testing](#types-of-testing)
-        -    [Installation Testing](#functional-tests)
-             -    [jans-cli-tui](#functional-tests)
-             -    [jans-cli testing](#functional-tests)
-             -    [jans-casa Functional Testing](#functional-tests)
-        -    [Functional Testing](#functional-tests)
-        -    [SYSTEM / E2E testing Flows](#functional-tests)
+-  [Testing Strategy Overview](#testing-strategy-overview)
+   -    [Unit Testing](#1-unit-testing)
+   -    [Installation Testing](#2-installation-testing)
+   -    [Functional Testing](#3-functional-testing)
+        -    [jans-cli-tui](#functional-tests)
+        -    [jans-cli testing](#functional-tests)
+        -    [jans-casa Functional Testing](#functional-tests)
+   -    [SYSTEM / E2E testing Flows](#4-system--e2e-testing-flows)
+   -    [Performance Testing](#5-performance-testing)
+   -    [High Availability (HA) Testing](#6-high-availability-ha-testing)
+   -    [Penetration Testing](#7-penetration-testing)
+   -    [Release Quality Assurance](#-release-quality-assurance)
+   -	[Testing Tools and Environments](#-testing-tools-and-environments)
    -	[Test Approach(s)](#Test-Approach(s))
    -	[Test Regulatory / Mandate Criteria](#Test-Regulatory/Mandate-Criteria)
    -	[Test Pass / Fail Criteria](#Test-Pass/Fail-Criteria)	
    -	[Test Entry / Exit Criteria](#Test-Entry/Exit-Criteria)
    -	[Test Deliverables](#Test-Deliverables)
    -	[Test Suspension / Resumption Criteria](#Test-Suspension/Resumption-Criteria)
-   -	[Test Environmental](#Test-Environment)
+   
 
-- [Test Plan Approval](#Test_Plan_Approval)
-- [Appendix A](#appendix_A)
-- [Appendix B](#appendix_B)
 
 
 ## Product Name: JANSSEN
-- **Product Line Portfolio:** Identity and Access Management Platform
+- The Janssen Project is an identity and access management (IAM) platform that supports standards like OAuth 2.0, OpenID Connect, FIDO2, and SCIM. This test plan defines the testing scope, approach, resources, and schedule for validating the quality of the project.         
 
 ## Introduction
 
@@ -37,11 +39,15 @@
 		
 	ITEMS TO BE TESTED: JANS-CLI, JANS-CLI-TUI, JANS-CONFIG-API, JANS-CASA
 
-## Testing Strategy
+## 🧪 Testing Strategy Overview
 
-###  Types of Testing
+Janssen Project's testing framework encompasses multiple layers to ensure the reliability and security of its components:
+### 1. Unit Testing
 
-**1) Installation Testing**
+* **Mandatory for Code Submissions**: All code changes must include corresponding unit tests.
+* **Continuous Integration**: Unit tests are executed automatically with each Jenkins build.([docs.jans.io][2])
+
+### 2. Installation Testing
 
 
 	installation process and ensures that the software is installed correctly on various 
@@ -58,9 +64,9 @@
 | 4   |  Installation Verification| Installation Verification|          |
 
 
-**2) Functional Testing**
+### 3. Functional Testing
 
-     2a) **jans-cli-tui**
+     3a) **jans-cli-tui**
 
 | \#  | Item to Test                      |        Test Description                                                        |
 | --- | --------------------------------  | -------------------------------------------------------------------------------|
@@ -102,26 +108,26 @@
 | 11  | service                           |     start/stop/restart all the services and container                          |
 
       
-**2b) jans-cli testing**
+**3b) jans-cli testing**
 
 ```
 Test JANS-CLI with All command line options for all products
 
 ```
 
-**2c) jans-casa Functional Testing**
+**3c) jans-casa Functional Testing**
 
 
 | \#  | Item to Test                      |        Test Description                                                        |
 | --- | --------------------------------  | -------------------------------------------------------------------------------|
 |  1   | Enable scripts                    |     enable otp/fido scripts                                                   |
 |  2   | enable 2FA                       |     enable 2 scripts and enable 2FA                                            |
-|  3   |  chang preferred method          |   change preferred method in 2FA and try to login and test                     |
+|  3   | chang preferred method          |   change preferred method in 2FA and try to login and test                     |
 |  4   | change passwd                    | change casa user passwd                                                        | 
 |  5   |  upload plugins                   |      upload casa plugins  and test it                                         |
 
 
-**3) SYSTEM / E2E testing Flows**
+### 4. SYSTEM / E2E testing Flows
 
 
 | \#  | Flows to Test                      |        Test Description                                                       |
@@ -132,7 +138,52 @@ Test JANS-CLI with All command line options for all products
 | 4   | auth server  client  test         |           test device auth server  flow                                        |
 | 5   | deploy agama                      | deploy agama flow and test it using jans-tarp                                  |                      
 
+### 5. Performance Testing
 
+* **Optimization Focus**: Critical for optimizing persistence and caching implementations.
+* **Testing Tools**: JMeter is used to generate load for performance tests.
+* **Supported Configurations**: Performance tests are conducted on all supported database and cache configurations using the Cloud Native distribution.
+* **Community Access**: Test results are published for community benchmarking.([docs.jans.io][2])
+
+### 6. High Availability (HA) Testing
+
+* **Active-Active Design**: Tests are run against the Cloud Native distribution, which is designed to be active-active with no single point of failure.
+* **Simulated Failures**: Infrastructure components are intentionally taken down to assess the system's resilience and transaction handling during crashes.([docs.jans.io][2])
+
+### 7. Penetration Testing
+
+* **Deployment Specific**: Penetration testing is highly deployment-specific.
+* **Responsibility**: Organizations operating their own IAM platform based on Janssen are encouraged to perform their own penetration testing.([docs.jans.io][2])
+
+
+## ✅ Release Quality Assurance
+
+### Pre-release QA Checklist
+
+* **Test Environments**: Installation and sanity testing on various OS platforms (Ubuntu, Suse 15, RHEL8)  and database(PGSQL, MYSQL) configurations.
+* **Sanity Checks**:
+
+  * Functionality of `.well-known` endpoints for OpenID, FIDO, UMA, SCIM modules.
+  * Device authentication flow using Text User Interface (TUI).
+  * Password authentication flow using Jans Tarp.
+  * Deployment and functionality of the Agama project.([docs.jans.io][2])
+
+### Post-release QA Checklist
+
+* **Package Installation Verification**: Ensures successful installation on all supported OS platforms and database configurations.
+
+---
+
+---
+
+## 🧰 Testing Tools and Environments
+
+* **Jenkins**: Automated execution of unit and component tests.
+* **JMeter**: Used for performance testing by generating load.
+* **Material for MkDocs**: Employed for testing documentation changes locally.
+* **Jans-CLI/Jans-CLI-TUI**: Command-line and Text User Interface for testing and device authentication flows.([docs.jans.io][2])
+
+---
             
 ###  Test Approach(s)
 	Follow instructions given on wiki page to install and configuration
@@ -142,7 +193,7 @@ Test JANS-CLI with All command line options for all products
 	Run above Test scenarios using TUI mode.
         Run JANS-CLI commands on terminal
 
-###  Test Regulatory / Mandate Criteria
+
 
 ###  Test Pass / Fail Criteria	
 	test passed without any error.
@@ -159,32 +210,3 @@ Test JANS-CLI with All command line options for all products
 	
 ###  Test Suspension / Resumption Criteria
 	Errors occurred during testing
-###  Test Environmental	
-	VM machine with different OS ( ubuntu20,ubuntu 22,ubuntu 24, suse 15, RHEL8).
-	Docker , K8s/Minikube.
-
-
-##  Test Plan Approval
-	The undersigned acknowledge they have reviewed the document and agree with
-	the approach it presents. Any changes to this Requirements Definition will be
-	coordinated with and approved by the undersigned or their designated
-	representatives.
-	Signature:
-	Date:
-	Print Name:
-	Title:
-	Role:
-##  Appendix A: References
-	The following table summarizes the documents referenced in this document.
-	
-	| \#  | DocumentName andVersion | Description | Location         | 
-	| --- | ----------------------- | ----------- | ---------------- |
-	| 1   |                         |             |                  |
-
-##  Appendix B : Key Terms
-	The following table provides definitions for terms relevant to this document.
-	
-	| \#  | Term       | Definition | 
-	| --- | ---------  | ----- -----|
-	| 1   |            |            | 
-
