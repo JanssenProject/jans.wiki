@@ -1,0 +1,134 @@
+# Cedarling Project Overview
+
+This document serves as a high-level overview of Cedarling's current internals and should help with onboarding, restructuring, or future feature implementation.
+
+For feature-specific plans, refer to: [Cedarling Nativity Plan](https://github.com/JanssenProject/jans/wiki/Cedarling-Nativity-Plan).
+
+---
+
+## Overview
+
+Cedarling is primarily used to convert JWTs into Cedar entities, enabling authorization via the `Cedarling::authorize` method.
+
+It also offers a secondary method, `Cedarling::authorize_unsigned`, which accepts pre-constructed Cedar entities.
+
+---
+
+## Key Modules
+
+- `authz`: Policy evaluation logic
+- `bootstrap_config`: Loads config structs via `Serde::Deserialize`
+- `common`: Shared data structures across the app
+- `entity_builder`: Builds Cedar entities from JWTs or manually for unsigned auth
+- `http`: HTTP helpers (multi-target safe)
+- `init`: Initializes the services using the bootstrap configs
+- `jwt`: JWT parsing and validation
+- `lock`: Background task logic to communicate with the Lock Server
+- `log`: Logger setup
+- `tests`: End-to-end tests
+
+> **Note:** The `init` module may be over-abstracted. Consider simplifying the service factory logic.
+
+---
+
+## Cedarling Flow
+
+### Startup Requirements
+
+1. [Bootstrap Properties](https://github.com/JanssenProject/jans/wiki/Cedarling-Nativity-Plan#bootstrap-properties)
+2. [Policy Store](https://github.com/JanssenProject/jans/wiki/Cedarling-Nativity-Plan#cedarling-policy-store)
+
+### Authorization Flow
+
+Cedar authorization uses the PARC model:
+
+- **Policy**
+- **Action**
+- **Resource**
+- **Context** (e.g. headers, timestamps, user posture)
+
+Typical JWT-based flow:
+
+1. Call `Cedarling::authorize`
+2. Validate JWT via `JwtService`
+3. Build entities using `EntityBuilder`
+4. Evaluate entities against policies in `authz`
+5. Return `Ok(AuthorizeResult)` or `Err(AuthorizeError)`
+
+Alternative: Use `Cedarling::authorize_unsigned` for direct entity input.
+
+### JWT Validation
+
+Handled via `JwtService` in the `jwt` module. JWTs from untrusted issuers are rejected with a warning.
+
+Criteria for valid JWT:
+
+- Comes from a trusted issuer
+- Has a defined [token metadata](https://github.com/JanssenProject/jans/wiki/Cedarling-Nativity-Plan#token-entity-metadata-schema)
+
+### Entity Mapping
+
+Handled via `EntityBuilder` in the `entity_builder` module. JWTs from untrusted issuers are rejected with an error.
+
+JWT claims are mapped to Cedar attributes (1:1 by default).
+
+Mappings are configured via the Token Entity Metadata Schema's `claim mapping` field in the [Policy Store](https://github.com/JanssenProject/jans/wiki/Cedarling-Nativity-Plan#cedarling-policy-store).
+
+---
+
+## Multi-Target Support
+
+WASM targets require special handling:
+
+- Custom HTTP logic (JS is single-threaded)
+- No `stdout` printing (use `wasm-bindgen`)
+
+Refer to [`wasm-bindgen`](https://crates.io/crates/wasm-bindgen) for bridging native/WASM features.
+
+Bindings code are separated by language in `jans-cedarling/bindings`. They each should have a README.md which contains setup instructions.
+
+---
+
+## Lock Server
+
+Cedarling communicates with the Lock Server for:
+
+- Logs
+- Health checks (WIP)
+- Telemetry (WIP)
+- Policy updates (WIP)
+
+### Connecting
+
+Uses Dynamic Client Registration (DCR) to obtain access tokens. Logic is in the `lock` module.
+
+Use the `CEDARLING_LOCK_SSA_JWT` to provide the Software Statement Assertion JWT. This is optional as stated in the spec but may be required by the Auth server.
+
+### Local Setup Notes
+
+Use the [head](https://docs.jans.io/head/) branch of the Jans server. Earlier versions (e.g. 1.5) had bugs.
+
+Download latest builds from: [Dynamic Download](https://docs.jans.io/v1.7.0/janssen-server/install/vm-install/dynamic-download/).
+
+Note that the other installation directions will not give you the latest build even if you're in the `head` branch of the docs so make sure to use the Dynamic download.
+
+---
+
+## Known Quirks & Things to Watch Out For
+
+- The `entity_builder` relies heavily on the structure of the token metadataΓÇöunexpected schema changes might break parsing silently.
+- WASM build will sometimes fail even if it works on native. One example is you cant just spawn a new task using `tokio::spawn`. There are some helper function in the `http_utils` module to solve the usual tasks.
+- The Lock Server will not recognized client immediately after DCR. Expect receive some *unauthorized* responses for the first few seconds if you're testing locally.
+
+---
+
+## Relevant Docs & Specs
+
+- [Cedar Policy](https://docs.cedarpolicy.com/)
+- [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html)
+- [OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)
+- [OIDC Dynamic Client Registration](https://openid.net/specs/openid-connect-registration-1_0.html)
+- [JSON Web Token (RFC 7519)](https://datatracker.ietf.org/doc/html/rfc7519)
+- [OAuth2 DCR (RFC 7591)](https://datatracker.ietf.org/doc/html/rfc7591)
+
+---
