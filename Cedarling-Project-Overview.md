@@ -74,6 +74,12 @@ JWT claims are mapped to Cedar attributes (1:1 by default).
 
 Mappings are configured via the Token Entity Metadata Schema's `claim mapping` field in the [Policy Store](https://github.com/JanssenProject/jans/wiki/Cedarling-Nativity-Plan#cedarling-policy-store).
 
+> **NOTE**
+> 
+> JWTs might contain claims that aren't in the Cedar Entity's Schema. Cedarling should be able to ignore these and not fail immediately. 
+> 
+> This is probably the slowest step in the authorization procedure since we have to continually re-check the schema against the input. Improvements must be made.
+
 ---
 
 ## Multi-Target Support
