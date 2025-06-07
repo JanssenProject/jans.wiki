@@ -114,6 +114,22 @@ Note that the other installation directions will not give you the latest build e
 
 ---
 
+## Authorization Speed
+
+The target speed is sub-100ms per call to `Cedarling::authorize`.
+
+We once tried to implement JWT caching in only in the JWT module but it didn't present any significant gains.
+
+After profiling using [`pprof`](https://crates.io/crates/pprof), we found out that the biggest bottleneck is creating the Cedar entities from the JWTs. Caching the whole request might improve the speed but just caching the JWTs wont.
+
+This should output an SVG named `cedarling_profiling_flamegraph`.
+
+```sh
+cargo run --example profiling
+```
+
+---
+
 ## Known Quirks & Things to Watch Out For
 
 - The `entity_builder` relies heavily on the structure of the token metadataΓÇöunexpected schema changes might break parsing silently.
