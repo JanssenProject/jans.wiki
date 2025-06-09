@@ -8,9 +8,9 @@ For feature-specific plans, refer to: [Cedarling Nativity Plan](https://github.c
 
 ## Overview
 
-At a high level, the Cedarling converts JWTs into Cedar entities, enabling authorization via the `Cedarling::authorize` method.
+Powered by the Cedar Rust engine, the Cedarling validates JWTs and maps the JSON payload claims to Cedar entities, enabling authorization via the `Cedarling::authorize` method. It also offers a secondary method, `Cedarling::authorize_unsigned`, which accepts pre-constructed Cedar entities.
 
-It also offers a secondary method, `Cedarling::authorize_unsigned`, which accepts pre-constructed Cedar entities.
+The Cedarling performs other tasks associated with a Policy Decision Point or "PDP", like logging, policy store management, workload identity registration, and communication with enterprise IT infrastructure. In order to perform these services, the Cedarling runs an in-memory KV store with built in record expiration. 
 
 ---
 
