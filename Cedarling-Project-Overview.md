@@ -8,7 +8,7 @@ For feature-specific plans, refer to: [Cedarling Nativity Plan](https://github.c
 
 ## Overview
 
-Cedarling is primarily used to convert JWTs into Cedar entities, enabling authorization via the `Cedarling::authorize` method.
+At a high level, the Cedarling converts JWTs into Cedar entities, enabling authorization via the `Cedarling::authorize` method.
 
 It also offers a secondary method, `Cedarling::authorize_unsigned`, which accepts pre-constructed Cedar entities.
 
