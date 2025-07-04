@@ -77,7 +77,7 @@ In this example, from the total of three hits found by OpenSearch, only two were
 
 ## Cedarling policy store
 
-- A store is created pointing to a trusted issuer (Jans server)
+- A store is created pointing to a trusted issuer (Jans server). Example policy store [here](https://raw.githubusercontent.com/jgomer2001/CedarlingQuickstart/refs/heads/agama-lab-policy-designer/449805c83e13f332b1b35eac6ffa93187fbd1c648085.json)
 - In the schema, an entity is created per every OpenSearch index (ie. database table) to support (eg. `students`)
 
 ## Plugin installation
@@ -129,8 +129,6 @@ where the payload looks like:
     "enabled": true
 }
 ```
-
-Example policy store [here](https://raw.githubusercontent.com/jgomer2001/CedarlingQuickstart/refs/heads/agama-lab-policy-designer/449805c83e13f332b1b35eac6ffa93187fbd1c648085.json)
 
 ### Pipeline configuration
 
