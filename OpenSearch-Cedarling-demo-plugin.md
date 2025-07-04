@@ -157,4 +157,4 @@ Here `cedarling` is the name of the search response processor implemented by thi
 
 ## Additional notes
 
-- OpenSearch verstion targetted was 3.0.0
+- OpenSearch version targeted is 3.0.0
