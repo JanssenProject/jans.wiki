@@ -18,9 +18,9 @@ The demo plugin is aimed at integrating token-based access control into [OpenSea
 
 - Say we want to restrict access so nobody can see the entries belonging to year 2024 onwards, except when the IDP user involved has role _SupremeRuler_
 
-### Cedarling policy
+### Cedar Schema
 
-A policy is written so that the schema includes a `Students` resource:
+Achema includes a `Students` resource:
 
 ```
 {
@@ -38,7 +38,7 @@ A policy is written so that the schema includes a `Students` resource:
 }
 ```
 
-with a policy looking like:
+### Cedar Policy
 
 
 ```
@@ -53,6 +53,11 @@ when {
     principal has "role" && principal.role.contains("SupremeRuler") 
 };
 ```
+
+### Cedarling configuration
+
+In the Cedarling Policy Store, make sure to map the User `role` claim using the `role_mapping` configuration specified in the [docs](
+[https://docs.jans.io/head/cedarling/cedarling-policy-store/#token-metadata-schema]). Make sure the `CEDARLING_USER_AUTHZ` bootstrap property is `enabled`. 
 
 ### How to use it in practice
 
