@@ -44,13 +44,12 @@ Achema includes a `Students` resource:
 ```
 @id("alumni_restricted_access")
 permit(
-    principal is Jans::User,
+    principal in Jans::Role::"SupremeRuler",
     action in Jans::Action::"Search",
     resource is Jans::Student
 )
 when {
-    resource.grad_year < 2024 || 
-    principal has "role" && principal.role.contains("SupremeRuler") 
+    resource.grad_year < 2024 
 };
 ```
 
