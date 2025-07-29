@@ -1,5 +1,10 @@
 # Proposal for Policy Store Specification
 
+#### Authors
+
+* Dhaval Desai
+* Michael Schwartz
+
 ## Related issues and PRs
 
 - Reference Issues: None
