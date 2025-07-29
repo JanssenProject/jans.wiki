@@ -65,7 +65,7 @@ Sample policy-store-descriptor.json structure--only an illustrative hypothetical
             "policies": {eR3qP8tZ1vYfG2jD4L5hN6wX7eC9bK0AgICAgImmNv...},
             "trusted_issuers": {...},
             "schema": "ewogICAgIkphbnMiOiB7CiAgICAgICAgImNvbW1vblR5cGVz..."
-            "default_entities": "eek5cCAgIkphbnji8iB7diAgACAgICAgImNvbW1vbl1WGCa...
+            "default_entities": "eek5cCAgIkphbnji8iB7diAgACAgICAgImNvbW1vbl1WGCa..."
         }
     }
 }
