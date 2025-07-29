@@ -62,10 +62,10 @@ Sample policy-store-descriptor.json structure--only an illustrative hypothetical
         "9e96b204911d1c3": {
             "name": "Acme Analytics Web Application",
             "description": "Acme's premier tool for counting narwhals, doves and gorns.",
-            "policies": {eR3qP8tZ1vYfG2jD4L5hN6wX7eC9bK0AgICAgImmNv...},
+            "policies": {"a270f688133cd00": "base64-content",...},
             "trusted_issuers": {...},
-            "schema": "ewogICAgIkphbnMiOiB7CiAgICAgICAgImNvbW1vblR5cGVz..."
-            "default_entities": "eek5cCAgIkphbnji8iB7diAgACAgICAgImNvbW1vbl1WGCa..."
+            "schema": "base64-content"
+            "default_entities": "base64-content"
         }
     }
 }
