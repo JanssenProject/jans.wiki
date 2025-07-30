@@ -121,7 +121,7 @@ The structure below loosely follows policy store JSON structure, minus some stru
         - `openid_configuration_endpoint`: OpenID Connect discovery endpoint URL for this issuer.
         - More fields can be added to describe the trusted issuer and token metadata
     - `schema`: Base64-encoded Cedar schema used by policies in this store. There can be only one schema per policy store.
-    - `default_entities`: Base64-encoded entities that contain static information needed by an application.
+    - `default_entities`: A mapping of entity IDs to their definitions. The entities contain static information.
 
 **Trusted issuers:**
 
