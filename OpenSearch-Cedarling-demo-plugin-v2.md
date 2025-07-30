@@ -42,7 +42,7 @@ Achema includes a `Students` resource:
 
 
 ```
-@id("alumni_restricted_access")
+@id("allow_student_access_to_admissions")
 permit(
     principal in Jans::Role::"AdmissionsCounselor",
     action in Jans::Action::"Search",
