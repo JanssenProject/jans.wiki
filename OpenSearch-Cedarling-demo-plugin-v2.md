@@ -57,7 +57,12 @@ when {
 
 * Make sure the `CEDARLING_USER_AUTHZ` bootstrap property is `enabled`. 
 
-* In the Cedarling Policy Store, in the `trusted_issuer` section, map the `role` claim using the `role_mapping` configuration specified in the [docs](https://docs.jans.io/head/cedarling/cedarling-policy-store/#token-metadata-schema). 
+* In the Cedarling Policy Store, in the `trusted_issuer` section, set the `role_mapping` to `role` as specified in the [docs](https://docs.jans.io/head/cedarling/cedarling-policy-store/#token-metadata-schema). You can map to a different JWT claim
+if necessary for your IDP.
+
+```json
+"role_mapping": "role" 
+```
 
 ### How to use it in practice
 
