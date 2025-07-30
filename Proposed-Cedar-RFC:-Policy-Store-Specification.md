@@ -221,6 +221,10 @@ While OPTIONAL, it's handy to have a mapping of token claims to Cedar entities. 
             "schema": {
               "type": "string",
               "description": "Base64-encoded schema associated with the policy store."
+            },
+            "default_entities": {
+              "type": "string",
+              "description": "Base64-encoded entities that contain static information needed by an application."
             }
           },
           "additionalProperties": false
@@ -368,7 +372,8 @@ While OPTIONAL, it's handy to have a mapping of token claims to Cedar entities. 
                     }
                 }
             },
-            "schema": "ewogICAgIkphbnMiOiB7CiAgICAgICAgImNv..."
+            "schema": "ewogICAgIkphbnMiOiB7CiAgICAgICAgImNv...",
+            "default_entities": "jvgICAgIkphbnMiOiB7CiAgICAgICAnd..."
         }
     }
 }
