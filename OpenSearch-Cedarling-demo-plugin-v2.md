@@ -12,11 +12,11 @@ The demo plugin implements token-based access control ("TBAC") into [OpenSearch]
 [
   { "name": "Jim", "grad_year": 2022 },
   { "name": "Joe", "grad_year": 2023 },
-  { "name": "Jude", "grad_year": 2024 }
+  { "name": "Jude", "grad_year": 2026 }
 ]
 ```
 
-- Say we want to restrict access so nobody can see the entries belonging to year 2024 onwards, except when the IDP user involved has role _AdmissionsCounselor_
+- Say we want to restrict access so nobody can see the entries belonging to year 2026 onwards, except when the IDP user involved has role _AdmissionsCounselor_
 
 ### Cedar Schema
 
@@ -49,7 +49,7 @@ permit(
     resource is Jans::Student
 )
 when {
-    resource.grad_year < 2024 
+    resource.grad_year < 2026 
 };
 ```
 
