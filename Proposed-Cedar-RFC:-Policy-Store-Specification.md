@@ -113,15 +113,15 @@ The structure below loosely follows policy store JSON structure, minus some stru
       - `<policy_id>`: A single policy object identified by its unique ID.
         - `description`: Optional description of the policy.
         - `creation_date`: ISO 8601 formatted timestamp indicating when the policy was created.
-        - `policy_content`: Base64-encoded CEDAR policy content.
+        - `policy_content`: base64-encoded CEDAR policy content.
     - `trusted_issuers`: A mapping of trusted issuer IDs to their metadata.
       - `<issuer_id>`: unique hash to identify a trusted issuer
         - `name`: Name of the trusted issuer.
         - `description`: A human-readable description of the issuer
         - `openid_configuration_endpoint`: OpenID Connect discovery endpoint URL for this issuer.
         - More fields can be added to describe the trusted issuer and token metadata
-    - `schema`: Base64-encoded Cedar schema used by policies in this store. There can be only one schema per policy store.
-    - `default_entities`: A mapping of entity IDs to their definitions. The entities contain static information.
+    - `schema`: base64-encoded Cedar schema used by policies in this store. There can be only one schema per policy store.
+    - `default_entities`: A mapping of entity IDs to base64-encoded entity data. 
 
 **Trusted issuers:**
 
