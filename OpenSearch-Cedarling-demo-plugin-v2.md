@@ -55,8 +55,9 @@ when {
 
 ### Cedarling configuration
 
-In the Cedarling Policy Store, make sure to specify the id_token or userinfo token JWT `role` claim using the `role_mapping` configuration specified in the [docs](
-[https://docs.jans.io/head/cedarling/cedarling-policy-store/#token-metadata-schema]). Make sure the `CEDARLING_USER_AUTHZ` bootstrap property is `enabled`. 
+* Make sure the `CEDARLING_USER_AUTHZ` bootstrap property is `enabled`. 
+
+* In the Cedarling Policy Store, in the `trusted_issuer` section, map the `role` claim using the `role_mapping` configuration specified in the [docs](https://docs.jans.io/head/cedarling/cedarling-policy-store/#token-metadata-schema). 
 
 ### How to use it in practice
 
