@@ -87,7 +87,7 @@ With the plugin installed and configured in this manner, issuing a search to `/S
 }
 ```
 
-will result in:
+As long as the underlying IDP user is **not** an _AdmissionsCounselor_ will result in:
 
 ```
 {
@@ -127,5 +127,4 @@ will result in:
 }
 ```
 
-as long as the underlying IDP user is **not** a _AdmissionsCounselor_.
 
