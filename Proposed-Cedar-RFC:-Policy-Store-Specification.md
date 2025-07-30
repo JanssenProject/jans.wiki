@@ -65,7 +65,7 @@ Sample policy-store-descriptor.json structure--only an illustrative hypothetical
             "policies": {"a270f688133cd00": "base64-content",...},
             "trusted_issuers": {...},
             "schema": "base64-content"
-            "default_entities": "base64-content"
+            "default_entities": {"1694c954f8d9": "base64-content",...}
         }
     }
 }
