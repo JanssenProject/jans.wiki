@@ -16,7 +16,7 @@ The demo plugin is aimed at integrating token-based access control into [OpenSea
 ]
 ```
 
-- Say we want to restrict access so nobody can see the entries belonging to year 2024 onwards, except when the IDP user involved has role _SupremeRuler_
+- Say we want to restrict access so nobody can see the entries belonging to year 2024 onwards, except when the IDP user involved has role _AdmissionsCounselor_
 
 ### Cedar Schema
 
@@ -44,7 +44,7 @@ Achema includes a `Students` resource:
 ```
 @id("alumni_restricted_access")
 permit(
-    principal in Jans::Role::"SupremeRuler",
+    principal in Jans::Role::"AdmissionsCounselor",
     action in Jans::Action::"Search",
     resource is Jans::Student
 )
@@ -121,5 +121,5 @@ will result in:
 }
 ```
 
-as long as the underlying IDP user is **not** a _SupremeRuler_.
+as long as the underlying IDP user is **not** a _AdmissionsCounselor_.
 
