@@ -20,7 +20,7 @@ The demo plugin implements token-based access control ("TBAC") into [OpenSearch]
 
 ### Cedar Schema
 
-Achema includes a `Students` resource:
+Schema includes a `Students` resource:
 
 ```
 {
