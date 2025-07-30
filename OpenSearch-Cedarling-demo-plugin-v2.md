@@ -1,6 +1,6 @@
 ## Summary
 
-The demo plugin implements token-based access control ("TBAC") into [OpenSearch](https://opensearch.org). When the database starts, the plugin initializes a local Cedar engine, which fetches its policy store, and downloads the federation metadata of the token issuers it trusts. The plugin filters queries sent to the [search endpoints](https://docs.opensearch.org/docs/latest/api-reference/search-apis/search/) `/<index>/_search` and `/_search` to prevent the return of unauthorized data.
+The demo plugin implements token-based access control ("TBAC") into [OpenSearch](https://opensearch.org). When the database starts, the plugin initializes a local Cedar engine, which fetches its policy store, and downloads the federation metadata of the token issuers it trusts. The plugin enforces security by filtering queries sent to the [search endpoints](https://docs.opensearch.org/docs/latest/api-reference/search-apis/search/) `/<index>/_search` and `/_search` to prevent the return of unauthorized data.
 
 ## Example
 
