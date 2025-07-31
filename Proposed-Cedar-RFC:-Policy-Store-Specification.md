@@ -131,6 +131,39 @@ The `trusted_issuers` field is OPTIONAL. It contains information about a domain 
 
 While OPTIONAL, it's handy to have a mapping of token claims to Cedar entities. For examples, different issuers may use different claims to convey the same information, e.g. `STATE` v. `ST`. The trusted issuer metadata helps Cedar users normalize such differences by defining how the JWT claims of issuers map to shared Cedar entity attributes, and how to parse strings sent as JWT token claims.
 
+**Default Entities:**
+
+`default_entities` field is OPTIONAL. It is a base64 encoded JSON entity structure. 
+
+The default entities JSON is used to capture those entities that are relatively static for a given application and the organization. An example would be feature-to-role mapping. Roles that are allowed to access a feature do not change too often. The default entities JSON can be used to store this information, making it readily available to the policy evaluation as information from the policy store. 
+
+Sample default entity JSON for feature-to-role mapping:
+
+```
+{
+    "1694c954f8d9": {
+        "entity_id": "1694c954f8d9",
+        "uid": { "type": "AdminUIFeatures", "id": "oidc_clients"},
+        "attrs": {},
+        "parents": [{ "type": "RoleBasedFeatures", "id": “editor_features” },
+        { "type": "RoleBasedFeatures", "id": “viewer_features” }]
+    },
+    "74d109b20248": {
+        "entity_id": "74d109b20248",
+        "uid": { "type": "AdminUIFeatures", "id": "attributes"},
+        "attrs": {},
+        "parents": [{ "type": "RoleBasedFeatures", "id": “editor_features” },
+        { "type": "RoleBasedFeatures", "id": “viewer_features” }]
+    },
+    "ece25bef0c2a": {
+        "entity_id": "ece25bef0c2a",
+        "uid": { "type": "AdminUIFeatures", "id": "scopes"},
+        "attrs": {},
+        "parents": [{ "type": "RoleBasedFeatures", "id": “editor_features” }]
+    }
+}
+```
+
 ### JSON Schema for the policy store
 
 [JSON Schema](https://json-schema.org/) for policy store JSON.
