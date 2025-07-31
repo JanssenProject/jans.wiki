@@ -135,7 +135,10 @@ While OPTIONAL, it's handy to have a mapping of token claims to Cedar entities. 
 
 `default_entities` field is OPTIONAL. It is a base64 encoded JSON entity structure. 
 
-The default entities JSON is used to capture those entities that are relatively static for a given application and the organization. An example would be feature-to-role mapping. Roles that are allowed to access a feature do not change too often. The default entities JSON can be used to store this information, making it readily available to the policy evaluation as information from the policy store. 
+The default entities JSON is used to capture those entities that are relatively static for a given application and the organization. An example would be role-to-feature mapping. Roles that are allowed to access a feature do not change too often. The default entities JSON can be used to store this information, making it readily available to the policy evaluation as information from the policy store. There are more advantages of having entities in the policy store:
+
+- This enables reviews and the change control process. Since it is recommended to keep the policy store under a change control system (like git), the changes to the default entities are also duly reviewed and are auditable. 
+- Reusability of entities. The default entities have unique identifiers that make the reuse of such entities easier across policies. 
 
 Sample default entity JSON for feature-to-role mapping:
 
@@ -163,6 +166,8 @@ Sample default entity JSON for feature-to-role mapping:
     }
 }
 ```
+
+
 
 ### JSON Schema for the policy store
 
