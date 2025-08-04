@@ -146,21 +146,21 @@ Sample default entity JSON for feature-to-role mapping:
 {
     "1694c954f8d9": {
         "entity_id": "1694c954f8d9",
-        "uid": { "type": "AdminUIFeatures", "id": "oidc_clients"},
+        "uid": { "type": "UIFeatures", "id": "x-feature"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": “editor_features” },
         { "type": "RoleBasedFeatures", "id": “viewer_features” }]
     },
     "74d109b20248": {
         "entity_id": "74d109b20248",
-        "uid": { "type": "AdminUIFeatures", "id": "attributes"},
+        "uid": { "type": "UIFeatures", "id": "y-feature"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": “editor_features” },
         { "type": "RoleBasedFeatures", "id": “viewer_features” }]
     },
     "ece25bef0c2a": {
         "entity_id": "ece25bef0c2a",
-        "uid": { "type": "AdminUIFeatures", "id": "scopes"},
+        "uid": { "type": "UIFeatures", "id": "z-feature"},
         "attrs": {},
         "parents": [{ "type": "RoleBasedFeatures", "id": “editor_features” }]
     }
