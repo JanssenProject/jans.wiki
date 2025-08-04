@@ -127,28 +127,28 @@ The structure below loosely follows policy store JSON structure, minus some stru
 
 The `trusted_issuers` field is OPTIONAL. It contains information about a domain that mints JWT tokens. A store can have many trusted issuers, each who issue different kinds of tokens. Specifying the trusted issuers enables Cedar-based PDPs to establish the sources of truth who can supply evidence to satisfy policies. The signed tokens from trusted issuers are essential to establish a cryptographic chain of custody that compliments policy store versioning, proven delivery of the policy store, and secure deliver of decision logs. 
 
-##### Claims to schema mapping
+###### Claims to schema mapping
 
-While OPTIONAL, it's handy to have a mapping of token claims to Cedar entities. For examples, different issuers may use different claims to convey the same information, e.g. `STATE` v. `ST`. The trusted issuer metadata helps Cedar users normalize such differences by defining how the JWT claims of issuers map to shared Cedar entity attributes, and how to parse strings sent as JWT token claims.
+OPTIONAL. Different issuers may use different claims to convey the same information, e.g. `STATE` v. `ST`. The trusted issuer metadata helps Cedar users normalize such differences by defining how the JWT claims of issuers map to shared Cedar entity attributes, and how to parse strings sent as JWT token claims.
 
 ##### Default Entities
 
-`default_entities` field is OPTIONAL. It is a base64 encoded JSON entity structure. 
+OPTIONAL. A JSON object that contains base64 encoded JSON entity data. 
 
-The default entities JSON is used to capture those entities that are relatively static for a given application and the organization. An example would be role-to-feature mapping. Roles that are allowed to access a feature do not change too often. The default entities JSON can be used to store this information, making it readily available to the policy evaluation as information from the policy store. There are more advantages of having entities in the policy store:
+The default entities JSON is used to capture static resource entities, for example organization information that doesn't frequently change. This enables reviews and a consistent change control process (like git) for resource information that is important for policy. 
 
-- This enables reviews and the change control process. Since it is recommended to keep the policy store under a change control system (like git), the changes to the default entities are also duly reviewed and are auditable. 
 - Reusability of entities. The default entities have unique identifiers that make the reuse of such entities easier across policies. 
 
-Sample default entity JSON for feature-to-role mapping:
+Sample default entity JSON:
 
 ```
 {
     "1694c954f8d9": {
         "entity_id": "1694c954f8d9",
-        "o": "Acme Dolphins Incorporated",
+        "o": "Acme Dolphins Division",
+        "org_id": "100129",
         "domain": "acme-dolphin.sea",
-        "divisions": ["Atlantic", "Pacific", "Indian"]
+        "regions": ["Atlantic", "Pacific", "Indian"]
     },
     "74d109b20248": {
         "entity_id": "74d109b20248",
@@ -403,7 +403,7 @@ Sample default entity JSON for feature-to-role mapping:
                 }
             },
             "schema": "ewogICAgIkphbnMiOiB7CiAgICAgICAgImNv...",
-            "default_entities": "jvgICAgIkphbnMiOiB7CiAgICAgICAnd..."
+            "default_entities": {"1694c954f8d9": "ey3dIlkXdmZhs9la0...", ...}
         }
     }
 }
