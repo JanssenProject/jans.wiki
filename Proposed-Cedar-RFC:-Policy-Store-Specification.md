@@ -146,23 +146,15 @@ Sample default entity JSON for feature-to-role mapping:
 {
     "1694c954f8d9": {
         "entity_id": "1694c954f8d9",
-        "uid": { "type": "UIFeatures", "id": "x-feature"},
-        "attrs": {},
-        "parents": [{ "type": "RoleBasedFeatures", "id": “editor_features” },
-        { "type": "RoleBasedFeatures", "id": “viewer_features” }]
+        "o": "Acme Dolphins Incorporated",
+        "domain": "acme-dolphin.sea",
+        "divisions": ["Atlantic", "Pacific", "Indian"]
     },
     "74d109b20248": {
         "entity_id": "74d109b20248",
-        "uid": { "type": "UIFeatures", "id": "y-feature"},
-        "attrs": {},
-        "parents": [{ "type": "RoleBasedFeatures", "id": “editor_features” },
-        { "type": "RoleBasedFeatures", "id": “viewer_features” }]
-    },
-    "ece25bef0c2a": {
-        "entity_id": "ece25bef0c2a",
-        "uid": { "type": "UIFeatures", "id": "z-feature"},
-        "attrs": {},
-        "parents": [{ "type": "RoleBasedFeatures", "id": “editor_features” }]
+        "description": "2025 Price List",
+        "products": {"15020": 9.95, "15050": 14.95,}
+        "services": {"51001": 99.00, "51020": 299.00,}
     }
 }
 ```
