@@ -123,7 +123,7 @@ The structure below loosely follows policy store JSON structure, minus some stru
     - `schema`: base64-encoded Cedar schema used by policies in this store. There can be only one schema per policy store.
     - `default_entities`: A mapping of entity IDs to base64-encoded JSON entity data. 
 
-**Trusted issuers:**
+##### Trusted issuers
 
 The `trusted_issuers` field is OPTIONAL. It contains information about a domain that mints JWT tokens. A store can have many trusted issuers, each who issue different kinds of tokens. Specifying the trusted issuers enables Cedar-based PDPs to establish the sources of truth who can supply evidence to satisfy policies. The signed tokens from trusted issuers are essential to establish a cryptographic chain of custody that compliments policy store versioning, proven delivery of the policy store, and secure deliver of decision logs. 
 
