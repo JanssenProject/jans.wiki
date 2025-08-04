@@ -127,11 +127,11 @@ The structure below loosely follows policy store JSON structure, minus some stru
 
 The `trusted_issuers` field is OPTIONAL. It contains information about a domain that mints JWT tokens. A store can have many trusted issuers, each who issue different kinds of tokens. Specifying the trusted issuers enables Cedar-based PDPs to establish the sources of truth who can supply evidence to satisfy policies. The signed tokens from trusted issuers are essential to establish a cryptographic chain of custody that compliments policy store versioning, proven delivery of the policy store, and secure deliver of decision logs. 
 
-**Claims to schema mapping:**   
+##### Claims to schema mapping
 
 While OPTIONAL, it's handy to have a mapping of token claims to Cedar entities. For examples, different issuers may use different claims to convey the same information, e.g. `STATE` v. `ST`. The trusted issuer metadata helps Cedar users normalize such differences by defining how the JWT claims of issuers map to shared Cedar entity attributes, and how to parse strings sent as JWT token claims.
 
-**Default Entities:**
+##### Default Entities
 
 `default_entities` field is OPTIONAL. It is a base64 encoded JSON entity structure. 
 
