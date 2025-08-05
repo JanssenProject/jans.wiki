@@ -27,7 +27,26 @@
   }
 
 ]
+```
 
+#### Mapping
 
+1. There is only one `User` and `Workload` parent entity!
+2. All tokens stored under User. For example, consider this concenptual data structure:
 
 ```
+
+- Jans::User
+  - tokens
+    - iss : google.com : [token1, token2, token3]
+    - iss : dolphin.sea : [token4, token5]
+
+- Jans::Workload
+  - tokens
+    - iss : google.com : [token6, token7, token8]
+
+```
+
+### Policy 
+
+How could we make a policy that says the workload should get access if it has any acess token has with scope-a? 
