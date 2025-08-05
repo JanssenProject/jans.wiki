@@ -49,4 +49,4 @@
 
 ### Policy 
 
-How could we make a policy that says the workload should get access if it has any acess token from Google that has with scope-a? 
+How could we make a policy that says the workload should get access if it has any acess token from Google that has with scope-a? In the policy we only have access to this mapping through the principal. So it would have to be something like scoppe in principal.tokens.iss["google.com"]
