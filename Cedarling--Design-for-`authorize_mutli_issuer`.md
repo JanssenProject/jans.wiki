@@ -49,4 +49,4 @@
 
 ### Policy 
 
-How could we make a policy that says the workload should get access if it has any acess token has with scope-a? 
+How could we make a policy that says the workload should get access if it has any acess token from Google that has with scope-a? 
