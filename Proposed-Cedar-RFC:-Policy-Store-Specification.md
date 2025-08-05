@@ -2,8 +2,8 @@
 
 #### Authors
 
-* Dhaval Desai
-* Michael Schwartz
+* Dhaval Desai (@ossdhaval)
+* Michael Schwartz (@nynymike)
 
 ## Related issues and PRs
 
