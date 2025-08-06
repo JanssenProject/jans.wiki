@@ -79,7 +79,7 @@ Use existing Cedarling token validation capabilities to
 - Create queryable token sets without aggregation
 
 **Key Features:**
-- Groups tokens by their mapping string (e.g., all tokens with `iss` "idp.dolphin.sea" together)
+- Groups tokens by issuer (e.g., all tokens with `iss` "idp.dolphin.sea" together)
 - Each token remains a distinct entity with all its claims
 - No claim aggregation or merging
 - Supports N tokens of any type
@@ -109,7 +109,7 @@ entity Token = {
 The Cedar context contains collections of tokens organized by issuer:
 
 ```cedar
-entity TokenCollections = {
+entity TokenCollection = {
   "tokens_by_issuer": Record<String, Set<Token>>, // Tokens grouped by issuer
   "total_token_count": Long,               // Total number of tokens
 };
