@@ -12,8 +12,20 @@ Developer sends an Array of all the tokens:
     "payload": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
   },
   {
+    "mapping": "Jans::Tx_token",
+    "payload": "ey97df42637ce64a1c9bb38067d3957054..."
+  },
+  {
     "mapping": "Jans::Access_Token", 
     "payload": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  },
+  {
+    "mapping": "Jans::Access_Token", 
+    "payload": "ey84351930d3504880b4cec36c828ff7d7..."
+  },
+  {
+    "mapping": "Jans::Passkey_Authenticator_Attestation", 
+    "payload": "ey1b6cfMef21084633a77fae9dT1b6cefe..."
   },
   {
     "mapping": "Jans::Id_token", 
