@@ -45,16 +45,6 @@ permit(
 
 ```
 
-
 ### Sequence Diagram
 
 Link to sequencediagram.org diagrams.
-
-### Alternate design
-
-Require the tokens in `context.tokens`
-
-
-##### Notes
-
-* Some really shitty IDPs might not mint tokens with the `iss` claim. We should perhaps just ignore these lame domains for now.
