@@ -54,9 +54,9 @@ interface AuthorizeRequest {
 
 **Responsibilities:**
 - JWT signature validation
-- Token expiration checking
+- Check contents: `exp`, `nbf` 
 - Raw claim extraction (no interpretation)
-- Issuer verification
+- Revocation Check (via OAuth Status List JWT index)
 
 **Key Methods:**
 ```typescript
