@@ -52,20 +52,11 @@ interface AuthorizeRequest {
 
 ### Token Processor
 
-**Responsibilities:**
+Use existing Cedarling token validation capabilities to 
 - JWT signature validation
 - Check contents: `exp`, `nbf` 
 - Raw claim extraction (no interpretation)
 - Revocation Check (via OAuth Status List JWT index)
-
-**Key Methods:**
-```typescript
-interface TokenProcessor {
-  validateToken(payload: string): Promise<RawJWTClaims>;
-  extractAllClaims(payload: string): Record<string, any>;
-  verifySignature(payload: string, issuer: string): Promise<boolean>;
-}
-```
 
 ### Dynamic Entity Factory
 
