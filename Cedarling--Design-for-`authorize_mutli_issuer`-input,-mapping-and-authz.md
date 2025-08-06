@@ -54,7 +54,6 @@ Link to sequencediagram.org diagrams.
 
 Require the tokens in `context.tokens`
 
-```
 
 ##### Notes
 
