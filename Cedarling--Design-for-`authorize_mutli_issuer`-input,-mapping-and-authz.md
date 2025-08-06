@@ -46,6 +46,7 @@ interface AuthorizeRequest {
   tokens: TokenInput[];
   resource?: ResourceContext;
   action?: string;
+  context?: string;
 }
 ```
 
