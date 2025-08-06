@@ -53,7 +53,7 @@ How could we make a policy that says the workload should get access if it has an
 
 ### Sequence Diagram
 
-Link to sequencediagram.org digams.
+Link to sequencediagram.org diagrams.
 
 ##### Notes
 
