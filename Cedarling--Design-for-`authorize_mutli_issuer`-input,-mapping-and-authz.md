@@ -3,6 +3,8 @@
 
 ## Input JSON 
 
+This is the easiest, because all the developer does is send a list of all the tokens: 
+
 ```
 [
   {
@@ -27,6 +29,39 @@
   }
 
 ]
+```
+
+We could also require the developer to specify the domain for each issuer: 
+
+
+```
+{ "accounts.google.com": 
+  [
+     {
+       "mapping": "Jans::Tx_token",
+       "parent": "Jans::Workload",
+       "payload": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
+     },
+     {
+       "mapping": "Jans::Access_Token", 
+       "parent": "Jans::Workload",
+       "payload": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+     }
+  ],
+ "idp.dolphin.sea": 
+  [ 
+    {
+       "mapping": "Jans::Id_token", 
+       "parent": "Jans::User",
+       "payload": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."
+    },
+    {
+       "mapping": "Jans::Userinfo_token"
+       "parent": "Jans::User",
+       "payload": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."
+     }
+  ]
+}
 ```
 
 #### Mapping
@@ -55,9 +90,11 @@ How could we make a policy that says the workload should get access if it has an
 
 Link to sequencediagram.org diagrams.
 
-### Sequence Diagram
+### Alternate design
 
-Alternate design: put the tokens in the `context`. 
+Require the tokens in `context.tokens`
+
+```
 
 ##### Notes
 
