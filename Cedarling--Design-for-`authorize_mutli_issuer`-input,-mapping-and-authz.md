@@ -41,7 +41,7 @@ Developer sends an Array of all the tokens:
 #### Mapping
 
 1. Cedarling processes tokens and puts them in the context
-2. How would the Cedarling create User, Role and Workload entities if there is more then one id_token or access token?
+2. How would the Cedarling create User, Role and Workload entities if there is more then one id_token or access token? Or if you want RBAC... use the other authorize interfaces... not this one? 
 
 ### Policy 
 
