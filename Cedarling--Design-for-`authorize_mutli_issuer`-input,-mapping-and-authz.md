@@ -38,9 +38,9 @@ Developer sends an Array of all the tokens:
 ]
 ```
 
-#### Mapping
+#### Mapping questions
 
-1. Cedarling processes tokens and puts them in the context
+1. The Cedarling could iterate the tokens put them in the context, but how so they could be referenced in Cedar policies? Also, what if two access tokens are needed to satisfy a policy, like you need scopes [A,B] and one token has scope A and a second token has scope B. 
 2. How would the Cedarling create User, Role and Workload entities if there is more then one id_token or access token? Or maybe it wouldn't. 
 
 ### Policy 
