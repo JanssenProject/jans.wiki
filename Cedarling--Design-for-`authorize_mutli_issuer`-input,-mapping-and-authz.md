@@ -41,6 +41,7 @@ Developer sends an Array of all the tokens:
 #### Mapping
 
 1. Cedarling processes tokens and puts them in the context
+2. How would User, Roles and workloads be created--especially if there is more then one id_token or access token.
 
 ### Policy 
 
