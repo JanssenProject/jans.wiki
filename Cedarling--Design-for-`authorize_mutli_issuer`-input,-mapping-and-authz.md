@@ -47,14 +47,16 @@ Developer sends an Array of all the tokens:
 
 ```
 permit(
-  principal in Acme::Role::"DolphinFeeder", 
-  action == Acme::Action::"GetFood", 
+  principal,
+  action == Acme::Action::"GetFood",
   resource in Acme::Resources::"ApprovedDolphinFoods",
-  context 
-) when {
-   context.access_token.iss == "google.com" &&
-   context.access_token.scope == "https://acme.com/scopes/dolphin/feed"
+  context
+)
+when {
+  context.Userinfo_token.iss == "dolphine.sea" &&
+  context.Userinfo_token.role.contains("Dolphin Feeder")
 };
+
 
 ```
 
