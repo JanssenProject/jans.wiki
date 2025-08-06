@@ -79,7 +79,7 @@ Use existing Cedarling token validation capabilities to
 - Create queryable token sets without aggregation
 
 **Key Features:**
-- Groups tokens by their mapping string (e.g., all "Jans::Access_Token" together)
+- Groups tokens by their mapping string (e.g., all tokens with `iss` "idp.dolphin.sea" together)
 - Each token remains a distinct entity with all its claims
 - No claim aggregation or merging
 - Supports N tokens of any type
@@ -97,7 +97,7 @@ Each token becomes a Cedar entity with this flexible structure:
 ```cedar
 entity Token = {
   "mapping_type": String,        // e.g., "Jans::Access_Token", "Acme::DolphinToken"
-  "token_id": String,           // Unique identifier for this token instance
+  "token_id": String,           // Unique identifier for this token instance, hopefully the `jti`
   "issuer": String,             // JWT issuer claim
   "claims": Record<String, EntityValue>, // All JWT claims as key-value pairs
   "validated_at": Long,         // Timestamp when token was validated
@@ -106,12 +106,11 @@ entity Token = {
 
 ### Token Collection Context
 
-The Cedar context contains collections of tokens organized by mapping type:
+The Cedar context contains collections of tokens organized by issuer:
 
 ```cedar
 entity TokenCollections = {
-  "tokens": Set<Token>,                    // All tokens as individual entities
-  "tokens_by_mapping": Record<String, Set<Token>>, // Tokens grouped by mapping type
+  "tokens_by_issuer": Record<String, Set<Token>>, // Tokens grouped by issuer
   "total_token_count": Long,               // Total number of tokens
 };
 ```
@@ -145,7 +144,7 @@ entity TokenCollections = {
 - Custom claims preserved in their original structure
 
 **Query Patterns:**
-- Find tokens by mapping type: `context.tokens_by_mapping["Jans::Access_Token"]`
+- Find tokens by mapping type: `context.tokens_by_mapping["idp.dolphin.sea"]`
 - Find tokens by issuer: `context.tokens.filter(|t| t.issuer == "google.com")`
 - Find tokens with specific claims: `context.tokens.filter(|t| "scope" in t.claims && "read:calendar" in t.claims.scope)`
 
