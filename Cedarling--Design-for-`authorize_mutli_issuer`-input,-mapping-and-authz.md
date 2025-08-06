@@ -31,8 +31,7 @@ This is the easiest, because all the developer does is send a list of all the to
 ]
 ```
 
-We could also require the developer to specify the domain for each issuer: 
-
+We could also require the developer to specify the domain for each issuer... but why do this when its better to rely on the `iss` claim in the token...
 
 ```
 { "accounts.google.com": 
