@@ -1,3 +1,5 @@
+The authorize_multi_issuer interface of the Cedarling is a new authorization method that accepts an array of tokens from multiple issuers and maps them to Cedar entities for policy evaluation. This system needs to handle scenarios where developers may have multiple tokens from the same issuer (e.g., different scopes) and enable policy decisions based on token properties like issuer domain and scopes.
+
 ### See Also
 * https://github.com/JanssenProject/jans/issues/11834
 
