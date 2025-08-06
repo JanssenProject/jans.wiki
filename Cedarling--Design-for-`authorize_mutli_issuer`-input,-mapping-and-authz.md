@@ -55,6 +55,10 @@ How could we make a policy that says the workload should get access if it has an
 
 Link to sequencediagram.org diagrams.
 
+### Sequence Diagram
+
+Alternate design: put the tokens in the `context`. 
+
 ##### Notes
 
 * Some really shitty IDPs might not mint tokens with the `iss` claim. We should perhaps just ignore these lame domains for now.
