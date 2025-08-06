@@ -32,7 +32,7 @@
 #### Mapping
 
 1. There is only one `User` and `Workload` parent entity!
-2. All tokens are referenced via the `principal`. For example, consider this concenptual data structure:
+2. All tokens are referenced via the `principal`. For example, consider this conceptual data structure:
 
 ```
 
