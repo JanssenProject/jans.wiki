@@ -40,7 +40,7 @@ interface TokenInput {
   payload: string;  // JWT token string
 }
 
-interface AuthorizeRequest {
+interface authorize_multi_issuer {
   tokens: TokenInput[];
   resource?: ResourceContext;
   action?: string;
