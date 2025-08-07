@@ -4,10 +4,10 @@
 
 The authorize_multi_issuer interface is a Cedar-based authorization system that processes multiple JWT tokens from various issuers and maps them to Cedar entities for policy evaluation. The system is designed to be flexible and extensible, handling arbitrary token mappings (like "Acme::DolphinToken") without pre-defining all possible token types.
 
-The interface accepts an array of token objects, validates them, extracts claims, and creates individual Cedar entities for each token. Policies can reference individual claim values in tokens individually or collectively.
+The interface accepts an array of token objects, validates them, extracts claims, and creates individual Cedar entities for each token. Policies can reference individual claim values in tokens individually or collectively. A token collection offers two different options: 
 
-* Make collections by issuer
-* Join tokens of the same type (by issuer)
+* Make Set of tokens with each individual token.
+* Make a Set of tokens with one token entity per type by joining all the values for like tokens. 
 
 ## Architecture
 
@@ -148,6 +148,10 @@ permit(
   context.token_collection.issuer_joined."idp.dolphin.sea".AccessToken.scope.contains("https://dolphin.sea/scopes/DolphinInventoryAPI")
 };
 ```
+
+## Impact on Logging
+
+How would this impact logging. For joined token entities, there could be two JTIs for tokens? What happens to the logs? 
 
 # Mike's original starting point
 
