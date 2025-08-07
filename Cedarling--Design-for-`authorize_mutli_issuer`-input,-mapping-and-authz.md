@@ -132,10 +132,7 @@ permit(
   action == Acme::Action::"GetFood",
   resource in Acme::Resources::"ApprovedDolphinFoods"
 ) when {
-  "dolphin.sea" in context.token_collection.issuer &&
-  context.token_collection.issuer["dolphin.sea"].containsAny([
-    context.token_collection.issuer["dolphin.sea"]
-  ])
+  ???
 };
 
 // Query specific token type from issuer
@@ -144,12 +141,7 @@ permit(
   action == Jans::Action::"ReadProfile",
   resource
 ) when {
-  "accounts.google.com" in context.token_collection.issuer &&
-  context.token_collection.issuer["accounts.google.com"].any(|token|
-    token.token_type == "Jans::Access_Token" &&
-    token.claims has "scope" &&
-    "read:profile" in token.claims.scope
-  )
+  ???
 };
 ```
 
@@ -162,22 +154,7 @@ permit(
   action == Jans::Action::"WriteDocument",
   resource
 ) when {
-  // Check if any token has scope A
-  context.token_collection.issuer.values().any(|issuer_tokens|
-    issuer_tokens.any(|token|
-      token.token_type == "Jans::Access_Token" &&
-      token.claims has "scope" &&
-      "write:documents" in token.claims.scope
-    )
-  ) &&
-  // Check if any token has scope B
-  context.token_collection.issuer.values().any(|issuer_tokens|
-    issuer_tokens.any(|token|
-      token.token_type == "Jans::Access_Token" &&
-      token.claims has "scope" &&
-      "admin:documents" in token.claims.scope
-    )
-  )
+   ???
 };
 ```
 
@@ -190,32 +167,14 @@ permit(
   action == Jans::Action::"ManageCalendar",
   resource
 ) when {
-  "accounts.google.com" in context.token_collection.issuer_joined &&
-  context.token_collection.issuer_joined["accounts.google.com"].any(|joined_token|
-    joined_token.token_type == "Jans::Access_Token" &&
-    joined_token.claims has "scope" &&
-    "read:calendar" in joined_token.claims.scope &&
-    "write:calendar" in joined_token.claims.scope
-  )
+???
 };
 ```
 
 ### Custom Token Type Handling
 
 ```cedar
-// Handle arbitrary token mappings like Acme::DolphinToken
-permit(
-  principal,
-  action == Acme::Action::"SwimWithDolphins",
-  resource
-) when {
-  context.token_collection.issuer.values().any(|issuer_tokens|
-    issuer_tokens.any(|token|
-      token.token_type == "Acme::DolphinToken" &&
-      token.claims has "dolphin_clearance" &&
-      token.claims.dolphin_clearance == "advanced"
-    )
-  )
+   ???
 };
 ```
 
@@ -228,18 +187,7 @@ permit(
   action == Enterprise::Action::"AccessSecureResource",
   resource
 ) when {
-  // Must have token from corporate IdP
-  "corp.example.com" in context.token_collection.issuer &&
-  context.token_collection.issuer["corp.example.com"].any(|token|
-    token.token_type == "Jans::Id_Token"
-  ) &&
-  // Must have token from security provider
-  "security.example.com" in context.token_collection.issuer &&
-  context.token_collection.issuer["security.example.com"].any(|token|
-    token.token_type == "Jans::Access_Token" &&
-    token.claims has "security_level" &&
-    token.claims.security_level == "high"
-  )
+  ???
 };
 ```
 
@@ -252,27 +200,16 @@ forbid(
   action,
   resource
 ) when {
-  context.token_collection.issuer.values().any(|issuer_tokens|
-    issuer_tokens.any(|token|
-      token.claims has "exp" &&
-      token.claims.exp <= context.current_time
-    )
-  )
+  ??
 };
 
 // Require recent authentication
 permit(
   principal,
-  action == Sensitive::Action::"ViewPII",
+  action == Acme::Action::"ViewPII",
   resource
 ) when {
-  context.token_collection.issuer.values().any(|issuer_tokens|
-    issuer_tokens.any(|token|
-      token.token_type == "Jans::Id_Token" &&
-      token.claims has "auth_time" &&
-      (context.current_time - token.claims.auth_time) < 300 // 5 minutes
-    )
-  )
+   ???
 };
 ``` 
 
