@@ -171,13 +171,6 @@ permit(
 };
 ```
 
-### Custom Token Type Handling
-
-```cedar
-   ???
-};
-```
-
 ### Multi-Issuer Validation
 
 ```cedar
