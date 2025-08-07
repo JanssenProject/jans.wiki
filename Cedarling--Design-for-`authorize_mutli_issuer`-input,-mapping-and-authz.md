@@ -125,6 +125,8 @@ Here are comprehensive Cedar policy examples that demonstrate how to query token
 
 ### Basic Token Queries
 
+Single property
+
 ```cedar
 // Query tokens from specific issuer
 permit(
@@ -132,80 +134,20 @@ permit(
   action == Acme::Action::"GetFood",
   resource in Acme::Resources::"ApprovedDolphinFoods"
 ) when {
-  ???
-};
-
-// Query specific token type from issuer
-permit(
-  principal,
-  action == Jans::Action::"ReadProfile",
-  resource
-) when {
-  ???
+  context.token_collection.issuer."idp.dolphin.sea".Userinfo.location == "miami"
 };
 ```
 
-### Multi-Token Scope Requirements
-
 ```cedar
-// Require scopes from multiple tokens (A from one, B from another)
+// Query tokens from joined claims
 permit(
   principal,
-  action == Jans::Action::"WriteDocument",
-  resource
+  action == Acme::Action::"GetFood",
+  resource in Acme::Resources::"DolphinInventoryAPI"
 ) when {
-   ???
+  context.token_collection.issuer_joined."idp.dolphin.sea".AccessToken.scope.contains("https://dolphin.sea/scopes/DolphinInventoryAPI")
 };
 ```
-
-### Joined Token Queries (Same Type, Same Issuer)
-
-```cedar
-// Use joined tokens for combined scope checking
-permit(
-  principal,
-  action == Jans::Action::"ManageCalendar",
-  resource
-) when {
-???
-};
-```
-
-### Multi-Issuer Validation
-
-```cedar
-// Require tokens from multiple specific issuers
-permit(
-  principal,
-  action == Enterprise::Action::"AccessSecureResource",
-  resource
-) when {
-  ???
-};
-```
-
-### Time-Based and Validation Policies
-
-```cedar
-// Ensure all tokens are still valid
-forbid(
-  principal,
-  action,
-  resource
-) when {
-  ??
-};
-
-// Require recent authentication
-permit(
-  principal,
-  action == Acme::Action::"ViewPII",
-  resource
-) when {
-   ???
-};
-``` 
-
 
 # Mike's original starting point
 
