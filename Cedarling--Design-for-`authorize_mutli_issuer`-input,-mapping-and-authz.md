@@ -120,8 +120,7 @@ entity TokenCollection = {
 
 ## Policy Examples
 
-
-???
+Can we make a policy about a certain token claim? 
 
 
 # Mike's original starting point
