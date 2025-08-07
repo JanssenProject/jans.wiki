@@ -106,7 +106,7 @@ Use existing Cedarling token validation capabilities to
 - No pre-defined entity types - creates entities based on mapping string
 - Preserves all JWT claims as entity attributes
 - Handles arbitrary claim structures
-- Assigns unique identifiers to each token entity
+- Creates joined token entities with predictable field names
 
 ### Token Collection Builder
 
@@ -299,4 +299,3 @@ When multiple tokens of the same type come from the same issuer, the Token Colle
 5. Creates a single joined token entity
 
 This enables policies to check for combined scopes across multiple tokens while maintaining clean, ergonomic syntax. 
-
