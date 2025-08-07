@@ -109,7 +109,7 @@ entity Token = {
 
 ### Token Collection Context
 
-The Cedar context contains collections of tokens organized by issuer:
+The Cedar context contains collections of tokens organized by issuer. Note that policy evaluation is independent of schemas in Cedar. That is, you don't need any schema at all to evaluate policies. You only need schemas to validate or analyze policies---or, if you are (optionally) using schema-based entity parsing, to parse entities. 
 
 ```cedar
 entity TokenCollection = {
