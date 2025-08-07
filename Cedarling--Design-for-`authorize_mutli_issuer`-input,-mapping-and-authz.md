@@ -121,7 +121,160 @@ entity TokenCollection = {
 
 ## Policy Examples
 
-Can we make a policy about a certain token claim? 
+Here are comprehensive Cedar policy examples that demonstrate how to query tokens by issuer, type, and claims:
+
+### Basic Token Queries
+
+```cedar
+// Query tokens from specific issuer
+permit(
+  principal,
+  action == Acme::Action::"GetFood",
+  resource in Acme::Resources::"ApprovedDolphinFoods"
+) when {
+  "dolphin.sea" in context.token_collection.issuer &&
+  context.token_collection.issuer["dolphin.sea"].containsAny([
+    context.token_collection.issuer["dolphin.sea"]
+  ])
+};
+
+// Query specific token type from issuer
+permit(
+  principal,
+  action == Jans::Action::"ReadProfile",
+  resource
+) when {
+  "accounts.google.com" in context.token_collection.issuer &&
+  context.token_collection.issuer["accounts.google.com"].any(|token|
+    token.token_type == "Jans::Access_Token" &&
+    token.claims has "scope" &&
+    "read:profile" in token.claims.scope
+  )
+};
+```
+
+### Multi-Token Scope Requirements
+
+```cedar
+// Require scopes from multiple tokens (A from one, B from another)
+permit(
+  principal,
+  action == Jans::Action::"WriteDocument",
+  resource
+) when {
+  // Check if any token has scope A
+  context.token_collection.issuer.values().any(|issuer_tokens|
+    issuer_tokens.any(|token|
+      token.token_type == "Jans::Access_Token" &&
+      token.claims has "scope" &&
+      "write:documents" in token.claims.scope
+    )
+  ) &&
+  // Check if any token has scope B
+  context.token_collection.issuer.values().any(|issuer_tokens|
+    issuer_tokens.any(|token|
+      token.token_type == "Jans::Access_Token" &&
+      token.claims has "scope" &&
+      "admin:documents" in token.claims.scope
+    )
+  )
+};
+```
+
+### Joined Token Queries (Same Type, Same Issuer)
+
+```cedar
+// Use joined tokens for combined scope checking
+permit(
+  principal,
+  action == Jans::Action::"ManageCalendar",
+  resource
+) when {
+  "accounts.google.com" in context.token_collection.issuer_joined &&
+  context.token_collection.issuer_joined["accounts.google.com"].any(|joined_token|
+    joined_token.token_type == "Jans::Access_Token" &&
+    joined_token.claims has "scope" &&
+    "read:calendar" in joined_token.claims.scope &&
+    "write:calendar" in joined_token.claims.scope
+  )
+};
+```
+
+### Custom Token Type Handling
+
+```cedar
+// Handle arbitrary token mappings like Acme::DolphinToken
+permit(
+  principal,
+  action == Acme::Action::"SwimWithDolphins",
+  resource
+) when {
+  context.token_collection.issuer.values().any(|issuer_tokens|
+    issuer_tokens.any(|token|
+      token.token_type == "Acme::DolphinToken" &&
+      token.claims has "dolphin_clearance" &&
+      token.claims.dolphin_clearance == "advanced"
+    )
+  )
+};
+```
+
+### Multi-Issuer Validation
+
+```cedar
+// Require tokens from multiple specific issuers
+permit(
+  principal,
+  action == Enterprise::Action::"AccessSecureResource",
+  resource
+) when {
+  // Must have token from corporate IdP
+  "corp.example.com" in context.token_collection.issuer &&
+  context.token_collection.issuer["corp.example.com"].any(|token|
+    token.token_type == "Jans::Id_Token"
+  ) &&
+  // Must have token from security provider
+  "security.example.com" in context.token_collection.issuer &&
+  context.token_collection.issuer["security.example.com"].any(|token|
+    token.token_type == "Jans::Access_Token" &&
+    token.claims has "security_level" &&
+    token.claims.security_level == "high"
+  )
+};
+```
+
+### Time-Based and Validation Policies
+
+```cedar
+// Ensure all tokens are still valid
+forbid(
+  principal,
+  action,
+  resource
+) when {
+  context.token_collection.issuer.values().any(|issuer_tokens|
+    issuer_tokens.any(|token|
+      token.claims has "exp" &&
+      token.claims.exp <= context.current_time
+    )
+  )
+};
+
+// Require recent authentication
+permit(
+  principal,
+  action == Sensitive::Action::"ViewPII",
+  resource
+) when {
+  context.token_collection.issuer.values().any(|issuer_tokens|
+    issuer_tokens.any(|token|
+      token.token_type == "Jans::Id_Token" &&
+      token.claims has "auth_time" &&
+      (context.current_time - token.claims.auth_time) < 300 // 5 minutes
+    )
+  )
+};
+``` 
 
 
 # Mike's original starting point
@@ -190,6 +343,91 @@ when {
 
 ```
 
-### Sequence Diagram
+## Sequence Diagram
 
-Link to sequencediagram.org diagrams.
+```mermaid
+sequenceDiagram
+    participant Client as Client Application
+    participant API as authorize_multi_issuer API
+    participant TP as Token Processor
+    participant EF as Dynamic Entity Factory
+    participant CB as Token Collection Builder
+    participant PE as Cedar Policy Engine
+    participant RH as Response Handler
+
+    Client->>API: POST /authorize_multi_issuer<br/>[{mapping, payload}, ...]
+    
+    API->>TP: Validate tokens array
+    
+    loop For each token
+        TP->>TP: Parse JWT payload
+        TP->>TP: Validate signature
+        TP->>TP: Check expiration (exp, nbf)
+        TP->>TP: Check revocation status
+        alt Token invalid
+            TP->>RH: Token validation error
+            RH->>Client: 401 Unauthorized<br/>{error, details}
+        end
+    end
+    
+    TP->>EF: Create entities for validated tokens
+    
+    loop For each validated token
+        EF->>EF: Extract all JWT claims
+        EF->>EF: Convert claims to Cedar types
+        EF->>EF: Create Token entity<br/>{token_type, jti, issuer, claims}
+    end
+    
+    EF->>CB: Build token collections
+    CB->>CB: Group tokens by issuer
+    CB->>CB: Create issuer_joined collections<br/>(merge same type tokens)
+    CB->>CB: Build TokenCollection context
+    
+    CB->>PE: Evaluate policies with context
+    PE->>PE: Query token collections
+    PE->>PE: Apply Cedar policies
+    PE->>PE: Generate authorization decision
+    
+    alt Authorization granted
+        PE->>RH: Permit decision + context
+        RH->>Client: 200 OK<br/>{decision: "permit", context}
+    else Authorization denied
+        PE->>RH: Deny decision + reasons
+        RH->>Client: 403 Forbidden<br/>{decision: "deny", reasons}
+    end
+```
+
+### Key Sequence Points
+
+1. **Token Validation**: Each token is individually validated for structure, signature, and expiration
+2. **Dynamic Entity Creation**: Tokens are converted to Cedar entities without pre-defined schemas
+3. **Collection Building**: Tokens are organized by issuer and optionally joined by type
+4. **Policy Evaluation**: Cedar policies query the token collections using standard Cedar syntax
+5. **Response Formatting**: Results include decision context for debugging and audit trails
+
+### Error Handling Flow
+
+```mermaid
+sequenceDiagram
+    participant Client as Client Application
+    participant API as authorize_multi_issuer API
+    participant TP as Token Processor
+    participant RH as Response Handler
+
+    Client->>API: POST with invalid tokens
+    API->>TP: Validate tokens
+    
+    alt Malformed token array
+        TP->>RH: Structure validation error
+        RH->>Client: 400 Bad Request<br/>{error: "invalid_request"}
+    else Invalid JWT
+        TP->>RH: JWT parsing error
+        RH->>Client: 401 Unauthorized<br/>{error: "invalid_token"}
+    else Expired token
+        TP->>RH: Token expiration error
+        RH->>Client: 401 Unauthorized<br/>{error: "token_expired"}
+    else Revoked token
+        TP->>RH: Revocation check failure
+        RH->>Client: 401 Unauthorized<br/>{error: "token_revoked"}
+    end
+```
