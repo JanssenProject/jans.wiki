@@ -4,11 +4,6 @@
 
 The authorize_multi_issuer interface is a Cedar-based authorization system that processes multiple JWT tokens from various issuers and maps them to Cedar entities for policy evaluation. The system is designed to be flexible and extensible, handling arbitrary token mappings (like "Acme::DolphinToken") without pre-defining all possible token types.
 
-The interface accepts an array of token objects, validates them, extracts claims, and creates individual Cedar entities for each token. Policies can reference individual claim values in tokens individually or collectively. A token collection offers two different options: 
-
-* Make Set of tokens with each individual token.
-* Make a Set of tokens with one token entity per type by joining all the values for like tokens. 
-
 ## Architecture
 
 ### High-Level Flow
@@ -57,7 +52,7 @@ interface AuthorizeRequest {
 
 Use existing Cedarling token validation capabilities to 
 - JWT signature validation
-- Check contents: `exp`, `nbf` 
+- Check contents: e.g. `exp`, `nbf` 
 - Raw claim extraction (no interpretation)
 - Revocation Check (via OAuth Status List JWT index)
 
@@ -79,12 +74,11 @@ Use existing Cedarling token validation capabilities to
 **Responsibilities:**
 - Organize tokens into collections by mapping type
 - Maintain individual token identity
-- Create queryable token sets without aggregation
+- Create queryable token sets with aggregated token values
 
 **Key Features:**
 - Groups tokens by issuer (e.g., all tokens with `iss` "idp.dolphin.sea" together)
-- Each token remains a distinct entity with all its claims
-- No claim aggregation or merging
+- Groups tokens by token type (e.g., all tokens of type "Jans:Access_token" together)
 - Supports N tokens of any type
 
 ## Data Models
@@ -93,65 +87,165 @@ Use existing Cedarling token validation capabilities to
 
 Instead of pre-defining entity types, the system creates Cedar entities dynamically based on the token mapping. This allows for arbitrary token types like "Acme::DolphinToken" without schema modifications.
 
-### Generic Token Entity Structure
-
-Each token becomes a Cedar entity with this flexible structure:
+## Token Structure
+Each token becomes a Cedar entity:
 
 ```cedar
 entity Token = {
-  "token_type": String,                  // e.g., "Jans::Access_Token", "Acme::DolphinToken"
-  "jti": String,                         // Unique identifier for this token instance, hopefully the `jti`
+  "token_type": String,                  // e.g., "Jans::Userinfo_token"
+  "jti": String,                         // Unique identifier
   "issuer": String,                      // JWT issuer claim
   "claims": Record<String, EntityValue>, // All JWT claims as key-value pairs
   "validated_at": Long,                  // Timestamp when token was validated
 };
 ```
 
-### Token Collection Context
-
-The Cedar context contains collections of tokens organized by issuer. Note that policy evaluation is independent of schemas in Cedar. That is, you don't need any schema at all to evaluate policies. You only need schemas to validate or analyze policies---or, if you are (optionally) using schema-based entity parsing, to parse entities. 
-
+## Token Collection Structure
 ```cedar
 entity TokenCollection = {
-  "issuer": Record<String, Set<Token>>,          // Tokens grouped by issuer
-  "issuer_joined": Record<String, Set<Token>>,   // Join tokens of the same type, e.g. AT1 + AT2 scopes 
-  "total_token_count": Long,                    //  Total number of tokens
+  "issuer_joined": Record<String, Record<String, Token>>,       // Join tokens by issuer -> token_type -> single joined token
+  "total_token_count": Long,                                     // Total number of tokens
 };
 ```
 
-## Policy Examples
+## Example Token Data
 
-Here are comprehensive Cedar policy examples that demonstrate how to query tokens by issuer, type, and claims:
+### Input JWT Token
+```json
+{
+  "mapping": "Jans::Access_Token",
+  "payload": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJpZHAuZG9scGhpbi5zZWEiLCJzdWIiOiJkb2xwaGluMTIzIiwibG9jYXRpb24iOiJtaWFtaSIsInNjb3BlIjpbInJlYWQ6cHJvZmlsZSIsIndyaXRlOmNhbGVuZGFyIl0sImV4cCI6MTcwOTg1NjAwMCwiaWF0IjoxNzA5ODUyNDAwLCJqdGkiOiJ0b2tlbi0xMjM0NSJ9..."
+}
+```
 
-### Basic Token Queries
+### Decoded JWT Claims
+```json
+{
+  "iss": "idp.dolphin.sea",
+  "sub": "dolphin123",
+  "location": "miami",
+  "scope": ["read:profile", "write:calendar"],
+  "exp": 1709856000,
+  "iat": 1709852400,
+  "jti": "token-12345"
+}
+```
 
-Single property
+## How Token Collection Builder Creates the Entity
+
+The Token Collection Builder would create:
+
+### Individual Token Entity
+```cedar
+Token::"token-12345" = {
+  "token_type": "Jans::Access_Token",
+  "jti": "token-12345",
+  "issuer": "idp.dolphin.sea",
+  "claims": {
+    "iss": "idp.dolphin.sea",
+    "sub": "dolphin123", 
+    "location": "miami",
+    "scope": ["read:profile", "write:calendar"],
+    "exp": 1709856000,
+    "iat": 1709852400,
+    "jti": "token-12345"
+  },
+  "validated_at": 1709852500
+};
+```
+
+### Token Collection Context
+```cedar
+TokenCollection::"request-context" = {
+  "issuer_joined": {
+    "idp.dolphin.sea": {
+      "Jans::Access_Token": Token::"token-12345"
+    }
+  },
+  "total_token_count": 1
+};
+```
+
+## Valid Cedar Policy for Access Token with location="miami"
+
+Since `issuer_joined` contains joined tokens (one per issuer/type), we can directly access the single token:
 
 ```cedar
-// Query tokens from specific issuer
 permit(
   principal,
   action == Acme::Action::"GetFood",
   resource in Acme::Resources::"ApprovedDolphinFoods"
 ) when {
-  context.token_collection.issuer."idp.dolphin.sea".Userinfo.location == "miami"
+  "idp.dolphin.sea" in context.token_collection.issuer_joined &&
+  "Jans::Access_Token" in context.token_collection.issuer_joined["idp.dolphin.sea"] &&
+  context.token_collection.issuer_joined["idp.dolphin.sea"]["Jans::Access_Token"].claims has "location" &&
+  context.token_collection.issuer_joined["idp.dolphin.sea"]["Jans::Access_Token"].claims.location == "miami"
 };
 ```
+
+### How Token Collection Builder Creates This
+
+The Token Collection Builder processes multiple access tokens from the same issuer and joins them:
+
+**Input:** Two access tokens from "idp.dolphin.sea"
+- Token 1: `{"location": "miami", "scope": ["read:profile"]}`
+- Token 2: `{"location": "miami", "scope": ["write:calendar"]}`
+
+**Output:** Single joined token in `issuer_joined`:
 
 ```cedar
-// Query tokens from joined claims
-permit(
-  principal,
-  action == Acme::Action::"GetFood",
-  resource in Acme::Resources::"DolphinInventoryAPI"
-) when {
-  context.token_collection.issuer_joined."idp.dolphin.sea".AccessToken.scope.contains("https://dolphin.sea/scopes/DolphinInventoryAPI")
+TokenCollection::"request-context" = {
+  "issuer_joined": {
+    "idp.dolphin.sea": {
+      "Jans::Access_Token": Token::"joined-token-dolphin-sea"  // Single joined token
+    }
+  },
+  "total_token_count": 2
+};
+
+Token::"joined-token-dolphin-sea" = {
+  "token_type": "Jans::Access_Token",
+  "jti": "joined-token-dolphin-sea",
+  "issuer": "idp.dolphin.sea",
+  "claims": {
+    "iss": "idp.dolphin.sea",
+    "sub": "dolphin123",
+    "location": "miami",  // Common claim preserved
+    "scope": ["read:profile", "write:calendar"],  // Scopes merged
+    "exp": 1709856000,  // Latest expiration
+    "iat": 1709852400   // Earliest issued time
+  },
+  "validated_at": 1709852500
 };
 ```
 
-## Impact on Logging
+### Alternative Policy for Scope Check
 
-How would this impact logging. For joined token entities, there could be two JTIs for tokens? What happens to the logs? 
+Check if the joined access token has a specific scope:
+
+```cedar
+permit(
+  principal,
+  action == Acme::Action::"ReadProfile",
+  resource
+) when {
+  "idp.dolphin.sea" in context.token_collection.issuer_joined &&
+  "Jans::Access_Token" in context.token_collection.issuer_joined["idp.dolphin.sea"] &&
+  context.token_collection.issuer_joined["idp.dolphin.sea"]["Jans::Access_Token"].claims has "scope" &&
+  "read:profile" in context.token_collection.issuer_joined["idp.dolphin.sea"]["Jans::Access_Token"].claims.scope
+};
+```
+
+## Conclusion
+
+The `issuer_joined` approach is much better because it limits the explosion to just issuers, not every possible claim combination.
+
+**Key Insights:**
+1. **Use `in` operator**: Check if an issuer key exists in the record with `"idp.dolphin.sea" in context.token_collection.issuer_joined`
+2. **Avoid pre-filtering explosion**: Don't create specific fields for every claim combination
+3. **Test Cedar capabilities**: We need to determine if Cedar supports `record["key"]` syntax for accessing record values
+4. **Focus on issuers**: Group tokens by issuer, which is a manageable number compared to all possible claim combinations
+
 
 # Mike's original starting point
 
@@ -217,93 +311,4 @@ when {
 };
 
 
-```
-
-## Sequence Diagram
-
-```mermaid
-sequenceDiagram
-    participant Client as Client Application
-    participant API as authorize_multi_issuer API
-    participant TP as Token Processor
-    participant EF as Dynamic Entity Factory
-    participant CB as Token Collection Builder
-    participant PE as Cedar Policy Engine
-    participant RH as Response Handler
-
-    Client->>API: POST /authorize_multi_issuer<br/>[{mapping, payload}, ...]
-    
-    API->>TP: Validate tokens array
-    
-    loop For each token
-        TP->>TP: Parse JWT payload
-        TP->>TP: Validate signature
-        TP->>TP: Check expiration (exp, nbf)
-        TP->>TP: Check revocation status
-        alt Token invalid
-            TP->>RH: Token validation error
-            RH->>Client: 401 Unauthorized<br/>{error, details}
-        end
-    end
-    
-    TP->>EF: Create entities for validated tokens
-    
-    loop For each validated token
-        EF->>EF: Extract all JWT claims
-        EF->>EF: Convert claims to Cedar types
-        EF->>EF: Create Token entity<br/>{token_type, jti, issuer, claims}
-    end
-    
-    EF->>CB: Build token collections
-    CB->>CB: Group tokens by issuer
-    CB->>CB: Create issuer_joined collections<br/>(merge same type tokens)
-    CB->>CB: Build TokenCollection context
-    
-    CB->>PE: Evaluate policies with context
-    PE->>PE: Query token collections
-    PE->>PE: Apply Cedar policies
-    PE->>PE: Generate authorization decision
-    
-    alt Authorization granted
-        PE->>RH: Permit decision + context
-        RH->>Client: 200 OK<br/>{decision: "permit", context}
-    else Authorization denied
-        PE->>RH: Deny decision + reasons
-        RH->>Client: 403 Forbidden<br/>{decision: "deny", reasons}
-    end
-```
-
-### Key Sequence Points
-
-1. **Token Validation**: Each token is individually validated for structure, signature, and expiration
-2. **Dynamic Entity Creation**: Tokens are converted to Cedar entities without pre-defined schemas
-3. **Collection Building**: Tokens are organized by issuer and optionally joined by type
-4. **Policy Evaluation**: Cedar policies query the token collections using standard Cedar syntax
-5. **Response Formatting**: Results include decision context for debugging and audit trails
-
-### Error Handling Flow
-
-```mermaid
-sequenceDiagram
-    participant Client as Client Application
-    participant API as authorize_multi_issuer API
-    participant TP as Token Processor
-    participant RH as Response Handler
-
-    Client->>API: POST with invalid tokens
-    API->>TP: Validate tokens
-    
-    alt Malformed token array
-        TP->>RH: Structure validation error
-        RH->>Client: 400 Bad Request<br/>{error: "invalid_request"}
-    else Invalid JWT
-        TP->>RH: JWT parsing error
-        RH->>Client: 401 Unauthorized<br/>{error: "invalid_token"}
-    else Expired token
-        TP->>RH: Token expiration error
-        RH->>Client: 401 Unauthorized<br/>{error: "token_expired"}
-    else Revoked token
-        TP->>RH: Revocation check failure
-        RH->>Client: 401 Unauthorized<br/>{error: "token_revoked"}
-    end
 ```
