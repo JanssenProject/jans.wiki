@@ -6,9 +6,6 @@ The authorize_multi_issuer interface is a Cedar-based authorization system that 
 
 The interface accepts an array of token objects, validates them, extracts claims, and creates individual Cedar entities for each token. The system then joins tokens of the same type from the same issuer, aggregating compatible claims (like scopes) while preserving common claims, to create a single queryable token entity per issuer/type combination.
 
-* Make collections by issuer
-* Join tokens of the same type (by issuer)
-
 ### Example input JSON
 
 Developer sends an Array of all the tokens: 
