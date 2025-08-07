@@ -113,8 +113,9 @@ The Cedar context contains collections of tokens organized by issuer:
 
 ```cedar
 entity TokenCollection = {
-  "issuer": Record<String, Set<Token>>,    // Tokens grouped by issuer
-  "total_token_count": Long,               // Total number of tokens
+  "issuer": Record<String, Set<Token>>,          // Tokens grouped by issuer
+  "issuer_joined": Record<String, Set<Token>>,   // Join tokens of the same type, e.g. AT1 + AT2 scopes 
+  "total_token_count": Long,                    //  Total number of tokens
 };
 ```
 
