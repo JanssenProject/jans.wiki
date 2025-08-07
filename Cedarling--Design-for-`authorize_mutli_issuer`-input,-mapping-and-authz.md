@@ -4,7 +4,7 @@
 
 The authorize_multi_issuer interface is a Cedar-based authorization system that processes multiple JWT tokens from various issuers and maps them to Cedar entities for policy evaluation. The system is designed to be flexible and extensible, handling arbitrary token mappings (like "Acme::DolphinToken") without pre-defining all possible token types.
 
-The interface accepts an array of token objects, validates them, extracts claims, and creates individual Cedar entities for each token. Rather than aggregating claims (which can lose important context), each token becomes its own entity that policies can query individually or collectively.
+The interface accepts an array of token objects, validates them, extracts claims, and creates individual Cedar entities for each token. Policies can reference individual claim values in tokens individually or collectively.
 
 * Make collections by issuer
 * Join tokens of the same type (by issuer)
