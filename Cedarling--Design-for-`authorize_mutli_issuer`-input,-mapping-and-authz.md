@@ -9,6 +9,43 @@ The interface accepts an array of token objects, validates them, extracts claims
 * Make collections by issuer
 * Join tokens of the same type (by issuer)
 
+### Example input JSON
+
+Developer sends an Array of all the tokens: 
+
+```
+[
+  {
+    "mapping": "Jans::Tx_token",
+    "payload": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
+  },
+  {
+    "mapping": "Jans::Tx_token",
+    "payload": "ey97df42637ce64a1c9bb38067d3957054..."
+  },
+  {
+    "mapping": "Jans::Access_Token", 
+    "payload": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  },
+  {
+    "mapping": "Jans::Access_Token", 
+    "payload": "ey84351930d3504880b4cec36c828ff7d7..."
+  },
+  {
+    "mapping": "Jans::Passkey_Authenticator_Attestation", 
+    "payload": "ey1b6cfMef21084633a77fae9dT1b6cefe..."
+  },
+  {
+    "mapping": "Jans::Id_token", 
+    "payload": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."
+  },
+  {
+    "mapping": "Jans::Userinfo_token"
+    "payload": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."
+  }
+]
+```
+
 ## Architecture
 
 ### High-Level Flow
@@ -266,158 +303,3 @@ When multiple tokens of the same type come from the same issuer, the Token Colle
 
 This enables policies to check for combined scopes across multiple tokens while maintaining clean, ergonomic syntax. 
 
-
-# Mike's original starting point
-
-The authorize_multi_issuer interface of the Cedarling is a new authorization method that accepts an array of tokens from multiple issuers and maps them to Cedar entities for policy evaluation. This system needs to handle scenarios where developers may have multiple tokens from the same issuer (e.g., different scopes) and enable policy decisions based on token properties.
-
-### See Also
-* https://github.com/JanssenProject/jans/issues/11834
-
-## Input JSON 
-
-Developer sends an Array of all the tokens: 
-
-```
-[
-  {
-    "mapping": "Jans::Tx_token",
-    "payload": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
-  },
-  {
-    "mapping": "Jans::Tx_token",
-    "payload": "ey97df42637ce64a1c9bb38067d3957054..."
-  },
-  {
-    "mapping": "Jans::Access_Token", 
-    "payload": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-  },
-  {
-    "mapping": "Jans::Access_Token", 
-    "payload": "ey84351930d3504880b4cec36c828ff7d7..."
-  },
-  {
-    "mapping": "Jans::Passkey_Authenticator_Attestation", 
-    "payload": "ey1b6cfMef21084633a77fae9dT1b6cefe..."
-  },
-  {
-    "mapping": "Jans::Id_token", 
-    "payload": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."
-  },
-  {
-    "mapping": "Jans::Userinfo_token"
-    "payload": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."
-  }
-]
-```
-
-#### Mapping questions
-
-1. The Cedarling could iterate the tokens put them in the context, but how so they could be referenced in Cedar policies? Also, what if two access tokens are needed to satisfy a policy, like you need scopes [A,B] and one token has scope A and a second token has scope B. 
-2. How would the Cedarling create User, Role and Workload entities if there is more then one id_token or access token? Or maybe it wouldn't. 
-
-### Policy 
-
-```
-permit(
-  principal,
-  action == Acme::Action::"GetFood",
-  resource in Acme::Resources::"ApprovedDolphinFoods",
-  context
-)
-when {
-  context.Userinfo_token.iss == "dolphine.sea" &&
-  context.Userinfo_token.role.contains("Dolphin Feeder")
-};
-
-
-```
-
-## Sequence Diagram
-
-```mermaid
-sequenceDiagram
-    participant Client as Client Application
-    participant API as authorize_multi_issuer API
-    participant TP as Token Processor
-    participant EF as Dynamic Entity Factory
-    participant CB as Token Collection Builder
-    participant PE as Cedar Policy Engine
-    participant RH as Response Handler
-
-    Client->>API: POST /authorize_multi_issuer<br/>[{mapping, payload}, ...]
-    
-    API->>TP: Validate tokens array
-    
-    loop For each token
-        TP->>TP: Parse JWT payload
-        TP->>TP: Validate signature
-        TP->>TP: Check expiration (exp, nbf)
-        TP->>TP: Check revocation status
-        alt Token invalid
-            TP->>RH: Token validation error
-            RH->>Client: 401 Unauthorized<br/>{error, details}
-        end
-    end
-    
-    TP->>EF: Create entities for validated tokens
-    
-    loop For each validated token
-        EF->>EF: Extract all JWT claims
-        EF->>EF: Convert claims to Cedar types
-        EF->>EF: Create Token entity<br/>{token_type, jti, issuer, claims}
-    end
-    
-    EF->>CB: Build token collections
-    CB->>CB: Group tokens by issuer
-    CB->>CB: Create issuer_joined collections<br/>(merge same type tokens)
-    CB->>CB: Build TokenCollection context
-    
-    CB->>PE: Evaluate policies with context
-    PE->>PE: Query token collections
-    PE->>PE: Apply Cedar policies
-    PE->>PE: Generate authorization decision
-    
-    alt Authorization granted
-        PE->>RH: Permit decision + context
-        RH->>Client: 200 OK<br/>{decision: "permit", context}
-    else Authorization denied
-        PE->>RH: Deny decision + reasons
-        RH->>Client: 403 Forbidden<br/>{decision: "deny", reasons}
-    end
-```
-
-### Key Sequence Points
-
-1. **Token Validation**: Each token is individually validated for structure, signature, and expiration
-2. **Dynamic Entity Creation**: Tokens are converted to Cedar entities without pre-defined schemas
-3. **Collection Building**: Tokens are organized by issuer and optionally joined by type
-4. **Policy Evaluation**: Cedar policies query the token collections using standard Cedar syntax
-5. **Response Formatting**: Results include decision context for debugging and audit trails
-
-### Error Handling Flow
-
-```mermaid
-sequenceDiagram
-    participant Client as Client Application
-    participant API as authorize_multi_issuer API
-    participant TP as Token Processor
-    participant RH as Response Handler
-
-    Client->>API: POST with invalid tokens
-    API->>TP: Validate tokens
-    
-    alt Malformed token array
-        TP->>RH: Structure validation error
-        RH->>Client: 400 Bad Request<br/>{error: "invalid_request"}
-    else Invalid JWT
-        TP->>RH: JWT parsing error
-        RH->>Client: 401 Unauthorized<br/>{error: "invalid_token"}
-    else Expired token
-        TP->>RH: Token expiration error
-        RH->>Client: 401 Unauthorized<br/>{error: "token_expired"}
-    else Revoked token
-        TP->>RH: Revocation check failure
-        RH->>Client: 401 Unauthorized<br/>{error: "token_revoked"}
-    end
-```
