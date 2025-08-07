@@ -90,10 +90,10 @@ interface authorize_multi_issuer {
 ### Token Processor
 
 Use existing Cedarling token validation capabilities to 
-- JWT signature validation
+- Validate JWT signature
 - Check contents: e.g. `exp`, `nbf` 
-- Raw claim extraction (no interpretation)
-- Revocation Check (via OAuth Status List JWT index)
+- Extract raw claim (no interpretation)
+- Check token status
 
 ### Dynamic Entity Factory
 
