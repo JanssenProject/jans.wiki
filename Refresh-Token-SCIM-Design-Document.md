@@ -1,8 +1,10 @@
+# Design Document: Refresh Token Management
+
 ## Design Overview
 
 This design implements refresh token management capabilities for Janssen Server, providing users with visibility and control over applications that have been granted refresh tokens. The solution follows OAuth 2.0 and OpenID Connect best practices while integrating seamlessly with Janssen Server's existing architecture.
 
-The design recommends implementing the feature through the **Config API** approach, as it aligns better with administrative token management functions and provides more flexibility for future enhancements.
+The design implements the feature through the **SCIM API** approach, integrating with existing identity management tools and leveraging SCIM's established patterns for user resource management.
 
 ## Architecture
 
@@ -10,62 +12,84 @@ The design recommends implementing the feature through the **Config API** approa
 
 ```mermaid
 graph TB
-    UI[User Interface] --> API[Config API Gateway]
-    API --> Auth[Authentication Service]
-    API --> TokenMgmt[Token Management Service]
-    TokenMgmt --> TokenStore[Token Storage]
-    TokenMgmt --> AuditLog[Audit Logging]
-    TokenMgmt --> Cache[Token Cache]
+    UI[User Interface] --> SCIM[SCIM API Gateway]
+    SCIM --> Auth[SCIM Authentication]
+    SCIM --> UserMgmt[User Management Service]
+    UserMgmt --> TokenExt[Token Extension Service]
+    TokenExt --> TokenStore[Token Storage]
+    TokenExt --> AuditLog[Audit Logging]
     
     subgraph "Janssen Server Core"
         Auth
         TokenStore
         AuditLog
     end
+    
+    subgraph "SCIM Framework"
+        UserMgmt
+        TokenExt
+    end
 ```
 
 ### API Integration Decision
 
-**Chosen Approach: Config API**
+**Chosen Approach: SCIM API**
 
 Rationale:
-- Config API is designed for administrative and management operations
-- Better alignment with token lifecycle management functions
-- More flexible authentication and authorization mechanisms
-- Easier to extend for future administrative features
-- Cleaner separation from user profile management (SCIM focus)
+- SCIM already handles user resource management and extensions
+- Leverages existing SCIM authentication and authorization patterns
+- Integrates naturally with identity management workflows
+- Follows established SCIM extension patterns for custom attributes
+- Provides consistent API patterns with existing user management features
 
 ## Components and Interfaces
 
-### 1. Token Management Service
+### 1. SCIM User Extension for Refresh Tokens
 
-**Purpose:** Core business logic for refresh token operations
+**Purpose:** Extend SCIM User resource with refresh token management capabilities
 
-**Key Methods:**
-```java
-public interface TokenManagementService {
-    List<RefreshTokenMetadata> getUserRefreshTokens(String userId);
-    boolean revokeRefreshToken(String userId, String tokenHash);
-    RefreshTokenMetadata getTokenMetadata(String tokenHash);
+**SCIM Extension Schema:**
+```json
+{
+  "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User", 
+             "urn:gluu:params:scim:schemas:extension:RefreshTokens"],
+  "urn:gluu:params:scim:schemas:extension:RefreshTokens": {
+    "refreshTokens": [...]
+  }
 }
 ```
 
-### 2. Config API Endpoints
+### 2. SCIM API Endpoints
 
-**Base Path:** `/jans-config-api/api/v1/token-management`
+**Base Path:** `/jans-scim/restv1/v2/Users/{userId}`
 
-#### GET /refresh-tokens
-- **Purpose:** Retrieve refresh token metadata for authenticated user
-- **Authentication:** Bearer token (user's access token)
-- **Response:** List of RefreshTokenMetadata objects
+#### GET /Users/{userId}?attributes=urn:gluu:params:scim:schemas:extension:RefreshTokens
+- **Purpose:** Retrieve user with refresh token extension data
+- **Authentication:** SCIM Bearer token or OAuth token
+- **Response:** SCIM User resource with refresh token metadata
+- **Filter:** Only return refresh token extension attributes
 
-#### DELETE /refresh-tokens/{tokenHash}
-- **Purpose:** Revoke specific refresh token by hash
-- **Authentication:** Bearer token (user's access token)
-- **Authorization:** User must own the token
-- **Response:** Success/failure confirmation
+#### PATCH /Users/{userId}
+- **Purpose:** Revoke refresh tokens using SCIM PATCH operations
+- **Authentication:** SCIM Bearer token or OAuth token
+- **Authorization:** User must own the tokens or have admin privileges
+- **Request Body:** SCIM PATCH operation to remove specific tokens
+- **Response:** Updated SCIM User resource
 
-### 3. Token Hash Service
+### 3. SCIM Extension Service
+
+**Purpose:** Handle SCIM extension operations for refresh tokens
+
+**Key Methods:**
+```java
+public interface RefreshTokenExtensionService {
+    ScimExtension getUserRefreshTokens(String userId);
+    ScimUser revokeRefreshToken(String userId, String tokenHash, PatchRequest patchRequest);
+    boolean validateTokenOwnership(String userId, String tokenHash);
+}
+```
+
+### 4. Token Hash Service
 
 **Purpose:** Generate and validate token hashes for secure token identification
 
@@ -77,57 +101,76 @@ public interface TokenHashService {
 }
 ```
 
-### 4. Audit Service Integration
+### 5. SCIM Audit Integration
 
-**Purpose:** Log all token management operations for security monitoring
+**Purpose:** Log all SCIM operations related to token management
 
 **Events Logged:**
-- Token metadata requests
-- Token revocation attempts (success/failure)
-- Unauthorized access attempts
-- Administrative operations
+- SCIM User resource access with token extension
+- SCIM PATCH operations for token revocation
+- Authentication and authorization events
+- Extension-specific operations
 
 ## Data Models
 
-### RefreshTokenMetadata
+### SCIM User Resource with Refresh Token Extension
 
 ```json
 {
-  "tokenHash": "sha256_hash_of_token",
-  "clientId": "client_application_id",
-  "clientName": "Human Readable App Name",
-  "scopes": ["openid", "profile", "email"],
-  "issuedAt": "2025-01-15T10:30:00Z",
-  "lastUsed": "2025-01-20T14:22:00Z",
-  "expiresAt": "2025-04-15T10:30:00Z",
-  "deviceInfo": {
-    "userAgent": "Mozilla/5.0...",
-    "ipAddress": "192.168.1.100"
+  "schemas": [
+    "urn:ietf:params:scim:schemas:core:2.0:User",
+    "urn:gluu:params:scim:schemas:extension:RefreshTokens"
+  ],
+  "id": "user123",
+  "userName": "john.doe@example.com",
+  "urn:gluu:params:scim:schemas:extension:RefreshTokens": {
+    "refreshTokens": [
+      {
+        "tokenHash": "sha256_hash_of_token",
+        "clientId": "client_application_id",
+        "clientName": "Human Readable App Name",
+        "scopes": ["openid", "profile", "email"],
+        "issuedAt": "2025-01-15T10:30:00Z",
+        "lastUsed": "2025-01-20T14:22:00Z",
+        "expiresAt": "2025-04-15T10:30:00Z",
+        "deviceInfo": {
+          "userAgent": "Mozilla/5.0...",
+          "ipAddress": "192.168.1.100"
+        }
+      }
+    ]
+  },
+  "meta": {
+    "resourceType": "User",
+    "created": "2025-01-10T10:00:00Z",
+    "lastModified": "2025-01-20T15:30:00Z",
+    "location": "/Users/user123"
   }
 }
 ```
 
-### API Response Models
+### SCIM PATCH Request for Token Revocation
 
-#### Success Response
 ```json
 {
-  "status": "success",
-  "data": [...],
-  "timestamp": "2025-01-20T15:30:00Z"
+  "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+  "Operations": [
+    {
+      "op": "remove",
+      "path": "urn:gluu:params:scim:schemas:extension:RefreshTokens:refreshTokens[tokenHash eq \"sha256_hash_of_token\"]"
+    }
+  ]
 }
 ```
 
-#### Error Response
+### SCIM Error Response
+
 ```json
 {
-  "status": "error",
-  "error": {
-    "code": "TOKEN_NOT_FOUND",
-    "message": "The specified token hash was not found",
-    "details": "Token may have already been revoked or expired"
-  },
-  "timestamp": "2025-01-20T15:30:00Z"
+  "schemas": ["urn:ietf:params:scim:api:messages:2.0:Error"],
+  "status": "404",
+  "scimType": "noTarget",
+  "detail": "The specified refresh token was not found or has already been revoked"
 }
 ```
 
