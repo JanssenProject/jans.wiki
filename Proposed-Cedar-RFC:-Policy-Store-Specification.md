@@ -213,7 +213,7 @@ Sample trusted issuer file (`trusted-issuers/acme-idp.json`):
 - `configuration_endpoint`: Endpoint URL where the issuer publishes its configuration, including the location of the JWKS endpoints for token verification.
 
 **Token metadata fields:**
-The `token_metadata` object contains configuration for different token types that this issuer can mint. Each token type (e.g., `access_token`, `id_token`, `userinfo_token`) can have the following configuration:
+The `token_metadata` object contains configuration for different token types that this issuer can mint. Three token types are supported: `access_token`, `id_token`, and `userinfo_token`. Each token type can have the following configuration:
 
 - `trusted`: OPTIONAL - Boolean flag indicating whether tokens of this type from this issuer should be trusted by the PDP. When `false`, tokens are rejected during validation.
 - `entity_type_name`: The Cedar entity type name that represents this token type in Cedar policies. This allows policies to reference tokens as Cedar entities (e.g., `context.token_collection[0].location == "miami"`).
@@ -628,4 +628,9 @@ How should dependencies between policies be expressed and validated in the distr
 
 ### Namespace Organization
 Should policies be organized into subdirectories by namespace, or should namespace be purely a logical construct within individual policy files?
+
+
+
+
+
 
