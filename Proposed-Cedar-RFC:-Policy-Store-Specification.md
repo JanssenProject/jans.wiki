@@ -49,7 +49,7 @@ This RFC proposes to create a new "policy store" specification. The specificatio
 The policy store can be distributed in two formats:
 
 1. **Directory Structure Format**: A folder-based approach where each component (policies, templates, schema, entities) is stored as individual files within a structured directory hierarchy
-2. **Archive Format**: A compressed archive (zip file) containing the same directory structure for easy distribution and deployment
+2. **Archive Format**: A compressed archive (zip file) with the file extension `.cjar`, containing the same directory structure for easy distribution and deployment
 
 See the sample directory structure below:
 
