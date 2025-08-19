@@ -125,6 +125,7 @@ The policy store follows a standardized directory structure:
 ```
 policy-store-root/
 ├── metadata.json                    # Required: Policy store metadata
+├── manifest.json                    # Inventory of folder
 ├── schema.cedarschema              # Required: Cedar schema file
 ├── policies/                       # Required: Directory containing policy files
 │   ├── *.cedar                    # Individual policy files
