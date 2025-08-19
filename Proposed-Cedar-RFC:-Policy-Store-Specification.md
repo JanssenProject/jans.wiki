@@ -74,7 +74,7 @@ policy-store/
     └── ...
 ```
 
-For distribution, this directory structure can be packaged as a zip file, providing a single deployable unit while maintaining the benefits of individual file organization.
+For distribution, this directory structure can be packaged as a zip file with the `.cjar` file extension, providing a single deployable unit while maintaining the benefits of individual file organization.
 
 ## Benefits
 
@@ -87,7 +87,7 @@ The folder-based structure provides several advantages for developers:
 
 ### Flexible Distribution Options
 * **Development format**: Use the directory structure during development for maximum flexibility
-* **Deployment format**: Package as a zip file for atomic deployment and distribution
+* **Deployment format**: Package as a `.cjar` zip file for atomic deployment and distribution
 * **Hybrid approach**: Tools can work with either format, converting between them as needed
 
 ### Strong versioning
@@ -264,7 +264,7 @@ For distribution and deployment, the policy store directory structure can be pac
 
 #### Archive Structure
 
-The zip archive contains the exact same directory structure as the folder format:
+The cjar zip archive contains the exact same directory structure as the folder format:
 
 ```
 policy-store.cjar
@@ -482,7 +482,7 @@ namespace Jans {
 
 ### Example 2: Archive Format
 
-The same policy store packaged as a zip file:
+The same policy store packaged as a `.cjar` zip file:
 
 **todo-app-policy-store-v1.0.0.cjar** contains the identical directory structure shown above.
 
