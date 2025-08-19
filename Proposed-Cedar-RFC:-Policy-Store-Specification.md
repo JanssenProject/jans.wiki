@@ -359,6 +359,7 @@ A complete policy store for a todo application:
 ```
 todo-app-policy-store/
 ├── metadata.json
+├── manifest.json
 ├── schema.cedarschema
 ├── policies/
 │   ├── alice-read-access.cedar
