@@ -57,19 +57,19 @@ See the sample directory structure below:
 policy-store/
 ├── metadata.json                    # Policy store metadata
 ├── manifest.json                    # Inventory of files
-├── schema.cedarschema              # Cedar schema file
-├── policies/                       # Individual policy files
+├── schema.cedarschema               # Cedar schema file
+├── policies/                        # Individual policy files
 │   ├── policy-001.cedar
 │   ├── policy-002.cedar
 │   └── ...
-├── templates/                      # Policy template files
+├── templates/                       # Policy template files
 │   ├── template-001.cedar
 │   └── ...
-├── entities/                       # Default entity files
+├── entities/                        # Default entity files
 │   ├── organizations.json
 │   ├── roles.json
-│   └── ...
-└── trusted-issuers/               # Trusted issuer configurations
+│   └── ... 
+└── trusted-issuers/                 # Trusted issuer configurations
     ├── issuer-001.json
     └── ...
 ```
@@ -126,15 +126,15 @@ The policy store follows a standardized directory structure:
 policy-store-root/
 ├── metadata.json                    # Required: Policy store metadata
 ├── manifest.json                    # Inventory of folder
-├── schema.cedarschema              # Required: Cedar schema file
-├── policies/                       # Required: Directory containing policy files
-│   ├── *.cedar                    # Individual policy files
-├── templates/                      # Optional: Directory containing template files  
-│   ├── *.cedar                    # Individual template files
-├── entities/                       # Optional: Directory containing default entities
-│   ├── *.json                     # Entity definition files
-└── trusted-issuers/               # Optional: Directory containing issuer configs
-    ├── *.json                     # Individual issuer configuration files
+├── schema.cedarschema               # Required: Cedar schema file
+├── policies/                        # Required: Directory containing policy files
+│   ├── *.cedar                      # Individual policy files
+├── templates/                       # Optional: Directory containing template files  
+│   ├── *.cedar                      # Individual template files
+├── entities/                        # Optional: Directory containing default entities
+│   ├── *.json                       # Entity definition files
+└── trusted-issuers/                 # Optional: Directory containing issuer configs
+    ├── *.json                       # Individual issuer configuration files
 ```
 
 #### File Naming Conventions
