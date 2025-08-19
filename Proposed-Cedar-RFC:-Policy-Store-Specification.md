@@ -56,7 +56,7 @@ See the sample directory structure below:
 ```
 policy-store/
 ├── metadata.json                    # Policy store metadata
-├── manifest.json
+├── manifest.json                    # Inventory of files
 ├── schema.cedarschema              # Cedar schema file
 ├── policies/                       # Individual policy files
 │   ├── policy-001.cedar
