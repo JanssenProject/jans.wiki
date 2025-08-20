@@ -4,6 +4,7 @@
 
 * Dhaval Desai (@ossdhaval)
 * Michael Schwartz (@nynymike)
+* Victor Moreno (@Swolebrain)
 
 ## Related issues and PRs
 
