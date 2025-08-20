@@ -26,11 +26,11 @@ The proposal in this RFC targets the following constraint:
 
 ### Lack of a recommended method to co-locate and bind policies, schema, and other information
 
-Cedar does not prescribe any method or system that co-locates and binds together the information about the schema, and the policies that use that schema. In Cedar, a policy's binding with its schema happens at the time of evaluation. This approach gives flexibility to combine any schema with any policy at evaluation time. But in practice, more often than not, the policies are targeted to a specific schema, which they use every time. 
+Cedar does not prescribe any method or system that co-locates and binds together the information about the schema and the policies that use that schema. In Cedar, a policy's binding with its schema happens at the time of evaluation. This approach gives flexibility to combine any schema with any policy at evaluation time. But in practice, more often than not, the policies are targeted to a specific schema, which they use every time. 
 
 The following drawbacks stem from not having a prescribed method of co-location and binding the policy, schema, and other information:
  
-* **Versioning**: in the audit logs to create a cryptographic chain of custody, it's critical to know the exact version of the policies at evaluation time. Formally binding the policies and schema makes the audit logs more clear
+* **Versioning**: In the audit logs to create a cryptographic chain of custody, it's critical to know the exact version of the policies at evaluation time. Formally binding the policies and schema makes the audit logs more clear
 * **Productivity**: Developers will have to separately map all the assets individually. Federated identity protocols like SAML and OpenID typically bundle entity metadata, which simplifies both development and operations
 * **Risk**: The lack of a formal binding increases the risk of error, e.g., using the wrong schema or schema version
 
@@ -215,7 +215,7 @@ Sample trusted issuer file (`trusted-issuers/acme-idp.json`):
 - `configuration_endpoint`: Endpoint URL where the issuer publishes its configuration, including the location of the JWKS endpoints for token verification.
 
 **Token metadata fields:**
-The `token_metadata` object contains configuration for different token types that this issuer can mint. Three token types are RESERVED: `access_token`, `id_token`, and `userinfo_token`. The following claims for these token type are also RESERVED:
+The `token_metadata` object contains configuration for different token types that this issuer can mint. Three token types are RESERVED: `access_token`, `id_token`, and `userinfo_token`. The following claims for these token types are also RESERVED:
 
 - `trusted`: OPTIONAL - Boolean flag indicating whether tokens of this type from this issuer should be trusted by the PDP. When `false`, tokens are rejected during validation.
 - `entity_type_name`: The Cedar entity type name that represents this token type in Cedar policies. This allows policies to reference tokens as Cedar entities (e.g., `context.token_collection[0].location == "miami"`).
@@ -512,7 +512,7 @@ Existing applications using ad-hoc policy storage methods will need to:
 
 ### Potential for Inconsistency
 
-With policies spread across multiple files, there's increased risk of:
+With policies spread across multiple files, there's an increased risk of:
 - Inconsistent naming conventions across teams
 - Missing files during deployment
 - Broken references between policies and entities
@@ -563,7 +563,7 @@ Another alternative is to not create any standardized policy store specification
   - No immediate implementation burden on the Cedar team
   - Allows more time to observe real-world usage patterns and pain points
   - Avoids potential premature standardization that might not fit all use cases
-  - Lets the community experiment with different approaches organically
+  - Let the community experiment with different approaches organically
 - **Disadvantages**: 
   - Delays the benefits of standardization for tooling and interoperability
   - May result in more entrenched ad-hoc solutions that are harder to migrate later
@@ -572,48 +572,6 @@ Another alternative is to not create any standardized policy store specification
 While waiting has some merit, the current pain points around policy organization, version control, and tooling integration suggest that standardization would provide immediate value to the Cedar community.
 
 The proposed folder/archive approach strikes a balance between developer experience, portability, and standardization.
-
-## Implementation Considerations
-
-### Tooling Requirements
-
-To support the policy store specification, the following tooling should be developed:
-
-#### Policy Store Validator
-- Validate directory structure and file naming conventions
-- Check policy syntax and schema compliance
-- Verify cross-references between policies, templates, and entities
-- Validate metadata.json against the JSON schema
-
-#### Format Conversion Tools
-- Convert between directory and archive formats
-- Import/export from existing policy storage formats
-- Migrate from the original JSON-based proposal to the new structure
-
-#### Development Tools
-- IDE plugins for policy store project structure
-- Syntax highlighting and validation for Cedar files
-- Policy store project templates and scaffolding
-
-### Backward Compatibility
-
-The specification should include guidance for:
-- Migrating from existing ad-hoc policy storage approaches
-- Supporting applications that need to maintain both old and new formats during transition
-- Deprecation timeline for any existing Cedar tooling that assumes different formats
-
-### Security Considerations
-
-- **File permissions**: Recommendations for securing policy store files and directories
-- **Archive integrity**: Checksums or signatures for policy store archives
-- **Access control**: Guidelines for controlling access to policy store components
-- **Validation**: Requirements for validating policy store contents before deployment
-
-### Performance Considerations
-
-- **Loading strategies**: Recommendations for efficiently loading large policy stores
-- **Caching**: Guidelines for caching parsed policies and metadata
-- **Incremental updates**: Support for updating individual policies without reloading entire stores
 
 ## Unresolved questions
 
