@@ -6,7 +6,7 @@ The demo plugin implements token-based access control ("TBAC") into [OpenSearch]
 
 ### Assumptions
 
-- Assume the OpenSearch index `Students` is made up of the following documents:
+- Assume the OpenSearch index `students` is made up of the following documents:
 
 ```
 [
@@ -20,7 +20,7 @@ The demo plugin implements token-based access control ("TBAC") into [OpenSearch]
 
 ### Cedar Schema
 
-Schema includes a `Students` resource:
+Schema includes a `students` resource:
 
 ```
 {
@@ -44,12 +44,13 @@ Schema includes a `Students` resource:
 ```
 @id("allow_student_access_to_admissions")
 permit(
-    principal in Jans::Role::"AdmissionsCounselor",
+    principal,
     action in Jans::Action::"Search",
-    resource is Jans::Student
+    resource is Jans::student
 )
 when {
-    resource.grad_year < 2026 
+  resource.grad_year < 2026 ||
+  principal in Jans::Role::"AdmissionsCounselor"
 };
 ```
 
@@ -66,7 +67,7 @@ if necessary for your IDP.
 
 ### How to use it in practice
 
-With the plugin installed and configured in this manner, issuing a search to `/Students/_search` with parameters:
+With the plugin installed and configured in this manner, issuing a search to `/students/_search` with parameters:
 
 ```
 {
@@ -120,7 +121,7 @@ As long as the underlying IDP user is **not** an _AdmissionsCounselor_ will resu
   },
   "ext" : {
     "cedarling" : {
-      "average_decision_time" : 0.1,
+      "average_decision_time" : 3,
       "authorized_hits_count" : 2
     }
   }
