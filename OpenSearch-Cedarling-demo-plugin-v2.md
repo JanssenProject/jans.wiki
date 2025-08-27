@@ -42,7 +42,7 @@ Schema includes a `students` resource:
 
 
 ```
-@id("allow_student_access_to_admissions")
+@id("Show all students, and also applicants to admissions Counselors")
 permit(
     principal,
     action in Jans::Action::"Search",
