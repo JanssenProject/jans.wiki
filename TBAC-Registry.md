@@ -237,7 +237,11 @@ graph TB
     TR --> TDB
     CR --> ADB
     
-    All services --> CACHE
+    PE --> CACHE
+    CA --> CACHE
+    WF --> CACHE
+    TR --> CACHE
+    CR --> CACHE
     TR --> PKI
     WF --> IAM
 ```
