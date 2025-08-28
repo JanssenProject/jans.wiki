@@ -868,3 +868,219 @@ interface ComplianceViolation {
 - Supports regulatory requirements for access control governance
 
 This design provides a comprehensive, scalable, and secure foundation for enterprise TBAC adoption while maintaining the formal verification guarantees that make Cedar uniquely powerful for authorization policy management.
+
+# Implementation Plan
+
+- [ ] 1. Set up project structure and core interfaces
+  - Create directory structure for microservices (policy-extraction, capability-analysis, workflow-engine, token-registry, compliance-service)
+  - Define TypeScript interfaces for core data models (Capability, TokenType, TokenIssuer, UniversalSecurityStatement)
+  - Create shared types and enums for status, risk levels, and compliance frameworks
+  - Set up API gateway configuration and service discovery
+  - _Requirements: 1.1, 1.2, 1.3_
+
+- [ ] 2. Implement Cedar policy parsing and capability extraction
+- [ ] 2.1 Create Cedar policy parser integration
+  - Write Cedar policy parser wrapper that integrates with Cedar's native parsing capabilities
+  - Implement action+resource extraction logic from parsed Cedar policies
+  - Create capability identification and semantic URI generation
+  - Write unit tests for policy parsing accuracy and capability extraction
+  - _Requirements: 1.1, 1.3_
+
+- [ ] 2.2 Implement real-time policy validation and feedback
+  - Create policy validation service that provides immediate feedback on syntax errors and logical conflicts
+  - Implement security issue detection for overly permissive policies and potential violations
+  - Write validation result formatting and recommendation generation
+  - Create unit tests for validation accuracy and feedback quality
+  - _Requirements: 1.4_
+
+- [ ] 2.3 Implement preliminary security classification
+  - Write security classification engine that analyzes resource types and action patterns
+  - Create mapping logic for identifying sensitive data and high-risk operations
+  - Implement preliminary risk scoring based on capability patterns
+  - Write unit tests for classification accuracy and risk assessment
+  - _Requirements: 1.4, 1.6_
+
+- [ ] 3. Create capability database and management system
+- [ ] 3.1 Implement capability database schema
+  - Write database migration scripts for capabilities, approval history, and metadata tables
+  - Create database indexes for performance optimization on searches and filtering
+  - Implement database connection pooling and transaction management
+  - Write unit tests for database operations and data integrity
+  - _Requirements: 1.5, 1.6_
+
+- [ ] 3.2 Implement capability CRUD operations and search
+  - Create capability repository with create, read, update, delete operations
+  - Implement advanced search functionality with filtering by status, risk level, and security classifications
+  - Write capability versioning logic that preserves previous versions
+  - Create unit tests for repository operations and search accuracy
+  - _Requirements: 1.5, 5.1, 5.2_
+
+- [ ] 3.3 Implement capability lifecycle management
+  - Write status transition logic with validation rules for each state change
+  - Create lifecycle state enforcement that prevents invalid transitions
+  - Implement automated status updates based on approval workflows
+  - Write unit tests for lifecycle management and state validation
+  - _Requirements: 6.1, 6.2, 6.3_
+
+- [ ] 4. Implement automated security classification and compliance mapping
+- [ ] 4.1 Create security framework classification engine
+  - Write classification logic that maps capabilities to specific security requirements (SOC 2 CC6.1, ISO 27001 A.9.1.2)
+  - Implement pattern matching for identifying compliance-relevant capabilities
+  - Create security requirement database with framework mappings
+  - Write unit tests for classification accuracy and framework mapping
+  - _Requirements: 2.2, 2.3_
+
+- [ ] 4.2 Implement universal security statement management
+  - Create universal security statement repository with Cedar-based formal expressions
+  - Write verification engine that checks capabilities against universal statements using Cedar Analysis
+  - Implement automated compliance verification with mathematical proof generation
+  - Write unit tests for statement verification and compliance checking
+  - _Requirements: 4.1, 4.2_
+
+- [ ] 4.3 Implement risk assessment and dependency analysis
+  - Write external system dependency identification from Cedar policies
+  - Create risk assessment engine that evaluates system interaction risks and cross-domain security boundaries
+  - Implement dependency graph generation and conflict detection
+  - Write unit tests for dependency analysis and risk calculation
+  - _Requirements: 3.1, 3.2, 3.5, 3.6, 3.7_
+
+- [ ] 5. Create approval workflow engine
+- [ ] 5.1 Implement peer review workflow system
+  - Write peer review assignment logic and notification system
+  - Create review interface for developers to validate extracted capabilities and security classifications
+  - Implement review completion tracking and approval collection
+  - Write unit tests for review workflow and approval logic
+  - _Requirements: 2.3_
+
+- [ ] 5.2 Implement CISO review routing and preferences
+  - Create CISO preference configuration system for security requirement-based routing
+  - Write routing logic that sends capabilities to CISO based on configured criteria (e.g., SOC 2 CC6.1)
+  - Implement delegation system for non-critical approvals
+  - Write unit tests for routing logic and preference handling
+  - _Requirements: 2.4, 9.1, 9.2, 9.4, 9.5_
+
+- [ ] 5.3 Implement approval decision processing
+  - Write approval decision handling with detailed feedback for rejections
+  - Create capability activation logic upon successful approval
+  - Implement notification system for approval status changes
+  - Write unit tests for decision processing and activation workflows
+  - _Requirements: 2.5, 2.6_
+
+- [ ] 6. Implement token registry and management system
+- [ ] 6.1 Create token type registration and validation
+  - Write token type repository with support for JWT, X.509, HTTP signatures, and Verifiable Credentials
+  - Implement validation schema management and claim structure definition
+  - Create cryptographic requirement specification and validation
+  - Write unit tests for token type registration and validation schema
+  - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5_
+
+- [ ] 6.2 Implement token issuer management
+  - Create token issuer repository with domain validation and trust configuration
+  - Write issuer authorization logic for capability-specific restrictions
+  - Implement cross-domain federation and trust relationship management
+  - Write unit tests for issuer management and trust validation
+  - _Requirements: 11.1, 11.2, 11.3_
+
+- [ ] 6.3 Implement token validation and verification
+  - Write token validation engine that verifies cryptographic signatures and claim structures
+  - Create issuer trust verification and capability authorization checking
+  - Implement token revocation and issuer credential management
+  - Write unit tests for token validation and security verification
+  - _Requirements: 11.4, 11.5_
+
+- [ ] 7. Integrate Cedar Analysis tools for formal verification
+- [ ] 7.1 Implement Cedar Analysis CLI integration
+  - Write integration wrapper for Cedar Symbolic Compiler and Analysis CLI
+  - Create policy set export functionality compatible with Cedar Analysis tools
+  - Implement automated policy comparison and conflict detection
+  - Write unit tests for Cedar Analysis integration and result processing
+  - _Requirements: 8.1, 8.2, 8.3_
+
+- [ ] 7.2 Implement formal verification and analysis reporting
+  - Write analysis result processing and issue categorization (shadowed permits, impossible conditions)
+  - Create detailed analysis reports with policy equivalence and permission change detection
+  - Implement security implication analysis and recommendation generation
+  - Write unit tests for analysis reporting and security assessment
+  - _Requirements: 8.4, 8.5_
+
+- [ ] 8. Create compliance and audit system
+- [ ] 8.1 Implement policy aggregation and historical tracking
+  - Write policy aggregation service that combines all active Cedar policies from approved capabilities
+  - Create point-in-time policy retrieval with historical versioning
+  - Implement policy export in multiple formats (Cedar syntax, JSON, structured data)
+  - Write unit tests for aggregation accuracy and historical consistency
+  - _Requirements: 7.1, 7.2, 7.5_
+
+- [ ] 8.2 Implement audit trail and compliance reporting
+  - Create comprehensive audit logging for all capability and token operations
+  - Write compliance report generation for specific security frameworks (SOC 2, ISO 27001)
+  - Implement audit trail queries and filtering capabilities
+  - Write unit tests for audit accuracy and compliance report generation
+  - _Requirements: 7.3, 7.4, 12.1, 12.2, 12.3, 12.4, 12.5_
+
+- [ ] 9. Implement API gateway and external interfaces
+- [ ] 9.1 Create REST APIs for capability management
+  - Write REST endpoints for capability search, retrieval, and lifecycle management
+  - Implement API authentication and authorization with role-based access control
+  - Create API documentation and OpenAPI specifications
+  - Write integration tests for API functionality and security
+  - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5_
+
+- [ ] 9.2 Create REST APIs for token registry operations
+  - Write REST endpoints for token type and issuer management
+  - Implement token validation APIs for runtime capability authorization
+  - Create bulk export APIs for compliance systems and AI agents
+  - Write integration tests for token registry APIs and validation
+  - _Requirements: 5.4, 10.1, 11.1_
+
+- [ ] 9.3 Implement compliance and analysis APIs
+  - Write REST endpoints for universal security statement management and compliance verification
+  - Create policy aggregation APIs with historical query support
+  - Implement Cedar Analysis integration APIs for automated policy analysis
+  - Write integration tests for compliance APIs and formal verification
+  - _Requirements: 4.1, 7.1, 8.1_
+
+- [ ] 10. Implement caching and performance optimization
+- [ ] 10.1 Create Redis caching layer
+  - Write Redis integration with caching strategies for capabilities, token types, and validation results
+  - Implement cache invalidation logic for data consistency
+  - Create cache warming strategies for frequently accessed data
+  - Write unit tests for cache operations and consistency
+  - _Requirements: Performance optimization for all operations_
+
+- [ ] 10.2 Implement database performance optimization
+  - Create database indexes for search performance optimization
+  - Write query optimization for complex capability searches and dependency analysis
+  - Implement connection pooling and transaction optimization
+  - Write performance tests for database operations under load
+  - _Requirements: Performance optimization for search and analysis_
+
+- [ ] 11. Create monitoring and observability
+- [ ] 11.1 Implement application monitoring and metrics
+  - Write metrics collection for API performance, policy extraction success rates, and approval workflow timing
+  - Create health check endpoints for all microservices
+  - Implement distributed tracing for request flow analysis
+  - Write monitoring dashboards for system health and performance
+  - _Requirements: System reliability and performance monitoring_
+
+- [ ] 11.2 Implement security monitoring and alerting
+  - Write security event logging for failed token validations, policy violations, and unauthorized access attempts
+  - Create alerting for high-risk capability approvals and compliance violations
+  - Implement anomaly detection for unusual capability patterns
+  - Write security dashboards for threat monitoring and incident response
+  - _Requirements: Security monitoring and threat detection_
+
+- [ ] 12. Create deployment and configuration management
+- [ ] 12.1 Implement containerization and orchestration
+  - Write Docker containers for all microservices with optimized images
+  - Create Kubernetes deployment manifests with service discovery and load balancing
+  - Implement configuration management with environment-specific settings
+  - Write deployment scripts and CI/CD pipeline configuration
+  - _Requirements: Production deployment and scalability_
+
+- [ ] 12.2 Implement backup and disaster recovery
+  - Write database backup strategies with point-in-time recovery
+  - Create data migration scripts for schema updates
+  - Implement disaster recovery procedures and testing
+  - Write operational runbooks for system maintenance and troubleshooting
+  - _Requirements: Data protection and business continuity_
