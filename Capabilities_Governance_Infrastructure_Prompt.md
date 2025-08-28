@@ -65,21 +65,6 @@ In order for TBAC adoption, what kind of new governance tools will be needed by 
 - Capability sprawl detection and cleanup recommendations
 - Evidence validation status monitoring
 
-## TBAC Definition
+## Feedback from Customer perspective
 
-Token Based Access Control ("TBAC") specifies that the domain authorize a capability if supported by evidence. A capability is an action or set of actions on a resource or set of resources. 
-
-## Evidence Types
-- Signed JWT Tokens
-- X.509 Certificates
-- HTTP Message + signature
-- Verifiable Credentials (JSON-LD proof…)
-
-## Cedar Policy Engine
-Cedar is a policy express language and engine with positive properties:
-- Formal verification capabilities
-- Fast evaluation engine – embeddable
-- Human-readable policy syntax
-- CNCF candidate project
-- Used by Amazon Verified Permission ("AVP")
-
+As an enterprise customer evaluating the TBAC Registry and Catalog solution, this feedback provides an assessment of implementation feasibility, risks, and recommendations for successful enterprise adoption at scale.
