@@ -1,27 +1,9 @@
-# Token Based Access Control (TBAC) Analysis
-
-Token Based Access Control ("TBAC") specifies that the domain authorize a capability if supported by evidence. A capability is an action or set of actions on a resource or set of resources. 
-
-## Evidence Types
-- Signed JWT Tokens
-- X.509 Certificates
-- HTTP Message + signature
-- Verifiable Credentials (JSON-LD proof…)
-
-## Cedar Policy Engine
-Cedar is a policy express language and engine with positive properties:
-- Formal verification capabilities
-- Fast evaluation engine – embeddable
-- Human-readable policy syntax
-- CNCF candidate project
-- Used by Amazon Verified Permission ("AVP")
+# New Governance Tools Needed for Capabilities v. Identity access control
 
 Using Cedar we can use formal reasoning to make universal statements about the future. But while capabilities based access control might be better, enterprise IT practices don't have a way to govern capabilities. At the same time, they have a long history of using identity to govern, and IGA tools like Sailpoint and Savyint are encumbents and want to see little change.
 
 ## Question
 In order for TBAC adoption, what kind of new governance tools will be needed by enterprise IT departments?
-
-## Required Governance Tools
 
 ### Capability Lifecycle Management Tools
 
@@ -82,3 +64,23 @@ In order for TBAC adoption, what kind of new governance tools will be needed by 
 - Regulatory compliance reporting (SOX, GDPR, etc.)
 - Capability sprawl detection and cleanup recommendations
 - Evidence validation status monitoring
+
+## TBAC Definition
+
+Token Based Access Control ("TBAC") specifies that the domain authorize a capability if supported by evidence. A capability is an action or set of actions on a resource or set of resources. 
+
+## Evidence Types
+- Signed JWT Tokens
+- X.509 Certificates
+- HTTP Message + signature
+- Verifiable Credentials (JSON-LD proof…)
+
+## Cedar Policy Engine
+Cedar is a policy express language and engine with positive properties:
+- Formal verification capabilities
+- Fast evaluation engine – embeddable
+- Human-readable policy syntax
+- CNCF candidate project
+- Used by Amazon Verified Permission ("AVP")
+
+
