@@ -1,3 +1,5 @@
+Original Prompt: [New Governance Tools Needed for Capabilities v. Identity access control](https://github.com/JanssenProject/jans/wiki/Capabilities_Governance_Infrastructure_Prompt)
+
 # Requirements Document
 
 ## Introduction
