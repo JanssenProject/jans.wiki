@@ -1,6 +1,6 @@
 # New Governance Tools Needed for Capabilities v. Identity access control
 
-Using Cedar we can use formal reasoning to make universal statements about the future. But while capabilities based access control might be better, enterprise IT practices don't have a way to govern capabilities. At the same time, they have a long history of using identity to govern, and IGA tools like Sailpoint and Savyint are encumbents and want to see little change.
+While capabilities based access control might be better, enterprise IT practices don't have a way to govern capabilities. At the same time, they have a long history of using identity to govern, and IGA tools like Sailpoint and Savyint are encumbents and want to see little change.
 
 ## Question
 In order for TBAC adoption, what kind of new governance tools will be needed by enterprise IT departments?
