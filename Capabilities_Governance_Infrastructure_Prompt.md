@@ -85,7 +85,7 @@ First-class support for different token types (JWT, X.509, Verifiable Credential
 ## Major Implementation Concerns
 
 ### Complexity and Learning Curve
-**Issue**: This system introduces significant complexity - developers need to understand Cedar policies, security teams need to configure universal security statements, and business analysts need to maintain function mappings.
+**Issue**: This system introduces significant complexity - **developers need to understand Cedar policies**, **security teams need to configure universal security statements**.
 
 **Enterprise Reality**: Most organizations struggle with simpler RBAC systems. The cognitive load here could be overwhelming, especially during migration from existing systems.
 
