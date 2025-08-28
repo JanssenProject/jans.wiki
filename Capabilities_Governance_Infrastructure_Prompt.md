@@ -7,60 +7,60 @@ In order for TBAC adoption, what kind of new governance tools will be needed by 
 
 ### Capability Lifecycle Management Tools
 
-**Capability Registry & Catalog**
+**1. Capability Registry & Catalog**
 - Central repository for defining, versioning, and discovering capabilities
 - Semantic mapping between business functions and technical capabilities
 - Dependency tracking between capabilities and resources
 
-**Capability Composition Engine**
+**2. Capability Composition Engine**
 - Tools to bundle granular capabilities into meaningful business roles
 - Policy templates for common capability patterns
 - Automated capability inheritance and delegation rules
 
 ### Evidence Management & Verification
 
-**Token Lifecycle Management**
+**3. Token Lifecycle Management**
 - Automated JWT/credential issuance, renewal, and revocation
 - Multi-issuer token orchestration
 - Evidence chain validation and audit trails
 
-**Trust Framework Administration**
+**4. Trust Framework Administration**
 - Certificate authority integration and management
 - Verifiable credential schema governance
 - Cross-domain trust relationship configuration
 
 ### Policy Authoring & Governance
 
-**Cedar Policy Development Environment**
+**5. Cedar Policy Development Environment**
 - Visual policy builders for non-technical stakeholders
 - Policy simulation and testing frameworks
 - Formal verification integration for policy correctness
 
-**Policy Lifecycle Management**
+**6. Policy Lifecycle Management**
 - Version control and change management for Cedar policies
 - Impact analysis tools (what changes when a policy updates)
 - Automated policy compliance checking against regulatory frameworks
 
 ### Migration & Integration Tools
 
-**IAM-to-TBAC Bridge**
+**7. IAM-to-TBAC Bridge**
 - Role-to-capability mapping utilities
 - Gradual migration pathways from RBAC to TBAC
 - Integration adapters for existing IGA tools (SailPoint, Saviynt)
 
-**Governance Workflow Engines**
+**8. Governance Workflow Engines**
 - Approval workflows for capability grants
 - Automated compliance reporting
 - Risk assessment integration for capability combinations
 
 ### Monitoring & Analytics
 
-**Capability Usage Analytics**
+**9. Capability Usage Analytics**
 - Real-time capability utilization monitoring
 - Anomaly detection for unusual capability patterns
 - Business impact analysis of capability changes
 
-**Audit & Compliance Dashboards**
+**10. Audit & Compliance Dashboards**
 - Regulatory compliance reporting (SOX, GDPR, etc.)
 - Capability sprawl detection and cleanup recommendations
 - Evidence validation status monitoring
