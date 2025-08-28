@@ -65,9 +65,7 @@ In order for TBAC adoption, what kind of new governance tools will be needed by 
 - Capability sprawl detection and cleanup recommendations
 - Evidence validation status monitoring
 
-## Feedback from Customer perspective
-
-# Enterprise Customer Feedback: TBAC Registry and Catalog
+# Feedback from generated AI Customer: TBAC Registry and Catalog
 
 ## Executive Summary
 
