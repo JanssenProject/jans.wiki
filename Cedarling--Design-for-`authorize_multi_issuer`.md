@@ -256,7 +256,7 @@ entity TokenCollection = {
   // Format: {issuer_domain}_{token_type_simplified}
   "dolphin_sea_access_token": Token,           // Single joined access token from idp.dolphin.sea
   "dolphin_sea_id_token": Token,               // Single joined ID token from idp.dolphin.sea  
-  "google_com_access_token": Token,                // Single joined access token from accounts.google.com
+  "google_com_access_token": Token,            // Single joined access token from accounts.google.com
   "acme_dolphin_token": Token,                 // Single joined Acme::DolphinToken from idp.dolphin.sea
   "total_token_count": Long,
 };
