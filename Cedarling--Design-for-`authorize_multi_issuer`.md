@@ -39,7 +39,7 @@ The solution introduces a new `authorize_multi_issuer` method that accepts an ar
 1. WHEN multiple tokens are provided THEN policies SHALL have access to a flattened token collection context with predictable field names
 2. WHEN policies reference token-specific attributes THEN the system SHALL provide access via syntax like `context.token_collection.dolphin_sea_access_token.claims.scope`
 3. WHEN policies need to validate token combinations THEN the system SHALL support cross-token validation using the flattened structure
-4. WHEN policies check for token existence THEN the system SHALL support syntax like `context.token_collection has "google_access_token"`
+4. WHEN policies check for token existence THEN the system SHALL support syntax like `context.token_collection has "google_com_access_token"`
 
 ### Requirement 4: Token Array API Design
 
@@ -61,7 +61,7 @@ The solution introduces a new `authorize_multi_issuer` method that accepts an ar
 1. WHEN tokens are processed THEN the system SHALL create Cedar entities dynamically based on the mapping string without requiring pre-defined entity types
 2. WHEN multiple tokens of the same type from the same issuer are provided THEN the system SHALL join them into a single entity with aggregated claims
 3. WHEN joining tokens THEN the system SHALL merge compatible claims (like scopes), preserve common claims, use latest expiration time, and use earliest issued time
-4. WHEN creating token collections THEN the system SHALL use flattened naming convention like `{issuer_domain}_{token_type_simplified}` (e.g., "dolphin_sea_access_token", "google_id_token")
+4. WHEN creating token collections THEN the system SHALL use flattened naming convention like `{issuer_domain}_{token_type_simplified}` (e.g., "dolphin_sea_access_token", "google_com_id_token")
 
 ### Requirement 6: Error Handling and Validation
 
@@ -256,7 +256,7 @@ entity TokenCollection = {
   // Format: {issuer_domain}_{token_type_simplified}
   "dolphin_sea_access_token": Token,           // Single joined access token from idp.dolphin.sea
   "dolphin_sea_id_token": Token,               // Single joined ID token from idp.dolphin.sea  
-  "google_access_token": Token,                // Single joined access token from accounts.google.com
+  "google_com_access_token": Token,                // Single joined access token from accounts.google.com
   "acme_dolphin_token": Token,                 // Single joined Acme::DolphinToken from idp.dolphin.sea
   "total_token_count": Long,
 };
@@ -309,9 +309,9 @@ permit(
   action == Jans::Action::"ReadProfile",
   resource
 ) when {
-  context.token_collection has "google_access_token" &&
-  context.token_collection.google_access_token.claims has "scope" &&
-  "read:profile" in context.token_collection.google_access_token.claims.scope
+  context.token_collection has "google_com_access_token" &&
+  context.token_collection.google_com_access_token.claims has "scope" &&
+  "read:profile" in context.token_collection.google_com_access_token.claims.scope
 };
 ```
 
@@ -325,9 +325,9 @@ permit(
   resource
 ) when {
   // Check if any access token has write:documents scope
-  (context.token_collection has "google_access_token" &&
-   context.token_collection.google_access_token.claims has "scope" &&
-   "write:documents" in context.token_collection.google_access_token.claims.scope) ||
+  (context.token_collection has "google_com_access_token" &&
+   context.token_collection.google_com_access_token.claims has "scope" &&
+   "write:documents" in context.token_collection.google_com_access_token.claims.scope) ||
   (context.token_collection has "corp_access_token" &&
    context.token_collection.corp_access_token.claims has "scope" &&
    "write:documents" in context.token_collection.corp_access_token.claims.scope)
@@ -343,10 +343,10 @@ permit(
   action == Jans::Action::"ManageCalendar",
   resource
 ) when {
-  context.token_collection has "google_access_token" &&
-  context.token_collection.google_access_token.claims has "scope" &&
-  "read:calendar" in context.token_collection.google_access_token.claims.scope &&
-  "write:calendar" in context.token_collection.google_access_token.claims.scope
+  context.token_collection has "google_com_access_token" &&
+  context.token_collection.google_com_access_token.claims has "scope" &&
+  "read:calendar" in context.token_collection.google_com_access_token.claims.scope &&
+  "write:calendar" in context.token_collection.google_com_access_token.claims.scope
 };
 ```
 
