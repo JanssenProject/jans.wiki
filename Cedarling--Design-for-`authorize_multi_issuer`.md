@@ -4,6 +4,16 @@
 
 The `authorize_multi_issuer` interface implements a Cedar-based authorization system that processes multiple JWT tokens from various issuers in a single request. The system addresses the current Cedarling limitation of accepting only one token per type by introducing a flexible, extensible architecture that handles arbitrary token mappings without pre-defining entity types.
 
+**Complete Interface Structure:**
+```typescript
+interface AuthorizeMultiIssuerRequest {
+  tokens: TokenInput[];        // Array of JWT tokens with explicit type mappings
+  resource?: ResourceContext;  // Optional resource being accessed
+  action?: string;            // Optional action being performed
+  context?: string;           // Optional additional context for policy evaluation
+}
+```
+
 **Key Technical Approach:**
 - **Three-Phase Validation**: Signature verification → Content validation → Status checking
 - **Dynamic Entity Creation**: Creates Cedar entities based on token mapping strings (e.g., "Acme::DolphinToken")  
@@ -11,7 +21,7 @@ The `authorize_multi_issuer` interface implements a Cedar-based authorization sy
 - **Secure Field Naming**: Uses trusted issuer metadata for predictable, secure token collection naming
 - **Schema Flexibility**: Operates schema-less with Set of String defaults, or with enhanced typing when Cedar schema is defined
 
-### Example Input JSON
+### Example TokenInput[] JSON
 
 Developer sends an Array of all the tokens:
 
