@@ -4,7 +4,7 @@
 
 The authorize_multi_issuer interface is a Cedar-based authorization system that processes multiple JWT tokens from various issuers and maps them to Cedar entities for policy evaluation. The system is designed to be flexible and extensible, handling arbitrary token mappings (like "Acme::DolphinToken") without pre-defining all possible token types.
 
-The interface accepts an array of token objects, validates them through a three-phase process (signature, content, status), extracts claims, and creates individual Cedar entities for each token. The system then joins tokens of the same type from the same issuer, aggregating compatible claims (like scopes) while preserving common claims, to create a single queryable token entity per issuer/type combination.
+The interface accepts an array of token objects, validates them through a three-phase process (signature, content, status), extracts claims, and creates individual Cedar entities for each token. The system then joins tokens of the same type from the same issuer, combining all claims into Sets (of strings by default, or proper data types when schema is defined), to create a single queryable token entity per issuer/type combination.
 
 ### Example Input JSON
 
@@ -72,6 +72,7 @@ interface AuthorizeMultiIssuerRequest {
 - Perform three-phase token validation
 - Handle validation failures gracefully
 - Extract raw claims without interpretation
+- Auto-discover issuer metadata when needed
 
 **Three-Phase Validation Process:**
 
@@ -79,11 +80,17 @@ interface AuthorizeMultiIssuerRequest {
 2. **Content Validation**: Check standard JWT claims (`exp`, `nbf`, `iat`, time-based constraints)
 3. **Status Check**: Validate against OAuth Status List JWT to ensure token is active and not revoked
 
+**Issuer Auto-Discovery:**
+- When encountering a new issuer, automatically fetch OpenID Connect Discovery metadata
+- Cache discovered metadata in Trusted Issuer configuration
+- Use discovered issuer information for naming and validation
+
 **Failure Handling:**
 - Log specific validation failures with detailed explanations
 - Continue processing remaining tokens when individual tokens fail
 - Exclude failed tokens from Cedar entity mapping and memory
 - Do not block execution due to individual token failures
+- Gracefully handle discovery failures by falling back to domain-based naming
 
 ### Dynamic Entity Factory
 
@@ -91,12 +98,20 @@ interface AuthorizeMultiIssuerRequest {
 - Create Cedar entities for any token mapping type
 - Convert JWT claims to Cedar-compatible attributes
 - Handle unknown/custom token types dynamically
+- Properly map multi-valued claims to Cedar Sets
 
 **Key Features:**
 - No pre-defined entity types - creates entities based on mapping string
-- Preserves all JWT claims as entity attributes
+- Preserves all JWT claims as entity tags with appropriate types
+- Converts multi-valued claims (scope, aud, etc.) to Cedar Sets
+- Stores single-valued claims as appropriate primitive types (String, Long, Boolean)
 - Handles arbitrary claim structures
 - Creates joined token entities with predictable field names
+
+**Claim Type Mapping:**
+- **Without Schema**: All claims → Cedar Set of String (provides consistent interface)
+- **With Schema**: Claims can use specific types (DateTime, Long, Boolean, etc.) as defined in the schema
+- **Conversion**: All JWT claim values are converted to strings and stored in Sets, even single values
 
 ### Token Collection Builder
 
@@ -109,7 +124,7 @@ interface AuthorizeMultiIssuerRequest {
 **Key Features:**
 - Groups tokens by issuer (e.g., all tokens with `iss` "idp.dolphin.sea" together)
 - Joins tokens of the same type from the same issuer into single entities
-- Aggregates compatible claims (like scopes) while preserving common claims
+- Combines all claims into Sets using union operations, preserving all values
 - Creates flattened field names for ergonomic policy syntax
 - Continues joining with valid tokens even if some tokens fail validation
 - Supports N tokens of any type
@@ -118,7 +133,12 @@ interface AuthorizeMultiIssuerRequest {
 
 ### Dynamic Cedar Entity Approach
 
-Instead of pre-defining entity types, the system creates Cedar entities dynamically based on the token mapping. This allows for arbitrary token types like "Acme::DolphinToken" without schema modifications.
+The system creates Cedar entities dynamically based on token mapping without requiring predefined entity types. This enables support for arbitrary token types like "Acme::DolphinToken" while maintaining flexibility for different deployment scenarios.
+
+**Schema Flexibility:**
+- **Optional Schema**: System operates without predefined schema, storing all claims as Sets of strings
+- **Enhanced Schema Mode**: When Cedar schema is defined, enables proper data type casting (DateTime, Long, Boolean)
+- **Migration Path**: Start schema-less for rapid development, add schema later for production type safety
 
 ### Generic Token Entity Structure
 
@@ -127,54 +147,91 @@ Each token becomes a Cedar entity with this flexible structure:
 ```cedar
 entity Token = {
   "token_type": String,                  // e.g., "Jans::Access_Token", "Acme::DolphinToken"
-  "jti": String,                         // Unique identifier for this token instance, hopefully the `jti`
+  "jti": String,                         // Unique token identifier for instance
   "issuer": String,                      // JWT issuer claim
-  "claims": Record,                      // All JWT claims as a Record (dynamic key-value pairs)
   "validated_at": Long,                  // Timestamp when token was validated
-};
+} tags String;
 ```
 
 **Accessing Token Claims:**
-JWT claims are stored in the claims Record and can be accessed directly:
-- `context.tokens.google_access_token.claims.scope` - Access scope claim
-- `context.tokens.google_access_token.claims.exp` - Access expiration claim
-- `context.tokens.google_access_token.claims.location` - Access location claim
+JWT claims are stored as tags on the Token entity. **By default, all claims are stored as Sets of strings** to provide a consistent interface for developers, regardless of whether the claim has zero, one, or multiple values:
+
+**All Claims (stored as Set of String):**
+- `context.tokens.acme_access_token.hasTag("scope") && context.tokens.acme_access_token.tag("scope").contains("read:profile")` - Check if scope set contains specific value
+- `context.tokens.acme_access_token.hasTag("aud") && context.tokens.acme_access_token.tag("aud").contains("my-client-id")` - Check if audience set contains client ID
+- `context.tokens.acme_access_token.hasTag("sub") && context.tokens.acme_access_token.tag("sub").contains("user123")` - Check subject (single-value set)
+- `context.tokens.acme_access_token.hasTag("location") && context.tokens.acme_access_token.tag("location").contains("miami")` - Check location claim (single-value set)
+
+**Note:** If a Cedar schema is defined for the Token entity, specific claim type mappings can be used (e.g., DateTime for time-based claims), but without a schema, all claims default to Set of String for consistency.
 
 ### Token Collection Context
 
-The Cedar context contains flattened collections with predictable naming for ergonomic policy syntax:
+The Cedar context contains flattened collections using the domain name of the issuer and token type from the Cedar mapping to create predictable naming:
 
 ```cedar
 entity Tokens = {
-  // Format: {issuer_domain}_{token_type_simplified}
-  "dolphin_sea_access_token": Token,           // Single joined access token from idp.dolphin.sea
-  "dolphin_sea_id_token": Token,               // Single joined ID token from idp.dolphin.sea  
-  "google_com_access_token": Token,            // Single joined access token from accounts.google.com
-  "acme_dolphin_token": Token,                 // Single joined Acme::DolphinToken from idp.dolphin.sea
+  // Format: {trusted_issuer_name}_{token_type_simplified}
+  "acme_access_token": Token,                      // Single joined access token from Acme
+  "acme_id_token": Token,                          // Single joined ID token from Acme
+  "dolphin_access_token": Token,                   // Single joined access token from Dolphin
+  "dolphin_acme_dolphin_token": Token,             // Single joined Acme::DolphinToken from Dolphin
   "total_token_count": Long,
 };
 ```
 
-### Field Naming Convention
+### Field Naming Convention Algorithm
 
-The Token Collection Builder creates predictable field names using this pattern:
-- `{issuer_domain}_{token_type_simplified}`
+The Token Collection Builder creates predictable field names using a deterministic algorithm that combines issuer domain and token type information:
 
-Examples:
-- `idp.dolphin.sea` + `Jans::Access_Token` → `dolphin_sea_access_token`
-- `accounts.google.com` + `Jans::Id_Token` → `google_id_token`
-- `idp.dolphin.sea` + `Acme::DolphinToken` → `dolphin_sea_acme_dolphin_token`
+**Pattern:** `{issuer}_{token_type}`
+
+#### Issuer Name Resolution Algorithm:
+1. **Look up issuer in Trusted Issuer metadata.**  The `iss` claim is returned in the `.well-known/openid_configuration` response from the trusted issuer, which is fetched on startup.
+2. **If the Issuer is found in the Trusted Issuers metadata, use the `name` field** as the issuer prefix 
+   - If not found in Trusted Issuers, use the issuer as specified in the Token exactly. 
+3. **Convert to lowercase and replace spaces/special chars with underscores** for Cedar compatibility
+   - Remove protocol and path, replace dots with underscores, convert to lowercase
+
+#### Token Type Simplification Algorithm:
+1. **Extract from mapping field** (e.g., "Jans::Access_Token", "Acme::DolphinToken")
+2. **Split by namespace separator** ("::")
+3. **Process each part:**
+   - Convert to lowercase
+   - Keep underscores in token type names
+   - Use only the last entity name
+
+#### Complete Examples:
+
+| JWT Issuer | Trusted Issuer Name | Token Mapping | Issuer Simplified | Type Simplified | Final Key |
+|------------|---------------------|---------------|-------------------|-----------------|-----------|
+| `https://idp.acme.com/auth` | `"Acme"` | `Jans::Access_Token` | `acme` | `access_token` | `acme_access_token` |
+| `https://idp.acme.com/auth` | `"Acme"` | `Jans::Id_Token` | `acme` | `id_token` | `acme_id_token` |
+| `https://idp.dolphin.sea/auth` | `"Dolphin"` | `Acme::DolphinToken` | `dolphin` | `acme_dolphin_token` | `dolphin_acme_dolphin_token` |
+| `https://login.microsoftonline.com/tenant` | `"Microsoft"` | `Jans::Access_Token` | `microsoft` | `access_token` | `microsoft_access_token` |
+| `https://auth.company.internal:8443/oauth` | `"Company"` | `Custom::EmployeeToken` | `company` | `custom_employee_token` | `company_custom_employee_token` |
+
+#### Collision Handling:
+- If two different issuer/type combinations result in the same key, join the tokens into one
+- Log collision events for debugging and monitoring
+- Maintain deterministic ordering based on token processing sequence
 
 ### Token Joining Logic
 
 When multiple tokens of the same type come from the same issuer, the Token Collection Builder:
 
-1. **Merges compatible claims** (like scopes) by combining arrays or sets
-2. **Preserves common claims** (like location, subject) using the most recent value
-3. **Uses latest expiration time** (`exp`) from all joined tokens
-4. **Uses earliest issued time** (`iat`) from all joined tokens
+1. **Unions all claims** into Sets by combining all values from all tokens
+2. **Preserves all claim values** - no replacement, all values from all tokens are included in the Set
+3. **Creates comprehensive Sets** - even "single-valued" claims become Sets with multiple values if different across tokens; one single value is a set of one.
+4. **Maintains complete information** - no data loss during joining process
 5. **Creates a single joined token entity** with aggregated information
 6. **Handles validation failures** by excluding failed tokens from the join operation
+
+**Specific Joining Rules:**
+- **All claims are Sets**: Union all values from all tokens of the same type and issuer
+- **Single-valued claims**: If multiple tokens have the same claim, result in Set with multiple values (no replacement)
+- **Multi-valued claims**: Result in Sets with union of all values from all tokens
+- **Set union behavior**: All claim values are preserved and combined, maintaining complete information
+- **Consistent interface**: Developers always use `.contains()` operation regardless of claim type
 
 This enables policies to check for combined scopes across multiple tokens while maintaining clean, ergonomic syntax.
 
@@ -191,18 +248,20 @@ permit(
   action == Acme::Action::"GetFood",
   resource in Acme::Resources::"ApprovedDolphinFoods"
 ) when {
-  context has tokens.dolphin_sea_access_token.claims.location &&
-  context.tokens.dolphin_sea_access_token.claims.location == "miami"
+  context has tokens.dolphin_access_token &&
+  context.tokens.dolphin_access_token.hasTag("location") &&
+  context.tokens.dolphin_access_token.tag("location").contains("miami")
 };
 
 // Query specific token type with scope
 permit(
   principal,
-  action == Jans::Action::"ReadProfile",
-  resource
+  action == Acme::Action::"ReadProfile",
+  resource in Acme::Resource::"WikiPages"
 ) when {
-  context has tokens.google_access_token.claims.scope &&
-  context.tokens.google_access_token.claims.scope.contains("read:profile")
+  context has tokens.acme_access_token &&
+  context.tokens.acme_access_token.hasTag("scope") &&
+  context.tokens.acme_access_token.tag("scope").contains("read:wiki")
 };
 ```
 
@@ -212,14 +271,16 @@ permit(
 // Require scopes from multiple tokens (can be from different issuers)
 permit(
   principal,
-  action == Jans::Action::"WriteDocument",
+  action == Acme::Action::"VoteTradeAssociation",
   resource
 ) when {
   // Check if any access token has write:documents scope
-  (context has tokens.google_access_token.claims.scope &&
-   context.tokens.google_access_token.claims.scope.contains("write:documents")) ||
-  (context has tokens.corp_access_token.claims.scope &&
-   context.tokens.corp_access_token.claims.scope.contains("write:documents"))
+  (context has tokens.acme_access_token &&
+   context.tokens.acme_access_token.hasTag("scope") &&
+   context.tokens.acme_access_token.tag("scope").contains("write:documents")) ||
+  (context has tokens.company_access_token &&
+   context.tokens.company_access_token.hasTag("scope") &&
+   context.tokens.company_access_token.tag("scope").contains("write:documents"))
 };
 ```
 
@@ -229,12 +290,13 @@ permit(
 // Use joined tokens for combined scope checking
 permit(
   principal,
-  action == Jans::Action::"ManageCalendar",
+  action == Acme::Action::"ManageCalendar",
   resource
 ) when {
-  context has tokens.google_access_token.claims.scope &&
-  context.tokens.google_access_token.claims.scope.contains("read:calendar") &&
-  context.tokens.google_access_token.claims.scope.contains("write:calendar")
+  context has tokens.acme_access_token &&
+  context.tokens.acme_access_token.hasTag("scope") &&
+  context.tokens.acme_access_token.tag("scope").contains("read:calendar") &&
+  context.tokens.acme_access_token.tag("scope").contains("write:calendar")
 };
 ```
 
@@ -247,8 +309,9 @@ permit(
   action == Acme::Action::"SwimWithDolphins",
   resource
 ) when {
-  context has tokens.dolphin_sea_acme_dolphin_token.claims.clearance &&
-  context.tokens.dolphin_sea_acme_dolphin_token.claims.clearance == "advanced"
+  context has tokens.dolphin_acme_dolphin_token &&
+  context.tokens.dolphin_acme_dolphin_token.hasTag("clearance") &&
+  context.tokens.dolphin_acme_dolphin_token.tag("clearance").contains("advanced")
 };
 ```
 
@@ -261,32 +324,46 @@ permit(
   action == Enterprise::Action::"AccessSecureResource",
   resource
 ) when {
-  context has tokens.security_access_token.claims.security_level &&
-  context.tokens.security_access_token.claims.security_level == "high"
+  context has tokens.company_access_token &&
+  context.tokens.company_access_token.hasTag("security_level") &&
+  context.tokens.company_access_token.tag("security_level").contains("high")
 };
 ```
 
-### Time-Based and Validation Policies
+### Numeric Claims with Set of Long
 
 ```cedar
-// Ensure token is not expired
-forbid(
-  principal,
-  action,
-  resource
-) when {
-  context has tokens.dolphin_sea_access_token.claims.exp &&
-  context.tokens.dolphin_sea_access_token.claims.exp <= context.current_time
-};
-
-// Require recent authentication
+// Check if user has required clearance level (numeric)
 permit(
   principal,
-  action == Sensitive::Action::"ViewPII",
+  action == Security::Action::"AccessClassifiedData",
   resource
 ) when {
-  context has tokens.corp_id_token.claims.auth_time &&
-  (context.current_time - context.tokens.corp_id_token.claims.auth_time) < 300
+  context has tokens.gov_access_token &&
+  context.tokens.gov_access_token.hasTag("clearance_levels") &&
+  context.tokens.gov_access_token.tag("clearance_levels").containsAny([5, 6, 7])
+};
+
+// Verify user ID is in authorized set
+permit(
+  principal,
+  action == Admin::Action::"ModifyUserAccount",
+  resource
+) when {
+  context has tokens.admin_access_token &&
+  context.tokens.admin_access_token.hasTag("authorized_user_ids") &&
+  context.tokens.admin_access_token.tag("authorized_user_ids").contains(12345)
+};
+
+// Check minimum security score requirement
+permit(
+  principal,
+  action == Finance::Action::"ProcessPayment",
+  resource
+) when {
+  context has tokens.bank_access_token &&
+  context.tokens.bank_access_token.hasTag("security_scores") &&
+  context.tokens.bank_access_token.tag("security_scores").containsAny([85, 90, 95, 100])
 };
 ```
 
