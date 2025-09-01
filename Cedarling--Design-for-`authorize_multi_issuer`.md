@@ -21,7 +21,7 @@ interface AuthorizeMultiIssuerRequest {
 - **Secure Field Naming**: Uses trusted issuer metadata for predictable, secure token collection naming
 - **Schema Flexibility**: Operates schema-less with Set of String defaults, or with enhanced typing when Cedar schema is defined
 
-### Example TokenInput[] JSON
+### Example TokenInput[ ] JSON
 
 Developer sends an Array of all the tokens:
 
