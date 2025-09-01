@@ -21,7 +21,7 @@ interface AuthorizeMultiIssuerRequest {
 - **Secure Field Naming**: Uses trusted issuer metadata for predictable, secure token collection naming
 - **Schema Flexibility**: Operates schema-less with Set of String defaults, or with enhanced typing when Cedar schema is defined
 
-### Example TokenInput[ ] JSON
+### Example TokenInput[] JSON
 
 Developer sends an Array of all the tokens:
 
@@ -293,9 +293,9 @@ permit(
   (context has tokens.acme_access_token &&
    context.tokens.acme_access_token.hasTag("scope") &&
    context.tokens.acme_access_token.tag("scope").contains("write:documents")) ||
-  (context has tokens.company_access_token &&
-   context.tokens.company_access_token.hasTag("scope") &&
-   context.tokens.company_access_token.tag("scope").contains("write:documents"))
+  (context has tokens.globex_access_token &&
+   context.tokens.globex_access_token.hasTag("scope") &&
+   context.tokens.globex_access_token.tag("scope").contains("write:documents"))
 };
 ```
 
@@ -339,9 +339,9 @@ permit(
   action == Enterprise::Action::"AccessSecureResource",
   resource
 ) when {
-  context has tokens.company_access_token &&
-  context.tokens.company_access_token.hasTag("security_level") &&
-  context.tokens.company_access_token.tag("security_level").contains("high")
+  context has tokens.globex_access_token &&
+  context.tokens.globex_access_token.hasTag("security_level") &&
+  context.tokens.globex_access_token.tag("security_level").contains("high")
 };
 ```
 
