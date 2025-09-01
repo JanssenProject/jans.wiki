@@ -252,7 +252,9 @@ permit(
   context.tokens.dolphin_access_token.hasTag("location") &&
   context.tokens.dolphin_access_token.tag("location").contains("miami")
 };
+```
 
+```cedar
 // Query specific token type with scope
 permit(
   principal,
