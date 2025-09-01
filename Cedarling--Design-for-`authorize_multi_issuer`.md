@@ -2,9 +2,14 @@
 
 ## Overview
 
-The authorize_multi_issuer interface is a Cedar-based authorization system that processes multiple JWT tokens from various issuers and maps them to Cedar entities for policy evaluation. The system is designed to be flexible and extensible, handling arbitrary token mappings (like "Acme::DolphinToken") without pre-defining all possible token types.
+The `authorize_multi_issuer` interface implements a Cedar-based authorization system that processes multiple JWT tokens from various issuers in a single request. The system addresses the current Cedarling limitation of accepting only one token per type by introducing a flexible, extensible architecture that handles arbitrary token mappings without pre-defining entity types.
 
-The interface accepts an array of token objects, validates them through a three-phase process (signature, content, status), extracts claims, and creates individual Cedar entities for each token. The system then joins tokens of the same type from the same issuer, combining all claims into Sets (of strings by default, or proper data types when schema is defined), to create a single queryable token entity per issuer/type combination.
+**Key Technical Approach:**
+- **Three-Phase Validation**: Signature verification → Content validation → Status checking
+- **Dynamic Entity Creation**: Creates Cedar entities based on token mapping strings (e.g., "Acme::DolphinToken")  
+- **Set-Based Token Joining**: Combines tokens of the same type from the same issuer using union operations
+- **Secure Field Naming**: Uses trusted issuer metadata for predictable, secure token collection naming
+- **Schema Flexibility**: Operates schema-less with Set of String defaults, or with enhanced typing when Cedar schema is defined
 
 ### Example Input JSON
 
@@ -252,9 +257,7 @@ permit(
   context.tokens.dolphin_access_token.hasTag("location") &&
   context.tokens.dolphin_access_token.tag("location").contains("miami")
 };
-```
 
-```cedar
 // Query specific token type with scope
 permit(
   principal,
