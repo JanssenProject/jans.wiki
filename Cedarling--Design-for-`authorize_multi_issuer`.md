@@ -293,9 +293,9 @@ permit(
   (context has tokens.acme_access_token &&
    context.tokens.acme_access_token.hasTag("scope") &&
    context.tokens.acme_access_token.getTag("scope").contains("write:documents")) ||
-  (context has tokens.globex_access_token &&
-   context.tokens.globex_access_token.hasTag("scope") &&
-   context.tokens.globex_access_token.getTag("scope").contains("write:documents"))
+  (context has tokens.nexo_access_token &&
+   context.tokens.nexo_access_token.hasTag("scope") &&
+   context.tokens.nexo_access_token.getTag("scope").contains("write:documents"))
 };
 ```
 
@@ -339,9 +339,9 @@ permit(
   action == Enterprise::Action::"AccessSecureResource",
   resource
 ) when {
-  context has tokens.globex_access_token &&
-  context.tokens.globex_access_token.hasTag("security_level") &&
-  context.tokens.globex_access_token.getTag("security_level").contains("high")
+  context has tokens.nexo_access_token &&
+  context.tokens.nexo_access_token.hasTag("security_level") &&
+  context.tokens.nexo_access_token.getTag("security_level").contains("high")
 };
 ```
 
