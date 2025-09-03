@@ -172,10 +172,10 @@ entity Token = {
 JWT claims are stored as tags on the Token entity. **By default, all claims are stored as Sets of strings** to provide a consistent interface for developers, regardless of whether the claim has zero, one, or multiple values:
 
 **All Claims (stored as Set of String):**
-- `context.tokens.acme_access_token.hasTag("scope") && context.tokens.acme_access_token.tag("scope").contains("read:profile")` - Check if scope set contains specific value
-- `context.tokens.acme_access_token.hasTag("aud") && context.tokens.acme_access_token.tag("aud").contains("my-client-id")` - Check if audience set contains client ID
-- `context.tokens.acme_access_token.hasTag("sub") && context.tokens.acme_access_token.tag("sub").contains("user123")` - Check subject (single-value set)
-- `context.tokens.acme_access_token.hasTag("location") && context.tokens.acme_access_token.tag("location").contains("miami")` - Check location claim (single-value set)
+- `context.tokens.acme_access_token.hasTag("scope") && context.tokens.acme_access_token.getTag("scope").contains("read:profile")` - Check if scope set contains specific value
+- `context.tokens.acme_access_token.hasTag("aud") && context.tokens.acme_access_token.getTag("aud").contains("my-client-id")` - Check if audience set contains client ID
+- `context.tokens.acme_access_token.hasTag("sub") && context.tokens.acme_access_token.getTag("sub").contains("user123")` - Check subject (single-value set)
+- `context.tokens.acme_access_token.hasTag("location") && context.tokens.acme_access_token.getTag("location").contains("miami")` - Check location claim (single-value set)
 
 **Note:** If a Cedar schema is defined for the Token entity, specific claim type mappings can be used (e.g., DateTime for time-based claims), but without a schema, all claims default to Set of String for consistency.
 
@@ -265,7 +265,7 @@ permit(
 ) when {
   context has tokens.dolphin_access_token &&
   context.tokens.dolphin_access_token.hasTag("location") &&
-  context.tokens.dolphin_access_token.tag("location").contains("miami")
+  context.tokens.dolphin_access_token.getTag("location").contains("miami")
 };
 
 // Query specific token type with scope
@@ -276,7 +276,7 @@ permit(
 ) when {
   context has tokens.acme_access_token &&
   context.tokens.acme_access_token.hasTag("scope") &&
-  context.tokens.acme_access_token.tag("scope").contains("read:wiki")
+  context.tokens.acme_access_token.getTag("scope").contains("read:wiki")
 };
 ```
 
@@ -292,10 +292,10 @@ permit(
   // Check if any access token has write:documents scope
   (context has tokens.acme_access_token &&
    context.tokens.acme_access_token.hasTag("scope") &&
-   context.tokens.acme_access_token.tag("scope").contains("write:documents")) ||
+   context.tokens.acme_access_token.getTag("scope").contains("write:documents")) ||
   (context has tokens.globex_access_token &&
    context.tokens.globex_access_token.hasTag("scope") &&
-   context.tokens.globex_access_token.tag("scope").contains("write:documents"))
+   context.tokens.globex_access_token.getTag("scope").contains("write:documents"))
 };
 ```
 
@@ -310,8 +310,8 @@ permit(
 ) when {
   context has tokens.acme_access_token &&
   context.tokens.acme_access_token.hasTag("scope") &&
-  context.tokens.acme_access_token.tag("scope").contains("read:calendar") &&
-  context.tokens.acme_access_token.tag("scope").contains("write:calendar")
+  context.tokens.acme_access_token.getTag("scope").contains("read:calendar") &&
+  context.tokens.acme_access_token.getTag("scope").contains("write:calendar")
 };
 ```
 
@@ -326,7 +326,7 @@ permit(
 ) when {
   context has tokens.dolphin_acme_dolphin_token &&
   context.tokens.dolphin_acme_dolphin_token.hasTag("clearance") &&
-  context.tokens.dolphin_acme_dolphin_token.tag("clearance").contains("advanced")
+  context.tokens.dolphin_acme_dolphin_token.getTag("clearance").contains("advanced")
 };
 ```
 
@@ -341,7 +341,7 @@ permit(
 ) when {
   context has tokens.globex_access_token &&
   context.tokens.globex_access_token.hasTag("security_level") &&
-  context.tokens.globex_access_token.tag("security_level").contains("high")
+  context.tokens.globex_access_token.getTag("security_level").contains("high")
 };
 ```
 
@@ -356,7 +356,7 @@ permit(
 ) when {
   context has tokens.gov_access_token &&
   context.tokens.gov_access_token.hasTag("clearance_levels") &&
-  context.tokens.gov_access_token.tag("clearance_levels").containsAny([5, 6, 7])
+  context.tokens.gov_access_token.getTag("clearance_levels").containsAny([5, 6, 7])
 };
 
 // Verify user ID is in authorized set
@@ -367,7 +367,7 @@ permit(
 ) when {
   context has tokens.admin_access_token &&
   context.tokens.admin_access_token.hasTag("authorized_user_ids") &&
-  context.tokens.admin_access_token.tag("authorized_user_ids").contains(12345)
+  context.tokens.admin_access_token.getTag("authorized_user_ids").contains(12345)
 };
 
 // Check minimum security score requirement
@@ -378,7 +378,7 @@ permit(
 ) when {
   context has tokens.bank_access_token &&
   context.tokens.bank_access_token.hasTag("security_scores") &&
-  context.tokens.bank_access_token.tag("security_scores").containsAny([85, 90, 95, 100])
+  context.tokens.bank_access_token.getTag("security_scores").containsAny([85, 90, 95, 100])
 };
 ```
 
