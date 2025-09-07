@@ -8,34 +8,34 @@ The `authorize_multi_issuer` interface implements a Cedar-based authorization sy
 ```typescript
 interface AuthorizeMultiIssuerRequest {
   tokens: TokenInput[];        // Array of JWT tokens with explicit type mappings
-  resource?: ResourceContext;  // Optional resource being accessed
-  action?: string;            // Optional action being performed
-  context?: string;           // Optional additional context for policy evaluation
+  resource?: JSON;             // Optional resource being accessed (JSON format)
+  action?: JSON;              // Optional action being performed (JSON format)
+  context?: JSON;             // Optional additional context for policy evaluation (JSON format)
 }
 ```
 
 **Key Technical Approach:**
-- **Three-Phase Validation**: Signature verification → Content validation → Status checking
+- **Token Validation**: Uses existing Cedarling token validation capabilities
 - **Dynamic Entity Creation**: Creates Cedar entities based on token mapping strings (e.g., "Acme::DolphinToken")  
-- **Set-Based Token Joining**: Combines tokens of the same type from the same issuer using union operations
+- **Individual Token Processing**: Processes each token separately without combining or joining
 - **Secure Field Naming**: Uses trusted issuer metadata for predictable, secure token collection naming
 - **Schema Flexibility**: Operates schema-less with Set of String defaults, or with enhanced typing when Cedar schema is defined
 
 ### Example TokenInput[] JSON
 
-Developer sends an Array of all the tokens:
+Developer sends an Array of tokens from different issuers with different types:
 
 ```json
 [
-  {"mapping": "Jans::Tx_token", "payload": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."},
-  {"mapping": "Jans::Tx_token", "payload": "ey97df42637ce64a1c9bb38067d3957054..."},
   {"mapping": "Jans::Access_Token", "payload": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."},
-  {"mapping": "Jans::Access_Token", "payload": "ey84351930d3504880b4cec36c828ff7d7..."},
-  {"mapping": "Jans::Passkey_Authenticator_Attestation", "payload": "ey1b6cfMef21084633a77fae9dT1b6cefe..."},
   {"mapping": "Jans::Id_token", "payload": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."},
-  {"mapping": "Jans::Userinfo_token", "payload": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."}
+  {"mapping": "Acme::DolphinToken", "payload": "ey1b6cfMef21084633a77fae9dT1b6cefe..."},
+  {"mapping": "Microsoft::Access_Token", "payload": "ey84351930d3504880b4cec36c828ff7d7..."},
+  {"mapping": "Google::Id_token", "payload": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."}
 ]
 ```
+
+Note: Each issuer can only provide one token of each type. The authorization request will fail if multiple tokens of the same type from the same issuer are presented, as this is non-deterministic input. 
 
 ## Architecture
 
@@ -44,11 +44,11 @@ Developer sends an Array of all the tokens:
 ```
 Input: Array of Token Objects
 ↓
-Three-Phase Token Validation (Signature → Content → Status)
+Token Validation (using existing Cedarling capabilities)
 ↓
-Dynamic Cedar Entity Creation
+Dynamic Cedar Entity Creation (individual tokens)
 ↓
-Token Collection Assembly with Joining
+Token Collection Assembly (no joining)
 ↓
 Policy Evaluation
 ↓
@@ -57,10 +57,10 @@ Authorization Decision
 
 ### Core Components
 
-1. **Token Processor**: Validates tokens through three-phase validation process
+1. **Token Validator**: Uses existing Cedarling token validation capabilities
 2. **Dynamic Entity Factory**: Creates Cedar entities for any token mapping type
-3. **Token Collection Builder**: Assembles tokens into queryable collections with joining logic
-4. **Policy Engine**: Evaluates Cedar policies against individual and joined tokens
+3. **Token Collection Builder**: Assembles individual tokens into queryable collections
+4. **Policy Engine**: Evaluates Cedar policies against individual tokens
 5. **Response Handler**: Formats authorization decisions and error messages
 
 ## Components and Interfaces
@@ -75,37 +75,31 @@ interface TokenInput {
 
 interface AuthorizeMultiIssuerRequest {
   tokens: TokenInput[];
-  resource?: ResourceContext;
-  action?: string;
-  context?: string;
+  resource?: JSON;  // Optional resource being accessed (JSON format)
+  action?: JSON;    // Optional action being performed (JSON format)
+  context?: JSON;   // Optional additional context for policy evaluation (JSON format)
 }
 ```
 
-### Token Processor
+### Token Validator
 
 **Responsibilities:**
-- Perform three-phase token validation
-- Handle validation failures gracefully
+- Use existing Cedarling token validation capabilities
+- Handle validation failures gracefully -- ignore invalid tokens
 - Extract raw claims without interpretation
-- Auto-discover issuer metadata when needed
+- Validate that multiple tokens of the same type from the same issuer are rejected
 
-**Three-Phase Validation Process:**
-
-1. **Signature Validation**: Verify JWT cryptographic integrity using existing Cedarling capabilities
-2. **Content Validation**: Check standard JWT claims (`exp`, `nbf`, `iat`, time-based constraints)
-3. **Status Check**: Validate against OAuth Status List JWT to ensure token is active and not revoked
-
-**Issuer Auto-Discovery:**
-- When encountering a new issuer, automatically fetch OpenID Connect Discovery metadata
-- Cache discovered metadata in Trusted Issuer configuration
+**Validation Process:**
+- Leverages existing Cedarling token validation (signature, content, status checks)
+- Validate there are no "Non-Deterministic Tokens": Only one token per type per issuer is allowed
+- Ignore "Failed Tokens": Only tokens from trusted issuers are processed -- any non validated tokens are ignored but should not stop processing
 - Use discovered issuer information for naming and validation
 
 **Failure Handling:**
 - Log specific validation failures with detailed explanations
-- Continue processing remaining tokens when individual tokens fail
+- Continue processing remaining tokens in the event of failed tokens
 - Exclude failed tokens from Cedar entity mapping and memory
-- Do not block execution due to individual token failures
-- Gracefully handle discovery failures by falling back to domain-based naming
+- Do not block execution for Failed Tokens
 
 ### Dynamic Entity Factory
 
@@ -121,7 +115,7 @@ interface AuthorizeMultiIssuerRequest {
 - Converts multi-valued claims (scope, aud, etc.) to Cedar Sets
 - Stores single-valued claims as appropriate primitive types (String, Long, Boolean)
 - Handles arbitrary claim structures
-- Creates joined token entities with predictable field names
+- Creates individual token entities with predictable field names
 
 **Claim Type Mapping:**
 - **Without Schema**: All claims → Cedar Set of String (provides consistent interface)
@@ -131,18 +125,16 @@ interface AuthorizeMultiIssuerRequest {
 ### Token Collection Builder
 
 **Responsibilities:**
-- Organize tokens into collections by issuer and token type
-- Join tokens of the same type from the same issuer
-- Create queryable token collections with flattened naming
-- Handle validation failures during joining process
+- Organize individual tokens into collections by issuer and token type
+- Create queryable token collections with predictable naming
+- Handle validation failures during collection assembly
 
 **Key Features:**
-- Groups tokens by issuer (e.g., all tokens with `iss` "idp.dolphin.sea" together)
-- Joins tokens of the same type from the same issuer into single entities
-- Combines all claims into Sets using union operations, preserving all values
-- Creates flattened field names for ergonomic policy syntax
-- Continues joining with valid tokens even if some tokens fail validation
-- Supports N tokens of any type
+- Creates individual entities for each token
+- Uses simple naming convention: `{issuer}_{token_type}` 
+- Creates predictable field names for ergonomic policy syntax
+- Continues processing with valid tokens even if some tokens fail validation
+- Maintains clear separation between individual tokens
 
 ## Data Models
 
@@ -165,6 +157,7 @@ entity Token = {
   "jti": String,                         // Unique token identifier for instance
   "issuer": String,                      // JWT issuer claim
   "validated_at": Long,                  // Timestamp when token was validated
+  "exp": Long
 } tags String;
 ```
 
@@ -181,15 +174,15 @@ JWT claims are stored as tags on the Token entity. **By default, all claims are 
 
 ### Token Collection Context
 
-The Cedar context contains flattened collections using the domain name of the issuer and token type from the Cedar mapping to create predictable naming:
+The Cedar context contains individual tokens using the domain name of the issuer and token type from the Cedar mapping to create predictable naming:
 
 ```cedar
 entity Tokens = {
   // Format: {trusted_issuer_name}_{token_type_simplified}
-  "acme_access_token": Token,                      // Single joined access token from Acme
-  "acme_id_token": Token,                          // Single joined ID token from Acme
-  "dolphin_access_token": Token,                   // Single joined access token from Dolphin
-  "dolphin_acme_dolphin_token": Token,             // Single joined Acme::DolphinToken from Dolphin
+  "acme_access_token": Token,                      // Individual access token from Acme
+  "acme_id_token": Token,                          // Individual ID token from Acme
+  "dolphin_access_token": Token,                   // Individual access token from Dolphin
+  "dolphin_acme_dolphin_token": Token,             // Individual Acme::DolphinToken from Dolphin
   "total_token_count": Long,
 };
 ```
@@ -201,9 +194,8 @@ The Token Collection Builder creates predictable field names using a determinist
 **Pattern:** `{issuer}_{token_type}`
 
 #### Issuer Name Resolution Algorithm:
-1. **Look up issuer in Trusted Issuer metadata.**  The `iss` claim is returned in the `.well-known/openid_configuration` response from the trusted issuer, which is fetched on startup.
-2. **If the Issuer is found in the Trusted Issuers metadata, use the `name` field** as the issuer prefix 
-   - If not found in Trusted Issuers, use the issuer as specified in the Token exactly. 
+1. **Look up issuer in Trusted Issuer metadata** and use the `name` field as the issuer prefix
+2. **If no `name` field exists**, use the hostname from the JWT `iss` claim (dropping protocol and path)
 3. **Convert to lowercase and replace spaces/special chars with underscores** for Cedar compatibility
    - Remove protocol and path, replace dots with underscores, convert to lowercase
 
@@ -226,29 +218,9 @@ The Token Collection Builder creates predictable field names using a determinist
 | `https://auth.company.internal:8443/oauth` | `"Company"` | `Custom::EmployeeToken` | `company` | `custom_employee_token` | `company_custom_employee_token` |
 
 #### Collision Handling:
-- If two different issuer/type combinations result in the same key, join the tokens into one
-- Log collision events for debugging and monitoring
-- Maintain deterministic ordering based on token processing sequence
-
-### Token Joining Logic
-
-When multiple tokens of the same type come from the same issuer, the Token Collection Builder:
-
-1. **Unions all claims** into Sets by combining all values from all tokens
-2. **Preserves all claim values** - no replacement, all values from all tokens are included in the Set
-3. **Creates comprehensive Sets** - even "single-valued" claims become Sets with multiple values if different across tokens; one single value is a set of one.
-4. **Maintains complete information** - no data loss during joining process
-5. **Creates a single joined token entity** with aggregated information
-6. **Handles validation failures** by excluding failed tokens from the join operation
-
-**Specific Joining Rules:**
-- **All claims are Sets**: Union all values from all tokens of the same type and issuer
-- **Single-valued claims**: If multiple tokens have the same claim, result in Set with multiple values (no replacement)
-- **Multi-valued claims**: Result in Sets with union of all values from all tokens
-- **Set union behavior**: All claim values are preserved and combined, maintaining complete information
-- **Consistent interface**: Developers always use `.contains()` operation regardless of claim type
-
-This enables policies to check for combined scopes across multiple tokens while maintaining clean, ergonomic syntax.
+- Since each issuer can only provide one token of each type, collisions are prevented by design
+- System rejects requests with multiple tokens of the same type from the same issuer
+- Log validation events for debugging and monitoring
 
 ## Policy Examples
 
@@ -283,35 +255,19 @@ permit(
 ### Multi-Token Scope Requirements
 
 ```cedar
-// Require scopes from multiple tokens (can be from different issuers)
+// Allow a token from different issuers
 permit(
   principal,
-  action == Acme::Action::"VoteTradeAssociation",
-  resource
+  action in TradeAssociation::Action::"Vote",
+  resource in TradeAssociation::Resource::"Elections"
 ) when {
   // Check if any access token has write:documents scope
   (context has tokens.acme_access_token &&
    context.tokens.acme_access_token.hasTag("scope") &&
-   context.tokens.acme_access_token.getTag("scope").contains("write:documents")) ||
+   context.tokens.acme_access_token.getTag("scope").contains("trade_association_vote")) ||
   (context has tokens.nexo_access_token &&
    context.tokens.nexo_access_token.hasTag("scope") &&
-   context.tokens.nexo_access_token.getTag("scope").contains("write:documents"))
-};
-```
-
-### Joined Token Queries (Same Type, Same Issuer)
-
-```cedar
-// Use joined tokens for combined scope checking
-permit(
-  principal,
-  action == Acme::Action::"ManageCalendar",
-  resource
-) when {
-  context has tokens.acme_access_token &&
-  context.tokens.acme_access_token.hasTag("scope") &&
-  context.tokens.acme_access_token.getTag("scope").contains("read:calendar") &&
-  context.tokens.acme_access_token.getTag("scope").contains("write:calendar")
+   context.tokens.nexo_access_token.getTag("scope").contains("trade_association_vote"))
 };
 ```
 
@@ -321,12 +277,12 @@ permit(
 // Handle arbitrary token mappings like Acme::DolphinToken
 permit(
   principal,
-  action == Acme::Action::"SwimWithDolphins",
-  resource
+  action == Acme::Action::"SwimWithOrca",
+  resource == Acme::Resource::"MiamiAcquarium"
 ) when {
   context has tokens.dolphin_acme_dolphin_token &&
-  context.tokens.dolphin_acme_dolphin_token.hasTag("clearance") &&
-  context.tokens.dolphin_acme_dolphin_token.getTag("clearance").contains("advanced")
+  context.tokens.dolphin_acme_dolphin_token.hasTag("waiver") &&
+  context.tokens.dolphin_acme_dolphin_token.getTag("waiver").contains("signed")
 };
 ```
 
@@ -336,12 +292,16 @@ permit(
 // Require tokens from multiple specific issuers
 permit(
   principal,
-  action == Enterprise::Action::"AccessSecureResource",
-  resource
+  action in TradeAssociation::Action::"Vote",
+  resource in TradeAssociation::Resource::"Elections"
 ) when {
-  context has tokens.nexo_access_token &&
-  context.tokens.nexo_access_token.hasTag("security_level") &&
-  context.tokens.nexo_access_token.getTag("security_level").contains("high")
+  // Check if any access token has write:documents scope
+  (context has tokens.trade_association_access_token &&
+   context.tokens.trade_association_access_token.hasTag("member_status") &&
+   context.tokens.trade_association_access_token.getTag("member_status").contains("Corporate Member")) &&
+  (context has tokens.nexo_access_token &&
+   context.tokens.nexo_access_token.hasTag("scope") &&
+   context.tokens.nexo_access_token.getTag("scope").contains("trade_association_rep"))
 };
 ```
 
@@ -351,51 +311,43 @@ permit(
 // Check if user has required clearance level (numeric)
 permit(
   principal,
-  action == Security::Action::"AccessClassifiedData",
-  resource
+  action == Security::Action::"CopyOffite",
+  resource in Security::Resources:"ClassifiedData"
 ) when {
   context has tokens.gov_access_token &&
   context.tokens.gov_access_token.hasTag("clearance_levels") &&
   context.tokens.gov_access_token.getTag("clearance_levels").containsAny([5, 6, 7])
 };
 
-// Verify user ID is in authorized set
+// Check if user can access specific resource
 permit(
   principal,
-  action == Admin::Action::"ModifyUserAccount",
-  resource
+  action == Banking::Action::"ViewAccountBalance",
+  resource == Banking::Account::"12345"
 ) when {
-  context has tokens.admin_access_token &&
-  context.tokens.admin_access_token.hasTag("authorized_user_ids") &&
-  context.tokens.admin_access_token.getTag("authorized_user_ids").contains(12345)
+  context has tokens.bank_access_token &&
+  context.tokens.bank_access_token.hasTag("account_id") &&
+  context.tokens.bank_access_token.getTag("account_id").contains(12345)
 };
 
 // Check minimum security score requirement
 permit(
   principal,
-  action == Finance::Action::"ProcessPayment",
-  resource
+  action == Security::Action::"ProcessPayment",
+  resource in Security::Resources:"CorporateLegalDocuments"
 ) when {
   context has tokens.bank_access_token &&
-  context.tokens.bank_access_token.hasTag("security_scores") &&
-  context.tokens.bank_access_token.getTag("security_scores").containsAny([85, 90, 95, 100])
+  context.tokens.bank_access_token.hasTag("security_score") &&
+  context.tokens.bank_access_token.getTag("security_score") >= 85
 };
 ```
 
 ## Error Handling
 
-### Validation Failure Logging
-
-The system provides detailed logging for each type of validation failure:
-
-- **Signature Validation Failures**: Log cryptographic verification errors with token identifier
-- **Content Validation Failures**: Log specific claim validation issues (expired, not yet valid, etc.)
-- **Status Check Failures**: Log OAuth Status List validation results (revoked, inactive, etc.)
-
 ### Graceful Degradation
 
-- Individual token failures do not stop processing of other tokens
-- Token joining continues with valid tokens when some tokens fail validation
+- Individual Failed Tokens do not stop processing of other tokens
+- Non-Deterministic Tokens should throw an error and stop processing. 
 - Policy evaluation proceeds with available valid tokens
 - Clear error reporting indicates which tokens were excluded and why
 
@@ -403,9 +355,9 @@ The system provides detailed logging for each type of validation failure:
 
 ### Unit Testing
 
-1. **Token Processor Tests**
-   - Test each phase of validation independently
-   - Test failure handling for each validation type
+1. **Token Validator Tests**
+   - Test integration with existing Cedarling validation
+   - Test issuer constraint validation (same type from different issuers)
    - Test logging output for various failure scenarios
 
 2. **Dynamic Entity Factory Tests**
@@ -414,10 +366,9 @@ The system provides detailed logging for each type of validation failure:
    - Test claim conversion to Cedar-compatible attributes
 
 3. **Token Collection Builder Tests**
-   - Test token grouping by issuer and type
-   - Test joining logic for compatible claims
-   - Test flattened naming convention
-   - Test handling of validation failures during joining
+   - Test individual token entity creation
+   - Test naming convention algorithm
+   - Test handling of validation failures during collection assembly
 
 ### Integration Testing
 
@@ -427,7 +378,7 @@ The system provides detailed logging for each type of validation failure:
    - Test with multiple issuers and token types
 
 2. **Policy Evaluation Tests**
-   - Test policy evaluation with flattened token collection structure
+   - Test policy evaluation with individual token collection structure
    - Test cross-token validation scenarios
    - Test custom token type policy evaluation
 
@@ -436,8 +387,8 @@ The system provides detailed logging for each type of validation failure:
 1. **Scalability Tests**
    - Test with large numbers of tokens
    - Test parallel validation processing
-   - Test memory usage with token joining
+   - Test memory usage with individual token processing
 
 2. **Validation Performance**
-   - Test three-phase validation timing
+   - Test existing Cedarling validation integration timing
    - Test impact of validation failures on overall performance
