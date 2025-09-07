@@ -1,5 +1,7 @@
 # Proposal for Policy Store Specification
 
+See: https://github.com/cedar-policy/rfcs/pull/101
+
 #### Authors
 
 * Dhaval Desai (@ossdhaval)
