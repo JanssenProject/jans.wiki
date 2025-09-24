@@ -1,7 +1,7 @@
 # Application Security: Policy-Driven Access and Control in Modern Open Source
 
 ## Summary
-From small startups to pan-EU platforms, developers need security that scales with complexity. Dynamic infrastructure calls for dynamic security, and Europe’s open source builders are leading the charge. This devroom will showcase cutting-edge, open source approaches to **policy as code**. While popular CNFC projects like  **Cedar**, **OpenFGA**, and **Open Policy Agent (OPA)** will feature prominently, there is room for other projects and approaches. 
+Trust on the Internet is still ellusive. From small startups to pan-EU platforms, developers need new application security approaches that will empower them to build the next generation of secure applications and dynamic infrastructure. Europe’s open source builders are leading the charge. This devroom will showcase cutting-edge, open source approaches to **policy as code**. While popular CNFC projects like  **Cedar**, **OpenFGA**, and **Open Policy Agent (OPA)** will feature prominently, the dev room also welcomes other projects and approaches. 
 
 ## Dev Room Rationale
 FOSDEM already hosts:
