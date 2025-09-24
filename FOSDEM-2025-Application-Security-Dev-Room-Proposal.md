@@ -10,7 +10,7 @@ FOSDEM already hosts:
 
 Yet there is **no dedicated space** for developers building the next generation of **application-level authorization**.
 
-With **10M+ downloads of OPA alone**, and rapid adoption of Cedar, OpenFGA, and Cedarling, the community is clearly hungry for:
+With **10M+ downloads of OPA alone**, and robust adoption of Cedar, OpenFGA, SpiceDB, and Cerbos, the community is clearly hungry for:
 - Centralized, reusable **policy engines** that work across microservices, APIs, and data layers  
 - Strong **audit and compliance** controls baked into infrastructure  
 - Shared best practices for testing, analyzing, and scaling **policy as code**
