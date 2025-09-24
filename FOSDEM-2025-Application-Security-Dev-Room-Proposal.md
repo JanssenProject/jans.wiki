@@ -1,7 +1,13 @@
 # FOSDEM Application Security Devroom
 
 ## Summary
-Trust on the Internet is still ellusive. From small startups to pan-EU platforms, developers need new application security approaches that will empower them to build the next generation of secure applications and dynamic infrastructure. Europe’s open source builders are leading the charge. This devroom will showcase cutting-edge, open source approaches to **policy as code**. While popular CNFC projects like  **Cedar**, **OpenFGA**, and **Open Policy Agent (OPA)** will feature prominently, the dev room also welcomes other projects and approaches. 
+Trust on the Internet is still ellusive. From small startups to pan-EU platforms, developers need new application security approaches that will empower them to build the next generation of secure applications and dynamic infrastructure. Europe’s open source builders are leading the charge. This devroom will showcase cutting-edge, open source approaches to **policy as code**. While popular CNFC projects like  **Cedar**, **OpenFGA**, and **Open Policy Agent (OPA)** will feature prominently, the dev room also welcomes other projects and approaches.
+
+## Organizers
+
+* [Michael Schwartz](https://www.linkedin.com/in/nynymike/), BD of the [Janssen Project](https://jans.io)
+* [Andres Aguiar](https://www.linkedin.com/in/aaguiar/),OpenFGA Contributor
+* [Lucas Käldström](https://www.linkedin.com/in/luxas), Cedar Contributor 
 
 ## Dev Room Rationale
 FOSDEM already hosts:
