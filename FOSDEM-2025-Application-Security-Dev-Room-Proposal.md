@@ -1,11 +1,9 @@
 # Application Security: Policy-Driven Access and Control in Modern Open Source
 
 ## Summary
-Application security today demands more than static configuration or ad-hoc ACLs.  
-Developers need scalable, auditable, and developer-friendly ways to express and enforce security policy across distributed systems.  
-This devroom will showcase cutting-edge, open source approaches to **policy as code**—with maintainers from the **Linux Foundation Janssen Project (Cedarling)**, **AWS Cedar**, **OpenFGA**, and **Open Policy Agent (OPA)** leading the discussion.
+From small startups to pan-EU platforms, developers need security that scales with complexity. Dynamic infrastructure calls for dynamic security, and Europe’s open source builders are leading the charge. This devroom will showcase cutting-edge, open source approaches to **policy as code**. While popular CNFC projects like  **Cedar**, **OpenFGA**, and **Open Policy Agent (OPA)** will feature prominently, there is room for other projects and approaches. 
 
-## Rationale
+## Dev Room Rationale
 FOSDEM already hosts:
 - a **Security** devroom—broad in scope, covering everything from kernel hardening to cryptography  
 - an **Identity & Access Management (IAM)** devroom—valuable, but largely focused on enterprise workforce and operations, not developer-centric policy engineering  
