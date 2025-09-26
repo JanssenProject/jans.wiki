@@ -8,6 +8,7 @@ Trust on the Internet is still ellusive. From small startups to pan-EU platforms
 * [Michael Schwartz](https://www.linkedin.com/in/nynymike/), BD of the [Janssen Project](https://jans.io)
 * [Andres Aguiar](https://www.linkedin.com/in/aaguiar/), OpenFGA Contributor
 * [Lucas Käldström](https://www.linkedin.com/in/luxas), Cedar, Kubernetes Contributor
+* [Dimitrij Drus](https://www.linkedin.com/in/dimitrij-drus/), OWASP Contributor
 
 ## Dev Room Rationale
 FOSDEM already hosts:
