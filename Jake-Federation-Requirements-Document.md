@@ -88,9 +88,13 @@ The system replaces traditional WHOIS with a policy-driven, agreement-based appr
 9. WHEN access token requests are authorized THEN the OP SHALL issue access tokens containing only the RDAP scopes that the requestor is authorized to access based on federation agreements and the evaluation of its other authorization policies
 10. WHEN access tokens are issued THEN they SHALL include claims identifying the requestor entity, and other security information defined by the Regional Trust Anchor.
 11. WHEN making RDAP API requests THEN the Rqr SHALL include the JWT access token in the Authorization header or POST body according to the policies specified by the Regional Trust Anchor
-12. WHEN processing RDAP requests THEN the Data Holder SHALL validate the access token signature, contents and status. 
-13. WHEN DCR, token requests, or RDAP requests occur THEN the system SHALL log all authentication and authorization events including entity identifiers, trust chain validation results, requested scopes, granted permissions, and data access patterns for audit and compliance purposes
-14. WHEN security violations are detected THEN the system SHALL use OpenID Shared Signals framework to transmit CAEP (Continuous Access Evaluation Protocol) security events or federation-defined security events to notify Regional Trust Anchors, federation participants, and security monitoring systems, enabling coordinated incident response and automated security policy enforcement across the federation
+12. WHEN processing RDAP requests THEN the Data Holder SHALL validate the access token signature, contents and status
+13. WHEN RDAP requests require additional authorization or human review THEN the Data Holder SHALL return an HTTP 401 response with a UMA permission ticket in the WWW-Authenticate header instead of the RDAP data
+14. WHEN receiving a UMA permission ticket response THEN the Rqr SHALL extract the authorization server URI and permission ticket to initiate the UMA authorization flow as specified in Requirement 5
+15. WHEN UMA authorization is complete and an RPT is obtained THEN the Rqr SHALL retry the RDAP request with the RPT in the Authorization header
+16. WHEN the Data Holder receives an RDAP request with a valid RPT THEN it SHALL provide the requested registrant data according to the authorization granted in the RPT
+17. WHEN DCR, token requests, RDAP requests, or UMA flows occur THEN the system SHALL log all authentication and authorization events including entity identifiers, trust chain validation results, requested scopes, granted permissions, UMA ticket usage, and data access patterns for audit and compliance purposes
+18. WHEN security violations are detected THEN the system SHALL use OpenID Shared Signals framework to transmit CAEP (Continuous Access Evaluation Protocol) security events or federation-defined security events to notify Regional Trust Anchors, federation participants, and security monitoring systems, enabling coordinated incident response and automated security policy enforcement across the federation
 
 ```mermaid
 sequenceDiagram
@@ -149,11 +153,54 @@ sequenceDiagram
     alt Request Approved
         DH-->>Rqr: 15a. RDAP Response (JSON)
         Note left of DH: Filtered per agreements
-    else Request Deferred
-        DH-->>Rqr: 15b. Deferred Response
-        Note left of DH: Transaction ID + estimated time
+    else Human Review Required (UMA Flow)
+        DH->>DH: 15b. Register Permission Request
+        Note right of DH: Create UMA permission ticket
+        
+        DH-->>Rqr: 15c. HTTP 401 + UMA Permission Ticket
+        Note left of DH: WWW-Authenticate: UMA ticket="xyz"
+        
+        Rqr->>OP: 16. Request RPT with Permission Ticket
+        Note right of Rqr: UMA grant type + ticket
+        
+        alt Claims Gathering Required
+            OP-->>Rqr: 17a. need_info Error
+            Note left of OP: Claims gathering endpoint
+            
+            Rqr->>OP: 17b. Claims Gathering Interaction
+            Note right of Rqr: Collect additional claims
+            
+            OP-->>Rqr: 17c. Claim Tokens
+            Note left of OP: Proof of claims collection
+            
+            Rqr->>OP: 17d. Retry RPT Request + Claims
+            Note right of Rqr: Permission ticket + claim tokens
+        end
+        
+        OP->>OP: 18. Authorization Assessment
+        Note right of OP: Evaluate policies + human review
+        
+        alt Authorization Granted
+            OP-->>Rqr: 19a. RPT (Requesting Party Token)
+            Note left of OP: Authorized access token
+            
+            Rqr->>DH: 20a. Retry RDAP Request + RPT
+            Note right of Rqr: Authorization: Bearer <RPT>
+            
+            DH->>OP: 20b. Validate RPT
+            Note right of DH: Token introspection
+            
+            OP-->>DH: 20c. RPT Valid + Permissions
+            Note left of OP: Authorized scopes & constraints
+            
+            DH-->>Rqr: 20d. RDAP Response (JSON)
+            Note left of DH: Data per RPT authorization
+        else Authorization Denied
+            OP-->>Rqr: 19b. Authorization Denied
+            Note left of OP: Access not granted
+        end
     else Request Denied
-        DH-->>Rqr: 15c. Denial Response
+        DH-->>Rqr: 15d. Denial Response
         Note left of DH: Reason + error details
     end
     
