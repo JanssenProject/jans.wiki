@@ -52,12 +52,12 @@ graph LR
 
 Properties that we need to configure Cedarling. We need to make/update the API and save properties in the DB.
 
-- **config_api_policy_store_url**: String, used to store GitHub policy store URL for Config-API.
-- **is_local_policy_store_on**: Boolean, if `true`, Config-API will use `local_config_api_policy_store` to fetch policies. If `false`, use `config_api_policy_store_url` to fetch policies from GitHub. It is good for production security reasons.
-- **local_config_api_policy_store**: JSON, used to store the config API policy store JSON.
+- **policy_store_url**: String, used to store GitHub policy store URL for Config-API.
+- **is_local_policy_store_on**: Boolean, if `true`, Config-API will use `policy_store_local` to fetch policies. If `false`, use `policy_store_url` to fetch policies from GitHub. It is good for production security reasons.
+- **policy_store_local**: JSON, used to store the config API policy store JSON.
 
 For Admin-UI, we need some more properties.
-- **local_admin_ui_policy_store**: used to store admin ui policy store JSON.
+- **admin_ui_policy_store_local**: used to store admin ui policy store JSON.
 - **admin_ui_policy_store_url**: used to store GitHub policy store URL for Admin-UI.
 - **is_active**: if true, then enable cedarling authz for Admin-UI and Config-API, otherwise no cedarling authz.
 
