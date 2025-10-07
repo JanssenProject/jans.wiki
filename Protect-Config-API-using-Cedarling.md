@@ -59,7 +59,7 @@ Properties that we need to configure Cedarling. We need to make/update the API a
 For Admin-UI, we need some more properties.
 - **admin_ui_policy_store_local**: used to store admin ui policy store JSON.
 - **admin_ui_policy_store_url**: used to store GitHub policy store URL for Admin-UI.
-- **is_active**: if true, then enable cedarling authz for Admin-UI and Config-API, otherwise no cedarling authz.
+- **is_active**: if true, then enable cedarling authz for Admin-UI, otherwise no cedarling authz.
 
 # Policy Store
 
