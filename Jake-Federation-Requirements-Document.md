@@ -47,7 +47,7 @@ The system replaces traditional WHOIS with a policy-driven, agreement-based appr
 
 **Regional Trust Anchor**: Intermediate trust anchors authorized by the Jake Federation Operator that serve specific geographic regions or organizational domains. Regional Trust Anchors perform the operational functions of vetting participants (registries, registrars, and authorized requestor organizations), publishing and maintaining their entity statements, and enforcing both regional and federation-wide policies. Unlike traditional PKI Certificate Authorities, this hierarchical trust model enables participants to authenticate each other by resolving trust chains through Regional Trust Anchors back to the Jake Federation Operator, eliminating the need for pre-configured bilateral trust relationships or mutual TLS certificates.
 
-![jake-federation-user-stories](https://github.com/user-attachments/assets/ae0cd34a-5471-4d90-bb72-f1b71275d40b)
+![jake-federation-user-stories](https://github.com/user-attachments/assets/6724a904-d623-4513-93ee-14b656df3c36)
 
 ### External Components
 
