@@ -67,53 +67,16 @@ https://github.com/kdhttps/admin-ui-cedarling-config/blob/agama-lab-policy-desig
 
 # Principals
 
-These are the kinds of principles we can add to our schema and policy store:
-
-- Admin: full control across all system settings, manage roles and permissions
-- Identity Manager: manages user lifecycle (create/update/disable users, set passwords, manage settings for clients, scripts)
-- Developer: create & manage OAuth clients, redirect URIs, client secrets for App
+- Workload(access_token, client_id, iss, name, rp_id, spiffe_id)
 
 # Resources
 
 Resources take fron Config API endpoints. Check [swagger here](https://github.com/JanssenProject/jans/blob/main/jans-config-api/docs/jans-config-api-swagger.yaml).
 
-- Configuration
-  - UserManagament
-  - Acrs
-  - Attribute
-  - CacheConfiguration
-    - InMemoryCacheConfiguration
-    - MemcachedConfiguration
-    - NativePersistanceCacheConfiguration
-    - RedisCacheConfiguration
-  - ConfigAPIConfiguration
-  - DatabaseConfiguration
-  - JansAssets
-  - JWKConfiguration
-  - LDAPDatabaseConfiguration
-  - LoggingConfiguration
-  - Logs
-  - MessageConfiguration
-  - OrganizationConfiguration
-  - PluginsConfiguration
-  - MessageConfiguration
-    - PostgresMessageConfiguration
-    - RedisMessageConfiguration
-  - PropertiesConfiguration
-  - SMTPConfigurationResource
-  - HealthCheck
-    - AuthServerHealthCheck
-    - StatResource
-- AuthnAuthz
-  - AuthSessionManagement
-  - ClientAuthorization
-  - OAuthClients
-  - OAuthScope
-  - OAuthUMA
-  - Token
-  - CustomScript
-  - Agama
-- SSAResource
+1. HTTP_Request::"/jans-config-api/api/v1/acrs"
+1. HTTP_Request::"/jans-config-api/api/v1/attributes"
+1. HTTP_Request::"/jans-config-api/api/v1/config/cache"
+more...
 
 # Action
 
@@ -125,110 +88,58 @@ Resources take fron Config API endpoints. Check [swagger here](https://github.co
 
 # Policies
 
-## Admin
-
-**Admin can access configuration**
+Scope based authz policies
 
 ```
-@id("AdminCanManageConfiguration")
+@AcrsRead
 permit(
-  principal in Gluu::Flex::ConfigAPI::Role::"admin",
-  action in [Gluu::Flex::ConfigAPI::Action::"GET",
-  Gluu::Flex::ConfigAPI::Action::"POST",
-  Gluu::Flex::ConfigAPI::Action::"PUT",
-  Gluu::Flex::ConfigAPI::Action::"DELETE",
-  Gluu::Flex::ConfigAPI::Action::"PATCH"],
-  resource is Gluu::Flex::ConfigAPI::ConfigurationResource
-);
+  principal is Jans::Workload,
+  action in [Jans::Action::"GET"],
+  resource == Jans::HTTP_Request::"/jans-config-api/api/v1/acrs"
+)
+when {
+  principal has access_token.scope &&
+  principal.access_token.scope.containsAny(["https://jans.io/oauth/config/acrs.readonly","https://jans.io/oauth/config/acrs.write","https://jans.io/oauth/config/read-all"])
+};
 ```
 
-**Admin can access Authn Authz services**
-
 ```
-@id("AdminCanManageAuthnAuthz")
+@AcrsUpdate
 permit(
-  principal in Gluu::Flex::ConfigAPI::Role::"admin",
-  action in [Gluu::Flex::ConfigAPI::Action::"GET",
-  Gluu::Flex::ConfigAPI::Action::"POST",
-  Gluu::Flex::ConfigAPI::Action::"PUT",
-  Gluu::Flex::ConfigAPI::Action::"DELETE",
-  Gluu::Flex::ConfigAPI::Action::"PATCH"],
-  resource is Gluu::Flex::ConfigAPI::ConfigurationResource
-);
+  principal is Jans::Workload,
+  action in [Jans::Action::"PUT"],
+  resource == Jans::HTTP_Request::"/jans-config-api/api/v1/acrs"
+)
+when {
+  principal has access_token.scope &&
+  principal.access_token.scope.containsAny(["https://jans.io/oauth/config/acrs.write","https://jans.io/oauth/config/write-all"])
+};
 ```
 
-**Admin can access SSA**
-
 ```
-@id("AdminCanDeleteSSA")
+@AttributeGet
 permit(
-  principal in Gluu::Flex::ConfigAPI::Role::"admin",
-  action in [Gluu::Flex::ConfigAPI::Action::"DELETE"],
-  resource is Gluu::Flex::ConfigAPI::ConfigurationResource
-);
+  principal is Jans::Workload,
+  action in [Jans::Action::"GET"],
+  resource == Jans::HTTP_Request::"/jans-config-api/api/v1/attributes"
+)
+when {
+  principal has access_token.scope &&
+  principal.access_token.scope.containsAny(["https://jans.io/oauth/config/attributes.readonly","https://jans.io/oauth/config/attributes.write", "https://jans.io/oauth/config/read-all"])
+};
 ```
 
-## Manager
-
-**Manager can access User management service**
-
 ```
-@id("ManagerCanAccessUserManagement")
+@AttributeUpdate
 permit(
-  principal in Gluu::Flex::ConfigAPI::Role::"manager",
-  action in [Gluu::Flex::ConfigAPI::Action::"GET",
-  Gluu::Flex::ConfigAPI::Action::"POST",
-  Gluu::Flex::ConfigAPI::Action::"PUT",
-  Gluu::Flex::ConfigAPI::Action::"DELETE",
-  Gluu::Flex::ConfigAPI::Action::"PATCH"],
-  resource is Gluu::Flex::ConfigAPI::UserManagament
-);
+  principal is Jans::Workload,
+  action in [Jans::Action::"POST", Jans::Action::"PUT", Jans::Action::"PATCH"],
+  resource == Jans::HTTP_Request::"/jans-config-api/api/v1/attributes"
+)
+when {
+  principal has access_token.scope &&
+  principal.access_token.scope.containsAny(["https://jans.io/oauth/config/attributes.write","https://jans.io/oauth/config/write-all"])
+};
 ```
 
-**Manager can access Authn Authz services**
-
-```
-@id("ManagerCanAccessAuthnAuthz")
-permit(
-  principal in Gluu::Flex::ConfigAPI::Role::"manager",
-  action in [Gluu::Flex::ConfigAPI::Action::"GET",
-  Gluu::Flex::ConfigAPI::Action::"POST",
-  Gluu::Flex::ConfigAPI::Action::"PUT",
-  Gluu::Flex::ConfigAPI::Action::"DELETE",
-  Gluu::Flex::ConfigAPI::Action::"PATCH"],
-  resource is Gluu::Flex::ConfigAPI::AuthnAuthzResource
-);
-```
-
-## Developer
-
-**Developer can manage clients**
-
-```
-@id("DeveloperCanAccessClients")
-permit(
-  principal in Gluu::Flex::ConfigAPI::Role::"developer",
-  action in [Gluu::Flex::ConfigAPI::Action::"GET",
-  Gluu::Flex::ConfigAPI::Action::"POST",
-  Gluu::Flex::ConfigAPI::Action::"PUT",
-  Gluu::Flex::ConfigAPI::Action::"DELETE",
-  Gluu::Flex::ConfigAPI::Action::"PATCH"],
-  resource is Gluu::Flex::ConfigAPI::OAuthClientsResource
-);
-
-```
-
-**Developer can manage scripts**
-
-```
-@id("DeveloperCanAccessCustomScript")
-permit(
-  principal in Gluu::Flex::ConfigAPI::Role::"developer",
-  action in [Gluu::Flex::ConfigAPI::Action::"GET",
-  Gluu::Flex::ConfigAPI::Action::"POST",
-  Gluu::Flex::ConfigAPI::Action::"PUT",
-  Gluu::Flex::ConfigAPI::Action::"DELETE",
-  Gluu::Flex::ConfigAPI::Action::"PATCH"],
-  resource is Gluu::Flex::ConfigAPI::CustomScriptResource
-);
-```
+More...
