@@ -1,14 +1,14 @@
 # FOSDEM Application Security Devroom
 
 ## Summary
-Trust on the Internet is still ellusive. From small startups to pan-EU platforms, developers need new application security approaches that will empower them to build the next generation of secure applications and dynamic infrastructure. Europe’s open source builders are leading the charge. This devroom will showcase cutting-edge, open source approaches to **policy as code**. While popular CNFC projects like  **Cedar**, **OpenFGA**, and **Open Policy Agent (OPA)** will feature prominently, the dev room also welcomes other projects and approaches.
+From small startups to pan-EU platforms, developers need new application security approaches that will empower them to build the next generation of secure applications and dynamic infrastructure. Europe’s open source builders are leading the charge. This devroom will showcase cutting-edge, open source approaches to **policy as code**. Popular CNFC projects like  **Cedar**, **OpenFGA**, and **Open Policy Agent (OPA)** that collectively have millions of downloads will feature prominently. But the dev room will also welcome other projects and approaches that enable security policy centralization.
 
 ## Organizers
 
 * [Michael Schwartz](https://www.linkedin.com/in/nynymike/), BD of the [Janssen Project](https://jans.io)
 * [Andres Aguiar](https://www.linkedin.com/in/aaguiar/), OpenFGA Contributor
 * [Lucas Käldström](https://www.linkedin.com/in/luxas), Cedar, Kubernetes Contributor
-* [Dimitrij Drus](https://www.linkedin.com/in/dimitrij-drus/), OWASP Contributor
+* [Dimitrij Drus](https://www.linkedin.com/in/dimitrij-drus/), OWASP Contributor 
 
 ## Dev Room Rationale
 FOSDEM already hosts:
@@ -17,7 +17,7 @@ FOSDEM already hosts:
 
 Yet there is **no dedicated space** for developers building the next generation of **application-level authorization**.
 
-With **10M+ downloads of OPA alone**, and robust adoption of Cedar, OpenFGA, SpiceDB, and Cerbos, the community is clearly hungry for:
+The recent expansion in authorization engines, like OPA, Cedar, OpenFGA, SpiceDB, Oso and Cerbos, the community is clearly hungry for:
 - Centralized, reusable **policy engines** that work across microservices, APIs, and data layers  
 - Strong **audit and compliance** controls baked into infrastructure  
 - Shared best practices for testing, analyzing, and scaling **policy as code**
@@ -34,7 +34,7 @@ We invite proposals that explore:
 
 ## Format
 A full-day track of **lightning talks, deep dives, and demos** led by core maintainers and community practitioners.  
-Expected speakers and MCs include contributors from **Janssen/Cedarling**, **AWS Cedar**, **OpenFGA**, and **OPA**, ensuring both vendor diversity and technical depth.
+Expected speakers and MCs include contributors from **Janssen/Cedarling**, **AWS Cedar**, **OpenFGA**, and OWASP, ensuring both vendor diversity and technical depth.
 
 ## Audience & Community Impact
 The audience spans:
@@ -53,5 +53,5 @@ Developers increasingly face the same questions across projects:
 - How can I audit decisions for compliance and debugging?  
 - How do I test and prove correctness of policies?  
 
-Today those answers are scattered across disparate security or IAM tracks.  
-This devroom creates a focused forum where the **policy-as-code community can meet, share, and build the next generation of open source application security together.**
+Today those answers are scattered across disparate security or IAM tracks. This devroom creates a focused forum where the **policy-as-code community can meet, share, and build the next generation of open source application security together.**
+
