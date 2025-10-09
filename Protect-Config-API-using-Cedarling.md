@@ -76,6 +76,7 @@ Resources take fron Config API endpoints. Check [swagger here](https://github.co
 1. HTTP_Request::"/jans-config-api/api/v1/acrs"
 1. HTTP_Request::"/jans-config-api/api/v1/attributes"
 1. HTTP_Request::"/jans-config-api/api/v1/config/cache"
+
 more...
 
 # Action
