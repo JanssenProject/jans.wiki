@@ -127,10 +127,10 @@ By submitting a proposal, you agree to uphold these standards.
 
 ## Devroom Organisers
 
-* [[Michael Schwartz](https://www.linkedin.com/in/nynymike/)](https://www.linkedin.com/in/nynymike/) — BD, [[Janssen Project](https://jans.io/)](https://jans.io)
-* [[Andres Aguiar](https://www.linkedin.com/in/aaguiar/)](https://www.linkedin.com/in/aaguiar/) — Contributor, OpenFGA
-* [[Lucas Käldström](https://www.linkedin.com/in/luxas)](https://www.linkedin.com/in/luxas) — Contributor, Cedar / Kubernetes
-* [[Dimitrij Drus](https://www.linkedin.com/in/dimitrij-drus/)](https://www.linkedin.com/in/dimitrij-drus/) — Contributor, OWASP
+* [Michael Schwartz](https://www.linkedin.com/in/nynymike/)— BD, [[Janssen Project](https://jans.io/)](https://jans.io)
+* [Andres Aguiar](https://www.linkedin.com/in/aaguiar/)— Contributor, OpenFGA
+* [Lucas Käldström](https://www.linkedin.com/in/luxas) — Contributor, Cedar / Kubernetes
+* [Dimitrij Drus](https://www.linkedin.com/in/dimitrij-drus/) — Contributor, OWASP
 
 Contact us with any questions at:
 📧 **[[appsec-devroom-manager@fosdem.org](mailto:appsec-devroom-manager@fosdem.org)](mailto:appsec-devroom-manager@fosdem.org)**
