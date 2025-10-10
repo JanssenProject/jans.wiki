@@ -56,14 +56,14 @@ All time slots include Q&A (please allow 5–10 minutes for questions).
 
 ## How to Submit
 
-Submit your proposals via [[Pretalx](https://pretalx.fosdem.org/fosdem-2025/cfp)](https://pretalx.fosdem.org/fosdem-2025/cfp).
+Submit your proposals via [Pretalx](https://pretalx.fosdem.org/fosdem-2025/cfp).
 Be sure to select **“Application Security”** as the track.
 
 ---
 
 ## Code of Conduct
 
-All FOSDEM participants are expected to abide by the [[FOSDEM Code of Conduct](https://fosdem.org/2025/practical/conduct/)](https://fosdem.org/2025/practical/conduct/).
+All FOSDEM participants are expected to abide by the [FOSDEM Code of Conduct](https://fosdem.org/2025/practical/conduct/).
 By submitting a proposal, you agree to uphold these standards.
 
 ---
@@ -76,7 +76,7 @@ By submitting a proposal, you agree to uphold these standards.
 * [Dimitrij Drus](https://www.linkedin.com/in/dimitrij-drus/) — Contributor, OWASP
 
 Contact us with any questions at:
-📧 **[[appsec-devroom-manager@fosdem.org](mailto:appsec-devroom-manager@fosdem.org)](mailto:appsec-devroom-manager@fosdem.org)**
+📧 **[appsec-devroom-manager@fosdem.org](mailto:appsec-devroom-manager@fosdem.org)**
 
 ---
 
