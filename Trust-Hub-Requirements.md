@@ -83,9 +83,9 @@ The Trust Hub addresses the gap between traditional identity management tools an
 4. WHEN formal verification is required THEN the system SHALL prove that policies correctly implement risk mitigation controls using automated theorem proving
 5. WHEN policy testing is needed THEN the system SHALL provide policy simulation with test scenarios and coverage analysis
 
-### Requirement 4: Policy Store Publication and RFC 101 Compliance
+### Requirement 4: Policy Store Publication
 
-**User Story:** As a policy administrator, I want automated policy store publication that follows RFC 101 specifications, so that I can distribute validated policy stores to Cedar-enabled applications with confidence in their correctness and completeness.
+**User Story:** As a policy administrator, I want automated policy store publication that follows Cedar RFC 101 specification, so that I can distribute validated policy stores to Cedar-enabled applications with confidence in their correctness and completeness.
 
 #### Acceptance Criteria
 
