@@ -6,7 +6,7 @@ Trust Governance is the practice of managing the relationship between modern ent
 
 ![trust_governance](https://github.com/user-attachments/assets/85c45f48-25a5-4cc6-91ad-51e5a98a5a24)
 
-This specification focuses on the Trust Hub as a specialized security platform responsible for three critical services: enterprise schema management, enterprise policy management, and the management of trusted entities (e.g. issuers of JWTs in a federation).
+This specification focuses on the Trust Hub as a specialized security platform responsible for three critical services: enterprise schema management, enterprise policy management, and federation--the management of trusted domains. 
 
 The Trust Hub integrates with GitHub release and PR approval processes to provide governance workflows for both policy and schema changes, ensuring that authorization artifacts receive the same rigor as application code.
 
