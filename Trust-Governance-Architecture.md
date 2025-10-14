@@ -16,7 +16,7 @@
 
 ---
 
-## 3) Capability Map (What the architecture does)
+## 3) Core Services
 
 **A. Trust Hub (Core Platform)**
 
