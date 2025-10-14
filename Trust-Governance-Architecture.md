@@ -18,6 +18,8 @@
 
 ## 3) Core Services
 
+![trust-governance-architecture-services](https://github.com/user-attachments/assets/5e495796-406b-48bb-bb64-5c5e3e73f3f3)
+
 **A. Trust Hub (Core Platform)**
 
 * **Enterprise Schema Management**: define the entities for the ecosystem
