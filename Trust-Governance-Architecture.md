@@ -6,13 +6,13 @@
 
 ---
 
-## 2) Guiding Principles (By Design)
+## 2) Design Guiding Principles 
 
-* **Governed by Design** — Policy, schema, and federation changes follow the same rigor as code via PRs, releases, and auditability. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-* **Provable by Design** — Policies and tokens are verified with automated analysis/theorem proving; never-errors, equivalence, disjointness are first-class checks. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-* **Declarative by Design** — Capabilities (Action-Resource) are discovered, cataloged, and governed as the unit of risk. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-* **Interoperable by Design** — Open standards (OIDC/OAuth, OpenID Federation, Shared Signals) form the integration surface. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-* **Observable by Design** — End-to-end logs (authz, identity, policy decisions), event hubs, and analytics inform continuous assurance. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
+* **Governed by Design** — Policy, schema, and federation changes follow the same rigor as code via PRs, releases, and auditability. 
+* **Provable by Design** — Policies and tokens are verified with automated analysis/theorem proving; never-errors, equivalence, disjointness are first-class checks.
+* **Declarative by Design** — Capabilities (Action-Resource) are discovered, cataloged, and governed as the unit of risk. 
+* **Interoperable by Design** — Open standards (OIDC/OAuth, OpenID Federation, Shared Signals) form the integration surface. 
+* **Observable by Design** — End-to-end logs (authz, identity, policy decisions), event hubs, and analytics inform continuous assurance. 
 
 ---
 
@@ -20,12 +20,10 @@
 
 **A. Trust Hub (Core Platform)**
 
-* **Enterprise Schema Management**: model Cedar auth schemas, issuer claim schemas, validate compatibility, coordinate evolution. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-* **Enterprise Policy Management**: authoring, verification, cross-store analysis, lifecycle, usage analytics. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-* **Federation & Trusted Entities**: issuer config, token validation rules, revocation, OpenID Federation entity statements & trust chains. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-* **Capability Registry**: automated extraction & governance of capabilities (Action+Resource) with risk metadata and lineage to policies. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-
-  * (Related concept elaborated in TBAC Registry.) ([[GitHub](https://github.com/JanssenProject/jans/wiki/TBAC-Registry?utm_source=chatgpt.com)][2])
+* **Enterprise Schema Management**: model Cedar auth schemas, issuer claim schemas, validate compatibility, coordinate evolution. 
+* **Enterprise Policy Management**: authoring, verification, cross-store analysis, lifecycle, usage analytics. 
+* **Federation & Trusted Entities**: issuer config, token validation rules, revocation, OpenID Federation entity statements & trust chains. 
+* **Capability Registry**: automated extraction & governance of capabilities (Action+Resource), a traceable, auditable link between each capability and the specific Cedar policies that govern or enforce it, and risk metadata about each capability (e.g. category).
 
 **B. Identity Orchestration**
 
