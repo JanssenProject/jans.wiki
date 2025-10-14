@@ -20,10 +20,10 @@
 
 **A. Trust Hub (Core Platform)**
 
-* **Enterprise Schema Management**: model Cedar auth schemas, issuer claim schemas, validate compatibility, coordinate evolution. 
+* **Enterprise Schema Management**: define the entities for the ecosystem
 * **Enterprise Policy Management**: authoring, verification, cross-store analysis, lifecycle, usage analytics. 
 * **Federation & Trusted Entities**: issuer config, token validation rules, revocation, OpenID Federation entity statements & trust chains. 
-* **Capability Registry**: automated extraction & governance of capabilities (Action+Resource), a traceable, auditable link between each capability and the specific Cedar policies that govern or enforce it, and risk metadata about each capability (e.g. category).
+* **Capability Registry**: A flat view of all the domain capabilities with links to the policies that govern or enforce it. The registry may also contain risk metadata about each capability (e.g. category). 
 
 **B. Identity Orchestration**
 
@@ -35,7 +35,7 @@
 
 **D. Software Identity Services**
 
-* SPIFFE/SPIRE (software identity), WIMSE/NHI patterns, OAuth client credentials/API mgmt.
+* OAuth client identity, SPIFFE/SPIRE identity,  WIMSE identity
 
 **E. Security Event Hub**
 
