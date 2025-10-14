@@ -2,7 +2,7 @@
 
 ## 1) Purpose & Scope
 
-**Trust Governance** is the practice of managing the relationship between modern enterprise security services so CISOs can **govern risk with proof**—using formal verification for both **Cedar** policy correctness and **JWT token** integrity across the full authorization trust chain. The **Trust Hub** is the enabling platform, covering **enterprise schema management**, **enterprise policy management**, and **federation** of trusted domains. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
+**Trust Governance** is the practice of managing the relationship between modern enterprise security services so CISOs can **govern risk with proof**—using formal verification for both **Cedar** policy correctness and **JWT token** integrity across the full authorization trust chain. The **Trust Hub** is the enabling platform, covering **enterprise schema management**, **enterprise policy management**, and **federation** of trusted domains. 
 
 ---
 
@@ -51,7 +51,7 @@
 
 * Authoritative **authz** and **identity** logs with immutable retention; policy store releases and verification proofs attached to change records.
 
-> The component scope above aligns with the **Trust Hub Requirements** sections on schema/policy governance, [GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements) PR/release workflows, and federation. ([GitHub][1])
+> The component scope above aligns with the **Trust Hub Requirements** sections on schema/policy governance,PR/release workflows, and federation. 
 
 ---
 
@@ -61,12 +61,12 @@
 
    * Policy Editor + Formal Analysis (never-errors / equivalence / disjointness)
    * Schema Designer + Compatibility Checks
-   * Capability Discovery & Registry (capability taxonomy, owners, risk) ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
+   * Capability Discovery & Registry (capability taxonomy, owners, risk)
 
 2. **Release & Distribution Plane**
 
    * GitHub PR gates with automated verifications
-   * **Policy Store Publication** compliant with the proposed Cedar Policy Store spec (directory & archive formats, checksums/metadata). ([[GitHub](https://github.com/JanssenProject/jans/wiki/Proposed-Cedar-RFC%3A-Policy-Store-Specification?utm_source=chatgpt.com)][3])
+   * **Policy Store Publication** compliant with the proposed Cedar Policy Store spec (directory & archive formats, checksums/metadata).
    * Artifact repositories; signed releases
 
 3. **Runtime Decision Plane**
@@ -91,7 +91,7 @@
 
 2. **Model**
 
-   * Define/maintain **enterprise schemas** (entities, attributes, relationships; issuer claim schemas). Run compatibility & impact analysis. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
+   * Define/maintain **enterprise schemas** (entities, attributes, relationships; issuer claim schemas). Run compatibility & impact analysis. 
 
 3. **Design Policies**
 
@@ -99,11 +99,11 @@
 
 4. **Prove**
 
-   * Execute formal verification (correctness against control specs; never-errors/equivalence/disjointness proofs) and **token integrity proofs** for issuers. Attach artifacts to the PR. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
+   * Execute formal verification (correctness against control specs; never-errors/equivalence/disjointness proofs) and **token integrity proofs** for issuers. Attach artifacts to the PR.
 
 5. **Approve & Release**
 
-   * Standard **GitHub PR workflow** for schema and policy (reviewers, automated comments with risk and compatibility findings); on approval, publish **versioned** policy stores (and schema packages) with signed release notes. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
+   * Standard **GitHub PR workflow** for schema and policy (reviewers, automated comments with risk and compatibility findings); on approval, publish **versioned** policy stores (and schema packages) with signed release notes. ([[GitHub]
 
 6. **Distribute**
 
@@ -120,17 +120,17 @@
 ### 5.2 Roles & RACI
 
 * **CISO / Risk** — Owns risk taxonomy & control objectives; approves capability risk classifications.
-* **Schema Stewards** — Own the enterprise auth/token schemas; run compatibility & migration planning. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-* **Policy Authors** — Implement capability controls in Cedar; maintain tests & proofs. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-* **Federation Admins** — Manage issuers, trust chains, entity statements, token validation rules. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
+* **Schema Stewards** — Own the enterprise auth/token schemas; run compatibility & migration planning.
+* **Policy Authors** — Implement capability controls in Cedar; maintain tests & proofs. 
+* **Federation Admins** — Manage issuers, trust chains, entity statements, token validation rules. 
 * **App/Product Owners** — Map application features → capabilities; accept runtime SLOs and evidence.
 * **SecOps** — Monitors event hub, SIEM/ITDR integrations; runs response playbooks.
 * **Audit/Compliance** — Reviews evidence (proofs, logs, releases), signs off on releases & controls.
 
 ### 5.3 Gates & Evidence (minimums)
 
-* **Before Merge:** proofs pass; compatibility checks green; capability entries updated; owners assigned. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-* **Before Release:** policy store package validated (structure, checksums), issuer rules verified, release signed. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Proposed-Cedar-RFC%3A-Policy-Store-Specification?utm_source=chatgpt.com)][3])
+* **Before Merge:** proofs pass; compatibility checks green; capability entries updated; owners assigned.
+* **Before Release:** policy store package validated (structure, checksums), issuer rules verified, release signed. 
 * **Post-Release:** decision-log sampling shows coverage; event hub alerts wired to response flows.
 
 ---
@@ -138,16 +138,16 @@
 ## 6) Interfaces & Standards
 
 * **OpenID Connect / OAuth 2.x** — Issuer trust configuration, token profiles, client onboarding.
-* **OpenID Federation** — Entity statement publication/validation & chain building in Trust Hub. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
+* **OpenID Federation** — Entity statement publication/validation & chain building in Trust Hub.
 * **Shared Signals Framework** — Event hub integration for risk & lifecycle events.
-* **Cedar Policy Store RFC (proposed)** — Packaging/distribution of policy stores (.cjar + dir layout). ([[GitHub](https://github.com/JanssenProject/jans/wiki/Proposed-Cedar-RFC%3A-Policy-Store-Specification?utm_source=chatgpt.com)][3])
+* **Cedar Policy Store RFC (proposed)** — Packaging/distribution of policy stores (.cjar + dir layout).
 
 ---
 
 ## 7) Data, Logs, & Lineage
 
-* **Capability Catalog** — Action-Resource taxonomy; owners; risk scores; control mappings; lineage to policy IDs and releases. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-* **Issuer Catalog** — Public keys, validation rules, revocation sources, federation relationships. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
+* **Capability Catalog** — Action-Resource taxonomy; owners; risk scores; control mappings; lineage to policy IDs and releases. 
+* **Issuer Catalog** — Public keys, validation rules, revocation sources, federation relationships. 
 * **Evidence Lake** — Verification outputs, CI logs, PR discussions, release artifacts.
 * **Operational Telemetry** — Authz decision logs, identity logs, event streams; retained immutably and queryable for audit.
 
@@ -165,7 +165,7 @@
 
 ## 9) Adoption Roadmap (MVP → Scale)
 
-1. **MVP** — Stand up Trust Hub; onboard 1–2 issuers; import a priority app’s policies; enable capability discovery; wire PR checks and publish a signed policy store. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
+1. **MVP** — Stand up Trust Hub; onboard 1–2 issuers; import a priority app’s policies; enable capability discovery; wire PR checks and publish a signed policy store. 
 2. **Phase 2** — Add Security Event Hub flows (revocation, step-up); integrate SIEM/ITDR; expand to top-N apps.
 3. **Scale** — Full federation chains; automated capability-to-control gap analysis; org-wide evidence lake and dashboards.
 
@@ -173,24 +173,15 @@
 
 ## 10) Risks & Mitigations
 
-* **Model Drift** — Continuous schema compatibility checks and impact PR comments. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-* **Shadow Policies** — Central policy store publication and cross-store analysis to detect divergence. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-* **Proof Blind Spots** — Control specs maintained alongside policies; proofs required at merge. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-
+* **Model Drift** — Continuous schema compatibility checks and impact PR comments. 
+* **Shadow Policies** — Central policy store publication and cross-store analysis to detect divergence. 
+* **Proof Blind Spots** — Control specs maintained alongside policies; proofs required at merge.
 ---
 
 ## Appendix A — Process Checklists
 
-**Policy Change PR (must-have):** auto capability extraction updated; proofs attached; reviewers (Risk, Steward) assigned; CI passes; release notes templated. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
+**Policy Change PR (must-have):** auto capability extraction updated; proofs attached; reviewers (Risk, Steward) assigned; CI passes; release notes templated. 
 
-**Schema Change PR (must-have):** compatibility + migration analysis; affected policies listed; downstream app owners notified; sample vectors updated. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
+**Schema Change PR (must-have):** compatibility + migration analysis; affected policies listed; downstream app owners notified; sample vectors updated. 
 
-**Release:** RFC-compliant package; signatures/checksums; issuer validation rules snapshot; distribution targets; rollback points. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Proposed-Cedar-RFC%3A-Policy-Store-Specification?utm_source=chatgpt.com)][3])
-
----
-
-**Primary sources**: Trust Hub requirements (scope, workflows, proofs, capability registry), TBAC capability registry concept, and proposed Cedar policy store specification used for compliant packaging & releases. ([[GitHub](https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements)][1])
-
-[1]: https://github.com/JanssenProject/jans/wiki/Trust-Hub-Requirements "Trust Hub Requirements · JanssenProject/jans Wiki · GitHub"
-[2]: https://github.com/JanssenProject/jans/wiki/TBAC-Registry?utm_source=chatgpt.com "TBAC Registry · JanssenProject/jans Wiki"
-[3]: https://github.com/JanssenProject/jans/wiki/Proposed-Cedar-RFC%3A-Policy-Store-Specification?utm_source=chatgpt.com "Proposed Cedar RFC: Policy Store Specification"
+**Release:** RFC-compliant package; signatures/checksums; issuer validation rules snapshot; distribution targets; rollback points. 
