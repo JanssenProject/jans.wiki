@@ -1023,7 +1023,7 @@ The Trust Governance architecture maintains comprehensive data repositories that
 ### 7.2 Operational Telemetry
 
 #### Authorization Decision Logs
-**Purpose**: Comprehensive logging of all authorization decisions with complete context and reasoning.
+**Purpose**: Comprehensive logging of all authorization decisions with complete context and reasoning, enhanced through data aggregation and enrichment.
 
 **Decision Log Structure**:
 * **Request Context**: Complete context of authorization requests:
@@ -1036,17 +1036,35 @@ The Trust Governance architecture maintains comprehensive data repositories that
   - **Policy Evaluation Steps**: Step-by-step policy evaluation process
   - **Decision Reasoning**: Complete reasoning chain for authorization decision
   - **Performance Metrics**: Evaluation time and resource utilization
-* **Token Information**: Complete JWT token context:
+* **Token Information**: Complete JWT token context (enriched through data aggregation):
   - **Token Metadata**: Issuer, audience, expiration, and other token metadata
   - **Claim Information**: All token claims used in authorization decision
   - **Token Validation**: Token validation results and security checks
   - **Revocation Status**: Token revocation status and blacklist information
 
-**Log Analytics**:
-* **Decision Pattern Analysis**: Analysis of authorization decision patterns
-* **Policy Effectiveness Analysis**: Analysis of policy effectiveness and usage
-* **Anomaly Detection**: Detection of anomalous authorization patterns
-* **Performance Analysis**: Authorization performance analysis and optimization
+**Data Aggregation & Enrichment Layer**:
+* **Token Enrichment**: Join minimal Cedarling decision logs with full token information from IDPs:
+  - **Raw Cedarling Logs**: Minimal logs containing only essential fields (e.g., token jti, decision, timestamp)
+  - **IDP Token Data**: Full token claims, user attributes, and session information from identity providers
+  - **Enrichment Process**: Automated joining and correlation of token data across systems
+  - **Data Validation**: Verification of token data integrity and consistency
+* **Context Enrichment**: Additional context enhancement for threat detection:
+  - **User Behavior Patterns**: Historical user access patterns and behavioral analytics
+  - **Risk Scoring**: Real-time risk scoring based on access patterns and context
+  - **Threat Intelligence**: Integration of external threat intelligence feeds
+  - **Geographic Context**: IP geolocation and network reputation data
+* **Data Normalization**: Standardized format for SIEM ingestion:
+  - **Common Schema**: Unified data schema across all authorization sources
+  - **Field Mapping**: Consistent field mapping and data type standardization
+  - **Data Quality**: Validation and cleansing of enriched data before SIEM storage
+  - **Retention Policies**: Automated data retention and archival policies
+
+**Enhanced Log Analytics** (Post-Aggregation):
+* **Decision Pattern Analysis**: Analysis of authorization decision patterns with full context
+* **Policy Effectiveness Analysis**: Analysis of policy effectiveness and usage with user behavior correlation
+* **Advanced Anomaly Detection**: Detection of anomalous authorization patterns using enriched data
+* **Performance Analysis**: Authorization performance analysis with full token context
+* **Threat Detection**: Enhanced threat detection capabilities using correlated token and behavioral data
 
 #### Identity Event Logs
 **Purpose**: Comprehensive logging of identity-related events and lifecycle management.
