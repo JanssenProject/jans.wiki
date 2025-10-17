@@ -32,16 +32,16 @@ The measurable objective:
 
 ## KPIs
 
-The following KPIs will be reported quarterly to measure progress.
+The following KPIs will be reported quarterly to measure progress and to set goals.
 
-| Category | KPI | Target |
-|-----------|-----|--------|
-| Coverage | % of assets under management | 12% |
-| Compliance | % of compliance requirements declared | 23% |
-| Effectivness | % of applications that support real time revocation | 8% |
-| Federation | Total number of trusted domains | 112 |
-| Policies | Total number of policies | 8,521 |
-| Efficiency | Average time for policy testing and approval | 50.2 hours | 
+| Category | KPI | 
+|-----------|-----|
+| Coverage | % of assets under management | 
+| Compliance | % of compliance requirements declared | 
+| Effectivness | % of applications that support real time revocation | 
+| Federation | Total number of trusted domains | 
+| Policies | Total number of policies | 
+| Efficiency | Average time for policy testing and approval | 
 
 ## 3. Three-Year Implementation Roadmap
 
