@@ -161,7 +161,7 @@ The following KPIs will be reported quarterly to measure progress and to set goa
 
 ## 7. Investment and Return
 
-**Estimated 3-Year Investment:** ≈ $4.4M (professional services + platform costs)  
+**Estimated 3-Year Investment:** ≈ $_._M (professional services + platform costs)  
 **Expected ROI:** Payback within 24 months via:  
 - 75% reduction in authorization incidents  
 - 50% reduction in compliance costs  
