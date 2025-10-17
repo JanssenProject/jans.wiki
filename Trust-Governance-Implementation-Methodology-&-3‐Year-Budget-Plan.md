@@ -55,7 +55,7 @@ The measurable objective:
 | Effectivness | % of applications that support real time revocation | 8% |
 | Federation | Total number of trusted domains | 112 |
 | Policies | Total number of Policies | 8,521 |
-| Efficiency | Average time for policy approval | 50.2 hours | 
+| Efficiency | Average time for policy testing and approval | 50.2 hours | 
 
 **Success Criteria (End of Year 1):**
 - Formal verification successfully applied to at least one system.  
