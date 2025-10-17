@@ -32,7 +32,7 @@ The measurable objective:
 
 ## KPIs
 
-The following KPIs are reported quarterly to measure progress.
+The following KPIs will be reported quarterly to measure progress.
 
 | Category | KPI | Target |
 |-----------|-----|--------|
