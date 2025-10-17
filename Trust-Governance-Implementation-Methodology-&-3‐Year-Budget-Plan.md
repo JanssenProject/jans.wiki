@@ -134,7 +134,7 @@ The following KPIs will be reported quarterly to measure progress and to set goa
 ## 5. Reporting and Metrics Governance
 
 **Reporting Cadence:**
-- **Monthly:** Operational metrics (policy changes, PRs, proofs, incidents).  
+- **Monthly:** Operational metrics (coverage, policy changes, incidents).  
 - **Quarterly:** KPI scorecard for executive review.  
 - **Annually:** Governance maturity assessment and strategic recommendations.
 
