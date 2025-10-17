@@ -126,7 +126,7 @@ The following KPIs will be reported quarterly to measure progress and to set goa
 
 **Business Integration Process:**
 - Each business capability assigned a technical and business owner.  
-- Policy changes leverage existing CI/CD enterprise tools and workflows.  
+- Policy changes leverage existing continuous integration enterprise tools and workflows.  
 - Quarterly capability reviews with security and business leadership.  
 
 ---
