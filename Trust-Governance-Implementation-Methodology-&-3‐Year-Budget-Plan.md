@@ -16,7 +16,7 @@ The program will be delivered in three phases:
 3. **Continuous Assurance & Scale** (Year 3): Embed telemetry, analytics, and process automation enterprise-wide  
 
 The measurable objective:  
-> **Govern with Proof — Catalog all company capabilities and use automated reasoning to verify their correctness.**
+> **Govern with Proof — Catalog all company capabilities against access policies and use automated reasoning to verify their correctness.**
 
 ---
 
