@@ -25,7 +25,7 @@ The measurable objective:
 - **Reduce Authorization Risk:** Prevent misconfigurations and drift through formal verification mathematical proofs and continuous monitoring.  
 - **Improve Compliance Posture:** Use "declarative security" to declare the required state of compliance and use automated reasoning to prove it's consistent with policy.  
 - **Enhance Business Agility:** Enable secure, verifiable change management to support both new business services and new regulatory policy requirements. Manage trust with supply chain and vendor access "federations".  
-- **Unify Governance Processes:** Align identity, policy, and federation management under one coherent framework.  
+- **Unify Governance Processes:** Align trust, authorization, human identity, and software identity under one coherent framework.  
 - **Demonstrate Measurable ROI:** Show reductions in audit findings, access incidents, and governance overhead.  
 
 ---
