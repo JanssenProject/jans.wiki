@@ -30,6 +30,19 @@ The measurable objective:
 
 ---
 
+## KPIs
+
+The following KPIs are reported quarterly to measure progress.
+
+| Category | KPI | Target |
+|-----------|-----|--------|
+| Coverage | % of assets under management | 12% |
+| Compliance | % of compliance requirements declared | 23% |
+| Effectivness | % of applications that support real time revocation | 8% |
+| Federation | Total number of trusted domains | 112 |
+| Policies | Total number of policies | 8,521 |
+| Efficiency | Average time for policy testing and approval | 50.2 hours | 
+
 ## 3. Three-Year Implementation Roadmap
 
 ### **Year 1 — Foundation (Governance Visibility and Alignment)**  
@@ -46,16 +59,6 @@ The measurable objective:
 - Policy & schema change management integrated with GitHub PR workflows.  
 - Executive approval gates for new capabilities and schema changes.  
 - Initial audit evidence automation.  
-
-**KPIs (Reported Quarterly):**
-| Category | KPI | Target |
-|-----------|-----|--------|
-| Coverage | % of assets under management | 12% |
-| Compliance | % of compliance requirements declared | 23% |
-| Effectivness | % of applications that support real time revocation | 8% |
-| Federation | Total number of trusted domains | 112 |
-| Policies | Total number of policies | 8,521 |
-| Efficiency | Average time for policy testing and approval | 50.2 hours | 
 
 **Success Criteria (End of Year 1):**
 - Formal verification successfully applied to at least one system.  
@@ -79,16 +82,6 @@ The measurable objective:
 - Federated PR and schema workflows integrated with risk management tools.  
 - Quarterly steering committee reviews with KPIs and governance maturity assessments.
 
-**KPIs (Reported Quarterly):**
-| Category | KPI | Target |
-|-----------|-----|--------|
-| Coverage | % of assets under management | 55% |
-| Compliance | % of compliance requirements declared and machine-validated | 62% |
-| Effectiveness | % of applications supporting real-time revocation | 48% |
-| Federation | Total number of trusted domains | 285 |
-| Policies | Total number of policies under active governance | 14,700 |
-| Efficiency | Average time for policy testing and approval | 22.4 hours |
-
 **Success Criteria (End of Year 2):**
 - 50%+ of enterprise assets governed under policy proof.  
 - 80% automation of policy release and verification pipelines.  
@@ -111,16 +104,6 @@ The measurable objective:
 - Continuous monitoring of coverage, correctness, and risk posture.  
 - Quarterly trust audits with external verification of proofs.  
 - Integration of Trust Governance results into the enterprise risk dashboard and annual board report.  
-
-**KPIs (Reported Quarterly):**
-| Category | KPI | Target |
-|-----------|-----|--------|
-| Coverage | % of enterprise assets under policy governance | 95–100% |
-| Compliance | % of compliance requirements declared, reasoned, and proven | 95% |
-| Effectiveness | % of applications supporting real-time revocation | 85% |
-| Federation | Total number of trusted domains | 450+ |
-| Policies | Total number of policies | 20,000+ |
-| Efficiency | Average time for policy testing and approval | 8.6 hours |
 
 **Success Criteria (End of Year 3):**
 - Trust Governance metrics integrated into enterprise risk reporting.  
