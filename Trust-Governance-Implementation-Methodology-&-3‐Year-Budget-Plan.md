@@ -1,3 +1,5 @@
+ChatGPT's sample proposal:
+
 ## 1. Methodology Overview
 
 Trust Governance combines **program governance**, **technical enablement**, and **cultural transformation**.  
