@@ -56,7 +56,7 @@ The following KPIs will be reported quarterly to measure progress and to set goa
 - **Governance Dashboards:** Implement basic coverage and correctness KPIs.  
 
 **Processes Implemented:**
-- Policy & schema change management integrated with GitHub PR workflows.  
+- Policy & schema change management integrated with existing continuous integration and development workflows (e.g. Github).  
 - Executive approval gates for new capabilities and schema changes.  
 - Initial audit evidence automation.  
 
