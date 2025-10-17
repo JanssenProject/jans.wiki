@@ -1,4 +1,3 @@
-# Three-Year Trust Governance Implementation Plan  
 ### Presented by the Chief Information Security Officer (CISO)  
 ### To: Chief Executive Officer (CEO) and Executive Leadership Team  
 
