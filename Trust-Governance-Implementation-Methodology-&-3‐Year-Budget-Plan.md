@@ -88,8 +88,6 @@ The measurable objective:
 | Federation | Total number of trusted domains | 285 |
 | Policies | Total number of policies under active governance | 14,700 |
 | Efficiency | Average time for policy testing and approval | 22.4 hours |
-| Correctness | % of policies passing formal verification | 85% |
-| Integrity | % of JWT issuers validated with full trust chain | 70% |
 
 **Success Criteria (End of Year 2):**
 - 50%+ of enterprise assets governed under policy proof.  
@@ -123,9 +121,6 @@ The measurable objective:
 | Federation | Total number of trusted domains | 450+ |
 | Policies | Total number of policies | 20,000+ |
 | Efficiency | Average time for policy testing and approval | 8.6 hours |
-| Correctness | % of policies verified and monitored continuously | 99% |
-| Integrity | % of tokens validated with full trust chain and revocation | 100% |
-| Assurance | % of authorization decisions logged with cryptographic proof | 100% |
 
 **Success Criteria (End of Year 3):**
 - Trust Governance metrics integrated into enterprise risk reporting.  
