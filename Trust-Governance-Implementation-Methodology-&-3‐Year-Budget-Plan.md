@@ -50,10 +50,12 @@ The measurable objective:
 **KPIs (Reported Quarterly):**
 | Category | KPI | Target |
 |-----------|-----|--------|
-| Coverage | % of capabilities catalogued | 60% |
-| Correctness | % of policies verified via proofs | 40% |
-| Efficiency | Avg. policy change review time | < 14 days |
-| Compliance | Audit evidence automation coverage | 50% |
+| Coverage | % of assets under management | 12% |
+| Compliance | % of compliance requirements declared | 23% |
+| Effectivness | % of applications that support real time revocation | 8% |
+| Federation | Total number of trusted domains | 112 |
+| Policies | Total number of Policies | 8,521 |
+| Efficiency | Average time for policy approval | 50.2 hours | 
 
 **Success Criteria (End of Year 1):**
 - Formal verification successfully applied to at least one system.  
