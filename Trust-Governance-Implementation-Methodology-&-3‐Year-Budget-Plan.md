@@ -22,7 +22,7 @@ The measurable objective:
 
 ## 2. Strategic Objectives
 
-- **Reduce Authorization Risk:** Prevent misconfigurations and drift through formal verification and continuous monitoring.  
+- **Reduce Authorization Risk:** Prevent misconfigurations and drift through formal verification mathematical proofs and continuous monitoring.  
 - **Improve Compliance Posture:** Replace manual audit evidence with cryptographic proof of control effectiveness.  
 - **Enhance Business Agility:** Enable secure, verifiable change management for new business capabilities and federations.  
 - **Unify Governance Processes:** Align identity, policy, and federation management under one coherent framework.  
