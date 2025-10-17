@@ -83,8 +83,8 @@ The following KPIs will be reported quarterly to measure progress and to set goa
 - Quarterly steering committee reviews with KPIs and governance maturity assessments.
 
 **Success Criteria (End of Year 2):**
-- 50%+ of enterprise assets governed under policy proof.  
-- 80% automation of policy release and verification pipelines.  
+- __%+ of enterprise assets governed under policy proof.  
+- __% coverage of enterprise capabilities managed via automation of policy release and verification pipelines.  
 - Meaningful linkage between capabilities, compliance requirements, and implemented policies.  
 - Reduction in authorization-related incidents by half compared to baseline.  
 
@@ -110,7 +110,7 @@ The following KPIs will be reported quarterly to measure progress and to set goa
 - Continuous assurance dashboards live and reviewed by the board.  
 - Full enterprise coverage of assets and capabilities under policy governance.  
 - Real-time compliance evidence available for internal and external audits.  
-- Demonstrated 75%+ reduction in authorization-related incidents and 90% reduction in audit preparation time.  
+- Demonstrated __%+ reduction in authorization-related incidents and __% reduction in audit preparation time.  
 - Enterprise recognized as an industry leader in “Governance with Proof.”
 
 ---
@@ -176,4 +176,3 @@ Trust Governance represents the next evolution of enterprise security—**govern
 
 By investing in this program, we will transition from manual, reactive identity governance to an **automated, provable, and auditable framework** that strengthens trust across our entire digital ecosystem.
 
-> **"If identity tells us who someone is, trust governance tells us what they can provably do—and ensures it stays that way."**
