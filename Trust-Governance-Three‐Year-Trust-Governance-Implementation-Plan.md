@@ -5,7 +5,7 @@
 
 ## 1. Executive Summary
 
-Over the next three years, our enterprise will implement a **Trust Governance** program—a strategic shift from identity-centric access governance toward **capability-centric, formally verifiable authorization governance**.  At a high level, identity-centric access governance inventories people and their entitlemtents. Capability-centric authorization governance is a process to inventory the assets of the organization and the policies that protect them. Unfortunately the identity-centric "people" approach is not meeting the challenge of AI or the growing interconnection of our company with partner and vendor digital infrastructure.
+Over the next three years, our enterprise will implement a **Trust Governance** program—a strategic shift from identity-centric access governance toward **capability-centric, formally verifiable authorization governance**.  At a high level, identity-centric access governance inventories people and their entitlements. Capability-centric authorization governance is a process to inventory the assets of the organization and the policies that protect them. Unfortunately the identity-centric "people" approach is not meeting the challenge of AI or the growing interconnection of our company with partner and vendor digital infrastructure.
 
 This initiative will leverage advances in automated reasoning to create **mathematical proof** of authorization correctness across all business systems, reducing manual processes, reducing the company's risk exposure, and improving compliance readiness. 
 
