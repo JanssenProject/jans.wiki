@@ -1,5 +1,4 @@
-# wwWallet Frontend — Phishing-Resistant Cedar Policies (syntax-checked)
-
+# wwWallet Frontend — Cedar Policies
 
 ## Assumed (minimal) schema/contracts
 
