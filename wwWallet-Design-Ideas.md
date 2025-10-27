@@ -259,10 +259,10 @@ when { resource.issuer_anchor in context.trust.approved_anchors };
 
 ### Implementation notes
 
-- **Single source of truth**: Call Cedarling once per step (pre-flight for `StartPresentation`, then again for `PresentCredential`) and treat any satisfied `forbid` as an immediate stop. Cedar’s “forbid overrides permit” and “default deny” semantics align well with phishing-resistant guardrails. fileciteturn3file0  
+- **Single source of truth**: Call Cedarling once per step (pre-flight for `StartPresentation`, then again for `PresentCredential`) and treat any satisfied `forbid` as an immediate stop. Cedar’s “forbid overrides permit” and “default deny” semantics align well with phishing-resistant guardrails.
 - **Time & versions**: Prefer passing **numeric** fields (e.g., `*_sec`, parsed versions) from JS; avoid string comparisons for versions inside policies.  
 - **State**: Maintain `used_nonces`, `first_seen`, and `domain_allowlisted` in the wallet’s secure storage.  
-- **Analysis**: Add CI checks for “never errors/always allows”, and disjointness between “first-seen step-up” vs “allow-listed fast path” to prevent policy overlap as you evolve rules. fileciteturn3file0
+- **Analysis**: Add CI checks for “never errors/always allows”, and disjointness between “first-seen step-up” vs “allow-listed fast path” to prevent policy overlap as you evolve rules. 
 
 --- 
 
