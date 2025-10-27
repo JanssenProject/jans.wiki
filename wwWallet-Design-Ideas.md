@@ -1,8 +1,5 @@
 # wwWallet Frontend — Phishing-Resistant Cedar Policies (syntax-checked)
 
-> Wallet-side Cedar policies you can run in Cedarling (WASM) **before** building/sending a VP. These avoid verifier-only checks (e.g., FIDO MDS, federation chain resolution) and use only data the wallet can derive locally. Policy syntax follows Cedar’s rules for `principal`, `action`, `resource`, `context`, `when`/`unless`, entity scoping with `is`, and action entities like `Action::"..."`. fileciteturn3file0
-
----
 
 ## Assumed (minimal) schema/contracts
 
