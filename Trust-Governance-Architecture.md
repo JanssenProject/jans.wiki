@@ -377,10 +377,10 @@ The **Telemetry & Assurance Plane** provides comprehensive observability, audit 
 
 The four planes operate in coordinated fashion with well-defined data flows:
 
-**Development Flow**: Authoring → Analysis → Release → Distribution → Runtime
-**Monitoring Flow**: Runtime → Telemetry → Analysis → Authoring (feedback loop)
-**Assurance Flow**: Telemetry → Audit → Compliance → Release (evidence collection)
-**Response Flow**: Telemetry → Event Hub → Authoring/Release (incident response)
+- **Development Flow**: Authoring → Analysis → Release → Distribution → Runtime
+- **Monitoring Flow**: Runtime → Telemetry → Analysis → Authoring (feedback loop)
+- **Assurance Flow**: Telemetry → Audit → Compliance → Release (evidence collection)
+- **Response Flow**: Telemetry → Event Hub → Authoring/Release (incident response)
 
 This integrated architecture ensures that enterprise authorization governance operates as a unified system while maintaining clear separation of concerns and enabling independent evolution of each plane.
 
