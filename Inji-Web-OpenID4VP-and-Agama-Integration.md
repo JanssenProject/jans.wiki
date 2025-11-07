@@ -1,11 +1,10 @@
 ## Overview
-The <strong>Inji Web OpenID4VP and Agama Integration</strong> project enables the Janssen <strong>Agama orchestration engine</strong> to interoperate with <strong>Inji Web (wallet)</strong> and <strong>Inji Verify</strong> using the <strong>OpenID for Verifiable Presentations (OpenID4VP)</strong> protocol.
 
-This integration allows a user to verify credentials stored in their Inji wallet through an orchestrated Agama flow. <strong>Agama</strong> serves as the orchestration and decision-making layer — handling REST API calls to Inji Verify, constructing OpenID4VP requests, managing transaction states, and providing feedback to the user based on verification outcomes.
+* Repository: https://github.com/GluuFederation/agama-inji-wallet 
 
-This collaboration with <strong>MOSIP</strong> extends Agama’s capabilities to support verifiable credential verification workflows across real-world digital identity ecosystems.
+The Agama-Inji-Wallet project enables an OpenID Provider to accept a credential presentation from the MOSIP Inji web wallet using OpenID for Verifiable Presentations protocol (OpenID4VP). The Agama flow serves as the orchestration layer — sending REST API calls to Inji Verify, constructing OpenID4VP requests, managing transaction states, and providing feedback to the user based on verification outcomes.
 
-## Actors</
+## Actors
 
 Actor | Description
 -- | --
