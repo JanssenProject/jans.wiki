@@ -5,8 +5,7 @@ _Category: Application Security / Federated Governance / Continuous Assurance_
 ---
 
 ## 1. Mission Statement
-Modern enterprises operate thousands of autonomous systems—identity providers, MCP servers, proxies, APIs, agents, and AI components—all making security decisions in real time.  
-Yet most governance frameworks still inventory **identities** instead of **capabilities**, rely on quarterly access reviews, and provide only dashboards rather than real control.
+Modern enterprises operate thousands of autonomous systems—identity providers, MCP servers, proxies, APIs, agents, and AI components—all making security decisions in real time. Yet most governance frameworks still inventory **identities** instead of **capabilities**, rely on quarterly access reviews, and provide only dashboards rather than real control.
 
 **Matrix Cyber Governance (MCG)** proposes a new model for governing distributed systems:
 - **Inventory capabilities, not identities**, to align governance with business operations and risk surfaces.  
