@@ -5,8 +5,7 @@ _Category: Application Security / Governance & Risk / Frameworks_
 ---
 
 ## 1. Mission Statement
-Matrix Cyber Governance (MCG) is an emerging application security governance framework that unifies risk, assurance, and formal verification across multiple “planes” of enterprise security tooling.  
-The **MCG Practitioner Guide & Toolkit** aims to equip security architects, CISOs, and engineering leaders with **practical methods, templates, and maturity models** to implement MCG principles within modern DevSecOps environments.
+Matrix Cyber Governance (MCG) is an emerging application security governance framework that unifies risk, assurance, and formal verification across multiple “planes” of enterprise security tooling. The **MCG Practitioner Guide & Toolkit** aims to equip security architects, CISOs, and engineering leaders with **practical methods, templates, and maturity models** to implement MCG principles within modern DevSecOps environments.
 
 This project bridges theory and implementation—translating MCG’s conceptual model into actionable practices that improve **policy coherence, accountability, and continuous assurance** across distributed systems and AI-enabled applications.
 
