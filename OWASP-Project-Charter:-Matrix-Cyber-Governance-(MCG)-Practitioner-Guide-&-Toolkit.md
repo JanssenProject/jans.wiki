@@ -1,8 +1,3 @@
-# 🧭 OWASP Project Charter: Matrix Cyber Governance (MCG) Practitioner Guide & Toolkit
-
-## Project Name
-**OWASP Matrix Cyber Governance (MCG) Practitioner Guide & Toolkit**
-
 ## Project Classification
 **OWASP Incubator Project**  
 _Category: Application Security / Governance & Risk / Frameworks_
