@@ -14,7 +14,7 @@ This project bridges theory and implementation—translating MCG’s conceptual 
 ## 2. Objectives
 1. Define a **repeatable governance lifecycle** for applying MCG in application and software supply-chain security.  
 2. Publish a **practitioner-oriented guide** (20-40 pages) covering principles, governance roles, maturity stages, and implementation playbooks.  
-3. Provide **tool-agnostic templates** (policy matrix, maturity assessment, role definitions, rollout checklist).  
+3. Provide **tool-agnostic templates** (models for defining capabilities, token structures, trust assertions, and dynamic policy bindings driven by real-time risk data.).
 4. Offer a **self-assessment toolkit** (Excel/CSV/HTML) to benchmark MCG adoption across organizations.  
 5. Collect and document **community case-studies** showing practical application of MCG in real security environments.  
 6. Prepare the groundwork for a future **MCG formal specification** and **reference implementation**.
@@ -38,7 +38,7 @@ This project bridges theory and implementation—translating MCG’s conceptual 
 ## 4. Scope
 
 **In Scope**
-- Governance lifecycle definitions (identify → assess → govern → assure → improve)  
+- Governance lifecycle definitions (inventory → assess → govern → assure → improve)  
 - Roles and responsibilities (governors, policy authors, system owners)  
 - Security domains: identity, policy, risk, assurance, compliance, audit  
 - Maturity model, metrics, and governance controls  
