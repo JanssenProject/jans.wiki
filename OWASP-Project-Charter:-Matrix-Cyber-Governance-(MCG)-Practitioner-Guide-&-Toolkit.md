@@ -13,11 +13,9 @@ While this model has served compliance and workforce access control effectively,
 - Authority is increasingly conveyed through **tokens**, not static entitlements.  
 - Security posture depends on **real-time telemetry and inter-domain cooperation**, not periodic certification campaigns.
 
-**Matrix Cyber Governance (MCG)** is an applied research effort within OWASP to define a **capability-centric governance framework** suitable for this environment.  
-It aims to describe how enterprises can continuously govern systems that operate with distributed, token-based authority while maintaining provable assurance and interoperability.
+**Matrix Cyber Governance (MCG)** is an applied research effort within OWASP to define a **capability-centric governance framework** suitable for this environment. It aims to describe how enterprises can continuously govern systems that operate with distributed, token-based authority while maintaining provable assurance and interoperability.
 
-This project begins with a practical goal:  
-to create a **practitioner guide and toolkit** for governing large numbers of **Model Context Protocol (MCP) servers and proxies**, which often act autonomously and exchange tokens across domains.
+This project begins with a practical goal: to create a **practitioner guide and toolkit** for governing large numbers of **Model Context Protocol (MCP) servers and proxies**, which often act autonomously and exchange tokens across domains.
 
 ---
 
