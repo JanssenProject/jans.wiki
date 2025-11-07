@@ -26,7 +26,7 @@ This project bridges theory and implementation—translating MCG’s conceptual 
 | Deliverable | Description | Format | Target Version | Target Date |
 |--------------|--------------|---------|----------------|--------------|
 | **MCG Practitioner Guide v0.1** | Initial draft with structure, core principles, lifecycle diagrams, and glossary | Markdown/PDF | 0.1 | Month 2 |
-| **Policy & Role Templates** | Editable files for defining roles, governance domains, and policy sets | Markdown / Excel | 0.2 | Month 3 |
+| **Capability & Trust Templates** | Editable models for defining capabilities (actions on resources), token structures, trust assertions, and dynamic policy bindings driven by real-time risk data. | Markdown / Excel | 0.2 | Month 3 |
 | **MCG Maturity Model** | Assessment framework (5 levels) with scoring rubric | Spreadsheet / JSON | 0.3 | Month 3 |
 | **Self-Assessment Toolkit** | Interactive tool to evaluate adoption readiness | HTML / Excel | 1.0 | Month 4 |
 | **Practitioner Guide v1.0** | Final publication incorporating feedback | PDF / Web page | 1.0 | Month 4 |
