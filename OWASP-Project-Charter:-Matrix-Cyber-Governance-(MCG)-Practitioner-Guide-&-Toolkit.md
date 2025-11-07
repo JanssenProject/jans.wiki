@@ -105,4 +105,4 @@ All materials released under the **Creative Commons Attribution 4.0 Internationa
 
 ## 9. Repository & Infrastructure
 
-- **GitHub:** `https://github.com/OWASP/MCG-Prac
+- **GitHub:** https://github.com/OWASP/MCG
