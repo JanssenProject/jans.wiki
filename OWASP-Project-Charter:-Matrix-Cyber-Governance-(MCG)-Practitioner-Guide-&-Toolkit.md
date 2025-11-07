@@ -89,8 +89,9 @@ These principles seek to make governance measurable, testable, and adaptable to 
 
 | Role | Name / Placeholder | Responsibilities |
 |------|--------------------|------------------|
-| **Project Leader** | Michael Schwartz | Direction, documentation, community coordination |
-| **Co-Leader** | TBD | Repository maintenance, contributor management |
+| **Project Leader** | [Michael Schwartz](https://www.linkedin.com/in/nynymike/) | Direction, documentation, community coordination |
+| **Co-Leader** | [Manoj Kumar](https://www.linkedin.com/in/teampax/) | Direction, documentation, community coordination |
+| **Community Manager** | [Ravindra Neriyanuri](https://www.linkedin.com/in/ravindra-neriyanuri-b45464) | Repository maintenance, contributor management |
 | **Technical Writers** | Community volunteers | Editing and structure |
 | **Review Board** | AppSec and Governance experts | Peer review for technical accuracy |
 | **Design Lead** | TBD | Diagrams and presentation assets |
