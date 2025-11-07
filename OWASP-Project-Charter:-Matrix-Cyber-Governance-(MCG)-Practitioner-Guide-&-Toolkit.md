@@ -6,8 +6,7 @@ _Category: Application Security / Federated Governance / Continuous Assurance_
 
 ## 1. Mission Statement
 
-Enterprise security governance has historically centered on **Identity Governance & Administration (IGA)**.  
-While this model has served compliance and workforce access control effectively, modern computing environments now exhibit characteristics that exceed its design assumptions.
+Enterprise application security governance has historically centered on **Identity Governance & Administration (IGA)**.  While this model has served compliance and workforce access control effectively, modern computing environments now exhibit characteristics that exceed its design assumptions.
 
 - A majority of access decisions are now made by **software identities** — APIs, workloads, agents, and automated pipelines.  
 - Authority is increasingly conveyed through **tokens**, not static entitlements.  
