@@ -51,8 +51,8 @@ These principles seek to make governance measurable, testable, and adaptable to 
 |--------------|--------------|---------|----------------|--------------|
 | **MCG Practitioner Guide v0.1 (MCP Edition)** | Initial draft describing governance lifecycle and capability inventory model for MCP servers/proxies | Markdown / PDF | 0.1 | Month 3 |
 | **Capability & Trust Templates** | Editable examples of capabilities, token schemas, trust assertions, and policy bindings | Markdown / JSON | 0.2 | Month 4 |
-| **Continuous Governance Playbook** | Examples of governance pipelines integrating observability and automated verification | Markdown / YAML | 0.3 | Month 5 |
-| **Federated Policy Model (MCP Reference)** | Reference showing multi-domain interoperability between MCP servers and proxies | YAML / Diagram | 0.4 | Month 6 |
+| **Continuous Governance Playbook** | Examples of governance pipelines integrating observability and automated verification | Markdown / | 0.3 | Month 5 |
+| **Federated Policy Model (MCP Reference)** | Reference showing multi-domain interoperability between MCP servers and proxies | Diagram | 0.4 | Month 6 |
 | **Practitioner Guide v1.0** | Consolidated release with templates and reference models | PDF / Web | 1.0 | Month 7 |
 | **Launch Webinar & Slides** | Community presentation introducing MCG concepts and toolkit | PPTX / Video | — | Month 8 |
 | **Maintenance & Expansion Plan** | Roadmap for extending MCG to other systems (API gateways, AI agents, observability platforms) | Markdown | 1.1 | Month 9 |
