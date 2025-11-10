@@ -9,12 +9,9 @@ _Category: Application Security / Federated Governance / Continuous Assurance_
 
 ## 1. Mission Statement
 
-Enterprise governance practices have traditionally focused on **Identity Governance & Administration (IGA)**, emphasizing access control for human users.  
-However, the modern computing landscape is dominated by **machine-to-machine interactions**, **token-based authorization**, and **autonomous software components** that operate across multiple domains.  
-These environments require governance mechanisms that understand *context*, not just *identity*.
+Enterprise governance practices have traditionally focused on **Identity Governance & Administration (IGA)**, emphasizing access control for human users.  However, the modern computing landscape is dominated by **machine-to-machine interactions**, **token-based authorization**, and **autonomous software components** that operate across multiple domains.  These environments require governance mechanisms that understand *context*, not just *identity*.
 
-**Model Context Governance (MCG)** is an applied OWASP initiative to define a **context-aware governance framework** that extends security assurance to distributed, tokenized, and automated systems.  
-Rather than inventorying identities, MCG tracks and verifies **capabilities, context, and intent**, enabling continuous governance of both human and non-human actors.
+**Model Context Governance (MCG)** is an applied OWASP initiative to define a **context-aware governance framework** that extends security assurance to distributed, tokenized, and automated systems.  Rather than inventorying identities, MCG tracks and verifies **capabilities, context, and intent**, enabling continuous governance of both human and non-human actors.
 
 The first implementation focus is **Model Context Protocol (MCP) servers and proxies**—core components in distributed AI and agent ecosystems where thousands of autonomous processes must operate safely under policy and assurance constraints.
 
