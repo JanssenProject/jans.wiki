@@ -11,11 +11,9 @@ _Category: Application Security / Capability Governance / Continuous Assurance_
 
 Traditional governance programs such as **Identity Governance & Administration (IGA)** were designed to manage human access rights and periodic compliance reviews.  While effective for workforce identities, these approaches cannot address the growing scale of **machine-to-machine interactions**, **token-based authority**, and **autonomous software components** that make real-time authorization decisions.
 
-**Model Context Governance (MCG)** defines a new approach centered on **capabilities**: the ability of an actor (human, service, or agent) to perform an action on a resource.  
-By inventorying and governing capabilities instead of identities, organizations can align security oversight with what actually presents risk.
+**Model Context Governance (MCG)** defines a new approach centered on **capabilities**. At the highest level, MCG says rather then inventory the people, inventory the locks--it's simpler.
 
-MCG seeks to define an engineering framework for **continuous, provable, and federated governance**.  
-It enables enterprises to govern distributed, token-based systems (such as MCP servers and proxies) through policies that are **declarative**, **verifiable**, and **responsive** to telemetry and threat data.
+MCG seeks to define an engineering framework for **continuous, provable, and federated governance**.  It enables enterprises to govern through policies that are **declarative**, **verifiable**, and **responsive** to telemetry and threat data.
 
 ---
 
