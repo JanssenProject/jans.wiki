@@ -7,7 +7,7 @@ _Category: Application Security / Capability Governance / Continuous Assurance_
 
 ---
 
-## 1. Mission Statement
+## 1. Overview
 
 Traditional governance programs such as **Identity Governance & Administration (IGA)** were designed to manage human access rights and periodic compliance reviews.  While effective for workforce identities, these approaches cannot address the growing scale of **machine-to-machine interactions**, **token-based authority**, and **autonomous software components** that make real-time authorization decisions.
 
