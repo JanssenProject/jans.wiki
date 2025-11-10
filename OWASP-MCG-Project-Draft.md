@@ -3,44 +3,46 @@
 
 ### Project Classification
 **OWASP Incubator Project**  
-_Category: Application Security / Federated Governance / Continuous Assurance_
+_Category: Application Security / Capability Governance / Continuous Assurance_
 
 ---
 
 ## 1. Mission Statement
 
-Enterprise governance practices have traditionally focused on **Identity Governance & Administration (IGA)**, emphasizing access control for human users.  However, the modern computing landscape is dominated by **machine-to-machine interactions**, **token-based authorization**, and **autonomous software components** that operate across multiple domains.  These environments require governance mechanisms that understand *context*, not just *identity*.
+Traditional governance programs such as **Identity Governance & Administration (IGA)** were designed to manage human access rights and periodic compliance reviews.  While effective for workforce identities, these approaches cannot address the growing scale of **machine-to-machine interactions**, **token-based authority**, and **autonomous software components** that make real-time authorization decisions.
 
-**Model Context Governance (MCG)** is an applied OWASP initiative to define a **context-aware governance framework** that extends security assurance to distributed, tokenized, and automated systems.  Rather than inventorying identities, MCG tracks and verifies **capabilities, context, and intent**, enabling continuous governance of both human and non-human actors.
+**Model Context Governance (MCG)**—also known as *Trust Governance* or *Capability Governance*—defines a new approach centered on **capabilities**: the ability of an actor (human, service, or agent) to perform an action on a resource.  
+By inventorying and governing capabilities instead of identities, organizations can align security oversight with what actually presents risk.
 
-The first implementation focus is **Model Context Protocol (MCP) servers and proxies**—core components in distributed AI and agent ecosystems where thousands of autonomous processes must operate safely under policy and assurance constraints.
+MCG seeks to define an engineering framework for **continuous, provable, and federated governance**.  
+It enables enterprises to govern distributed, token-based systems (such as MCP servers and proxies) through policies that are **declarative**, **verifiable**, and **responsive** to telemetry and threat data.
 
 ---
 
 ## 2. Design Principles
 
-MCG is based on several architectural and operational principles:
+MCG is based on key architectural and operational principles derived from the Trust Governance Architecture:
 
-1. **Govern by context and capability, not static identity** — model what can be done, under what contextual conditions, and with what assurance.  
-2. **Leverage formal reasoning** — use declarative policies, proofs, and constraint models to replace subjective human review.  
-3. **Continuous governance** — validate every code, configuration, or deployment change as a governance event.  
-4. **Federation by policy** — enable governance interoperability across autonomous domains without relying on centralized directories.  
-5. **Multi-layer observability** — integrate runtime telemetry, risk signals, and security events as policy inputs.  
-6. **Data provenance and tokenization** — use verifiable credentials or signed tokens (e.g., JWTs) to propagate trust.  
-7. **Actionable control** — ensure governance feedback can lead to safe, reversible policy or configuration changes.
+1. **Inventory capabilities, not identities** – manage risk by enumerating what can be done (action–resource pairs), not who performs it.  
+2. **Declarative governance with formal reasoning** – express policies and token claims in verifiable form; use proofs to reduce subjective review.  
+3. **Continuous governance** – treat each code, configuration, or deployment change as a governance event.  
+4. **Federation by policy schema** – enable cross-domain interoperability via shared capability and token semantics, not centralized directories.  
+5. **Multi-layer visibility** – connect the human, software, observability, and trust management layers into a unified governance fabric.  
+6. **Data provenance** – use signed tokens (e.g., JWTs or verifiable credentials) to propagate trust and traceability.  
+7. **Actionability** – governance outputs must enable safe policy change, rollback, and verification, not just reporting.
 
-These principles emphasize **proof-based assurance**, **contextual adaptability**, and **automation readiness** across complex distributed systems.
+These principles make governance measurable, testable, and automatable across distributed systems.
 
 ---
 
 ## 3. Objectives
 
-1. Define a **context-driven governance lifecycle** for MCP servers and proxies, incorporating dynamic risk and assurance signals.  
-2. Publish a **practitioner guide** explaining how to model, declare, and verify governance policies based on contextual data.  
-3. Develop **tool-agnostic templates** for defining capabilities, contextual parameters, token schemas, and assurance levels.  
-4. Produce a **federated policy reference model** illustrating interoperability between multiple governance domains.  
-5. Create a **continuous governance playbook** demonstrating integration of observability and automated validation pipelines.  
-6. Lay the groundwork for future **formal specifications and verification tools** that generalize Model Context Governance to other domains.
+1. Define a **capability governance lifecycle** for MCP servers and proxies, including discovery, modeling, issuance, enforcement, telemetry, and proof.  
+2. Publish a **practitioner guide** explaining how to model capabilities, author declarative policies, and integrate formal reasoning techniques.  
+3. Provide **tool-agnostic templates** for capability definitions, token schemas, assurance levels, and rollout checklists.  
+4. Develop a **federated policy reference model** demonstrating interoperability between autonomous governance domains.  
+5. Create a **continuous governance playbook** that embeds automated validation and telemetry feedback into DevSecOps pipelines.  
+6. Establish the foundation for future **formal specifications and verification tools** for capability governance.
 
 ---
 
@@ -48,39 +50,39 @@ These principles emphasize **proof-based assurance**, **contextual adaptability*
 
 | Deliverable | Description | Format | Target Version | Target Date |
 |--------------|--------------|---------|----------------|--------------|
-| **MCG Practitioner Guide v0.1 (MCP Edition)** | Initial draft outlining the Model Context Governance lifecycle, context modeling, and assurance concepts for MCP systems | Markdown / PDF | 0.1 | Month 3 |
-| **Capability & Context Templates** | Editable templates defining contextual capability models, token structures, and trust assertions | Markdown / JSON | 0.2 | Month 4 |
-| **Continuous Governance Playbook** | Practical examples of governance validation integrated into CI/CD and observability pipelines | Markdown / YAML | 0.3 | Month 5 |
-| **Federated Policy Reference Model (MCP Use Case)** | Diagram and schema illustrating multi-domain governance interoperability across MCP instances | Diagram / YAML | 0.4 | Month 6 |
-| **Practitioner Guide v1.0** | Consolidated release combining guide, templates, and reference models | PDF / Web | 1.0 | Month 7 |
-| **Launch Webinar & Slides** | Community presentation introducing Model Context Governance principles and toolkit | PPTX / Video | — | Month 8 |
-| **Maintenance & Expansion Plan** | Roadmap for extending Model Context Governance to other contexts (API gateways, AI agents, observability, SaaS) | Markdown | 1.1 | Month 9 |
+| **MCG Practitioner Guide v0.1 (MCP Edition)** | Initial draft describing the capability governance lifecycle, token flows, and policy examples for MCP servers/proxies | Markdown / PDF | 0.1 | Month 3 |
+| **Capability & Token Templates** | Editable templates defining capability models (action-resource), JWT claim sets, and trust assertions | Markdown / JSON | 0.2 | Month 4 |
+| **Continuous Governance Playbook** | Implementation guide for integrating observability, threat data, and verification pipelines | Markdown / YAML | 0.3 | Month 5 |
+| **Federated Policy Reference Model (MCP Use Case)** | Diagrams and schemas illustrating multi-domain governance via capability exchange | Diagram / YAML | 0.4 | Month 6 |
+| **MCG Practitioner Guide v1.0** | Consolidated release with guide, templates, and reference models | PDF / Web | 1.0 | Month 7 |
+| **Launch Webinar & Slides** | Public presentation introducing Model Context Governance principles and toolkit | PPTX / Video | — | Month 8 |
+| **Maintenance & Expansion Roadmap** | Plan for extending MCG to additional systems (API gateways, AI agents, observability platforms) | Markdown | 1.1 | Month 9 |
 
 ---
 
 ## 5. Scope
 
 **In Scope**
-- Context-based governance lifecycle for MCP servers and proxies  
-- Capability and token modeling for distributed authorization  
-- Integration of runtime telemetry, observability, and threat data into governance logic  
-- Federated policy exchange across autonomous trust domains  
-- Declarative governance policies and continuous validation pipelines  
+- Governance lifecycle for MCP servers and proxy systems  
+- Capability and token-based policy modeling and enforcement  
+- Integration of runtime telemetry and threat data into governance feedback loops  
+- Federated policy exchange across autonomous domains  
+- Declarative policy authoring and continuous validation  
 
 **Out of Scope**
 - Vendor-specific or proprietary integrations  
-- Human identity certification processes (handled by traditional IGA)  
-- Compliance frameworks unrelated to software or system governance  
+- Human identity access certification and entitlement reviews (traditional IGA)  
+- Compliance frameworks outside technical governance and assurance  
 
 ---
 
 ## 6. Target Audience
 
-- Application security and DevSecOps engineers  
-- Platform architects managing distributed or agentic systems  
-- AI and machine governance researchers  
-- Policy engineers developing continuous assurance frameworks  
-- GRC professionals modernizing governance automation  
+- Application Security and DevSecOps engineers  
+- Platform architects managing distributed authorization and policy systems  
+- AI and agent governance engineers  
+- GRC professionals building continuous assurance models  
+- Researchers exploring federated and formal governance mechanisms  
 
 ---
 
@@ -89,15 +91,16 @@ These principles emphasize **proof-based assurance**, **contextual adaptability*
 | Role | Name / Placeholder | Responsibilities |
 |------|--------------------|------------------|
 | **Project Leader** | [Michael Schwartz](https://www.linkedin.com/in/nynymike/) | Direction, documentation, and community coordination |
-| **Co-Leader** | [Manoj Kumar](https://www.linkedin.com/in/teampax/) | Technical direction, framework design, and content review |
-| **Community Manager** | [Ravindra Neriyanuri](https://www.linkedin.com/in/ravindra-neriyanuri-b45464) | Repository maintenance and contributor management |
-| **Technical Writers** | Community volunteers | Documentation, editing, and formatting |
-| **Review Board** | AppSec and Governance experts | Peer review for technical accuracy |
+| **Co-Leader** | [Manoj Kumar](https://www.linkedin.com/in/teampax/) | Technical design, contributor coordination |
+| **Community Manager** | [Ravindra Neriyanuri](https://www.linkedin.com/in/ravindra-neriyanuri-b45464) | Repository maintenance, contributor engagement |
+| **Technical Writers** | Community volunteers | Content development, editing, and formatting |
+| **Review Board** | AppSec & Governance experts | Peer review and technical validation |
 | **Design Lead** | TBD | Visual design, diagrams, and presentation assets |
 
 ---
 
 ## 8. Licensing
+
 All materials are released under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**, consistent with OWASP project policy.
 
 ---
