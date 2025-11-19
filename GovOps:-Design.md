@@ -44,8 +44,6 @@ graph TB
     subgraph "Distributed Infrastructure"
         Agent1[AI Agent 1 + Cedarling]
         Agent2[AI Agent 2 + Cedarling]
-        Infra1[Infrastructure Component 1]
-        Infra2[Infrastructure Component 2]
     end
     
     subgraph "External Systems"
@@ -64,7 +62,6 @@ graph TB
     
     AgamaLabAPI --> GitHub
     AgamaLabAPI --> PolicyEngine
-    AgamaLabAPI --> ComplianceEngine
     AgamaLabAPI --> AuditEngine
     
     GitHub --> GitHubReleases
@@ -73,9 +70,6 @@ graph TB
     
     HubSystem --> Agent1
     HubSystem --> Agent2
-    
-    ComplianceEngine --> Infra1
-    ComplianceEngine --> Infra2
     
     Agent1 --> HubSystem
     Agent2 --> HubSystem
