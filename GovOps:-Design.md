@@ -27,7 +27,6 @@ graph TB
         PolicyEngine[Policy Management Engine]
         ComplianceEngine[Compliance Engine]
         AuditEngine[Audit & Analytics Engine]
-        APIGateway[API Gateway]
     end
     
     subgraph "Analysis Services"
@@ -49,8 +48,7 @@ graph TB
         Infra2[Infrastructure Component 2]
     end
     
-    subgraph "Enterprise Systems"
-        SIEM[Enterprise SIEM]
+    subgraph "External Systems"
         CICD[CI/CD Pipelines]
         ExternalSystems[External Compliance Systems]
     end
@@ -79,14 +77,11 @@ graph TB
     ComplianceEngine --> Infra1
     ComplianceEngine --> Infra2
     
-    Agent1 --> SIEM
-    Agent2 --> SIEM
-    Infra1 --> SIEM
-    Infra2 --> SIEM
-    HubSystem --> SIEM
+    Agent1 --> HubSystem
+    Agent2 --> HubSystem
     
-    APIGateway --> CICD
-    APIGateway --> ExternalSystems
+    AgamaLabAPI --> CICD
+    AgamaLabAPI --> ExternalSystems
 ```
 
 ### Component Architecture
@@ -219,32 +214,15 @@ The platform follows a microservices architecture with the following core compon
 - **GitHub-based Policy Distribution**: Consumes policy releases from GitHub Releases for distribution to Cedarling instances
 - **Binary Policy Store Distribution**: Converts GitHub releases into binary policy stores for efficient distribution
 - **Policy Version Management**: Manages policy versioning based on GitHub release tags and rollback capabilities
-- **Log Aggregation**: Collects logs from Cedarling instances and forwards to enterprise SIEM systems
+- **Centralized Log Collection**: Collects logs from all distributed Cedarling instances
 - **Resilient Communication**: Handles network partitions and connectivity issues gracefully
 
 **Interfaces**:
 - GitHub API integration for consuming releases and policy artifacts
 - Policy Distribution API (HTTP/gRPC with binary release management)
-- Log Forwarding API (integration with enterprise SIEM systems)
+- Log Collection API (gRPC streaming with buffering support)
 - Authentication and Authorization (OAuth 2.0 with JWT validation)
 - Real-time Status Monitoring (WebSocket connections for system health)
-
-### Enterprise SIEM Integration
-
-**Purpose**: Provides centralized log collection and security monitoring for enterprise environments
-
-**Key Features**:
-- **Centralized Log Collection**: Receives logs from all Cedarling instances, Hub System, and infrastructure components
-- **Security Event Correlation**: Correlates governance events with security incidents
-- **Compliance Reporting**: Generates compliance reports based on governance audit trails
-- **Threat Detection**: Identifies anomalous patterns in AI agent behavior and policy violations
-- **Integration with Existing Security Infrastructure**: Works with existing enterprise security tools
-
-**Interfaces**:
-- Syslog/CEF integration for standard enterprise log formats
-- REST API for custom log ingestion
-- STIX/TAXII integration for threat intelligence
-- Integration with popular SIEM platforms (Splunk, QRadar, Sentinel, etc.)
 
 ## Data Models
 
