@@ -7,7 +7,7 @@ Agama GovOps is a comprehensive continuous governance platform that provides aut
 The system integrates three core technologies:
 - **Cedar-based authorization engine** (via Cedarling) for fine-grained policy enforcement
 - **OSCAL compliance framework** for standardized compliance management
-- **Hub System integration** for centralized log collection and policy distribution
+- **Protobuf Schema Registry** to validate the shape of policy data
 
 ## Architecture
 
@@ -33,6 +33,7 @@ graph TB
         CedarAnalyzer[Cedar Analysis Tools]
         ProtobufValidator[Protobuf Schema Validator]
         TrustValidator[Trust Relationship Validator]
+        SchemaRegistry[Protobuf Schema Registry]
     end
     
     subgraph "Version Control & Distribution"
@@ -59,6 +60,10 @@ graph TB
     AgamaLabAPI --> CedarAnalyzer
     AgamaLabAPI --> ProtobufValidator
     AgamaLabAPI --> TrustValidator
+    AgamaLabAPI --> SchemaRegistry
+    
+    SchemaEditor --> SchemaRegistry
+    ProtobufValidator --> SchemaRegistry
     
     AgamaLabAPI --> GitHub
     AgamaLabAPI --> PolicyEngine
@@ -85,9 +90,13 @@ The platform follows a microservices architecture with the following core compon
 1. **Agama Lab Frontend** - The primary user interface and customer experience front door with comprehensive OSCAL authoring capabilities
 2. **Agama Lab API** - Backend services supporting the frontend, policy management, and OSCAL content lifecycle
 3. **Cedar Analysis Tools** - Formal reasoning and policy validation services
-4. **Policy Management Engine** - Handles policy authoring, validation, and distribution
-5. **Compliance Engine** - Comprehensive OSCAL content creation, agile authoring, and compliance monitoring
-6. **OSCAL Content Management System** - Full lifecycle management of OSCAL catalogs, profiles, and component definitions with compliance-trestle integration
+4. **Protobuf Schema Registry** - Centralized schema management and validation
+5. **Policy Management Engine** - Handles policy authoring, validation, and distribution
+6. **Compliance Engine** - OSCAL-based compliance monitoring and reporting
+7. **Audit & Analytics Engine** - Log processing, analysis, and reporting
+8. **API Gateway** - External access and integration point for third-party systems
+9. **Hub System Integration** - Centralized log collection and policy distribution
+10. **Distributed Cedarling Agents** - Embedded policy enforcement points
 7. **Audit & Analytics Engine** - Log processing, analysis, and reporting
 8. **API Gateway** - External access and integration point for third-party systems
 9. **Hub System Integration** - Centralized log collection and policy distribution
@@ -160,6 +169,27 @@ The platform follows a microservices architecture with the following core compon
 - RESTful API endpoints for various analysis operations
 - Integration with CVC5 binary for SMT solving
 - Support for both real-time and strategic analysis operations
+
+### Protobuf Schema Registry
+
+**Purpose**: Provides centralized management and validation of Protobuf schemas for structured data governance
+
+**Key Features**:
+- **Schema Versioning**: Manages multiple versions of Protobuf schemas with backward compatibility checking
+- **Schema Validation**: Validates Protobuf schema syntax and semantic correctness
+- **Schema Evolution**: Supports safe schema evolution with compatibility analysis
+- **Type Safety**: Ensures type safety across policy definitions and data structures
+- **Schema Discovery**: Provides searchable registry of available schemas and their documentation
+- **Integration with Policy Store**: Links schemas to Cedar policies for comprehensive governance
+- **GitHub Integration**: Stores schemas in GitHub repositories with version control
+
+**Interfaces**:
+- Schema Registry API (REST) for schema management operations
+- Protobuf compiler integration for schema validation
+- Schema compatibility checking API
+- Integration with Agama Lab Schema Editor
+- GitHub API integration for schema storage and versioning
+- Cedar policy integration for schema-aware policy validation
 
 ### Policy Store Authoring Tools
 
