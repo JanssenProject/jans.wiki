@@ -88,14 +88,16 @@ graph TB
 
 The platform follows a microservices architecture with the following core components:
 
-1. **Agama Lab Frontend** - The primary user interface and customer experience front door
-2. **Agama Lab API** - Backend services supporting the frontend and policy management
+1. **Agama Lab Frontend** - The primary user interface and customer experience front door with comprehensive OSCAL authoring capabilities
+2. **Agama Lab API** - Backend services supporting the frontend, policy management, and OSCAL content lifecycle
 3. **Cedar Analysis Tools** - Formal reasoning and policy validation services
 4. **Policy Management Engine** - Handles policy authoring, validation, and distribution
-5. **Compliance Engine** - OSCAL-based compliance monitoring and reporting
-6. **Audit & Analytics Engine** - Log processing, analysis, and reporting
-7. **Hub System Integration** - Centralized log collection and policy distribution
-8. **Distributed Cedarling Agents** - Embedded policy enforcement points
+5. **Compliance Engine** - Comprehensive OSCAL content creation, agile authoring, and compliance monitoring
+6. **OSCAL Content Management System** - Full lifecycle management of OSCAL catalogs, profiles, and component definitions with compliance-trestle integration
+7. **Audit & Analytics Engine** - Log processing, analysis, and reporting
+8. **API Gateway** - External access and integration point for third-party systems
+9. **Hub System Integration** - Centralized log collection and policy distribution
+10. **Distributed Cedarling Agents** - Embedded policy enforcement points
 
 ## Components and Interfaces
 
@@ -108,6 +110,12 @@ The platform follows a microservices architecture with the following core compon
 - **Protobuf Schema Editor**: Schema definition and validation for structured data types
 - **Trust Management UI**: Configuration of trusted JWT token issuers and trust relationships
 - **Cedar Formal Analysis UI**: Interface for formal reasoning, policy verification, and analysis results
+- **OSCAL Content Authoring Suite**: Comprehensive OSCAL artifact creation and management
+  - **Catalog Editor**: Create and maintain security control catalogs with markdown-based agile authoring
+  - **Profile Builder**: Visual interface for selecting controls from catalogs to build profiles and baselines
+  - **Component Definition Designer**: Connect controls to policies and implementation details
+  - **OSCAL Artifact Viewer**: Browse and navigate OSCAL documents with rich visualization
+- **Compliance Dashboard**: Real-time compliance monitoring and assessment reporting
 - **Real-time Governance Dashboard**: Monitoring of AI agents, infrastructure, and policy violations
 
 **Interfaces**:
@@ -125,6 +133,11 @@ The platform follows a microservices architecture with the following core compon
 - Schema management and Protobuf validation
 - Trust relationship management and JWT issuer configuration
 - Integration with Cedar Analysis Tools for formal reasoning
+- **OSCAL Content Management**: Full lifecycle management of OSCAL artifacts
+  - **Agile Authoring Integration**: Compliance-trestle integration for markdown-based OSCAL editing
+  - **OSCAL Artifact Generation**: Automatic conversion from markdown to OSCAL JSON
+  - **OSCAL Validation**: Schema validation and content verification for all OSCAL artifacts
+  - **OSCAL Distribution**: Publishing and distribution of OSCAL catalogs, profiles, and component definitions
 - Real-time policy validation and syntax checking
 - GitHub repository management for policy development
 - GitHub Releases integration for versioned policy distribution
@@ -154,7 +167,7 @@ The platform follows a microservices architecture with the following core compon
 - Integration with CVC5 binary for SMT solving
 - Support for both real-time and strategic analysis operations
 
-### Policy Management Engine
+### Policy Store Authoring Tools
 
 **Purpose**: Manages the complete lifecycle of governance policies with GitHub and Hub System integration
 
@@ -176,19 +189,49 @@ The platform follows a microservices architecture with the following core compon
 
 ### Compliance Engine
 
-**Purpose**: Handles OSCAL-based compliance monitoring and reporting
+**Purpose**: Comprehensive OSCAL-based compliance content creation, management, and monitoring
 
 **Key Features**:
-- Infrastructure discovery and inventory
-- OSCAL catalog, profile, and component definition management
-- Automated compliance assessment
-- Evidence collection and reporting
+- **OSCAL Catalog Management**: Create, edit, and maintain security control catalogs (NIST 800-53, custom frameworks)
+- **OSCAL Profile Creation**: Build profiles by selecting controls from catalogs to create baselines and tailored control sets
+- **OSCAL Component Definition Authoring**: Connect controls to policies and implementation details through component definitions
+- **Agile Authoring Workflows**: Markdown-based editing of OSCAL content with automatic JSON generation via compliance-trestle
+- **Infrastructure Discovery and Inventory**: Automated discovery and mapping of infrastructure components to OSCAL artifacts
+- **Automated Compliance Assessment**: Continuous evaluation of infrastructure against OSCAL profiles and component definitions
+- **Evidence Collection and Reporting**: Automated gathering of compliance evidence and generation of assessment reports
+- **OSCAL Artifact Lifecycle Management**: Version control, release management, and distribution of OSCAL documents
 
 **Interfaces**:
-- Infrastructure Discovery API (REST)
-- OSCAL Document Management API (REST)
-- Compliance Assessment Engine
-- Report Generation Service
+- OSCAL Catalog Authoring API (REST) - Create and manage security control catalogs
+- OSCAL Profile Builder API (REST) - Select and tailor controls from catalogs
+- OSCAL Component Definition API (REST) - Connect controls to implementation policies
+- Agile Authoring Interface - Markdown-based editing with trestle integration
+- Infrastructure Discovery API (REST) - Automated component discovery and mapping
+- Compliance Assessment Engine - Continuous monitoring and evaluation
+- OSCAL Document Distribution API - Publish and distribute OSCAL artifacts
+- Report Generation Service - Compliance reports and evidence packages
+
+### OSCAL Content Management System
+
+**Purpose**: Dedicated system for comprehensive OSCAL artifact lifecycle management with compliance-trestle integration
+
+**Key Features**:
+- **Compliance-Trestle Integration**: Full integration with compliance-trestle for agile authoring workflows
+- **OSCAL Template Library**: Pre-built templates for NIST 800-53, ISO 27001, and custom security frameworks
+- **Markdown-to-OSCAL Pipeline**: Automated conversion from markdown content to valid OSCAL JSON artifacts
+- **OSCAL Schema Validation**: Real-time validation against official OSCAL schemas with detailed error reporting
+- **Collaborative Authoring**: Multi-user editing with conflict resolution, review workflows, and approval processes
+- **OSCAL Artifact Relationships**: Automatic management of dependencies between catalogs, profiles, and component definitions
+- **Version Control and Branching**: Git-based version control with support for feature branches and release management
+- **OSCAL Distribution Pipeline**: Automated publishing and distribution to downstream systems and repositories
+
+**Interfaces**:
+- OSCAL Authoring API (REST) - Comprehensive OSCAL artifact creation and editing
+- Trestle Engine API (gRPC) - Direct integration with compliance-trestle processing engine
+- OSCAL Template API (REST) - Manage and instantiate OSCAL templates
+- OSCAL Validation API (REST) - Schema validation and content verification services
+- OSCAL Relationship API (REST) - Manage dependencies and relationships between artifacts
+- OSCAL Publishing API (REST) - Automated distribution and publishing workflows
 
 ### Audit & Analytics Engine
 
@@ -224,284 +267,6 @@ The platform follows a microservices architecture with the following core compon
 - Authentication and Authorization (OAuth 2.0 with JWT validation)
 - Real-time Status Monitoring (WebSocket connections for system health)
 
-## Data Models
-
-### Core Entities
-
-```typescript
-interface AIAgent {
-  id: string;
-  name: string;
-  type: string;
-  status: 'active' | 'inactive' | 'error';
-  cedarlingInstanceId: string;
-  lastHeartbeat: Date;
-  governancePolicies: string[];
-  complianceStatus: ComplianceStatus;
-  hubSystemConnection: HubConnectionStatus;
-}
-
-interface InfrastructureComponent {
-  id: string;
-  name: string;
-  type: 'compute' | 'network' | 'storage' | 'database';
-  location: string;
-  configuration: Record<string, any>;
-  complianceFrameworks: string[];
-  lastAssessment: Date;
-  cedarlingInstances: string[];
-}
-
-interface GovernancePolicy {
-  id: string;
-  name: string;
-  description: string;
-  cedarPolicy: string;
-  protobufSchema?: string;
-  version: string;
-  status: 'draft' | 'active' | 'deprecated';
-  applicableAgents: string[];
-  trustedIssuers: TrustedIssuer[];
-  formalAnalysisResults?: FormalAnalysisResult;
-  createdBy: string;
-  createdAt: Date;
-  lastModified: Date;
-}
-
-interface TrustedIssuer {
-  id: string;
-  name: string;
-  issuerUrl: string;
-  jwksEndpoint: string;
-  supportedTokenTypes: string[];
-  trustLevel: 'high' | 'medium' | 'low';
-  validationRules: ValidationRule[];
-}
-
-interface FormalAnalysisResult {
-  analysisId: string;
-  timestamp: Date;
-  analysisType: 'error_check' | 'always_allow' | 'always_deny' | 'implication' | 'equivalence';
-  result: 'pass' | 'fail' | 'warning';
-  details: string;
-  counterexamples?: any[];
-  suggestions?: string[];
-}
-
-interface PolicyStore {
-  id: string;
-  name: string;
-  namespace: string;
-  version: string;
-  policies: GovernancePolicy[];
-  schema: string;
-  trustedIssuers: TrustedIssuer[];
-  binaryHash: string;
-  distributionStatus: 'pending' | 'distributed' | 'failed';
-}
-
-interface HubConnectionStatus {
-  connected: boolean;
-  lastSync: Date;
-  logBufferSize: number;
-  policyVersion: string;
-  connectionHealth: 'healthy' | 'degraded' | 'disconnected';
-}
-
-interface AuditEvent {
-  id: string;
-  timestamp: Date;
-  source: 'ai_agent' | 'infrastructure' | 'system';
-  sourceId: string;
-  eventType: string;
-  decision?: 'allow' | 'deny';
-  context: Record<string, any>;
-  policyEvaluations: PolicyEvaluation[];
-  hubSystemId?: string;
-  cedarlingInstanceId: string;
-}
-
-interface ComplianceStatus {
-  framework: string;
-  status: 'compliant' | 'non_compliant' | 'unknown';
-  lastAssessment: Date;
-  violations: ComplianceViolation[];
-  evidence: ComplianceEvidence[];
-  oscalArtifacts: OSCALArtifact[];
-}
-```
-
-### Policy Store Schema with Trust Management
-
-```json
-{
-  "schema": {
-    "entities": {
-      "AIAgent": {
-        "attributes": {
-          "id": "String",
-          "type": "String",
-          "capabilities": "Set<String>",
-          "riskLevel": "String",
-          "certificationLevel": "String",
-          "deploymentEnvironment": "String"
-        }
-      },
-      "InfrastructureComponent": {
-        "attributes": {
-          "id": "String",
-          "type": "String",
-          "location": "String",
-          "securityLevel": "String",
-          "complianceFrameworks": "Set<String>",
-          "dataClassification": "String"
-        }
-      },
-      "GovernanceOfficer": {
-        "memberOf": ["Role"],
-        "attributes": {
-          "clearanceLevel": "String",
-          "department": "String",
-          "certifications": "Set<String>"
-        }
-      },
-      "TrustedIssuer": {
-        "attributes": {
-          "issuerUrl": "String",
-          "trustLevel": "String",
-          "supportedTokenTypes": "Set<String>",
-          "validationRules": "Set<String>"
-        }
-      },
-      "Role": {
-        "attributes": {
-          "permissions": "Set<String>",
-          "restrictions": "Set<String>"
-        }
-      }
-    },
-    "actions": {
-      "Execute": {
-        "appliesTo": {
-          "principal": ["AIAgent", "GovernanceOfficer"],
-          "resource": ["InfrastructureComponent"],
-          "context": {
-            "trustedIssuer": "TrustedIssuer",
-            "tokenValidation": "Boolean",
-            "riskAssessment": "String"
-          }
-        }
-      },
-      "Access": {
-        "appliesTo": {
-          "principal": ["AIAgent"],
-          "resource": ["InfrastructureComponent"],
-          "context": {
-            "dataClassification": "String",
-            "complianceRequired": "Boolean"
-          }
-        }
-      },
-      "Govern": {
-        "appliesTo": {
-          "principal": ["GovernanceOfficer"],
-          "resource": ["AIAgent", "InfrastructureComponent"],
-          "context": {
-            "policyVersion": "String",
-            "analysisResults": "String"
-          }
-        }
-      }
-    }
-  },
-  "trustedIssuers": {
-    "corporate_idp": {
-      "name": "Corporate Identity Provider",
-      "openid_configuration_endpoint": "https://idp.company.com/.well-known/openid-configuration",
-      "token_metadata": {
-        "access_token": {
-          "entity_type_name": "AccessToken",
-          "token_id": "jti",
-          "workload_id": "client_id",
-          "required_claims": ["exp", "iss", "aud"]
-        },
-        "id_token": {
-          "entity_type_name": "IdToken", 
-          "token_id": "jti",
-          "user_id": "sub",
-          "required_claims": ["exp", "iss", "sub"]
-        }
-      }
-    }
-  }
-}
-```
-
-## Error Handling
-
-### Error Categories
-
-1. **Policy Errors**
-   - Syntax errors in Cedar policies
-   - Policy conflicts and contradictions
-   - Policy deployment failures
-
-2. **Compliance Errors**
-   - OSCAL schema validation failures
-   - Compliance framework mismatches
-   - Evidence collection failures
-
-3. **System Errors**
-   - Hub System connectivity issues
-   - Cedarling instance failures
-   - Database connectivity problems
-
-4. **Authorization Errors**
-   - Invalid user permissions
-   - Token validation failures
-   - Policy evaluation errors
-
-### Error Handling Strategy
-
-```typescript
-interface ErrorResponse {
-  code: string;
-  message: string;
-  details?: Record<string, any>;
-  timestamp: Date;
-  requestId: string;
-  remediation?: string;
-}
-
-// Example error handling for policy deployment
-async function deployPolicy(policy: GovernancePolicy): Promise<DeploymentResult> {
-  try {
-    // Validate policy syntax
-    await validateCedarPolicy(policy.cedarPolicy);
-    
-    // Check for conflicts
-    await checkPolicyConflicts(policy);
-    
-    // Deploy to Hub System
-    const result = await hubSystem.deployPolicy(policy);
-    
-    return { success: true, policyId: policy.id };
-  } catch (error) {
-    if (error instanceof PolicySyntaxError) {
-      return {
-        success: false,
-        error: {
-          code: 'POLICY_SYNTAX_ERROR',
-          message: 'Invalid Cedar policy syntax',
-          details: { line: error.line, column: error.column },
-          remediation: 'Review Cedar policy syntax documentation'
-        }
-      };
-    }
-    // Handle other error types...
-  }
-}
-```
 
 ## Testing Strategy
 
