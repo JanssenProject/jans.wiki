@@ -25,7 +25,7 @@ flowchart TD
     
     PolicyDesigner --> PolicyList[Policy List View]
     PolicyDesigner --> PolicyEditor[Policy Editor]
-    PolicyDesigner --> PolicyValidation[Policy Validation]
+    PolicyDesigner --> PolicyAnalysis[Analysis]
     PolicyDesigner --> SchemaSelector[Schema Element Selector]
     
     SchemaRegistry --> SchemaList[Schema List View]
