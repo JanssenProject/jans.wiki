@@ -43,7 +43,6 @@ graph TB
     DashboardPage --> DecisionView[Decision Stream View]
     DashboardPage --> KPIView[KPI View]
     
-    PolicyEditorPage2 --> SchemaBrowser2[Schema Browser Component]
     SchemaBrowser2 --> SchemaAPI2[Schema Registry API]
     
     style PolicySection fill:#e1f5ff
