@@ -24,10 +24,10 @@ flowchart TD
     Nav --> Settings[Settings]
     
     PolicyDesigner --> PolicyList[Policy List View]
-    PolicyDesigner --> SchemaEditor[Schema Element Selector]
+    PolicyDesigner --> CedarSchemaEditor[Cedar Schema Builder]
     PolicyDesigner --> PolicyEditor[Policy Editor]
     PolicyDesigner --> TrustedIssuer[Trusted Issuer Editor]
-    PolicyDesigner --> PolicyAnalysis[Analysis]
+    PolicyDesigner --> PolicyAnalysis[Cedar Analysis Tools]
     
     SchemaRegistry --> SchemaList[Schema List View]
     SchemaRegistry --> SchemaEditor[Schema Editor]
