@@ -1,4 +1,4 @@
-# Agama Lab Frontend - MVP UI Design
+# Agama Lab Frontend - GovOps MVP UI Design
 
 ## Overview
 
@@ -83,14 +83,10 @@ flowchart LR
 graph TB
     subgraph Editor["Policy Editor Screen"]
         Header[Header: Policy Name & Actions]
-        Tabs[Tab Bar: Policy | Entities | Schema]
-        
-        subgraph MainContent["Main Content Area"]
-            LeftPanel[Left Panel: Policy List]
-            CenterPanel[Center Panel: Code Editor]
-            RightPanel[Right Panel: Validation Results]
-        end
-        
+        Tabs["Tab Bar: Policy, Entities, Schema"]
+        LeftPanel[Left Panel: Policy List]
+        CenterPanel[Center Panel: Code Editor]
+        RightPanel[Right Panel: Validation Results]
         Footer[Footer: Status Bar]
     end
     
