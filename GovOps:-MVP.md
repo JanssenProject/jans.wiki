@@ -6,8 +6,7 @@ This MVP outlines the **smallest set of features** that still provides **compell
 ```mermaid
 graph TB
     subgraph App["Agama Lab Frontend Application"]
-        NavBar[Navigation Bar]
-        
+       
         subgraph Sections["Main Sections"]
             PolicySection[Policy Designer Section]
             SchemaSection[Schema Registry Section]
