@@ -94,19 +94,17 @@ graph TB
 
 ### Component Architecture
 
-The platform follows a microservices architecture with the following core components:
+The platform follows a microservices architecture with the following MVP components:
 
-1. **Agama Lab Frontend** - The primary user interface and customer experience front door with comprehensive OSCAL authoring capabilities
-2. **Agama Lab API** - Backend services supporting the frontend, policy management, and OSCAL content lifecycle
+1. **Agama Lab Frontend** - The primary user interface for policy authoring and validation
+2. **Agama Lab API** - Backend services supporting policy management and GitHub integration
 3. **Cedar Analysis Tools** - Formal reasoning and policy validation services
-4. **Protobuf Schema Registry** - Centralized schema management and validation
-5. **Policy Management Engine** - Handles policy authoring, validation, and distribution
-6. **Compliance Engine** - OSCAL-based compliance monitoring and reporting
-7. **Audit & Analytics Engine** - Log processing, analysis, and reporting
-8. **Dashboard & KPI Engine** - Real-time dashboards, KPI tracking, and governance analytics
-9. **API Gateway** - External access and integration point for third-party systems
-10. **Hub System Integration** - Centralized log collection and policy distribution
-11. **Distributed Cedarling Agents** - Embedded policy enforcement points
+4. **Protobuf Schema Registry** - Basic schema management and validation (MVP scope)
+5. **Policy Management Engine** - Handles policy authoring, validation, and GitHub-based distribution
+6. **Basic Compliance Engine** - Minimal OSCAL component-definition builder for policy-to-control mapping
+7. **Dashboard & KPI Engine** - Single MVP dashboard for real-time policy decisions and PESR KPI
+8. **Hub System Integration** - Policy distribution and log collection from Cedarling instances
+9. **Distributed Cedarling Agents** - Embedded policy enforcement points
 
 ## Components and Interfaces
 
@@ -279,25 +277,24 @@ The platform follows a microservices architecture with the following core compon
 - Alert Management API (REST)
 - Report Export API (REST)
 
-### Dashboard & KPI Engine
+### Dashboard & KPI Engine (MVP)
 
-**Purpose**: Provides real-time dashboards, KPI tracking, and comprehensive governance analytics
+**Purpose**: Provides single MVP dashboard for real-time policy decisions and Policy Enforcement Success Rate (PESR) KPI
 
 **Key Features**:
-- **Real-time Dashboard Generation**: 10 specialized dashboards including Policy Store Integrity, Real-Time Enforcement, OSCAL Control Coverage, and Executive Command Center
-- **KPI Calculation and Tracking**: Automated calculation of 10+ governance KPIs including Policy Store Health Score, Policy Evaluation Latency (P99), and Compliance Drift Frequency
-- **Multi-dimensional Analytics**: Cross-cutting analysis across policy stores, compliance frameworks, and AI agent behavior
-- **Anomaly Detection and Alerting**: Proactive identification of governance drift, policy conflicts, and compliance violations
-- **Executive Reporting**: High-level governance scorecards and risk summaries for leadership
-- **Interactive Visualizations**: Real-time charts, graphs, and network diagrams for governance insights
+- **Real-Time Policy Decisions Dashboard**: Live decision stream showing permit/deny/error events in chronological order
+- **Policy Enforcement Success Rate (PESR)**: Single KPI tracking percentage of agent actions receiving valid decisions without errors
+- **Basic Filtering**: Filter decisions by agent, action, and resource
+- **Error Highlighting**: Visual indicators for policy evaluation errors
+- **Status Indicators**: Policy store version (current vs. latest) and enforcement status (healthy/degraded)
+- **Top Policies Triggered**: Shows which policies govern the most activity
 
 **Interfaces**:
-- Dashboard API (REST/GraphQL) for real-time data queries
-- KPI Calculation Engine with configurable metrics
-- WebSocket connections for real-time dashboard updates
-- Integration with all platform components for comprehensive data collection
-- Export API for governance reports and compliance documentation
-- Alert and Notification API for proactive governance monitoring
+- Dashboard API (REST) for real-time policy decision queries
+- PESR KPI calculation engine
+- WebSocket connections for live decision stream updates
+- Integration with Hub System for decision log data
+- Basic filtering and search API
 
 ### Hub System Integration
 
