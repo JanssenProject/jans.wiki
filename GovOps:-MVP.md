@@ -11,7 +11,7 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ### A. Real-Time Policy Enforcement (Cedarling + Hub)
 
-* Deploy policies to agents via GitHub Releases
+* Deploy policy stores to agents via GitHub Releases
 * Enforce policies locally on AI agents
 * Send decision logs to Hub System
 
