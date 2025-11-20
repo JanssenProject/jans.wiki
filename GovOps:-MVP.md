@@ -38,7 +38,7 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-## 2. MVP User Stories
+## MVP User Stories
 
 ### User Story 1 — Author and Validate Policies
 
@@ -99,7 +99,7 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-## 3. MVP KPI
+## MVP KPI
 
 ### Policy Enforcement Success Rate (PESR)
 
@@ -115,7 +115,7 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-### 4. MVP Dashboard
+### MVP Dashboard
 
 ## Real-Time Policy Decisions Dashboard (Minimal Edition)
 
@@ -136,7 +136,7 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-### 5. Summary: Minimum Valuable Agama GovOps
+### Summary: Minimum Valuable Agama GovOps
 
 **Included in MVP**
 
