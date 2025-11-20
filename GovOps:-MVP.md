@@ -9,7 +9,7 @@ This MVP outlines the **smallest set of features** that still provides **compell
 
 These **three features** form the smallest coherent governance/compliance solution that still demonstrates Agama’s strength without overbuilding.
 
-### **A. Real-Time Policy Enforcement (Cedarling + Hub)**
+### A. Real-Time Policy Enforcement (Cedarling + Hub)
 
 * Deploy policies to agents via GitHub Releases
 * Enforce policies locally on AI agents
@@ -19,7 +19,7 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-### **B. Policy Authoring + Formal Validation**
+### B. Policy Authoring + Formal Validation
 
 * Web UI for Cedar policy editing
 * Real-time syntax validation
@@ -29,7 +29,7 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-### **C. Basic Compliance Visibility**
+### C. Basic Compliance Visibility
 
 * Minimal OSCAL component-definition builder
 * Simple mapping of controls → policies
@@ -38,9 +38,9 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-# ## **2. MVP User Stories**
+## 2. MVP User Stories
 
-### **User Story 1 — Author and Validate Policies**
+### User Story 1 — Author and Validate Policies
 
 *As a Governance Officer, I want to author Cedar policies in a web UI and validate them, so that I can deploy correct policies with confidence.*
 
@@ -52,7 +52,7 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-### **User Story 2 — Deploy Policies to AI Agents**
+### User Story 2 — Deploy Policies to AI Agents
 
 *As an AI Developer, I want to push policy updates via GitHub so that agents receive and enforce the latest version automatically.*
 
@@ -64,7 +64,7 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-### **User Story 3 — Enforce Policies in Real-Time**
+### User Story 3 — Enforce Policies in Real-Time
 
 *As a Governance Officer, I want policies enforced in real-time so I can ensure agents operate within governance boundaries.*
 
@@ -76,7 +76,7 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-### **User Story 4 — Monitor Policy Decisions**
+### User Story 4 — Monitor Policy Decisions
 
 *As a Governance Officer, I want to view recent policy decisions so I can understand the effects of my governance rules.*
 
@@ -88,7 +88,7 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-### **User Story 5 — Demonstrate Compliance Coverage**
+### User Story 5 — Demonstrate Compliance Coverage
 
 *As a Compliance Manager, I want to map policies to compliance controls so that I can show which rules satisfy which requirements.*
 
@@ -99,9 +99,9 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-# ## **3. MVP KPI**
+## 3. MVP KPI
 
-### **Policy Enforcement Success Rate (PESR)**
+### Policy Enforcement Success Rate (PESR)
 
 **Definition:**
 
@@ -115,11 +115,11 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-# ## **4. MVP Dashboard**
+### 4. MVP Dashboard
 
-## **Real-Time Policy Decisions Dashboard (Minimal Edition)**
+## Real-Time Policy Decisions Dashboard (Minimal Edition)
 
-### **Components**
+### Components
 
 * **Live Decision Stream**
   List of permit/deny/error events in chronological order
@@ -136,7 +136,7 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-# ## **5. Summary: Minimum Valuable Agama GovOps**
+### 5. Summary: Minimum Valuable Agama GovOps
 
 **Included in MVP**
 
