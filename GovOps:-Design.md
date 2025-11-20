@@ -27,6 +27,8 @@ graph TB
         PolicyEngine[Policy Management Engine]
         ComplianceEngine[Compliance Engine]
         AuditEngine[Audit & Analytics Engine]
+        DashboardEngine[Dashboard & KPI Engine]
+        APIGateway[API Gateway]
     end
     
     subgraph "Analysis Services"
@@ -67,7 +69,14 @@ graph TB
     
     AgamaLabAPI --> GitHub
     AgamaLabAPI --> PolicyEngine
+    AgamaLabAPI --> ComplianceEngine
     AgamaLabAPI --> AuditEngine
+    AgamaLabAPI --> DashboardEngine
+    
+    DashboardEngine --> PolicyEngine
+    DashboardEngine --> ComplianceEngine
+    DashboardEngine --> AuditEngine
+    DashboardEngine --> HubSystem
     
     GitHub --> GitHubReleases
     GitHubReleases --> HubSystem
@@ -94,13 +103,10 @@ The platform follows a microservices architecture with the following core compon
 5. **Policy Management Engine** - Handles policy authoring, validation, and distribution
 6. **Compliance Engine** - OSCAL-based compliance monitoring and reporting
 7. **Audit & Analytics Engine** - Log processing, analysis, and reporting
-8. **API Gateway** - External access and integration point for third-party systems
-9. **Hub System Integration** - Centralized log collection and policy distribution
-10. **Distributed Cedarling Agents** - Embedded policy enforcement points
-7. **Audit & Analytics Engine** - Log processing, analysis, and reporting
-8. **API Gateway** - External access and integration point for third-party systems
-9. **Hub System Integration** - Centralized log collection and policy distribution
-10. **Distributed Cedarling Agents** - Embedded policy enforcement points
+8. **Dashboard & KPI Engine** - Real-time dashboards, KPI tracking, and governance analytics
+9. **API Gateway** - External access and integration point for third-party systems
+10. **Hub System Integration** - Centralized log collection and policy distribution
+11. **Distributed Cedarling Agents** - Embedded policy enforcement points
 
 ## Components and Interfaces
 
@@ -272,6 +278,26 @@ The platform follows a microservices architecture with the following core compon
 - Analytics Query API (GraphQL)
 - Alert Management API (REST)
 - Report Export API (REST)
+
+### Dashboard & KPI Engine
+
+**Purpose**: Provides real-time dashboards, KPI tracking, and comprehensive governance analytics
+
+**Key Features**:
+- **Real-time Dashboard Generation**: 10 specialized dashboards including Policy Store Integrity, Real-Time Enforcement, OSCAL Control Coverage, and Executive Command Center
+- **KPI Calculation and Tracking**: Automated calculation of 10+ governance KPIs including Policy Store Health Score, Policy Evaluation Latency (P99), and Compliance Drift Frequency
+- **Multi-dimensional Analytics**: Cross-cutting analysis across policy stores, compliance frameworks, and AI agent behavior
+- **Anomaly Detection and Alerting**: Proactive identification of governance drift, policy conflicts, and compliance violations
+- **Executive Reporting**: High-level governance scorecards and risk summaries for leadership
+- **Interactive Visualizations**: Real-time charts, graphs, and network diagrams for governance insights
+
+**Interfaces**:
+- Dashboard API (REST/GraphQL) for real-time data queries
+- KPI Calculation Engine with configurable metrics
+- WebSocket connections for real-time dashboard updates
+- Integration with all platform components for comprehensive data collection
+- Export API for governance reports and compliance documentation
+- Alert and Notification API for proactive governance monitoring
 
 ### Hub System Integration
 
