@@ -24,9 +24,10 @@ flowchart TD
     Nav --> Settings[Settings]
     
     PolicyDesigner --> PolicyList[Policy List View]
+    PolicyDesigner --> SchemaEditor[Schema Element Selector]
     PolicyDesigner --> PolicyEditor[Policy Editor]
+    PolicyDesigner --> TrustedIssuer[Trusted Issuer Editor]
     PolicyDesigner --> PolicyAnalysis[Analysis]
-    PolicyDesigner --> SchemaSelector[Schema Element Selector]
     
     SchemaRegistry --> SchemaList[Schema List View]
     SchemaRegistry --> SchemaEditor[Schema Editor]
