@@ -12,8 +12,8 @@ These **three features** form the smallest coherent governance/compliance soluti
 ### A. Real-Time Policy Enforcement (Cedarling + Hub)
 
 * Policy stores published via GitHub Releases
-* Enforce policies locally on AI agents
-* Send decision logs to Hub System
+* Cedarling evaluates policies locally on AI agents 
+* Batched decision logs sent from Cedarling to Hub System
 
 > **Value:** Customers gain immediate control over AI agent behavior.
 
@@ -21,9 +21,9 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ### B. Policy Authoring + Formal Validation
 
-* Web UI for Cedar policy editing
+* Web UI for Cedar policy and schema authoring
 * Real-time syntax validation
-* Formal reasoning to detect unsafe or conflicting rules
+* Cedar Analysis tools to detect unsafe or conflicting policies
 
 > **Value:** Prevents dangerous policies from ever reaching production.
 
