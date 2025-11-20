@@ -1,13 +1,13 @@
 
-# **Agama GovOps — Minimal Viable Product (MVP)**
+# Agama GovOps — Minimal Viable Product (MVP)
 
 This MVP outlines the **smallest set of features** that still provides **compelling, differentiated value** to customers by delivering real-time governance, provable policy correctness, and essential compliance visibility.
 
 ---
 
-# ## **1. MVP Feature Set (Minimal but Valuable)**
+## MVP Feature Set
 
-These **three features** form the smallest coherent governance solution that still demonstrates Agama’s strength without overbuilding.
+These **three features** form the smallest coherent governance/compliance solution that still demonstrates Agama’s strength without overbuilding.
 
 ### **A. Real-Time Policy Enforcement (Cedarling + Hub)**
 
