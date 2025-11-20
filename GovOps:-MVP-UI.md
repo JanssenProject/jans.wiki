@@ -1,8 +1,15 @@
-# Agama Lab Frontend - GovOps MVP UI Design
+# Agama Lab Frontend - MVP UI Design
 
 ## Overview
 
-This document illustrates the user interface controls and workflows for the Agama Lab Frontend MVP. The MVP focuses on core policy authoring, validation, distribution, and monitoring capabilities.
+This document illustrates the user interface controls and workflows for the Agama Lab Frontend MVP. The MVP consists of four main sections:
+
+1. **Policy Designer** - Author and validate Cedar policies with integration to Schema Registry for type-safe policy development
+2. **Schema Registry** - Manage Protobuf schemas, versioning, and compatibility checking for structured policy data
+3. **Compliance** - Map policies to OSCAL controls and export compliance evidence
+4. **Dashboard** - Real-time monitoring of policy decisions, PESR KPI, and enforcement status
+
+The Policy Designer integrates with the Schema Registry to allow users to select schema elements when authoring policies, ensuring type safety and validation throughout the policy development lifecycle.
 
 ## UI Navigation Structure
 
@@ -10,29 +17,70 @@ This document illustrates the user interface controls and workflows for the Agam
 flowchart TD
     Start[Agama Lab Frontend] --> Nav[Navigation Bar]
     
-    Nav --> Policies[Policies]
-    Nav --> Dashboard[Dashboard]
+    Nav --> PolicyDesigner[Policy Designer]
+    Nav --> SchemaRegistry[Schema Registry]
     Nav --> Compliance[Compliance]
+    Nav --> Dashboard[Dashboard]
     Nav --> Settings[Settings]
     
-    Policies --> PolicyList[Policy List View]
-    Policies --> PolicyEditor[Policy Editor]
-    Policies --> PolicyValidation[Policy Validation]
+    PolicyDesigner --> PolicyList[Policy List View]
+    PolicyDesigner --> PolicyEditor[Policy Editor]
+    PolicyDesigner --> PolicyValidation[Policy Validation]
+    PolicyDesigner --> SchemaSelector[Schema Element Selector]
+    
+    SchemaRegistry --> SchemaList[Schema List View]
+    SchemaRegistry --> SchemaEditor[Schema Editor]
+    SchemaRegistry --> SchemaVersioning[Schema Versioning]
+    SchemaRegistry --> SchemaCompatibility[Compatibility Checker]
+    
+    Compliance --> ControlMapping[Control Mapping Builder]
+    Compliance --> EvidenceExport[Evidence Export]
+    Compliance --> ComponentDefinitions[Component Definitions]
     
     Dashboard --> DecisionStream[Real-Time Decision Stream]
     Dashboard --> PESRKPI[PESR KPI Display]
     Dashboard --> PolicyStats[Policy Statistics]
     
-    Compliance --> ControlMapping[Control Mapping Builder]
-    Compliance --> EvidenceExport[Evidence Export]
-    
     Settings --> GitHubConfig[GitHub Configuration]
-    Settings --> SchemaConfig[Schema Configuration]
+    Settings --> UserPreferences[User Preferences]
     
-    style Policies fill:#e1f5ff
-    style Dashboard fill:#fff4e1
+    style PolicyDesigner fill:#e1f5ff
+    style SchemaRegistry fill:#e3f2fd
     style Compliance fill:#e8f5e9
+    style Dashboard fill:#fff4e1
     style Settings fill:#f3e5f5
+```
+
+## Policy Designer Integration with Schema Registry
+
+```mermaid
+flowchart LR
+    A[Policy Designer] --> B[Policy Editor]
+    B --> C[Schema Element Selector]
+    
+    C --> D[Query Schema Registry]
+    D --> E[Schema Registry API]
+    
+    E --> F[Return Available Schemas]
+    F --> G[Display Schema Browser]
+    
+    G --> H[User Selects Schema Element]
+    H --> I[Insert into Policy Code]
+    
+    I --> J[Auto-complete with Schema Types]
+    J --> K[Type Validation]
+    
+    K --> L{Valid?}
+    L -->|Yes| M[Policy with Schema Reference]
+    L -->|No| N[Show Type Error]
+    
+    N --> B
+    M --> O[Save Policy]
+    
+    style C fill:#e3f2fd
+    style E fill:#e3f2fd
+    style M fill:#c8e6c9
+    style N fill:#ffcdd2
 ```
 
 ## Policy Designer UI Flow
@@ -509,51 +557,71 @@ graph TD
     B --> D[Main Content Area]
     B --> E[Status Bar]
     
-    C --> F[Policies Link]
-    C --> G[Dashboard Link]
+    C --> F[Policy Designer Link]
+    C --> G[Schema Registry Link]
     C --> H[Compliance Link]
-    C --> I[Settings Link]
+    C --> I[Dashboard Link]
+    C --> J[Settings Link]
     
-    D --> J{Current Route}
+    D --> K{Current Route}
     
-    J -->|/policies| K[Policy List Component]
-    J -->|/policies/:id| L[Policy Editor Component]
-    J -->|/dashboard| M[Dashboard Component]
-    J -->|/compliance| N[Compliance Mapping Component]
+    K -->|/policies| L[Policy List Component]
+    K -->|/policies/:id| M[Policy Editor Component]
+    K -->|/schemas| N[Schema List Component]
+    K -->|/schemas/:id| O[Schema Editor Component]
+    K -->|/compliance| P[Compliance Mapping Component]
+    K -->|/dashboard| Q[Dashboard Component]
     
-    K --> O[Policy Card Component]
-    O --> P[Policy Metadata]
-    O --> Q[Policy Actions]
+    L --> R[Policy Card Component]
+    R --> S[Policy Metadata]
+    R --> T[Policy Actions]
     
-    L --> R[Code Editor Component]
-    L --> S[Validation Panel Component]
-    L --> T[Analysis Results Component]
-    L --> U[GitHub Actions Component]
+    M --> U[Code Editor Component]
+    M --> V[Validation Panel Component]
+    M --> W[Analysis Results Component]
+    M --> X[GitHub Actions Component]
+    M --> Y[Schema Selector Component]
     
-    M --> V[PESR KPI Component]
-    M --> W[Decision Stream Component]
-    M --> X[Filter Panel Component]
-    M --> Y[Statistics Panel Component]
+    N --> Z[Schema Card Component]
+    Z --> AA[Schema Metadata]
+    Z --> AB[Schema Actions]
     
-    N --> Z[Policy Selector Component]
-    N --> AA[Control Browser Component]
-    N --> AB[Mapping Editor Component]
-    N --> AC[Export Component]
+    O --> AC[Protobuf Editor Component]
+    O --> AD[Schema Validation Panel]
+    O --> AE[Version History Component]
+    O --> AF[Compatibility Checker Component]
     
-    R --> AD[Monaco Editor]
-    R --> AE[Syntax Highlighter]
+    P --> AG[Policy Selector Component]
+    P --> AH[Control Browser Component]
+    P --> AI[Mapping Editor Component]
+    P --> AJ[Export Component]
     
-    S --> AF[Error List]
-    S --> AG[Warning List]
-    S --> AH[Success Indicator]
+    Q --> AK[PESR KPI Component]
+    Q --> AL[Decision Stream Component]
+    Q --> AM[Filter Panel Component]
+    Q --> AN[Statistics Panel Component]
     
-    W --> AI[Decision Row Component]
-    AI --> AJ[Decision Badge]
-    AI --> AK[Decision Details]
+    U --> AO[Monaco Editor]
+    U --> AP[Syntax Highlighter]
+    U --> AQ[Schema Auto-complete]
     
-    style L fill:#e1f5ff
-    style M fill:#fff4e1
-    style N fill:#e8f5e9
+    V --> AR[Error List]
+    V --> AS[Warning List]
+    V --> AT[Success Indicator]
+    
+    Y --> AU[Schema Browser]
+    Y --> AV[Schema Tree View]
+    Y --> AW[Schema Field Selector]
+    
+    AL --> AX[Decision Row Component]
+    AX --> AY[Decision Badge]
+    AX --> AZ[Decision Details]
+    
+    style M fill:#e1f5ff
+    style O fill:#e3f2fd
+    style P fill:#e8f5e9
+    style Q fill:#fff4e1
+    style Y fill:#e3f2fd
 ```
 
 ## Data Flow: Policy Authoring to Distribution
@@ -635,5 +703,320 @@ sequenceDiagram
     Hub->>API: Filtered Results
     API->>Dashboard: Filtered Decisions
     Dashboard->>Dashboard: Update Display
+```
+
+## Schema Registry Overview
+
+```mermaid
+flowchart TD
+    A[Schema Registry Main View] --> B[Schema List]
+    A --> C[Create New Schema]
+    A --> D[Import Schema]
+    
+    B --> E[Schema Card]
+    E --> F[Schema Name]
+    E --> G[Version]
+    E --> H[Last Updated]
+    E --> I[Usage Count]
+    
+    E --> J[View Schema]
+    E --> K[Edit Schema]
+    E --> L[Create New Version]
+    E --> M[View Compatibility]
+    
+    C --> N[Schema Editor]
+    D --> O[Upload Protobuf File]
+    O --> P[Validate Schema]
+    P --> Q{Valid?}
+    Q -->|Yes| N
+    Q -->|No| R[Show Errors]
+    
+    N --> S[Define Message Types]
+    N --> T[Define Fields]
+    N --> U[Set Field Types]
+    N --> V[Add Documentation]
+    
+    S --> W[Save Schema]
+    T --> W
+    U --> W
+    V --> W
+    
+    W --> X[Version Schema]
+    X --> Y[Check Compatibility]
+    Y --> Z{Compatible?}
+    Z -->|Yes| AA[Publish to Registry]
+    Z -->|No| AB[Show Breaking Changes]
+    
+    style N fill:#e3f2fd
+    style AA fill:#c8e6c9
+    style AB fill:#ffcdd2
+```
+
+## Schema Registry Interface Layout
+
+```mermaid
+graph TB
+    subgraph SchemaRegistryUI["Schema Registry Interface"]
+        Header3[Header: Schema Registry]
+        
+        subgraph Toolbar["Toolbar"]
+            CreateBtn[Create Schema Button]
+            ImportBtn[Import Schema Button]
+            SearchBox[Search Schemas]
+            FilterBtn[Filter Button]
+        end
+        
+        subgraph MainContent2["Main Content Area"]
+            SchemaListPanel[Left: Schema List]
+            SchemaEditorPanel[Center: Schema Editor]
+            SchemaDetailsPanel[Right: Schema Details]
+        end
+        
+        Footer3[Footer: Status & Actions]
+    end
+    
+    SchemaListPanel --> SchemaCard1[Schema Card 1]
+    SchemaListPanel --> SchemaCard2[Schema Card 2]
+    SchemaListPanel --> SchemaCard3[Schema Card 3]
+    
+    SchemaCard1 --> SchemaName1[Schema Name]
+    SchemaCard1 --> Version1[Version: v1.0.0]
+    SchemaCard1 --> UsageCount1[Used by 5 policies]
+    SchemaCard1 --> LastModified1[Modified: 2 days ago]
+    
+    SchemaEditorPanel --> ProtobufEditor[Protobuf Editor]
+    ProtobufEditor --> SyntaxHighlight2[Syntax Highlighting]
+    ProtobufEditor --> AutoComplete2[Auto-complete]
+    ProtobufEditor --> Validation2[Real-time Validation]
+    
+    SchemaDetailsPanel --> SchemaInfo[Schema Information]
+    SchemaDetailsPanel --> VersionHistory[Version History]
+    SchemaDetailsPanel --> CompatibilityStatus[Compatibility Status]
+    SchemaDetailsPanel --> UsagePolicies[Policies Using Schema]
+    
+    Footer3 --> SaveSchemaBtn[Save Schema]
+    Footer3 --> ValidateSchemaBtn[Validate]
+    Footer3 --> CreateVersionBtn[Create Version]
+    Footer3 --> PublishBtn[Publish to Registry]
+    
+    style ProtobufEditor fill:#263238,color:#fff
+    style CompatibilityStatus fill:#fff4e1
+    style SaveSchemaBtn fill:#c8e6c9
+```
+
+## Schema Versioning and Compatibility
+
+```mermaid
+flowchart TD
+    A[Schema v1.0.0] --> B[User Creates v1.1.0]
+    
+    B --> C[Schema Changes]
+    C --> D[Add Field]
+    C --> E[Remove Field]
+    C --> F[Modify Field Type]
+    C --> G[Change Field Number]
+    
+    D --> H[Compatibility Check]
+    E --> H
+    F --> H
+    G --> H
+    
+    H --> I{Compatible?}
+    
+    I -->|Yes - Backward Compatible| J[Allow Version Creation]
+    I -->|No - Breaking Change| K[Show Breaking Changes]
+    
+    J --> L[Create v1.1.0]
+    L --> M[Update Policies Using Schema]
+    
+    K --> N[Breaking Changes List]
+    N --> O[Field Removed: user.email]
+    N --> P[Type Changed: user.id string -> int]
+    N --> Q[Field Number Changed: user.name]
+    
+    O --> R[User Decision]
+    P --> R
+    Q --> R
+    
+    R --> S{Proceed?}
+    S -->|Yes| T[Create v2.0.0 - Major Version]
+    S -->|No| U[Cancel - Keep v1.0.0]
+    
+    T --> V[Notify Policy Authors]
+    V --> W[Update Required Policies]
+    
+    M --> X[Schema Published]
+    W --> X
+    
+    style J fill:#c8e6c9
+    style K fill:#ffcdd2
+    style T fill:#fff9c4
+    style X fill:#c8e6c9
+```
+
+## Policy Designer Schema Selection Flow
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant PolicyEditor as Policy Editor
+    participant SchemaSelector as Schema Selector
+    participant SchemaAPI as Schema Registry API
+    participant PolicyValidator as Policy Validator
+    
+    User->>PolicyEditor: Open Policy Editor
+    PolicyEditor->>SchemaSelector: Load Available Schemas
+    SchemaSelector->>SchemaAPI: Fetch Schema List
+    SchemaAPI->>SchemaSelector: Return Schema List
+    
+    User->>PolicyEditor: Type entity reference
+    PolicyEditor->>SchemaSelector: Show Schema Browser
+    SchemaSelector->>User: Display Schema Tree
+    
+    User->>SchemaSelector: Select Schema Element
+    SchemaSelector->>SchemaAPI: Get Schema Details
+    SchemaAPI->>SchemaSelector: Return Schema Definition
+    
+    SchemaSelector->>PolicyEditor: Insert Schema Reference
+    PolicyEditor->>PolicyEditor: Update Code with Type Info
+    
+    User->>PolicyEditor: Continue Editing
+    PolicyEditor->>PolicyValidator: Validate with Schema
+    PolicyValidator->>SchemaAPI: Verify Schema Types
+    SchemaAPI->>PolicyValidator: Type Validation Result
+    
+    PolicyValidator->>PolicyEditor: Show Type Errors (if any)
+    PolicyEditor->>User: Display Validation Status
+```
+
+## Schema Registry - Schema Browser Component
+
+```mermaid
+graph TB
+    subgraph SchemaBrowser["Schema Browser Panel"]
+        SearchBar[Search Bar]
+        SchemaTree[Schema Tree View]
+        SchemaDetails[Schema Details Panel]
+    end
+    
+    SearchBar --> SearchInput[Search Input]
+    SearchBar --> FilterType[Filter by Type]
+    SearchBar --> FilterVersion[Filter by Version]
+    
+    SchemaTree --> RootNode[Schemas Root]
+    RootNode --> Schema1[User Schema]
+    RootNode --> Schema2[Resource Schema]
+    RootNode --> Schema3[Action Schema]
+    
+    Schema1 --> UserV1[User v1.0.0]
+    Schema1 --> UserV2[User v2.0.0]
+    
+    UserV1 --> UserFields1[User Fields]
+    UserFields1 --> UserId1[id: string]
+    UserFields1 --> UserName1[name: string]
+    UserFields1 --> UserEmail1[email: string]
+    
+    UserV2 --> UserFields2[User Fields]
+    UserFields2 --> UserId2[id: string]
+    UserFields2 --> UserName2[name: string]
+    UserFields2 --> UserEmail2[email: string]
+    UserFields2 --> UserRole2[role: string - NEW]
+    
+    SchemaDetails --> SchemaName[Schema Name]
+    SchemaDetails --> SchemaVersion[Version]
+    SchemaDetails --> FieldList[Field List]
+    SchemaDetails --> TypeInfo[Type Information]
+    SchemaDetails --> Documentation[Documentation]
+    SchemaDetails --> InsertBtn[Insert into Policy]
+    
+    InsertBtn --> PolicyEditor[Policy Editor]
+    
+    style SchemaTree fill:#e3f2fd
+    style InsertBtn fill:#c8e6c9
+    style UserRole2 fill:#fff9c4
+```
+
+## Schema Registry - Policy Integration
+
+```mermaid
+flowchart TD
+    A[Policy Editor] --> B[User Types Entity Reference]
+    
+    B --> C{Entity Type?}
+    C -->|Known Type| D[Auto-complete from Schema]
+    C -->|Unknown Type| E[Show Schema Selector]
+    
+    D --> F[Suggest Schema Fields]
+    F --> G[User Selects Field]
+    G --> H[Insert into Policy]
+    
+    E --> I[Open Schema Browser]
+    I --> J[User Browses Schemas]
+    J --> K[User Selects Schema]
+    K --> L[Load Schema Definition]
+    
+    L --> M[Display Schema Fields]
+    M --> N[User Selects Field]
+    N --> H
+    
+    H --> O[Update Policy Code]
+    O --> P[Validate Policy with Schema]
+    
+    P --> Q{Valid?}
+    Q -->|Yes| R[Policy Valid]
+    Q -->|No| S[Show Type Error]
+    
+    S --> T[Highlight Error Location]
+    T --> U[Suggest Schema Fix]
+    U --> B
+    
+    R --> V[Save Policy]
+    V --> W[Policy References Schema]
+    
+    style E fill:#e3f2fd
+    style I fill:#e3f2fd
+    style R fill:#c8e6c9
+    style S fill:#ffcdd2
+```
+
+## Complete Application Structure
+
+```mermaid
+graph TB
+    subgraph App["Agama Lab Frontend Application"]
+        NavBar[Navigation Bar]
+        
+        subgraph Sections["Main Sections"]
+            PolicySection[Policy Designer Section]
+            SchemaSection[Schema Registry Section]
+            ComplianceSection[Compliance Section]
+            DashboardSection[Dashboard Section]
+        end
+        
+        FooterBar[Application Footer]
+    end
+    
+    PolicySection --> PolicyListPage[Policy List Page]
+    PolicySection --> PolicyEditorPage[Policy Editor Page]
+    PolicySection --> PolicyEditorPage2[Schema Integration in Editor]
+    
+    SchemaSection --> SchemaListPage[Schema List Page]
+    SchemaSection --> SchemaEditorPage[Schema Editor Page]
+    SchemaSection --> SchemaVersionPage[Version Management Page]
+    
+    ComplianceSection --> ComplianceMappingPage[Control Mapping Page]
+    ComplianceSection --> EvidencePage[Evidence Export Page]
+    
+    DashboardSection --> DashboardPage[Dashboard Page]
+    DashboardPage --> DecisionView[Decision Stream View]
+    DashboardPage --> KPIView[KPI View]
+    
+    PolicyEditorPage2 --> SchemaBrowser2[Schema Browser Component]
+    SchemaBrowser2 --> SchemaAPI2[Schema Registry API]
+    
+    style PolicySection fill:#e1f5ff
+    style SchemaSection fill:#e3f2fd
+    style ComplianceSection fill:#e8f5e9
+    style DashboardSection fill:#fff4e1
 ```
 
