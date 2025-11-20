@@ -27,110 +27,63 @@ Agama GovOps is a continuous governance platform designed to provide automated o
 
 ## Requirements
 
-### Requirement 1
+### Requirement 1 (MVP)
 
-**User Story:** As a Governance_Officer, I want to monitor AI agent behavior and infrastructure compliance through a unified dashboard, so that I can ensure all systems operate within defined governance boundaries.
-
-#### Acceptance Criteria
-
-1. WHEN a Governance_Officer authenticates successfully, THE Agama_GovOps_System SHALL display real-time status of all monitored AI_Agents and Infrastructure_Components
-2. WHILE monitoring active systems, THE Agama_GovOps_System SHALL continuously evaluate compliance against defined Governance_Policies
-3. THE Agama_GovOps_System SHALL provide alerts and notifications when AI_Agents deviate from acceptable behavior patterns
-4. WHERE policy violations are detected, THE Agama_GovOps_System SHALL automatically trigger remediation workflows
-5. IF critical governance thresholds are exceeded, THEN THE Agama_GovOps_System SHALL escalate alerts and optionally halt non-compliant operations
-
-### Requirement 2
-
-**User Story:** As an AI_Developer, I want to define and deploy governance policies for my AI agents, so that I can ensure they operate safely and compliantly in production environments.
+**User Story:** As an AI_Developer, I want to author Cedar policies in Agama_Lab_Frontend and validate them, so that I can deploy correct policies with confidence.
 
 #### Acceptance Criteria
 
-1. THE Agama_Lab_Frontend SHALL provide a policy authoring interface for defining AI agent behavior constraints using Cedar syntax
-2. WHEN an AI_Developer creates governance policies, THE Cedar_Analysis_Tools SHALL validate policy syntax and detect conflicts with existing rules
-3. THE Agama_GovOps_System SHALL support policy testing and simulation against historical AI agent behavior
-4. WHILE AI_Agents are executing, THE Agama_GovOps_System SHALL enforce governance policies in real-time through Cedarling instances
-5. WHERE policy updates are deployed via GitHub_Integration, THE Agama_GovOps_System SHALL seamlessly apply changes without disrupting compliant operations
+1. THE Agama_Lab_Frontend SHALL provide a policy authoring interface for creating Cedar policies
+2. WHEN policies are authored, THE Agama_GovOps_System SHALL provide real-time syntax checking and validation
+3. THE Cedar_Analysis_Tools SHALL detect conflicts, unsafe allow/deny patterns, and policy errors
+4. WHILE authoring policies, THE Agama_GovOps_System SHALL provide immediate feedback on policy correctness
+5. WHERE policy validation fails, THE Agama_GovOps_System SHALL provide clear error messages and suggestions
 
-### Requirement 3
+### Requirement 2 (MVP)
 
-**User Story:** As an Infrastructure_Administrator, I want to implement continuous compliance monitoring for all infrastructure components, so that I can maintain regulatory adherence and security standards automatically.
-
-#### Acceptance Criteria
-
-1. THE Agama_GovOps_System SHALL automatically discover and inventory all Infrastructure_Components in the environment
-2. WHEN Infrastructure_Components are deployed or modified, THE Agama_GovOps_System SHALL assess compliance against applicable frameworks
-3. THE Agama_GovOps_System SHALL provide OSCAL-based compliance reporting and evidence collection
-4. WHILE monitoring infrastructure, THE Agama_GovOps_System SHALL detect configuration drift and policy violations
-5. IF compliance violations are identified, THEN THE Agama_GovOps_System SHALL initiate automated remediation or alert administrators
-
-### Requirement 4
-
-**User Story:** As a Governance_Officer, I want comprehensive audit trails of all AI agent decisions and actions, so that I can demonstrate accountability and investigate any issues that arise.
+**User Story:** As an AI_Developer, I want to push policy updates via GitHub so that agents receive and enforce the latest version automatically.
 
 #### Acceptance Criteria
 
-1. THE Agama_GovOps_System SHALL capture and store all AI_Agent decisions, actions, and policy evaluations in the Audit_Trail
-2. WHEN investigating incidents, THE Agama_GovOps_System SHALL provide detailed traceability from outcomes back to specific AI agent decisions
-3. THE Agama_GovOps_System SHALL ensure audit logs are immutable and cryptographically verifiable
-4. WHILE AI_Agents are operating, THE Agama_GovOps_System SHALL capture contextual information including input data, reasoning, and environmental factors
-5. WHERE regulatory compliance requires specific audit formats, THE Agama_GovOps_System SHALL generate compliant reports automatically
+1. THE Agama_GovOps_System SHALL support GitHub_Integration for policy versioning and distribution
+2. WHEN policies are committed to GitHub, THE Agama_GovOps_System SHALL trigger validation and testing
+3. THE Agama_GovOps_System SHALL publish policy stores via GitHub Releases
+4. WHILE GitHub Releases are published, THE Hub_System SHALL automatically distribute updates to Cedarling instances
+5. WHERE policy updates are distributed, THE Agama_GovOps_System SHALL ensure agents update without downtime
 
-### Requirement 5
+### Requirement 3 (MVP)
 
-**User Story:** As an AI_Developer, I want to integrate governance controls directly into my AI agent development and deployment pipelines, so that compliance is built-in rather than bolted-on.
-
-#### Acceptance Criteria
-
-1. THE Agama_GovOps_System SHALL provide APIs and SDKs for embedding governance checks into CI/CD pipelines
-2. WHEN AI_Agents are being deployed, THE Agama_GovOps_System SHALL validate compliance before allowing production release
-3. THE Agama_GovOps_System SHALL support policy-as-code workflows using GitHub_Integration for version-controlled governance management
-4. WHILE AI_Agents are in development, THE Agama_GovOps_System SHALL provide governance feedback through Agama_Lab_Frontend
-5. WHERE governance violations are detected during deployment, THE Agama_GovOps_System SHALL block deployment and provide remediation guidance
-
-### Requirement 6
-
-**User Story:** As an Infrastructure_Administrator, I want automated governance enforcement that scales across distributed AI infrastructure, so that I can maintain consistent oversight without manual intervention.
+**User Story:** As a Governance_Officer, I want policies enforced in real-time so I can ensure agents operate within governance boundaries.
 
 #### Acceptance Criteria
 
-1. THE Agama_GovOps_System SHALL deploy governance agents across distributed infrastructure to enforce policies locally
-2. WHEN new Infrastructure_Components are added, THE Agama_GovOps_System SHALL automatically extend governance coverage
-3. THE Agama_GovOps_System SHALL provide centralized policy management with distributed enforcement capabilities
-4. WHILE operating at scale, THE Agama_GovOps_System SHALL maintain sub-second response times for policy decisions
-5. WHERE network partitions occur, THE Agama_GovOps_System SHALL continue enforcing cached policies and reconcile when connectivity is restored
+1. THE Agama_GovOps_System SHALL deploy Cedarling instances to evaluate each AI agent action in real-time
+2. WHEN AI_Agents attempt actions, THE Cedarling instances SHALL evaluate policies and return permit/deny/error decisions
+3. THE Agama_GovOps_System SHALL log all policy decisions for audit and monitoring purposes
+4. WHILE network connectivity is available, THE Cedarling instances SHALL send batched decision logs to Hub_System
+5. WHERE network partitions occur, THE Cedarling instances SHALL support cached enforcement and resume logging when connectivity is restored
 
-### Requirement 7
+### Requirement 4 (MVP)
 
-**User Story:** As a Governance_Officer, I want seamless integration with Hub System for centralized log collection and policy distribution, so that I can maintain unified oversight across all Cedarling instances in my environment.
-
-#### Acceptance Criteria
-
-1. THE Agama_GovOps_System SHALL integrate with Hub_System out-of-the-box for automated log collection from distributed Cedarling instances
-2. WHEN policy stores are updated, THE Hub_System SHALL publish binary releases that Cedarling instances can automatically retrieve
-3. THE Agama_GovOps_System SHALL provide a unified interface for managing policy distribution through Hub_System
-4. WHILE Cedarling instances are operating, THE Agama_GovOps_System SHALL stream audit logs and decision data to Hub_System in real-time
-5. WHERE Hub_System connectivity is lost, THE Agama_GovOps_System SHALL buffer logs locally and resume transmission when connectivity is restored
-
-### Requirement 8
-
-**User Story:** As an AI_Developer, I want to define and manage Protobuf schemas through Agama Lab Frontend, so that I can ensure structured data validation and type safety across my AI governance policies.
+**User Story:** As a Governance_Officer, I want to view recent policy decisions so I can understand the effects of my governance rules.
 
 #### Acceptance Criteria
 
-1. THE Agama_Lab_Frontend SHALL provide a visual schema editor for creating and editing Protobuf schemas
-2. WHEN schemas are created or modified, THE Protobuf_Schema_Registry SHALL validate schema syntax and semantic correctness
-3. THE Agama_GovOps_System SHALL support schema versioning with backward compatibility checking
-4. WHILE schemas evolve, THE Protobuf_Schema_Registry SHALL ensure safe schema evolution without breaking existing policies
-5. WHERE schemas are linked to Cedar policies, THE Agama_GovOps_System SHALL provide integrated validation and type checking
+1. THE Agama_GovOps_System SHALL provide a real-time dashboard showing recent policy decisions
+2. WHEN viewing policy decisions, THE Dashboard_KPI_Engine SHALL display permit/deny/error events in chronological order
+3. THE Agama_GovOps_System SHALL support filtering decisions by agent, action, and resource
+4. WHILE monitoring decisions, THE Agama_GovOps_System SHALL highlight policy evaluation errors
+5. WHERE decision patterns indicate issues, THE Agama_GovOps_System SHALL provide basic alerting capabilities
 
-### Requirement 9
+### Requirement 5 (MVP)
 
-**User Story:** As a Governance_Officer, I want to use Cedar formal analysis tools through Agama Lab Frontend, so that I can verify policy correctness and detect potential issues before deployment.
+**User Story:** As a Compliance_Manager, I want to map policies to compliance controls so that I can show which rules satisfy which requirements.
 
 #### Acceptance Criteria
 
-1. THE Agama_Lab_Frontend SHALL provide a formal analysis interface for Cedar policy verification
-2. WHEN policies are analyzed, THE Cedar_Analysis_Tools SHALL detect potential runtime errors and policy conflicts
-3. THE Agama_GovOps_System SHALL provide real-time policy validation feedback during policy authoring
-4. WHILE analyzing policy sets, THE Cedar_Analysis_Tools SHALL determine if policies always allow or always deny access
-5. WHERE policy implications are analyzed, THE Agama_GovOps_System SHALL provide counterexamples and suggestions for policy improvements
+1. THE Agama_GovOps_System SHALL provide a minimal OSCAL component-definition builder
+2. WHEN creating compliance mappings, THE Agama_GovOps_System SHALL support mapping Cedar policies to OSCAL controls
+3. THE Agama_GovOps_System SHALL provide a simple UI for creating policy-to-control relationships
+4. WHILE building compliance evidence, THE Agama_GovOps_System SHALL support basic evidence export in CSV/JSON formats
+5. WHERE compliance mappings are created, THE Agama_GovOps_System SHALL demonstrate governance coverage for regulatory requirements
+
