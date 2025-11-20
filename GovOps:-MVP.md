@@ -13,7 +13,7 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 * Deploy policies to agents via GitHub Releases
 * Enforce policies locally on AI agents
-* Stream permit/deny/error decision logs
+* Send decision logs to Hub System
 
 > **Value:** Customers gain immediate control over AI agent behavior.
 
