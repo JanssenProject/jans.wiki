@@ -142,17 +142,9 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 * Policy authoring + validation
 * GitHub-based policy distribution
+* Protobuf Schema Registry
 * Cedarling real-time enforcement
 * Minimal compliance mapping
 * One KPI and one dashboard
 
-**Deferred to Later Versions**
-
-* Full OSCAL CMS
-* Schema Registry
-* Audit analytics engine
-* Drift detection
-* Multi-store analysis
-* Advanced dashboards
-* Infrastructure discovery
 
