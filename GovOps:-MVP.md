@@ -42,11 +42,11 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ### User Story 1 — Author and Validate Policies
 
-*As a Developer, I want to author Cedar policies in a web UI and validate them, so that I can deploy correct policies with confidence.*
+*As an AI or MCP Developer, I want to author Cedar policies in a web UI and validate them, so that I can deploy correct policies with confidence.*
 
 **Acceptance Criteria**
 
-* Policy editing interface
+* Policy authoring interface
 * Real-time syntax checking
 * Formal validation detecting conflicts, unsafe allow/deny patterns
 
