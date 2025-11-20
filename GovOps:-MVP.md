@@ -89,7 +89,7 @@ These **three features** form the smallest coherent governance/compliance soluti
 
 ---
 
-### User Story 2 — Deploy Policies to AI Agents
+### User Story 2 — Deploy Policies to AI Agents and MCP Server/Proxy
 
 *As an AI Developer, I want to push policy updates via GitHub so that agents receive and enforce the latest version automatically.*
 
