@@ -46,7 +46,7 @@ graph TB
 
 These **three features** form the smallest coherent governance/compliance solution that still demonstrates Agama’s strength without overbuilding.
 
-### A. Real-Time Policy Enforcement (Cedarling + Hub)
+### A. Real-Time Policy Enforcement (Cedarling + Hub System)
 
 * Policy stores published via GitHub Releases
 * Cedarling evaluates policies locally on AI agents 
