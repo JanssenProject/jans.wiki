@@ -88,8 +88,7 @@
 
 The Trust Governance architecture is built around seven core service domains that collectively provide comprehensive coverage for enterprise authorization governance. Each service domain addresses specific aspects of the authorization trust chain while maintaining clear separation of concerns and well-defined interfaces.
 
-![trust_governance-Components_sub-systems (2)](https://github.com/user-attachments/assets/9543de35-779c-42c3-a033-c4b690cb1dd6)
-
+![Trust_Governance_Clouds](https://github.com/user-attachments/assets/96c6bcfd-b1bb-43d2-97b3-5e8e04ea855b)
 
 ### 3.1 Trust Hub (Core Platform)
 
