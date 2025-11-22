@@ -32,19 +32,28 @@ This MVP is the smallest coherent GovOps slice that still proves the category va
 
 ```mermaid
 graph TB
-  subgraph FE["Agama GovOps Frontend"]
-    PA["Policy Authoring & Analysis<br/>Write It Right"]
-    SM["Schema Management<br/>Validate to Navigate"]
-    FM["Federation Management<br/>Trust is a Must"]
-    CC["Continuous Compliance<br/>Audit ’til You’ve Caught It"]
-    DB["GovOps Dashboard"]
+  subgraph AgamaLab["Agama Lab (GovOps Platform)"]
+    subgraph Frontend["Frontend Services"]
+      PA["Policy Authoring & Analysis<br/>Write It Right"]
+      SM["Schema Management<br/>Validate to Navigate"]
+      FM["Federation Management<br/>Trust is a Must"]
+      CC["Continuous Compliance<br/>Audit 'til You've Caught It"]
+      DB["GovOps Dashboard"]
+    end
+    
+    subgraph Backend["Backend Services"]
+      Hub["Hub System<br/>(Aggregates & Stores Decision Logs)"]
+    end
   end
 
   subgraph Runtime["Governed Runtime (MVP Testbed)"]
     Agent["AI Agent + Cedarling PDP"]
-    MCP["MCP Server/Proxy"]
-    OS["OpenSearch DB"]
-    Hub["Hub System (Decision + Evidence Collector)"]
+    MCP["MCP Server/Proxy + Cedarling PDP"]
+    OS["OpenSearch + Cedarling PDP"]
+  end
+
+  subgraph Network["Network Infrastructure"]
+    LockServer["Lock Server<br/>(Policy Retrieval Point<br/>& Log Collector)"]
   end
 
   PA --> Agent
@@ -56,9 +65,11 @@ graph TB
   PA --> OS
   SM --> OS
 
-  Agent --> Hub
-  MCP --> Hub
-  OS --> Hub
+  Agent -->|Decision Logs| LockServer
+  MCP -->|Decision Logs| LockServer
+  OS -->|Decision Logs| LockServer
+  
+  LockServer -->|Aggregated Logs| Hub
   Hub --> CC
   CC --> DB
 ```
