@@ -157,7 +157,7 @@ graph TB
 
 **Scope for MVP**
 
-* Hub System receives **batched decision logs** from the following Cedarling instances:
+* Lock Server receives **batched decision logs** from the following Cedarling instances:
 
   * AI agent,
   * MCP Proxy 
