@@ -1,7 +1,3 @@
-Below is a GovOps-terminology rewrite of your MVP requirements, resized to the explicit MVP testbed: **govern 1 AI agent, 1 MCP server, and 1 OpenSearch database**. I’m keeping the spirit of your original three-feature MVP, but mapping everything to the **four core GovOps services** (Policy Authoring & Analysis, Schema Management, Federation Management, Continuous Compliance) and to the “operational loop” framing in your GovOps definition. 
-
----
-
 # Agama GovOps — Minimal Viable Product (MVP)
 
 This MVP is the smallest coherent GovOps slice that still proves the category value: **governance at operational speed** through **declarative artifacts**, **formal safety checks**, and **live compliance telemetry**. It validates the full GovOps loop on a minimal environment:
