@@ -7,8 +7,10 @@ The Agama GovOps MVP delivers governance at operational speed through declarativ
 ## Glossary
 
 - **GovOps System**: The complete Agama GovOps platform including frontend services and governed runtime components
+- **Agama Lab**: The GovOps frontend platform providing policy authoring, schema management, federation management, and compliance services
+- **Hub System**: The GovOps backend component of Agama Lab that aggregates authorization telemetry from Lock Server and provides it to Compliance Service
+- **Lock Server**: Network component (Policy Retrieval Point) that collects decision logs from Cedarling instances and forwards them to Hub System
 - **Cedarling PDP**: Cedar-based Policy Decision Point embedded in governed components for real-time authorization
-- **Hub System**: Central decision and evidence collector that aggregates authorization telemetry
 - **Policy Authoring Service**: Agama Lab Frontend service for creating and analyzing Cedar policies
 - **Schema Management Service**: Agama Lab Frontend service for managing entity, action, and token schemas
 - **Federation Management Service**: Agama Lab Frontend service for configuring trusted issuers and claim mappings
@@ -32,19 +34,28 @@ This MVP is the smallest coherent GovOps slice that still proves the category va
 
 ```mermaid
 graph TB
-  subgraph FE["Agama GovOps Frontend"]
-    PA["Policy Authoring & Analysis<br/>Write It Right"]
-    SM["Schema Management<br/>Validate to Navigate"]
-    FM["Federation Management<br/>Trust is a Must"]
-    CC["Continuous Compliance<br/>Audit ’til You’ve Caught It"]
-    DB["GovOps Dashboard"]
+  subgraph AgamaLab["Agama Lab (GovOps Platform)"]
+    subgraph Frontend["Frontend Services"]
+      PA["Policy Authoring & Analysis<br/>Write It Right"]
+      SM["Schema Management<br/>Validate to Navigate"]
+      FM["Federation Management<br/>Trust is a Must"]
+      CC["Continuous Compliance<br/>Audit 'til You've Caught It"]
+      DB["GovOps Dashboard"]
+    end
+    
+    subgraph Backend["Backend Services"]
+      Hub["Hub System<br/>(Aggregates & Stores Decision Logs)"]
+    end
   end
 
   subgraph Runtime["Governed Runtime (MVP Testbed)"]
     Agent["AI Agent + Cedarling PDP"]
-    MCP["MCP Server/Proxy"]
-    OS["OpenSearch DB"]
-    Hub["Hub System (Decision + Evidence Collector)"]
+    MCP["MCP Server/Proxy + Cedarling PDP"]
+    OS["OpenSearch + Cedarling PDP"]
+  end
+
+  subgraph Network["Network Infrastructure"]
+    LockServer["Lock Server<br/>(Policy Retrieval Point<br/>& Log Collector)"]
   end
 
   PA --> Agent
@@ -56,9 +67,11 @@ graph TB
   PA --> OS
   SM --> OS
 
-  Agent --> Hub
-  MCP --> Hub
-  OS --> Hub
+  Agent -->|Decision Logs| LockServer
+  MCP -->|Decision Logs| LockServer
+  OS -->|Decision Logs| LockServer
+  
+  LockServer -->|Aggregated Logs| Hub
   Hub --> CC
   CC --> DB
 ```
@@ -133,8 +146,8 @@ graph TB
   2. MCP server may only forward `read` queries to OpenSearch,
   3. agent may write to OpenSearch only to a safe index.
 * Formal analysis must flag one intentionally unsafe policy (e.g., always-allow pattern) and block release.
-* Verify that blocked policies cannot be released to Hub System.
-* Verify that passing policies are automatically released and distributed.
+* Verify that blocked policies cannot be released to GitHub.
+* Verify that passing policies are automatically released and distributed via Lock Server to Cedarling instances.
 
 **Acceptance Criteria**
 
@@ -142,7 +155,7 @@ graph TB
 2. WHEN a GovOps engineer saves a policy, THE system SHALL run formal analysis automatically
 3. WHERE formal analysis detects unsafe patterns, THE system SHALL block release and display specific errors
 4. WHERE all policies pass analysis, THE system SHALL allow release to GitHub
-5. WHEN policies are released, THE system SHALL create a GitHub release and notify Hub System
+5. WHEN policies are released, THE system SHALL create a GitHub release and notify Lock Server for distribution to Cedarling instances
 
 > **Value:** Turns governance into engineering: provable safety before runtime. 
 
@@ -288,7 +301,7 @@ graph TB
 **Technical Requirements**
 
 - Trusted issuer configuration SHALL be stored in structured format (JSON/YAML)
-- Issuer configuration SHALL be distributed to Cedarling instances via Hub System
+- Issuer configuration SHALL be distributed to Cedarling instances via Lock Server
 - Token validation SHALL use standard JWT libraries (jose, jsonwebtoken, etc.)
 - JWKS retrieval SHALL support caching with TTL
 - Claim mappings SHALL be versioned alongside schemas
@@ -323,12 +336,14 @@ graph TB
 
 **Scope for MVP**
 
-* Hub System receives **batched decision logs** from the following Cedarling instances:
+* Lock Server collects **batched decision logs** from the following Cedarling instances:
 
   * AI agent,
   * MCP Proxy 
   * MCP Service 
   * OpenSearch 
+
+* Hub System (GovOps backend) receives aggregated logs from Lock Server and stores them for compliance analysis.
 
 * Minimal OSCAL component-definition builder:
 
@@ -338,13 +353,15 @@ graph TB
 **Detailed Functional Requirements**
 
 1. **Decision Log Collection**
-   - THE Hub System SHALL receive batched decision logs from Cedarling instances:
+   - THE Lock Server SHALL receive batched decision logs from Cedarling instances:
      - AI Agent Cedarling: logs agent action decisions
      - MCP Proxy Cedarling: logs tool call forwarding decisions
      - MCP Service Cedarling: logs service-level decisions
      - OpenSearch Cedarling: logs index access decisions
-   - THE Hub System SHALL buffer logs locally if connectivity is lost
-   - THE Hub System SHALL retry failed log transmissions
+   - THE Lock Server SHALL buffer logs locally if connectivity is lost
+   - THE Lock Server SHALL retry failed log transmissions
+   - THE Lock Server SHALL forward aggregated logs to Hub System (GovOps backend)
+   - THE Hub System SHALL receive logs from Lock Server and store them for compliance analysis
    - THE Hub System SHALL deduplicate logs if retries succeed
    - Decision logs SHALL include:
      - Timestamp (ISO 8601 format)
@@ -435,12 +452,13 @@ graph TB
 
 **Acceptance Criteria**
 
-1. WHEN Cedarling instances send decision logs, THE Hub System SHALL receive and store them
-2. WHEN a Compliance Manager views the decision stream, THE system SHALL display decisions in real-time
-3. WHEN a Compliance Manager filters decisions, THE system SHALL update the stream and recalculate OESR
-4. WHEN a Compliance Manager creates a policy-to-control mapping, THE system SHALL store it in OSCAL format
-5. WHEN a Compliance Manager exports evidence, THE system SHALL generate CSV/JSON file with all required fields
-6. WHERE decision logs are lost, THE system SHALL indicate missing data in the dashboard
+1. WHEN Cedarling instances send decision logs, THE Lock Server SHALL receive and forward them to Hub System
+2. WHEN Lock Server forwards logs, THE Hub System SHALL receive and store them
+3. WHEN a Compliance Manager views the decision stream, THE system SHALL display decisions in real-time from Hub System
+4. WHEN a Compliance Manager filters decisions, THE system SHALL update the stream and recalculate OESR
+5. WHEN a Compliance Manager creates a policy-to-control mapping, THE system SHALL store it in OSCAL format
+6. WHEN a Compliance Manager exports evidence, THE system SHALL generate CSV/JSON file with all required fields
+7. WHERE decision logs are lost, THE system SHALL indicate missing data in the dashboard
 
 > **Value:** Compliance becomes live telemetry, not a quarterly scramble. 
 
@@ -461,7 +479,7 @@ graph TB
 5. WHEN a GovOps engineer saves a policy, THE system SHALL automatically run formal analysis
 6. WHERE formal analysis detects conflicts or unsafe patterns, THE system SHALL block release and display specific errors
 7. WHERE all policies pass formal analysis, THE system SHALL allow release to GitHub ("deploy on green")
-8. WHEN policies are released, THE system SHALL create a GitHub release and notify Hub System for distribution
+8. WHEN policies are released, THE system SHALL create a GitHub release and notify Lock Server for distribution to Cedarling instances
 
 ---
 
@@ -512,10 +530,10 @@ graph TB
 2. WHEN a governed component attempts an action, THE Cedarling PDP SHALL evaluate policies in real-time (< 100ms P99)
 3. THE Cedarling PDP SHALL return permit, deny, or error decisions to the component
 4. THE Cedarling PDP SHALL log all decisions locally with full context
-5. THE Cedarling PDP SHALL batch decision logs and send them to Hub System periodically (every 5 seconds or 100 logs, whichever comes first)
-6. WHERE Hub System is offline, THE Cedarling PDP SHALL continue enforcing policies using cached policy store
-7. WHERE Hub System connectivity is restored, THE Cedarling PDP SHALL resume sending buffered logs
-8. THE Cedarling PDP SHALL automatically fetch policy store updates from Hub System when new releases are available
+5. THE Cedarling PDP SHALL batch decision logs and send them to Lock Server periodically (every 5 seconds or 100 logs, whichever comes first)
+6. WHERE Lock Server is offline, THE Cedarling PDP SHALL continue enforcing policies using cached policy store
+7. WHERE Lock Server connectivity is restored, THE Cedarling PDP SHALL resume sending buffered logs
+8. THE Cedarling PDP SHALL automatically fetch policy store updates from Lock Server when new releases are available
 9. WHERE policy evaluation fails (e.g., schema mismatch), THE Cedarling PDP SHALL return error decision and log details
 
 ---
@@ -585,7 +603,7 @@ Where:
 - Token validation errors (untrusted issuer, expired, revoked, missing claims)
 - Schema validation errors (invalid entity type, invalid action, missing attributes)
 - Policy evaluation errors (policy syntax errors, runtime errors)
-- Network/connectivity errors (Hub System unreachable, policy store fetch failures) 
+- Network/connectivity errors (Lock Server unreachable, policy store fetch failures, Hub System unreachable) 
 
 ---
 
@@ -660,10 +678,14 @@ Where:
      - Issuer count
      - Last refresh timestamp
      - Status indicator (green=loaded, red=not loaded)
-   * Hub ingestion health:
-     - Connection status (connected/disconnected)
-     - Log ingestion rate (decisions/second)
+   * Lock Server connection health:
+     - Connection status from Cedarling instances (connected/disconnected)
+     - Log ingestion rate from Cedarling instances (decisions/second)
      - Buffer status (if buffering due to connectivity issues)
+     - Last successful log receipt timestamp
+   * Hub System ingestion health:
+     - Connection status to Lock Server (connected/disconnected)
+     - Log ingestion rate from Lock Server (decisions/second)
      - Last successful ingestion timestamp
 
 7. **Component Health Summary**
@@ -687,6 +709,7 @@ sequenceDiagram
     participant AgamaLab as Agama Lab Frontend
     participant API as Agama Lab API
     participant GitHub as GitHub
+    participant LockServer as Lock Server
     participant Hub as Hub System
     participant Cedarling as Cedarling Instances
     
@@ -698,12 +721,13 @@ sequenceDiagram
     User->>AgamaLab: Release Policy
     AgamaLab->>API: Create Release
     API->>GitHub: Create GitHub Release
-    GitHub->>Hub: Notify New Release
-    Hub->>Hub: Distribute to Cedarling
+    GitHub->>LockServer: Notify New Release
+    LockServer->>Cedarling: Distribute Policy Store
     
     Cedarling->>Cedarling: Evaluate Action
-    Cedarling->>Hub: Send Decision Log
-    Hub->>API: Aggregate Logs
+    Cedarling->>LockServer: Send Decision Log
+    LockServer->>Hub: Forward Aggregated Logs
+    Hub->>API: Store Logs
     API->>AgamaLab: Update Dashboard
 ```
 
@@ -714,13 +738,14 @@ sequenceDiagram
    - Real-time validation against Cedar syntax and schemas
    - Formal analysis on save
    - Release to GitHub after analysis passes
-   - Hub System distributes to Cedarling instances
+   - Lock Server fetches policy store from GitHub and distributes to Cedarling instances
 
 2. **Decision Logging Flow**
    - Cedarling evaluates action and makes decision
    - Decision logged locally with full context
-   - Batched logs sent to Hub System (every 5s or 100 logs)
-   - Hub System aggregates and stores logs
+   - Batched logs sent to Lock Server (every 5s or 100 logs)
+   - Lock Server forwards aggregated logs to Hub System (GovOps backend)
+   - Hub System stores logs for compliance analysis
    - Dashboard queries Hub System for real-time display
 
 3. **Token Validation Flow**
@@ -744,8 +769,9 @@ sequenceDiagram
 - **Policy Evaluation Errors**: Logged with full context, returned as error decision
 - **Token Validation Errors**: Logged with error type, returned as error decision
 - **Schema Mismatch Errors**: Logged with missing entity/action details, returned as error decision
-- **Network Errors**: Logs buffered locally, retried when connectivity restored
-- **Hub System Errors**: Cedarling continues with cached policies, retries distribution
+- **Network Errors**: Logs buffered locally in Cedarling, retried when connectivity restored
+- **Lock Server Errors**: Cedarling continues with cached policies, retries log transmission
+- **Hub System Errors**: Lock Server buffers logs, retries forwarding when connectivity restored
 
 ### Security Requirements
 
