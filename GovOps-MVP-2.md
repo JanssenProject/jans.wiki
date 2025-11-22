@@ -9,10 +9,10 @@ The Agama GovOps MVP delivers governance at operational speed through declarativ
 - **GovOps System**: The complete Agama GovOps platform including frontend services and governed runtime components
 - **Cedarling PDP**: Cedar-based Policy Decision Point embedded in governed components for real-time authorization
 - **Hub System**: Central decision and evidence collector that aggregates authorization telemetry
-- **Policy Authoring Service**: Frontend service for creating and analyzing Cedar policies
-- **Schema Management Service**: Frontend service for managing entity, action, and token schemas
-- **Federation Management Service**: Frontend service for configuring trusted issuers and claim mappings
-- **Compliance Service**: Frontend service for viewing decision streams and exporting evidence
+- **Policy Authoring Service**: Agama Lab Frontend service for creating and analyzing Cedar policies
+- **Schema Management Service**: Agama Lab Frontend service for managing entity, action, and token schemas
+- **Federation Management Service**: Agama Lab Frontend service for configuring trusted issuers and claim mappings
+- **Compliance Service**: Agama Lab Frontend service for viewing decision streams and exporting evidence
 - **AI Agent**: Governed runtime component that executes actions subject to Cedar policy evaluation
 - **MCP Server**: Model Context Protocol server/proxy that mediates tool calls subject to Cedar policy evaluation
 - **OpenSearch Cluster**: Data plane target for governed read/write operations
