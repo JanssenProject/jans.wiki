@@ -1,5 +1,29 @@
 # Agama GovOps — Minimal Viable Product (MVP)
 
+## Introduction
+
+The Agama GovOps MVP delivers governance at operational speed through declarative artifacts, formal safety checks, and live compliance telemetry. This minimal viable product validates the full GovOps loop on a minimal environment consisting of 1 AI agent (running Cedarling locally), 1 MCP server (tool/proxy), and 1 OpenSearch cluster (data plane target). The system operationalizes governance by shifting from periodic audit-driven compliance to continuous, policy-driven, real-time authorization enforcement.
+
+## Glossary
+
+- **GovOps System**: The complete Agama GovOps platform including frontend services and governed runtime components
+- **Cedarling PDP**: Cedar-based Policy Decision Point embedded in governed components for real-time authorization
+- **Hub System**: Central decision and evidence collector that aggregates authorization telemetry
+- **Policy Authoring Service**: Frontend service for creating and analyzing Cedar policies
+- **Schema Management Service**: Frontend service for managing entity, action, and token schemas
+- **Federation Management Service**: Frontend service for configuring trusted issuers and claim mappings
+- **Compliance Service**: Frontend service for viewing decision streams and exporting evidence
+- **AI Agent**: Governed runtime component that executes actions subject to Cedar policy evaluation
+- **MCP Server**: Model Context Protocol server/proxy that mediates tool calls subject to Cedar policy evaluation
+- **OpenSearch Cluster**: Data plane target for governed read/write operations
+- **Cedar Policy**: Declarative authorization rule written in Cedar policy language
+- **Formal Analysis**: Automated verification of Cedar policies for conflicts, unreachable statements, and unsafe patterns
+- **Trusted Issuer**: JWT token issuer explicitly configured as authorized to mint tokens for governed components
+- **Claim Mapping**: Rules that bind JWT claims to Cedar entities for authorization evaluation
+- **Decision Log**: Record of a single authorization decision including policy version, issuer, permit/deny outcome, and context
+- **OSCAL**: Open Security Controls Assessment Language for compliance evidence mapping
+- **OESR**: Operational Enforcement Success Rate - percentage of governed actions returning valid permit or deny (not error)
+
 This MVP is the smallest coherent GovOps slice that still proves the category value: **governance at operational speed** through **declarative artifacts**, **formal safety checks**, and **live compliance telemetry**. It validates the full GovOps loop on a minimal environment:
 
 * **1 AI agent** (running Cedarling locally)
