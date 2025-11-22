@@ -20,7 +20,7 @@ graph TB
     Agent["AI Agent + Cedarling PDP"]
     MCP["MCP Server/Proxy"]
     OS["OpenSearch DB"]
-    Hub["GovOps Hub (Decision + Evidence Collector)"]
+    Hub["Hub System (Decision + Evidence Collector)"]
   end
 
   PA --> Agent
