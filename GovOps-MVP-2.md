@@ -109,8 +109,10 @@ graph TB
 
   1. one for AI agent identity/attestation,
   2. one for MCP server / tool identity.
-* Send a token from an untrusted issuer → Cedarling denies.
-* Send a trusted token missing required claim shape → schema validation fails.
+* Send a token from an untrusted issuer → token validation fails
+* Send a revoked token → token validation fails
+* Send an expired token → schema validation fails
+* Send a trusted token missing required claim → schema validation fails.
 
 > **Value:** Makes multi-issuer trust explicit and testable even in a tiny environment. 
 
@@ -120,11 +122,13 @@ graph TB
 
 **Scope for MVP**
 
-* Decision/evidence collector (Hub) receives **batched decision logs** from:
+* Hub System receives **batched decision logs** from the following Cedarling instances:
 
-  * Cedarling in the agent,
-  * enforcement hooks in MCP server,
-  * OpenSearch access proxy/plugin.
+  * AI agent,
+  * MCP Proxy 
+  * MCP Service 
+  * OpenSearch 
+
 * Minimal OSCAL component-definition builder:
 
   * map 1–3 controls → relevant policies.
