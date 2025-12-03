@@ -8,6 +8,7 @@
 ## Presentations
 
 - [**Awesome!**] Introduction to oscal and compass: https://www.youtube.com/watch?v=wC9QEUoCcuol 
+- [KubeCon '25: OSCAL in Action](https://colocatedeventsna2025.sched.com/event/28D4Y/oscal-in-action-real-world-examples-of-automating-policy-compliance-jennifer-power-hannah-braswell-red-hat)
 - Trestle: Compliance-as-Code Orchestrator and Automation Workflows: https://csrc.nist.gov/csrc/media/Presentations/2022/oscal-mini-workshop-2-ibm-s-trestle/IBM_Trestle.pdf
 - Compass end-to-end demo (silent): https://www.youtube.com/watch?v=zCPwhTKDs6Q
 
