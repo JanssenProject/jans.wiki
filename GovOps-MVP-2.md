@@ -42,7 +42,7 @@ graph TB
     end
     
     subgraph Backend["Backend Services"]
-      Hub["Hub System<br/>(Aggregates & Stores Decision Logs)"]
+      Hub["Lock Server<br/>(Aggregates & Stores Decision Logs)"]
     end
   end
 
