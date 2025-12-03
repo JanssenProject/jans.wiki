@@ -53,7 +53,7 @@ graph TB
   end
 
   subgraph Network["Network Infrastructure"]
-    LockServer["Lock Server<br/>(Policy Retrieval Point<br/>& Log Collector)"]
+    LockServer["Hub System<br/>(Policy Retrieval Point<br/>& Log Collector)"]
   end
 
   PA --> Agent
