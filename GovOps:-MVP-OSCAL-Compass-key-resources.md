@@ -22,7 +22,7 @@ With `compliance-trestle` and `compliance-trestle-agile-authoring`, the followin
 - REQ-COMP-003: Profile and Catalog Management
 - REQ-COMP-005: GitHub Integration for OSCAL Artifacts
 
-`compliance-to-policy` can help to aggregate the results from PVPs (Policy Validation Points) and also produce compliance assessment results. Note C2P is not used in this case to generate policies - these originate from Agama Lab authoring tool. However, it is interesting to evaluate if automatic policy generation (Cedar) can fit into the MVP.
+`compliance-to-policy` can help to aggregate the results from PVPs (Policy Validation Points) and also produce compliance assessment results. Note C2P is not used in this case to generate policies - these originate from Agama Lab Cedar Policy Store authoring tool. However, maybe automatic policy generation (Cedar) can fit into the MVP.
 
 `compliance-to-policy` can help cover: 
 - REQ-COMP-004: Evidence Export
