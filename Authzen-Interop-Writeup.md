@@ -3,10 +3,10 @@
 ## 1. Overview & Goals
 
 **Purpose:**  
-Demonstrate how **Gluu Flex** acts as an **Identity Provider (IdP)** that calls a **compliant AuthZen PDP** during token issuance, enriching the issued token with claims returned by the PDP.
+Demonstrate how **Gluu Flex** acts as an **Identity Provider (IdP)** that calls a **compliant AuthZen PDP** during token issuance, enriching the issued token with claims returned by the PDP.  
 
 **Interop scenario reference:**  
-The demo aligns with the AuthZen IdP interop scenario, where the IdP uses AuthZen’s *Search API* during the authentication flow to decide which claims a user should be granted, then embeds those claims into the ID token.
+The demo aligns with the AuthZen IdP interop scenario, where the IdP uses AuthZen’s *Search API* during the authentication flow to decide which claims a user should be granted, then embeds those claims into the ID token. [Sample Data](https://authzen-interop.net/docs/scenarios/search/#sample-data)
 
 **What this demo shows:**  
 
