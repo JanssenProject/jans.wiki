@@ -1,3 +1,12 @@
+# Github Organization
+* [GovOpsWG](https://github.com/GovOpsWG)
+
+# Current WG Proposal
+* [OpenSSF Proposal](https://github.com/JanssenProject/GovOps/blob/govops-proposal/openssf-proposal.md)
+
+# Linkedin Group
+* [GovOps Group](https://www.linkedin.com/groups/17478011/)
+
 # Medium Articles
 
 * [Introducing GovOps](https://gluufederation.medium.com/introducing-govops-02063b72db4b)
