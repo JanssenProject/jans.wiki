@@ -64,7 +64,6 @@ See the sample directory structure below:
 ```
 policy-store/
 ├── metadata.json                    # Policy store metadata
-├── manifest.json                    # Inventory of files
 ├── schema.cedarschema               # Cedar schema file
 ├── policies/                        # Individual policy files
 │   ├── policy-001.cedar
@@ -133,7 +132,6 @@ The policy store follows a standardized directory structure:
 ```
 policy-store-root/
 ├── metadata.json                    # Required: Policy store metadata
-├── manifest.json                    # Inventory of folder
 ├── schema.cedarschema               # Required: Cedar schema file
 ├── policies/                        # Required: Directory containing policy files
 │   ├── *.cedar                      # Individual policy files
@@ -162,7 +160,6 @@ policy-store-root/
 - **Entity files**: Each file contains a JSON array of entity definitions or a single entity definition
 - **Schema file**: Contains the Cedar schema in `.cedarschema` format
 - **Metadata file**: Contains policy store metadata in JSON format (see Metadata Format section)
-- **Manifest file**: Contains an inventory of all files in the policy store for validation and integrity checking 
 
 ### Metadata Format
 
@@ -318,7 +315,6 @@ For distribution and deployment, the policy store directory structure can be pac
 - **Atomic deployment**: Single file contains all policy store components
 - **Version control friendly**: Can be stored and versioned as a single artifact
 - **Easy distribution**: Simple to share, upload, or deploy policy stores
-- **Integrity**: Archive checksums help ensure policy store integrity
 
 #### Archive Structure
 
@@ -327,8 +323,7 @@ The `.cjar` zip archive contains the exact same directory structure as the folde
 ```
 policy-store.cjar
 ├── metadata.json
-├── manifest.json
-├── schema.cedarschema  
+├── schema.cedarschema
 ├── policies/
 │   ├── user-access.cedar
 │   ├── admin-permissions.cedar
@@ -548,35 +543,6 @@ Examples:
 }
 ```
 
-### Manifest File Format
-
-The `manifest.json` file provides an inventory of all files in the policy store for validation and integrity checking:
-
-```json
-{
-  "policy_store_id": "9496b204911615307f6338de8a18c6885f2370793c31",
-  "generated_date": "2025-01-18T14:22:00Z",
-  "files": {
-    "metadata.json": {
-      "size": 245,
-      "checksum": "sha256:a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3"
-    },
-    "schema.cedarschema": {
-      "size": 1024,
-      "checksum": "sha256:b3a8e0e1f9ab1bfe3a36f231f676f78bb30a519d2b21e6c530c0b86a4c4700e2"
-    },
-    "policies/alice-read-access.cedar": {
-      "size": 156,
-      "checksum": "sha256:c2d4e6f2a1b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9"
-    },
-    "entities/default-roles.json": {
-      "size": 234,
-      "checksum": "sha256:d3e5f7a2b4c6d8e0f2a4b6c8d0e2f4a6b8c0d2e4f6a8b0c2d4e6f8a0b2c4d6e8"
-    }
-  }
-}
-```
-
 ## Policy store examples
 
 ### Example 1: Directory Structure Format
@@ -586,7 +552,6 @@ A complete policy store for a todo application:
 ```
 todo-app-policy-store/
 ├── metadata.json
-├── manifest.json
 ├── schema.cedarschema
 ├── policies/
 │   ├── alice-read-access.cedar
