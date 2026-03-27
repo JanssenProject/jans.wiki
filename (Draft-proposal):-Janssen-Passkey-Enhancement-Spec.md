@@ -109,7 +109,6 @@ This enables the browser's native passkey autofill without any button press.
 
 ### 3.2 AdminUI: Passkey Adoption Dashboard
 
-Michael's question — "can we break 10% adoption?" — requires visibility. Today there is none.
 
 #### Proposed AdminUI additions
 
