@@ -53,18 +53,18 @@ In this flow, Rego acts as a thin wrapper between the OPA runtime and the cedarl
 **Input spec:**
 ```json
 {
-  "principals": [
-    {
-      "type": "User",
-      "id": "user1",
-      "attrs": {}
+  "principal": {
+    "cedar_entity_mapping": {
+      "entity_type": "User",
+      "id": "some_id"
     }
-  ],
+  }
   "action": "read",
   "resource": {
-    "type": "Document",
-    "id": "doc1",
-    "attrs": {}
+    "cedar_entity_mapping": {
+      "entity_type": "Document",
+      "id": "some_document"
+    }
   },
   "context": {}
 }
