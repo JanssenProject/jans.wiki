@@ -139,3 +139,37 @@ namespace GluuFlexAdminUIResources {
   entity ParentResource;
 }
 ```
+
+## Output response from the cedar MCP server (cedar_explain):
+
+```
+{
+  "effect": "permit",
+  "principal": {
+    "scope": "All",
+    "description": "any principal"
+  },
+  "action": {
+    "scope": "in",
+    "description": "action in [GluuFlexAdminUI::Action::\"read\", GluuFlexAdminUI::Action::\"write\", GluuFlexAdminUI::Action::\"delete\"]"
+  },
+  "resource": {
+    "scope": "in",
+    "description": "resource in GluuFlexAdminUIResources::ParentResource::\"AuthServerAndConfiguration\""
+  },
+  "conditions": [
+    {
+      "kind": "when",
+      "text": "WHEN context has 'tokens' AND context.tokens has 'gluuflexadminui_userinfo_token' AND complex condition AND complex condition"
+    }
+  ],
+  "summary": "PERMITS any principal to perform action in [GluuFlexAdminUI::Action::\"read\", GluuFlexAdminUI::Action::\"write\", GluuFlexAdminUI::Action::\"delete\"] on resource in GluuFlexAdminUIResources::ParentResource::\"AuthServerAndConfiguration\", when: context has 'tokens' AND context.tokens has 'gluuflexadminui_userinfo_token' AND complex condition AND complex condition.",
+  "patterns_detected": [
+    "any_principal",
+    "optional_attribute_guard",
+    "attribute_containment_check",
+    "attribute_condition"
+  ]
+}
+
+```
