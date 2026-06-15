@@ -1,12 +1,141 @@
-## Overview
+## Explain this policy by using only cedar mcp server. Don't use any other thing. Only show the output response from the mcp server. 
 
-This document will discuss how we can make use of Cedar MCP Server. Manually writing and managing cedar policies is error-prone. Thankfully, we already have Policy Designer in Agama-Lab to validate the policies and schema of the created policy-store
-The MCP server provides the following tools:
-|Tools|Agama-Lab status|
-|-----|----------------|
-|validate cedar policies, schema, entities and templates|present|
+**policy:**
+```
+@id("AdminCanManageAuthServerConfiguration")
+permit (
+  principal,
+  action in [GluuFlexAdminUI::Action::"read",
+  GluuFlexAdminUI::Action::"write",
+  GluuFlexAdminUI::Action::"delete"],
+  resource in GluuFlexAdminUIResources::ParentResource::"AuthServerAndConfiguration"
+)
+when {
+    context has tokens.gluuflexadminui_userinfo_token &&
+    context.tokens.gluuflexadminui_userinfo_token.hasTag("jansAdminUIRole") &&
+    context.tokens.gluuflexadminui_userinfo_token.getTag("jansAdminUIRole").contains("admin")
+};
+```
+schema:
 
+```
+namespace GluuFlexAdminUI {
+  type Context = {
+    current_time?: Long,
+    device_health?: Set<String>,
+    fraud_indicators?: Set<String>,
+    geolocation?: Set<String>,
+    network?: String,
+    network_type?: String,
+    operating_system?: String,
+    tokens?: TokensContext,
+    user_agent?: String
+  };
 
+  type TokensContext = {
+    gluuflexadminui_access_token?: GluuFlexAdminUI::Access_token,
+    gluuflexadminui_id_token?: GluuFlexAdminUI::id_token,
+    gluuflexadminui_userinfo_token?: GluuFlexAdminUI::Userinfo_token,
+    total_token_count: Long
+  };
 
-## GitHub Repo
-https://github.com/Pigius/cedar-mcp-server
+  type Url = {
+    host: String,
+    path: String,
+    protocol: String
+  };
+
+  type email_address = {
+    domain: String,
+    uid: String
+  };
+
+  entity Access_token = {
+    aud: String,
+    exp: Long,
+    iat: Long,
+    iss: TrustedIssuer,
+    jti?: String,
+    nbf?: Long,
+    scope?: Set<String>
+  } tags Set<String>;
+
+  entity Any;
+
+  entity Application = {
+    app_id: String,
+    name: String,
+    url: Url
+  };
+
+  entity HTTP_Request = {
+    header: {
+      Accept?: String
+    },
+    url: Url
+  };
+
+  entity Role;
+
+  entity TrustedIssuer = {
+    issuer_entity_id: Url
+  };
+
+  entity Userinfo_token = {
+    aud: String,
+    birthdate?: String,
+    email?: email_address,
+    exp?: Long,
+    iat?: Long,
+    iss: TrustedIssuer,
+    jansAdminUIRole?: Set<String>,
+    jti?: String,
+    name?: String,
+    phone_number?: String,
+    sub: String
+  } tags Set<String>;
+
+  entity id_token = {
+    acr?: String,
+    amr?: Set<String>,
+    aud: String,
+    azp?: String,
+    birthdate?: String,
+    email?: email_address,
+    exp: Long,
+    iat: Long,
+    iss: TrustedIssuer,
+    jti?: String,
+    name?: String,
+    phone_number?: String,
+    role?: Set<String>,
+    sub: String
+  } tags Set<String>;
+
+  action "delete" appliesTo {
+    principal: [Any],
+    resource: [GluuFlexAdminUIResources::Features, GluuFlexAdminUIResources::ParentResource],
+    context: Context
+  };
+
+  action "read" appliesTo {
+    principal: [Any],
+    resource: [GluuFlexAdminUIResources::Features, GluuFlexAdminUIResources::ParentResource],
+    context: Context
+  };
+
+  action "write" appliesTo {
+    principal: [Any],
+    resource: [GluuFlexAdminUIResources::Features, GluuFlexAdminUIResources::ParentResource],
+    context: Context
+  };
+}
+
+namespace GluuFlexAdminUIResources {
+  entity DefaultEntity;
+
+  entity Features in [ParentResource];
+
+  entity ParentResource;
+}
+```
