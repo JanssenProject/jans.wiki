@@ -26,7 +26,7 @@ The extension was built with [pgrx](https://github.com/pgcentralfoundation/pgrx)
 | pgrx | 0.18.0 |
 | Platform | linux x86_64 (prebuilt tarballs) |
 
-Prebuilt tarballs were published per PostgreSQL major because a `cedarling_pg.so` compiled against one major cannot load into another.
+Prebuilt tarballs are published per PostgreSQL major because a `cedarling_pg.so` compiled against one major cannot load into another.
 
 ## Feature summary
 
