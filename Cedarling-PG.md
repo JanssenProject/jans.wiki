@@ -15,7 +15,7 @@ tags:
 
 `cedarling_pg` is a PostgreSQL extension that embedds a Cedarling Policy Decision Point inside the database backend. A Cedar authorization check can be executed as a SQL function call, so policy enforcement can be expressed inside Row-Level Security policies or plain `WHERE` clauses without sending rows to an application tier.
 
-The extension was built with [pgrx](https://github.com/pgcentralfoundation/pgrx) `0.18.0` and depended on the in-tree `cedarling` crate for JWT verification, JWKS rotation, status-list checks, and trusted-issuer health.
+The extension is built with [pgrx](https://github.com/pgcentralfoundation/pgrx) `0.18.0` and depends on the in-tree `cedarling` crate for JWT verification, JWKS rotation, status-list checks, and trusted-issuer health.
 
 ## Compatibility
 
