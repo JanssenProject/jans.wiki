@@ -11,7 +11,7 @@ tags:
 
 > **Status: Deprecated.** `cedarling_pg` is compatible with Cedarling **2.3.2**. It is not maintained for later Cedarling releases and will be removed from the Jans repository. This page is kept as a historical reference for operators still running the extension against Cedarling 2.3.2.
 
-## What it was
+## What it is
 
 `cedarling_pg` is a PostgreSQL extension that embedds a Cedarling Policy Decision Point inside the database backend. A Cedar authorization check can be executed as a SQL function call, so policy enforcement can be expressed inside Row-Level Security policies or plain `WHERE` clauses without sending rows to an application tier.
 
@@ -105,11 +105,11 @@ SELECT * FROM students;
 
 ## Security posture
 
-- JWTs were never written to logs, traces, status, or error messages. A dedicated unit test guarded the invariant.
+- JWTs are never written to logs, traces, status, or error messages. A dedicated unit test guarded the invariant.
 - Every error path in `enforcement` mode returned `false`. `shadow` mode always returned `true` and recorded a trace.
-- `fail_mode = open` was a deliberate escape hatch and was superuser-gated. `cedarling.audit_fail_open` (default `on`) emitted a `WARNING` audit line whenever an error was converted into an allow, regardless of `cedarling.log_level`.
+- `fail_mode = open` is a deliberate escape hatch and is superuser-gated. `cedarling.audit_fail_open` (default `on`) emitted a `WARNING` audit line whenever an error is converted into an allow, regardless of `cedarling.log_level`.
 - JWT signature validation lived in Cedarling itself; the extension did not implement its own JWT parser.
-- Authorization functions were `VOLATILE` and `PARALLEL UNSAFE` because they mutated per-backend counters and traces.
+- Authorization functions are `VOLATILE` and `PARALLEL UNSAFE` because they mutated per-backend counters and traces.
 
 ## Deprecation
 
@@ -119,7 +119,7 @@ If you are running `cedarling_pg` in production:
 
 - Pin Cedarling to 2.3.2 for as long as you keep the extension loaded.
 - Plan a migration to an application-tier Cedarling integration (see the main [Cedarling docs](https://docs.jans.io/head/cedarling/)) before upgrading Cedarling past 2.3.2.
-- The 2.3.2 release tarballs remain downloadable from the Janssen GitHub releases page for the tag they were attached to.
+- The 2.3.2 release tarballs remain downloadable from the Janssen GitHub releases page for the tag they are attached to.
 
 ## Historical links (pre-removal)
 
