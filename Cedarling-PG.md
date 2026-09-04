@@ -9,7 +9,7 @@ tags:
 
 # Cedarling PostgreSQL Extension (cedarling_pg)
 
-> **Status: Deprecated, still usable.** `cedarling_pg` is frozen at Cedarling **2.3.0**. It is no longer developed further and will be removed from the Jans repository, but the 2.3.0 build remains available for teams that still need it. This page is the reference for that build.
+> **Status: Deprecated, still usable.** `cedarling_pg` is frozen at Cedarling **2.3.0**. It is no longer developed further and removed from the Jans repository, but the 2.3.0 build remains available for teams that still need it. This page is the reference for that build.
 
 ## What it is
 
