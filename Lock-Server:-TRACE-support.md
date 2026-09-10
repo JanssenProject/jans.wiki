@@ -211,7 +211,7 @@ This component replaces the session-centric "Session Binding Service" from the e
 **Responsibilities**:
 - Resolve and maintain `token_enrichment` records keyed by `(tenant_id, issuer, jti)` (falling back to `fingerprint` when `jti` is absent), per the Token Enrichment data model, including assigning each token's Lock-generated `token_ref` and resolving `parent_token_ref`/`derived_from[]` lineage between tokens once ingested.
 - Apply the claims-retention allowlist governing which claims Lock persists, and encrypt any retained sensitive claims at rest.
-- Maintain `claims_at_decision` — the fixed view of what Cedarling (or another producer) actually evaluated, populated from the signed assertion's `tokens[].claims_ref` (looked up via `(issuer, jti)`/`fingerprint`) — strictly separately from `current_token_state`, Lock's own independently-resolved and potentially time-varying view (status, revocation state, further enrichment). The two views may legitimately diverge over time and neither is a "correction" to the other.
+- Copy `claims_at_decision` verbatim from the signed assertion's `token_claims[]` entry (matched via `tokens[].claims_ref`, looked up alongside `(issuer, jti)`/`fingerprint`) into the `token_enrichment` record for co-location — never resolving or altering it, since it is fixed by the producer's signature — and maintain it strictly separately from `current_token_state`, Lock's own independently-resolved and potentially time-varying view (status, revocation state, further enrichment). The two views may legitimately diverge over time and neither is a "correction" to the other.
 - Enforce that read access to a `token_enrichment` record uses a separate scope/access path from `trace.readonly`, since resolving a token's enrichment is a materially more sensitive operation than reading the TRACE evidence graph itself.
 - Never write resolved or enriched data back into a record's signed `assertion` — enrichment always lives in its own Lock-managed section/record linked back to the originating record(s) by `(issuer, jti)`/`fingerprint`, since appending anything to the signed body after the fact would invalidate the producer's signature.
 
@@ -305,6 +305,13 @@ Shape follows the TRACE standard's Trust Record structure, generalized across pr
           "act": null,
           "may_act": null
         }
+      ],
+      "token_claims": [
+        {
+          "claims_ref": "claims-ref-8842-1",
+          "claims_hash": "sha256:...",
+          "claims": { "sub": "user-4471", "scope": "payments:write" }
+        }
       ]
     },
     "policy": {
@@ -346,7 +353,7 @@ A human-session example — the same record shape, populated for an Auth Server 
 | `issuer` | The canonical issuer URI matching the token's `iss` claim (e.g. `https://accounts.google.com`) — never a bare domain. Required. |
 | `token_type` | `access_token`, `id_token`, `userinfo_token`, `transaction_token`, or another producer-defined type. |
 | `jti` | Optional. The token's own JWT ID, when the token format carries one. |
-| `claims_ref` | Optional reference into the record's claims payload for this token, if claims were included. |
+| `claims_ref` | Optional. When present, identifies the matching entry in this same record's signed `token_claims[]` array (see below) by its own `claims_ref` value — i.e. a same-record, same-signature cross-reference, not a pointer to anything outside the signed body. |
 | `fingerprint` | Optional SHA-256 digest of the compact token or its signed payload, used as fallback identity when `jti` is absent. |
 | `act` | Optional RFC 8693 actor claim, when the token represents delegated/on-behalf-of authority. Producer-signed, since it is a claim the producer itself asserts about the token. |
 | `may_act` | Optional RFC 8693 claim describing who is authorized to act on behalf of the subject. Producer-signed, for the same reason as `act`. |
@@ -357,9 +364,23 @@ A `tokens[]` entry never carries a `token_ref`, `parent_token_ref`, or `derived_
 
 Whether two tokens sharing the same `(issuer, token_type)` on a single decision constitute an ambiguous duplicate is **Cedarling's own evaluation rule, not Lock's schema concern** — Lock's schema permits multiple same-`(issuer, token_type)` entries because Lock records what Cedarling asserted about the tokens it evaluated, and does not itself adjudicate whether that combination was ambiguous.
 
+**`token_claims[]` field shape:**
+
+`claims_at_decision` — what the producer actually evaluated at decision time — must itself be part of the producer-signed body, or it is not evidence of anything: a claims snapshot Lock only receives unsigned, or resolves itself after the fact, cannot prove what the producer saw when it made the decision. TRACE records this directly, as a sibling array to `tokens[]` inside the same signed `trace.event`:
+
+| Field | Description |
+|---|---|
+| `claims_ref` | The identifier a `tokens[].claims_ref` entry uses to point at this `token_claims[]` entry. Unique within the record. |
+| `claims_hash` | A hash of `claims`, included even when `claims` itself is also present, so a hash-only producer (one that omits full claims for size/sensitivity reasons) still lets Lock prove a later-resolved claims set matches or diverges from what was evaluated. |
+| `claims` | Optional. The actual claims the producer evaluated, when the producer chooses to include them in the signed body. May be omitted (leaving only `claims_hash`) when a producer does not want raw claims traveling in the signed record itself. |
+
+`token_claims[]` is part of `trace.event`, covered by the same producer signature as `tokens[]`, `capability_ids[]`, and everything else in the assertion — it is never populated or altered by Lock. This is what makes `claims_at_decision` a fixed, immutable view: it is fixed by the producer's signature, not merely by Lock's convention of not touching it. `token_enrichment.claims_at_decision` (see below) is Lock's stored *copy* of this same signed data, carried into the enrichment record purely for convenient co-location with `current_token_state` — the signed `token_claims[]` entry inside the `assertion` remains the authoritative source, and Lock's copy is verified to match it, never the reverse.
+
+A producer that presents a token without wanting to assert its claims (e.g. it only wants to prove which token was used, not disclose its contents) simply omits `claims_ref` from that `tokens[]` entry and the corresponding `token_claims[]` entry entirely; `claims_at_decision` is then absent for that token, and `token_enrichment` for it may still be populated later from Lock's own independent resolution as `current_token_state`, without ever having a `claims_at_decision` to compare against.
+
 ### Token Enrichment
 
-Lock separately resolves and stores claims/metadata about tokens it has seen, keyed by `(tenant_id, issuer, jti)` (falling back to `fingerprint` when `jti` is absent). This resolution happens **after ingestion**, is performed by Lock (not by the producer), and is explicitly **not part of the producer-signed body**: appending resolved claims to a TRACE record's signed body after ingestion would invalidate the producer's signature, so token enrichment always lives in a separate, Lock-managed section/record linked back to the originating record(s) by `(issuer, jti)`/`fingerprint` — never inlined into the signed envelope after the fact.
+Lock separately resolves and stores claims/metadata about tokens it has seen, keyed by `(tenant_id, issuer, jti)` (falling back to `fingerprint` when `jti` is absent). `current_token_state` is resolved by Lock, **after ingestion**, and is explicitly **not part of the producer-signed body** — appending anything Lock itself resolves into a TRACE record's signed body after ingestion would invalidate the producer's signature, so it always lives in a separate, Lock-managed section/record linked back to the originating record(s) by `(issuer, jti)`/`fingerprint`, never inlined into the signed envelope after the fact. `claims_at_decision`, by contrast, is not Lock-resolved at all: it is copied from the signed `token_claims[]` entry the producer already included in the `assertion` (see Token Modeling above), verified to match that signed source, and stored here purely for convenient co-location alongside `current_token_state`.
 
 `token_ref` — unlike the fields in the signed `tokens[]` entry — is legitimately Lock-generated here: Lock assigns it once it has ingested a token and needs a compact key for its own storage and API responses. Because `token_ref` only exists from this point forward, this is also where OBO/delegation lineage across tokens belongs: `parent_token_ref` and `derived_from[]` are Lock-side fields on `token_enrichment`, populated by Lock resolving the lineage relationship between tokens it has independently ingested and enriched — not carried inside any producer-signed body.
 
@@ -388,7 +409,7 @@ Lock separately resolves and stores claims/metadata about tokens it has seen, ke
 
 Two claim views are kept distinct and must never be conflated:
 
-- **`claims_at_decision`** — what Cedarling actually evaluated at decision time. This is populated from the signed assertion's `tokens[].claims_ref` (looked up via `(issuer, jti)`/`fingerprint`, since the assertion itself carries no `token_ref`) and does not change after the fact.
+- **`claims_at_decision`** — what Cedarling actually evaluated at decision time. This is copied verbatim from the signed assertion's `token_claims[]` entry (matched via `tokens[].claims_ref`, looked up alongside `(issuer, jti)`/`fingerprint` for the owning token) and does not change after the fact — it is fixed by the producer's signature, not by Lock choosing not to edit it.
 - **`current_token_state`** — status, revocation state, and any further enrichment Lock resolves independently, potentially long after the decision. This view can legitimately diverge from `claims_at_decision` over time (e.g. a token later revoked, a claim later corrected upstream) and represents Lock's own point-in-time re-resolution, not a correction to the historical record.
 
 `claims_hash` — a hash of the claims Cedarling evaluated — is retained inside `claims_at_decision` even when the full claims payload is also stored, so that Lock can prove the claims used at decision time match (or diverge from) an independently re-resolved token record, without depending on the full-claims copy being retained or trusted on its own.
@@ -567,7 +588,7 @@ Key selection during verification is by the signed `kid` the record declares (se
 
 Lock persists every accepted TRACE record as three clearly separated parts rather than one flat signed blob plus loosely attached metadata:
 
-- **`assertion`** — the producer-signed content exactly as received: everything under the top-level `producer`, `trace` (including `tokens[]`, `capability_ids[]`, `operation_ids[]`), `producer_chain`, `parent_record_ids`, and `signature` fields shown in the TRACE Record JSON example above. This part is byte-immutable once received — nothing Lock computes or resolves afterward is ever written into it.
+- **`assertion`** — the producer-signed content exactly as received: everything under the top-level `producer`, `trace` (including `tokens[]`, `token_claims[]`, `capability_ids[]`, `operation_ids[]`), `producer_chain`, `parent_record_ids`, and `signature` fields shown in the TRACE Record JSON example above. This part is byte-immutable once received — nothing Lock computes or resolves afterward is ever written into it.
 - **`verification`** — Lock-computed data about the signature check: `signature_valid` (bool), `key_id` (the `kid` used to verify — see Producer Key Record above), `verified_at` (timestamp), `algorithm` (`Ed25519`). Computed entirely by Lock; never signed by the producer.
 - **`ingestion`** — Lock's own bookkeeping: `receipt_sequence`, `received_at`, `prev_receipt_hash`, the flags described in Error Handling and above (`equivocation_flag`, `coverage_gap_flag`, `late_flag`, `unattributed_flag`), and enrichment pointers such as `token_enrichment_refs`.
 
