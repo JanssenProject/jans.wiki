@@ -2,7 +2,7 @@
 
 ## Overview
 
-This design adds a **TRACE record ingestion capability** to the Janssen Lock Server. TRACE (per the `agentrust-io` TRACE standard reflected in `trace-standard.txt`) is a signed "Trust Record" that captures a tamper-evident snapshot of policy, runtime, and authorization context at a point in time. Today, Lock Server already collects unsigned audit data (`HealthEntry`, `LogEntry`, `TelemetryEntry`) from Cedarling PDP instances over OAuth-protected REST/gRPC endpoints (`/api/v1/audit/*`). This design extends that same audit-collection subsystem with a new record kind — the TRACE record — produced by three distinct sources: remote **Cedarling** instances (policy decisions), the **Jans Auth Server** (human authentication events), and the **Jans FIDO Server** (WebAuthn registration/authentication ceremonies).
+This design adds a **TRACE record ingestion capability** to the Janssen Lock Server. TRACE (per the `agentrust-io` TRACE proposed standard) is a signed "Trust Record" that captures a tamper-evident snapshot of policy, runtime, and authorization context at a point in time. Today, Lock Server already collects unsigned audit data (`HealthEntry`, `LogEntry`, `TelemetryEntry`) from Cedarling PDP instances over OAuth-protected REST/gRPC endpoints (`/api/v1/audit/*`). This design extends that same audit-collection subsystem with a new record kind — the TRACE record — produced by three distinct sources: remote **Cedarling** instances (policy decisions), the **Jans Auth Server** (human authentication events), and the **Jans FIDO Server** (WebAuthn registration/authentication ceremonies).
 
 **Core responsibility.** Lock accepts and verifies signed TRACE records and correlates them around a `trace_execution_id`, representing a bounded governed execution by a human, agent, service, or workload. Each record has its own immutable `record_id`. Human `session_id`, workload identity, transaction, token, and capability identifiers are optional indexed correlation dimensions. Lock preserves producer-local ordering and maintains a separate tamper-evident ingestion ledger without claiming a single global event order. Internally, Lock persists every accepted record as a three-part envelope — the producer's immutable signed `assertion`, Lock's own `verification` metadata, and Lock's own `ingestion` bookkeeping — rather than a single flat signed blob with loosely attached metadata (see Data Models: Stored Record Envelope).
 
@@ -209,11 +209,11 @@ This component replaces the session-centric "Session Binding Service" from the e
 **Purpose**: Resolves and maintains Lock-side claims/metadata about tokens referenced by verified TRACE records, kept strictly separate from the immutable signed assertion.
 
 **Responsibilities**:
-- Resolve and maintain `token_enrichment` records keyed by `(tenant_id, issuer, jti)` (falling back to `token_ref` when `jti` is absent and `fingerprint` is used instead), per the Token Enrichment data model.
+- Resolve and maintain `token_enrichment` records keyed by `(tenant_id, issuer, jti)` (falling back to `fingerprint` when `jti` is absent), per the Token Enrichment data model, including assigning each token's Lock-generated `token_ref` and resolving `parent_token_ref`/`derived_from[]` lineage between tokens once ingested.
 - Apply the claims-retention allowlist governing which claims Lock persists, and encrypt any retained sensitive claims at rest.
-- Maintain `claims_at_decision` — the fixed view of what Cedarling (or another producer) actually evaluated, carried inside the signed assertion via `claims_ref`/`token_ref` — strictly separately from `current_token_state`, Lock's own independently-resolved and potentially time-varying view (status, revocation state, further enrichment). The two views may legitimately diverge over time and neither is a "correction" to the other.
+- Maintain `claims_at_decision` — the fixed view of what Cedarling (or another producer) actually evaluated, populated from the signed assertion's `tokens[].claims_ref` (looked up via `(issuer, jti)`/`fingerprint`) — strictly separately from `current_token_state`, Lock's own independently-resolved and potentially time-varying view (status, revocation state, further enrichment). The two views may legitimately diverge over time and neither is a "correction" to the other.
 - Enforce that read access to a `token_enrichment` record uses a separate scope/access path from `trace.readonly`, since resolving a token's enrichment is a materially more sensitive operation than reading the TRACE evidence graph itself.
-- Never write resolved or enriched data back into a record's signed `assertion` — enrichment always lives in its own Lock-managed section/record linked back to the originating record(s) by `token_ref`, since appending anything to the signed body after the fact would invalidate the producer's signature.
+- Never write resolved or enriched data back into a record's signed `assertion` — enrichment always lives in its own Lock-managed section/record linked back to the originating record(s) by `(issuer, jti)`/`fingerprint`, since appending anything to the signed body after the fact would invalidate the producer's signature.
 
 ## Data Models
 
@@ -301,12 +301,9 @@ Shape follows the TRACE standard's Trust Record structure, generalized across pr
           "token_type": "access_token",
           "jti": "9c9f2e77-9a3e-4b62-9a2a-2f6e6e2a9f3e",
           "claims_ref": "claims-ref-8842-1",
-          "token_ref": "tok-ref-0001",
           "fingerprint": null,
-          "parent_token_ref": null,
           "act": null,
-          "may_act": null,
-          "derived_from": []
+          "may_act": null
         }
       ]
     },
@@ -350,26 +347,30 @@ A human-session example — the same record shape, populated for an Auth Server 
 | `token_type` | `access_token`, `id_token`, `userinfo_token`, `transaction_token`, or another producer-defined type. |
 | `jti` | Optional. The token's own JWT ID, when the token format carries one. |
 | `claims_ref` | Optional reference into the record's claims payload for this token, if claims were included. |
-| `token_ref` | Lock-generated compact foreign key for this token entry, used to cross-reference the token from `token_enrichment` and from other records without repeating `(issuer, jti)`. |
 | `fingerprint` | Optional SHA-256 digest of the compact token or its signed payload, used as fallback identity when `jti` is absent. |
-| `parent_token_ref` | Optional `token_ref` of the token this one was derived from (e.g. an exchanged or downscoped token), for OBO/delegation lineage. |
-| `act` | Optional RFC 8693 actor claim, when the token represents delegated/on-behalf-of authority. |
-| `may_act` | Optional RFC 8693 claim describing who is authorized to act on behalf of the subject. |
-| `derived_from` | Optional array of `token_ref` values this token was derived from, when derivation involves more than one contributing token. |
+| `act` | Optional RFC 8693 actor claim, when the token represents delegated/on-behalf-of authority. Producer-signed, since it is a claim the producer itself asserts about the token. |
+| `may_act` | Optional RFC 8693 claim describing who is authorized to act on behalf of the subject. Producer-signed, for the same reason as `act`. |
 
-A record's `tokens[]` array may contain multiple entries: the same execution or decision can legitimately involve more than one token (e.g. an access token and a transaction token presented together), and multiple tokens may share the same `issuer` with different `token_type` values. `(tenant_id, issuer, jti)` is the token lookup key, not bare `jti`, because `jti` is unique only within an issuer's own namespace — two different issuers can mint tokens with colliding `jti` values. `jti` is optional per token entry; when a producer's token format does not carry one (or the producer chooses not to expose it), `fingerprint` serves as the fallback identity for that token. `token_ref` is Lock-generated at ingestion purely for compact cross-referencing within Lock's own storage and API responses — it is not part of the token itself and carries no meaning outside Lock.
+A record's `tokens[]` array may contain multiple entries: the same execution or decision can legitimately involve more than one token (e.g. an access token and a transaction token presented together), and multiple tokens may share the same `issuer` with different `token_type` values. `(tenant_id, issuer, jti)` is the token lookup key, not bare `jti`, because `jti` is unique only within an issuer's own namespace — two different issuers can mint tokens with colliding `jti` values. `jti` is optional per token entry; when a producer's token format does not carry one (or the producer chooses not to expose it), `fingerprint` serves as the fallback identity for that token.
 
-Whether two tokens sharing the same `(issuer, token_type)` on a single decision constitute an ambiguous duplicate is **Cedarling's own evaluation rule, not Lock's schema concern** — Lock's schema permits multiple same-`(issuer, token_type)` entries because Lock records what Cedarling asserted about the tokens it evaluated, and does not itself adjudicate whether that combination was ambiguous. The lineage fields (`parent_token_ref`, `act`, `may_act`, `derived_from[]`) exist to support on-behalf-of and delegation investigation — tracing which token a downstream token was exchanged or derived from, and who was authorized to act for whom.
+A `tokens[]` entry never carries a `token_ref`, `parent_token_ref`, or `derived_from[]`, because none of those values can exist at the moment the producer signs the record: `token_ref` is a compact foreign key Lock assigns only after it receives and ingests the record, so it cannot appear inside the body the producer signs, and `parent_token_ref`/`derived_from[]` both point at `token_ref` values, so they inherit the same problem. Instead, OBO/delegation lineage across tokens is tracked entirely on the Lock side, in `token_enrichment` (see below), keyed by `(tenant_id, issuer, jti)` or `fingerprint` rather than by `token_ref`. `act`/`may_act` remain in the signed `tokens[]` entry because they are RFC 8693 claims the producer itself asserts about a token it presents — they do not depend on any Lock-generated identifier.
+
+Whether two tokens sharing the same `(issuer, token_type)` on a single decision constitute an ambiguous duplicate is **Cedarling's own evaluation rule, not Lock's schema concern** — Lock's schema permits multiple same-`(issuer, token_type)` entries because Lock records what Cedarling asserted about the tokens it evaluated, and does not itself adjudicate whether that combination was ambiguous.
 
 ### Token Enrichment
 
-Lock separately resolves and stores claims/metadata about tokens it has seen, keyed by `(tenant_id, issuer, jti)` or by `token_ref`. This resolution happens **after ingestion**, is performed by Lock (not by the producer), and is explicitly **not part of the producer-signed body**: appending resolved claims to a TRACE record's signed body after ingestion would invalidate the producer's signature, so token enrichment always lives in a separate, Lock-managed section/record linked back to the originating record(s) by `token_ref` — never inlined into the signed envelope after the fact.
+Lock separately resolves and stores claims/metadata about tokens it has seen, keyed by `(tenant_id, issuer, jti)` (falling back to `fingerprint` when `jti` is absent). This resolution happens **after ingestion**, is performed by Lock (not by the producer), and is explicitly **not part of the producer-signed body**: appending resolved claims to a TRACE record's signed body after ingestion would invalidate the producer's signature, so token enrichment always lives in a separate, Lock-managed section/record linked back to the originating record(s) by `(issuer, jti)`/`fingerprint` — never inlined into the signed envelope after the fact.
+
+`token_ref` — unlike the fields in the signed `tokens[]` entry — is legitimately Lock-generated here: Lock assigns it once it has ingested a token and needs a compact key for its own storage and API responses. Because `token_ref` only exists from this point forward, this is also where OBO/delegation lineage across tokens belongs: `parent_token_ref` and `derived_from[]` are Lock-side fields on `token_enrichment`, populated by Lock resolving the lineage relationship between tokens it has independently ingested and enriched — not carried inside any producer-signed body.
 
 ```json
 {
   "token_ref": "tok-ref-0001",
   "issuer": "https://accounts.example.org",
   "jti": "9c9f2e77-9a3e-4b62-9a2a-2f6e6e2a9f3e",
+  "fingerprint": null,
+  "parent_token_ref": null,
+  "derived_from": [],
   "claims_at_decision": {
     "claims_hash": "sha256:...",
     "claims": { "sub": "user-4471", "scope": "payments:write" }
@@ -387,7 +388,7 @@ Lock separately resolves and stores claims/metadata about tokens it has seen, ke
 
 Two claim views are kept distinct and must never be conflated:
 
-- **`claims_at_decision`** — what Cedarling actually evaluated at decision time. This is part of the signed assertion (referenced via `claims_ref`/`token_ref` back to the record) and does not change after the fact.
+- **`claims_at_decision`** — what Cedarling actually evaluated at decision time. This is populated from the signed assertion's `tokens[].claims_ref` (looked up via `(issuer, jti)`/`fingerprint`, since the assertion itself carries no `token_ref`) and does not change after the fact.
 - **`current_token_state`** — status, revocation state, and any further enrichment Lock resolves independently, potentially long after the decision. This view can legitimately diverge from `claims_at_decision` over time (e.g. a token later revoked, a claim later corrected upstream) and represents Lock's own point-in-time re-resolution, not a correction to the historical record.
 
 `claims_hash` — a hash of the claims Cedarling evaluated — is retained inside `claims_at_decision` even when the full claims payload is also stored, so that Lock can prove the claims used at decision time match (or diverge from) an independently re-resolved token record, without depending on the full-claims copy being retained or trusted on its own.
@@ -822,7 +823,7 @@ For every record submitted with a valid OAuth token but a signature that does no
 
 - **Two independent trust boundaries**: OAuth token validation (transport-level: is this an authorized *client*?) and TRACE signature verification (content-level: is this record genuinely from the claimed *producer*?) are enforced separately, matching the TRACE standard's own separation of concerns. Neither substitutes for the other — a validly-authenticated OAuth client could still submit a record signed by (or forged as) a different producer, which is exactly what signature verification catches.
 - **Producer key compromise**: key rotation must be supported without a service restart, since a compromised Cedarling, Auth Server, or FIDO Server producer key needs to be revocable quickly. The Producer Key Registry's `kid`-based selection, together with its `valid_from`/`valid_until`/`revoked_at`/`revocation_reason` fields (see Component 3 and the Producer Key Record data model), lets an operator revoke a specific compromised key immediately by setting `revoked_at`, without a service restart and without invalidating historical verification results recorded before the revocation (see Property 8). A rotation is itself recorded as an `IDENTITY_ROTATED` lifecycle event so investigators can see exactly when a producer's signing identity changed relative to the executions it was attesting.
-- **Evidence-graph traversal as a sensitive operation**: the ability to reconstruct the full evidence graph for a `trace_execution_id`, a `session_id`, or a `workload_id` is itself sensitive — it aggregates identity, authorization-decision, and (when present) human-authentication evidence for a real principal. The `trace.readonly` scope should be tightly restricted for all of the retrieval endpoints (executions, records, sessions, workloads, transactions, capabilities, tokens), separately from `trace.write`, and this restriction is not limited to the session-retrieval case the way it was in the earlier session-centric draft. Inferred correlation (`lock_inferred` provenance — e.g. backfilled unattributed-evidence attachment) must be visibly distinguished from producer-asserted evidence in any investigative or compliance use of the evidence graph; presenting an inference with the same weight as a signed assertion would overstate what Lock can actually prove.
+- **Evidence-graph traversal as a sensitive operation**: the ability to reconstruct the full evidence graph for a `trace_execution_id`, a `session_id`, or a `workload_id` is itself sensitive — it aggregates identity, authorization-decision, and (when present) human-authentication evidence for a real principal. The `trace.readonly` scope should be tightly restricted for all of the retrieval endpoints (executions, records, sessions, workloads, transactions, capabilities, tokens), separately from `trace.write`.  Inferred correlation (`lock_inferred` provenance — e.g. backfilled unattributed-evidence attachment) must be visibly distinguished from producer-asserted evidence in any investigative or compliance use of the evidence graph; presenting an inference with the same weight as a signed assertion would overstate what Lock can actually prove.
 - **Token claims confidentiality**: full token claims retained in `token_enrichment` may include PII, group memberships, entitlements, or other regulated data; retained claims are subject to an explicit allowlist, encrypted at rest, and gated by a read-authorization scope distinct from `trace.readonly` (per Component 6), since the ability to read TRACE evidence and the ability to read a token's resolved claims are different sensitivity levels and must not share one scope.
 - **Workload identity and B2B delegation**: because `workload_id`/`workload_instance_id` generalize identity beyond a human-OP-session model, the design must not assume every principal has an Auth Server session to anchor to; hardware-attested workload identity (SPIFFE/SVID-style, per `beacon-strategy.txt`) and delegated B2B agent identity are first-class inputs to the Execution Correlation Service, not a fallback path.
 - **Non-repudiation vs. completeness**: per the TRACE standard's own stated limitation, a verified signature proves a record existed in that form at that time — it does not prove every relevant event was captured, nor that an authorized action's effects matched what was authorized. This design should not be presented as a compliance certification on its own.
