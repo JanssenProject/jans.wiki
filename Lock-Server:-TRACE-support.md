@@ -75,9 +75,9 @@ graph LR
         C1 --> C2 --> C3
     end
 
-    A3 -->|HTTPS POST, OAuth token| LS[Lock Server TRACE endpoint]
-    F3 -->|HTTPS POST, OAuth token| LS
-    C3 -->|HTTPS POST, OAuth token\n(existing 'lock' log-forwarding channel)| LS
+    A3 -->|"HTTPS POST, OAuth token"| LS[Lock Server TRACE endpoint]
+    F3 -->|"HTTPS POST, OAuth token"| LS
+    C3 -->|"HTTPS POST, OAuth token (existing lock log-forwarding channel)"| LS
 ```
 
 Each producer signs independently with its own Ed25519 key, registered ahead of time with Lock Server (mirroring the TRACE standard's producer-key registration model). No producer needs to trust another producer's key; Lock Server is the single party that verifies all three.
