@@ -127,6 +127,8 @@ graph LR
 
 `R2` was emitted after `R1` by its producer (producer-local order), but arrived at Lock before `R1` (Lock's receipt order) — network delay, retry, or a disconnected-agent upload gap can all produce this. Both orderings are legitimate and both are retained; neither is "corrected" to match the other. See Data Models below for the exact fields each ordering uses.
 
+A hash chain that only Lock computes and only Lock checks is not independently verifiable by a party who does not already trust Lock's live API — it proves nothing beyond "Lock's own runtime says this is consistent." Lock therefore periodically signs the receipt ledger's own state with a dedicated ledger-signing key (distinct from any producer key) into checkpoints that a verifier can validate offline against exported ledger entries, optionally anchored to an external medium outside Lock's control (see Lock Receipt Ledger: Signing, Checkpoints, and Recovery below).
+
 ## Components and Interfaces
 
 ### Component 1: TRACE Ingestion Endpoint
@@ -139,9 +141,9 @@ graph LR
 |---|---|---|
 | `POST /api/v1/audit/trace` | Submit a single signed TRACE record | `https://jans.io/oauth/lock/trace.write` |
 | `POST /api/v1/audit/trace/bulk` | Submit a batch of signed TRACE records (one producer per batch) | `https://jans.io/oauth/lock/trace.write` |
-| `GET /api/v1/audit/trace/executions/{trace_execution_id}` | Retrieve the evidence graph (records, child executions, operations) for a governed execution — **primary retrieval endpoint** | `https://jans.io/oauth/lock/trace.readonly` |
+| `GET /api/v1/audit/trace/executions/{trace_execution_id}?execution_authority={execution_authority}` | Retrieve the evidence graph (records, child executions, operations) for a governed execution, disambiguated by its composite identity `(tenant_id, execution_authority, trace_execution_id)` — **primary retrieval endpoint** | `https://jans.io/oauth/lock/trace.readonly` |
 | `GET /api/v1/audit/trace/records/{record_id}` | Retrieve a single TRACE record by its immutable identity | `https://jans.io/oauth/lock/trace.readonly` |
-| `GET /api/v1/audit/trace/sessions/{session_id}` | Retrieve the executions and records associated with a human authentication session | `https://jans.io/oauth/lock/trace.readonly` |
+| `GET /api/v1/audit/trace/sessions/{session_id}?session_issuer={session_issuer}` | Retrieve the executions and records associated with a human authentication session, disambiguated by its composite identity `(tenant_id, session_issuer, session_id)` | `https://jans.io/oauth/lock/trace.readonly` |
 | `GET /api/v1/audit/trace/workloads/{workload_id}` | Retrieve the executions attributed to a stable agent/workload identity | `https://jans.io/oauth/lock/trace.readonly` |
 | `GET /api/v1/audit/trace/transactions/{transaction_id}` | Retrieve the records/operations sharing a business transaction identifier | `https://jans.io/oauth/lock/trace.readonly` |
 | `GET /api/v1/audit/trace/capabilities/{capability_id}` | Retrieve the executions that exercised a given GovOps capability | `https://jans.io/oauth/lock/trace.readonly` |
@@ -151,6 +153,13 @@ graph LR
 `GET /api/v1/audit/trace/executions/{trace_execution_id}` is the primary investigative entry point: it returns the execution's own metadata, its records, its child executions (via `parent_execution_id`), and pointers into the other correlation dimensions (session, workload, capability) that apply. The session/workload/transaction/capability endpoints exist because an investigator does not always start from an execution — e.g., "show me everything this human session touched" or "show me every execution that exercised this capability" are equally valid entry points into the same underlying evidence graph.
 
 The token retrieval endpoints follow the same **Lock-local-reference-first** pattern used elsewhere: `{token_ref}` is a path segment because it is a single opaque Lock-generated identifier requiring no escaping, whereas `(issuer, jti)` is a composite, externally-asserted key whose `issuer` component is itself a URI — putting a URI inside a path segment forces the caller to get URL-encoding exactly right and makes the path awkward to construct and read. Query parameters carry that composite key instead: `GET .../tokens?issuer=...&jti=...` resolves internally to the same `token_ref` and returns an identical result to `GET .../tokens/{token_ref}`, so a caller who only knows the externally-asserted `(issuer, jti)` pair never needs to look up `token_ref` first.
+
+**Composite-identity scoping on the `executions` and `sessions` endpoints:** the data model scopes an execution by `(tenant_id, execution_authority, trace_execution_id)` and a session by `(tenant_id, session_issuer, session_id)` (see Composite Identities) precisely because `execution_authority` and `session_issuer` are the scoping authorities that prevent two different parties from colliding on the same bare `trace_execution_id`/`session_id` value — so the retrieval endpoints cannot accept only the bare ID without reintroducing exactly the collision risk the data model was designed to avoid. `execution_authority` and `session_issuer` are carried as **optional query parameters**, not additional path segments, since (like `issuer` on the token endpoints) they are frequently URIs (e.g. a SPIFFE URI or an OAuth issuer URL) and belong in a query parameter rather than a second path segment requiring its own encoding:
+
+- `GET /api/v1/audit/trace/executions/{trace_execution_id}?execution_authority={execution_authority}` — when `execution_authority` is supplied, Lock resolves the exact composite match.
+- `GET /api/v1/audit/trace/sessions/{session_id}?session_issuer={session_issuer}` — same pattern, scoped by `session_issuer`.
+
+`execution_authority`/`session_issuer` may be omitted when a caller does not have it on hand (e.g. an investigator starting from a bare ID found in a log line). Omitting the scoping parameter is safe and unambiguous whenever the bare ID happens to resolve to exactly one composite identity in the tenant; see Error Handling ("Ambiguous unscoped execution/session lookup") for the case where it does not.
 
 **Responsibilities**:
 - Accept the raw signed TRACE record body (JSON) without altering bytes prior to verification — the canonical body bytes are what was signed, so the endpoint must preserve the exact serialization until `TRACE Verification Service` has read it.
@@ -193,7 +202,8 @@ This component replaces the session-centric "Session Binding Service" from the e
 - Extract and index, when present, `parent_execution_id` (linking a child execution to its parent), `operation_id`/`transaction_id` (linking a record to a business operation within the execution), `session_id` (linking the execution or operation to a human authentication session), `workload_id`/`workload_instance_id` (attributing the execution to a stable agent/workload identity and its attested runtime instance), `capability_id` (attributing the record to a GovOps action-resource capability), and `jti` (attributing a decision to the token that authorized it).
 - Record causal edges (`parent_record_ids`, each entry typed by `relationship_type`) between records that are causally related across producers — e.g., a Cedarling `AUTHORIZATION_DECISION` caused by an Auth Server token issuance, or a `CAPABILITY_INVOKED` record caused by a `DELEGATION_CREATED` record from a parent execution.
 - Maintain the **producer chain** for each `(producer_id, producer_instance_id)` pair: an append-only, hash-linked sequence ordered by that producer's own `sequence_number`, independent of any other producer's chain.
-- Maintain Lock's own **receipt ledger**: an append-only, hash-linked sequence ordered by `receipt_sequence` (assigned by Lock at ingestion time), independent of producer-reported ordering.
+- Maintain Lock's own **receipt ledger**: an append-only, hash-linked sequence ordered by `receipt_sequence` (assigned by Lock at ingestion time), independent of producer-reported ordering. Durably persist `receipt_sequence` and the current `prev_receipt_hash` tail as part of the same atomic write as the record itself (see Property 14), so a restart or failover resumes the ledger from its exact last-persisted state rather than from an in-memory counter that a crash could lose or duplicate.
+- Periodically emit a **signed ledger checkpoint** (see Lock Receipt Ledger: Signing, Checkpoints, and Recovery below) over the receipt ledger, using a Lock-owned ledger-signing key distinct from any TRACE producer key, so the ledger's own integrity is independently verifiable without trusting Lock's live API — a hash chain Lock alone maintains and never externally attests to is not verifiable by a party who does not already trust Lock.
 - Apply the idempotency, equivocation, coverage-gap, and lateness rules described in Error Handling — none of which is a session-chain concept, since they apply equally to sessionless executions.
 - Roll executions over into a new `execution_epoch_id` under the **same** `trace_execution_id` (via `previous_epoch_id`) at configurable epoch boundaries: a time window, a runtime restart, or an explicit business boundary. A policy-version change or an identity rotation occurring mid-execution must **not** trigger epoch rollover and must **not** mint a new `trace_execution_id` — doing so would fragment one real business execution across two identities. Policy changes and identity rotations are instead recorded as their own lifecycle events (`POLICY_CHANGED`, `IDENTITY_ROTATED`) attached to the execution's current epoch. A long-running agent may never have a clean "session end" the way a human OP session does, which is why epoch rollover exists independent of any session concept.
 
@@ -205,7 +215,7 @@ This component replaces the session-centric "Session Binding Service" from the e
 - Reuse Lock Server's existing pluggable audit storage abstraction (file-based and RDBMS options already exist for `AuditService`); TRACE records are a new record kind within that same abstraction rather than a new storage engine.
 - Persist each accepted record as the **three-part stored envelope** described in Data Models (Stored Record Envelope) — the producer-signed `assertion`, Lock's `verification` metadata, and Lock's `ingestion` bookkeeping — rather than as one flat signed blob plus loosely attached metadata. The envelope is keyed physically by `(tenant_id, producer_id, record_id)` — **not** by `session_id` or `trace_execution_id`. `record_id` (scoped by `producer_id`) is the only field that uniquely and immutably identifies one signed record; `trace_execution_id`, `session_id`, `workload_id`, `capability_id`, `jti`, and the various timestamps are indexed correlation fields used for lookup, not primary keys, because many records legitimately share the same value for each of them.
 - Persist the derived evidence-graph edges (`belongs_to_execution`, `belongs_to_operation`, `parent_record` (via `parent_record_ids`, each typed by `relationship_type`), `parent_execution`, `previous_epoch`, `used_identity`, `exercised_capability`, `associated_session`), each tagged with its provenance (`producer_asserted`, `lock_resolved`, `lock_inferred`, or `operator_added`), alongside the record.
-- Support retrieval by `record_id`, by `trace_execution_id` (with child-execution traversal via `parent_execution_id`), by `session_id`, by `workload_id`, by `transaction_id`/`operation_id`, by `capability_id`, by `token_ref` (with `(issuer, jti)`/`fingerprint` resolved to `token_ref` for callers who query by the composite key instead), and by `producer_id`.
+- Support retrieval by `record_id`, by `trace_execution_id` (with child-execution traversal via `parent_execution_id`, optionally disambiguated by `execution_authority`), by `session_id` (optionally disambiguated by `session_issuer`), by `workload_id`, by `transaction_id`/`operation_id`, by `capability_id`, by `token_ref` (with `(issuer, jti)`/`fingerprint` resolved to `token_ref` for callers who query by the composite key instead), and by `producer_id`. When an unscoped `trace_execution_id`/`session_id` lookup resolves to more than one composite identity within the tenant, report the ambiguity to the caller (see Error Handling) rather than resolving it silently to one candidate.
 
 ### Component 6: Token Enrichment Resolver
 
@@ -538,6 +548,35 @@ A worked example of the investigation path this enables — tracing a `token iss
 ]
 ```
 
+### Lock Receipt Ledger: Signing, Checkpoints, and Recovery
+
+A hash chain that only Lock itself maintains and only Lock itself can read is not independently verifiable — nothing outside Lock's own live API can confirm the chain has not been silently rewritten, since Lock is the sole party who ever computes or checks the links. The receipt ledger is strengthened with three additions so its integrity claim holds against a party who does not already trust Lock's runtime, not just against a party who does:
+
+**Ledger signing key.** Lock maintains its own **ledger-signing key** (Ed25519, distinct from and unrelated to any TRACE producer key registered in the Producer Key Registry — Lock is attesting to its own ingestion order here, not standing in for a producer). This key is provisioned and rotated the same way Lock's other operational keys are (e.g. its own JWKS-style key material), with the previous key's `kid` retained so a checkpoint signed before a rotation remains verifiable against the key that actually signed it, following the same never-retroactively-invalidate principle already applied to producer keys (see Producer Key Record).
+
+**Checkpoint frequency.** At a configurable interval — a fixed count of receipt-ledger entries (e.g. every 1,000 entries) or a fixed wall-clock interval (e.g. every 5 minutes), whichever comes first — Lock emits a **ledger checkpoint**: a small signed structure covering the ledger's state as of a specific `receipt_sequence`, not the full ledger contents.
+
+```json
+{
+  "checkpoint_id": "ckpt-2026-06-11-004821",
+  "ledger_id": "lock-prod-tenant-acme",
+  "receipt_sequence": 108422,
+  "ledger_head_hash": "sha256:...",
+  "prev_checkpoint_id": "ckpt-2026-06-11-004820",
+  "checkpointed_at": "2026-06-11T00:45:00Z",
+  "key_id": "lock-ledger-key-2026-01",
+  "signature": "base64url(Ed25519 signature over RFC 8785 JCS bytes of all fields above except 'signature')"
+}
+```
+
+`ledger_head_hash` is the `prev_receipt_hash`-style rolling hash of the ledger as of `receipt_sequence` — the same value the next receipt-ledger entry would chain from — so a checkpoint is a compact, independently-signed attestation of "the ledger looked exactly like this, up to and including entry N," without republishing every entry between checkpoints. Checkpoints themselves form their own hash-and-signature-linked chain via `prev_checkpoint_id`, so a gap or a rewritten checkpoint is itself detectable.
+
+**External anchoring (optional, deployment-configurable).** Beyond Lock's own signature, a deployment MAY additionally publish each checkpoint's `checkpoint_id`/`ledger_head_hash` to an external append-only medium outside Lock's own control (e.g. a separate write-once log service, a public transparency log, or the TRACE standard's own anchoring pipeline referenced elsewhere in this design). External anchoring is what closes the remaining gap that Lock's own signature alone cannot: a signed-but-unanchored checkpoint proves the checkpoint came from Lock's ledger key, but a party who suspects Lock's own operator of rewriting history and re-signing a fabricated chain still has to trust that operator's key custody. Anchoring at least one checkpoint value somewhere Lock cannot unilaterally rewrite gives an external verifier a fixed point to check against. This design specifies checkpoint signing as mandatory and external anchoring as optional/configurable, since anchoring introduces an operational dependency (availability and integration cost of the external medium) that not every deployment needs.
+
+**Verification procedure.** To independently verify the receipt ledger between two checkpoints `C_i` (at `receipt_sequence = n`) and `C_j` (at `receipt_sequence = m > n`): (1) verify `C_i` and `C_j`'s signatures against the ledger-signing key(s) identified by their respective `key_id`s (using the same never-retroactively-invalidated-by-later-rotation rule as producer-key verification); (2) replay the receipt-ledger entries from `n+1` to `m`, recomputing `prev_receipt_hash` at each step; (3) confirm the recomputed hash at entry `m` equals `C_j.ledger_head_hash`. A verifier who additionally trusts an external anchor for `C_j` does not need to trust Lock's live API at all for this check — only the anchored value and the ledger entries themselves, both of which can be exported and checked offline.
+
+**Recovery after failover.** Because `receipt_sequence` and the ledger's `prev_receipt_hash` tail are persisted atomically with each accepted record (see Component 4 above and Property 14), a new Lock instance taking over after a crash or planned failover resumes the ledger by reading the last-persisted receipt-ledger entry directly from durable storage — never by re-deriving the sequence counter from an in-memory value, which a crash could lose (causing sequence reuse) or a race could duplicate (causing two records to claim the same `receipt_sequence`). On resuming, the new instance verifies its resumed tail against the most recent checkpoint it can find (`ledger_head_hash` at that checkpoint's `receipt_sequence` must match the recomputed hash from persisted entries) before accepting new submissions; a mismatch indicates the persisted ledger and the last checkpoint have diverged (e.g. due to an incomplete write during the crash) and is treated as an operator-actionable integrity alert, not silently resolved in either direction.
+
 Read as: the Auth Server's token-issuance record (`R-token-issued-001`) is the `issued_token` parent of the Cedarling `AUTHORIZATION_DECISION` record (`R-authz-decision-002`), which is in turn the `authorized` parent of a `CAPABILITY_INVOKED` record (`R-capability-invoked-003`), which is the `triggered` parent of a downstream record capturing the runtime effect actually observed (`R-runtime-effect-004`, e.g. a payment system's confirmation). This is the most valuable GovOps investigation path this design enables: starting from an observed runtime effect and walking `parent_record_ids` backward reconstructs exactly which token, which decision, and which capability grant led to it — across producer boundaries, without relying on either producer's local sequence numbers or Lock's receipt order.
 
 ### Three Timestamps
@@ -759,6 +798,18 @@ For every record submitted with a valid OAuth token but a signature that does no
 
 **Validates: Requirements 9.2**
 
+### Property 21: Composite-identity scoping disambiguates execution/session lookups, and never silently guesses
+
+For every `GET .../executions/{trace_execution_id}` request that supplies `execution_authority`, and every `GET .../sessions/{session_id}` request that supplies `session_issuer`, the request resolves to at most one execution/session — the one identified by the full composite identity `(tenant_id, execution_authority, trace_execution_id)`/`(tenant_id, session_issuer, session_id)` — and never returns a different party's colliding same-bare-ID execution/session. For every such request that omits the scoping parameter, if the bare `trace_execution_id`/`session_id` resolves to more than one composite identity within the tenant, Lock reports the ambiguity to the caller (see Error Handling: Ambiguous unscoped execution/session lookup) rather than silently selecting one candidate; if it resolves to exactly one, that one is returned unambiguously.
+
+**Validates: Requirements 2.1, 2.3**
+
+### Property 22: Receipt-ledger checkpoints are signed, chained, and independently re-derivable
+
+For every emitted ledger checkpoint `C`, `C`'s signature verifies against the ledger-signing key identified by its `key_id`, and replaying the receipt-ledger entries from the immediately preceding checkpoint's `receipt_sequence` up to `C.receipt_sequence` and recomputing `prev_receipt_hash` at each step always reproduces `C.ledger_head_hash` exactly. For every pair of consecutive checkpoints, `prev_checkpoint_id` links them, and this checkpoint chain is itself append-only: no previously-emitted checkpoint's signed fields (`receipt_sequence`, `ledger_head_hash`, `prev_checkpoint_id`, `checkpointed_at`) ever change value after emission. A subsequent rotation of the ledger-signing key does not change the verification result of a checkpoint signed before that rotation, mirroring Property 8's guarantee for producer keys.
+
+**Validates: Requirements 7.5, 7.6, 7.7**
+
 ## Error Handling
 
 ### Unknown or untrusted producer
@@ -821,11 +872,25 @@ For every record submitted with a valid OAuth token but a signature that does no
 **Response**: `500 Internal Server Error`; the record is not acknowledged, so a well-behaved producer retries (and, per Idempotent replay above, a retry after a transient storage failure is always safe).
 **Recovery**: Standard operational recovery of the storage backend; no partial-write state should be observable (a record is either fully stored with its evidence-graph edges or not stored at all).
 
+### Ambiguous unscoped execution/session lookup
+
+**Condition**: A `GET .../executions/{trace_execution_id}` or `GET .../sessions/{session_id}` request omits the `execution_authority`/`session_issuer` query parameter, and the bare `trace_execution_id`/`session_id` value resolves to more than one composite identity within the tenant (i.e. two different authorities/issuers independently asserted the same bare ID — the exact collision Composite Identities exists to guard against).
+**Response**: `300 Multiple Choices` (or, if the client's `Accept` header requires a single JSON body, `409 Conflict` with a `LockApiError` listing the candidate composite identities) — Lock never silently picks one candidate and returns it as if it were an unambiguous match. Requests that supply `execution_authority`/`session_issuer` are never ambiguous, since they resolve to at most one composite identity.
+**Recovery**: Caller resubmits the request with the disambiguating `execution_authority`/`session_issuer` query parameter, selecting from the candidates returned.
+
+### Receipt-ledger divergence detected on failover recovery
+
+**Condition**: A newly-active Lock instance, resuming after a crash or planned failover, recomputes the rolling hash of its persisted receipt-ledger entries up to the most recent checkpoint it can find, and the result does not match that checkpoint's `ledger_head_hash`.
+**Response**: Lock does **not** silently accept new submissions into a ledger it cannot confirm is intact. The instance refuses new TRACE submissions (`503 Service Unavailable`, distinct from the transient `500` used for a plain storage-backend outage) until an operator resolves the divergence, and raises an operator-facing integrity alert at `ERROR` level identifying the last-verified checkpoint and the point of divergence.
+**Recovery**: Operator investigates whether the divergence stems from an incomplete write during the crash (recoverable by restoring from the last consistent persisted state before the incomplete write) or a deeper storage corruption; the ledger resumes accepting submissions only once its persisted tail is confirmed consistent with its last valid checkpoint, or a new checkpoint is deliberately re-anchored with the discrepancy documented.
+
 ## Testing Strategy
 
 ### Unit Testing Approach
 - TRACE Verification Service: valid signature accepted; tampered body rejected; unknown producer rejected; wrong-key-for-producer rejected; ASCII and non-ASCII body canonicalization parity (the TRACE standard's own history includes a canonicalization defect class worth guarding against explicitly); `record_id` computation is deterministic given the same signed bytes.
 - Execution Correlation Service: correct execution-node creation and record attachment via `trace_execution_id`; correct parent/child linkage via `parent_execution_id` with cycle rejection; correct indexing of optional dimensions (`session_id`, `workload_id`, `operation_id`/`transaction_id`, `capability_id`, `jti`) without requiring any of them; correct idempotent-replay detection; correct equivocation flagging; correct coverage-gap flagging; correct lateness flagging under a configurable policy; correct **unattributed-evidence** acceptance and `unattributed_flag` tagging for records lacking `trace_execution_id`, followed by correct later correlation once a `trace_execution_id` is backfilled, tagged with `lock_inferred` provenance (as distinct from the `lock_resolved` provenance used for records directly carrying `trace_execution_id` at ingestion); correct **epoch-rollover** linkage via `previous_epoch_id` under the same `trace_execution_id` — asserting rollover never sets `parent_execution_id` and never mints a new `trace_execution_id`.
+- TRACE Ingestion Endpoint (retrieval): scoped `executions`/`sessions` lookups (with `execution_authority`/`session_issuer` supplied) always resolve to exactly the matching composite identity, never a different party's colliding same-bare-ID execution/session; unscoped lookups against a bare ID with more than one composite match return an ambiguity response rather than silently picking one.
+- Lock Receipt Ledger: checkpoint emission at the configured entry-count/time-interval boundary (whichever comes first); checkpoint signature verification against the ledger-signing key identified by its `key_id`; recomputing `ledger_head_hash` from persisted entries between two checkpoints always matches the later checkpoint's signed value; a checkpoint's signed fields never change after emission; a subsequent ledger-signing-key rotation does not invalidate a checkpoint signed before the rotation; simulated crash-and-resume correctly resumes `receipt_sequence`/`prev_receipt_hash` from durable storage rather than an in-memory counter; a deliberately corrupted persisted tail is detected against the last checkpoint on resume and submissions are refused with `503` until resolved.
 
 ### Property-Based Testing Approach
 - Generate randomized valid TRACE record bodies (varying producer type, optional-field presence including all-absent, Unicode content) and assert: sign-then-verify round-trips always succeed; any single-bit mutation of the signed body always fails verification; resubmitting an accepted record's exact bytes is always accepted as an idempotent replay and never duplicates storage.
