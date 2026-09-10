@@ -4,7 +4,7 @@
 
 This design adds a **TRACE record ingestion capability** to the Janssen Lock Server. TRACE (per the `agentrust-io` TRACE standard reflected in `trace-standard.txt`) is a signed "Trust Record" that captures a tamper-evident snapshot of policy, runtime, and authorization context at a point in time. Today, Lock Server already collects unsigned audit data (`HealthEntry`, `LogEntry`, `TelemetryEntry`) from Cedarling PDP instances over OAuth-protected REST/gRPC endpoints (`/api/v1/audit/*`). This design extends that same audit-collection subsystem with a new record kind — the TRACE record — produced by three distinct sources: remote **Cedarling** instances (policy decisions), the **Jans Auth Server** (human authentication events), and the **Jans FIDO Server** (WebAuthn registration/authentication ceremonies).
 
-**Core responsibility.** Lock accepts and verifies signed TRACE records and correlates them around a `trace_execution_id`, representing a bounded governed execution by a human, agent, service, or workload. Each record has its own immutable `record_id`. Human `session_id`, workload identity, transaction, token, and capability identifiers are optional indexed correlation dimensions. Lock preserves producer-local ordering and maintains a separate tamper-evident ingestion ledger without claiming a single global event order.
+**Core responsibility.** Lock accepts and verifies signed TRACE records and correlates them around a `trace_execution_id`, representing a bounded governed execution by a human, agent, service, or workload. Each record has its own immutable `record_id`. Human `session_id`, workload identity, transaction, token, and capability identifiers are optional indexed correlation dimensions. Lock preserves producer-local ordering and maintains a separate tamper-evident ingestion ledger without claiming a single global event order. Internally, Lock persists every accepted record as a three-part envelope — the producer's immutable signed `assertion`, Lock's own `verification` metadata, and Lock's own `ingestion` bookkeeping — rather than a single flat signed blob with loosely attached metadata (see Data Models: Stored Record Envelope).
 
 A human OP session is not present for every governed execution — a scheduled agent, a long-running autonomous workload, a service account, or a delegated B2B agent may never authenticate a human at all. `trace_execution_id` is the identifier that exists for every governed execution regardless of principal type; `session_id` is one of several optional dimensions attached to an execution when a human authentication context happens to be present.
 
@@ -145,6 +145,7 @@ graph LR
 | `GET /api/v1/audit/trace/workloads/{workload_id}` | Retrieve the executions attributed to a stable agent/workload identity | `https://jans.io/oauth/lock/trace.readonly` |
 | `GET /api/v1/audit/trace/transactions/{transaction_id}` | Retrieve the records/operations sharing a business transaction identifier | `https://jans.io/oauth/lock/trace.readonly` |
 | `GET /api/v1/audit/trace/capabilities/{capability_id}` | Retrieve the executions that exercised a given GovOps capability | `https://jans.io/oauth/lock/trace.readonly` |
+| `GET /api/v1/audit/trace/tokens/{issuer}/{jti}` | Retrieve the executions/records referencing a given token, and (subject to separate authorization) its enrichment record. `issuer` must be URL-encoded. | `https://jans.io/oauth/lock/trace.readonly` for the base lookup — the `token_enrichment` record itself requires the separate enrichment-read scope described under Component 6, not `trace.readonly` alone. |
 
 `GET /api/v1/audit/trace/executions/{trace_execution_id}` is the primary investigative entry point: it returns the execution's own metadata, its records, its child executions (via `parent_execution_id`), and pointers into the other correlation dimensions (session, workload, capability) that apply. The session/workload/transaction/capability endpoints exist because an investigator does not always start from an execution — e.g., "show me everything this human session touched" or "show me every execution that exercised this capability" are equally valid entry points into the same underlying evidence graph.
 
@@ -159,9 +160,11 @@ graph LR
 
 **Responsibilities**:
 - Resolve the record's `producer_id` (from the signed body, never from an out-of-band header — the standard's rule that "a producer id supplied out of band is an unsigned assertion about who signed" applies here unchanged).
-- Look up the producer's registered Ed25519 public key in the **Producer Key Registry**.
+- Look up the producer's registered Ed25519 public key in the **Producer Key Registry** by the signed `kid` carried in the record (see Component 3) — not by inferring which key was active from `signed_at`/`active_since` alone, since that is ambiguous during rotation-overlap or emergency-revocation windows. A record predating `kid`-based selection (if any exist in a given deployment) falls back to `active_since`-based selection as a migration path only.
 - Recompute the canonical body bytes (RFC 8785 / JCS over all fields except `signature`) and verify the Ed25519 signature.
-- Compute the record's `record_id` (see Data Models) from the verified canonical bytes if the producer did not supply its own UUID-form `record_id`.
+- Reject a record whose `assertion` body has no `record_id` — `record_id` is always producer-supplied (see Record Identity); Lock never computes it.
+- Compute `content_digest` (see Record Identity) — a Lock-computed hash over the complete immutable signed envelope, used purely for tamper/collision detection, never as a substitute for `record_id`.
+- Populate the `verification` part of the stored envelope (see Data Models: Stored Record Envelope): `signature_valid`, `key_id`/`kid` used, `verified_at`, `algorithm`.
 - Reject (do not store, or quarantine per configuration) any record whose producer is unknown, whose signature fails, or whose `producer_id` does not match the required `name/semver` pattern.
 - Reject a batch (via `/trace/bulk`) in its entirety if any single record's signature fails — matching the TRACE registry pipeline's all-or-nothing batch behavior.
 
@@ -170,8 +173,10 @@ graph LR
 **Purpose**: Holds the set of Ed25519 public keys Lock Server trusts as TRACE producers — one entry per Cedarling instance/fleet, one for the Jans Auth Server, and one for the Jans FIDO Server (a given deployment may register multiple keys per producer type, e.g. one per Cedarling fleet or per Auth Server node).
 
 **Responsibilities**:
-- Store `producer_id`, `key_type` (`Ed25519`), `public_key_jwk`, `active_since`, and `contact`, mirroring the TRACE standard's `producer-key.schema.json`.
-- Support key rotation: multiple active keys per logical producer, with `active_since` used to disambiguate which key should have been in effect when a record's `signed_at` was signed. Rotation is itself recorded as an `IDENTITY_ROTATED` lifecycle event (see Data Models) so the evidence graph shows exactly when a producer's signing identity changed.
+- Store `producer_id`, `key_type` (`Ed25519`), `public_key_jwk` (including a `kid`), `active_since`, `valid_from`, `valid_until`, `revoked_at`, `revocation_reason`, and `contact`, mirroring the TRACE standard's `producer-key.schema.json`.
+- Support key rotation: multiple active keys per logical producer, selected by the signed `kid` the record declares — not by inferring which key should have been in effect from `signed_at`/`active_since` alone. Time-based (`active_since`) selection is ambiguous during a rotation-overlap window, a staged rotation, or an emergency revocation, since more than one key can be "active" for overlapping periods; requiring the record to declare which key it used, and looking that key up directly by `kid`, removes the ambiguity. Rotation is itself recorded as an `IDENTITY_ROTATED` lifecycle event (see Data Models) so the evidence graph shows exactly when a producer's signing identity changed.
+- Preserve, for historical re-verification, the exact key (or key thumbprint/`kid`) that was valid at ingestion time, independent of the registry's current state — a key revoked or expired later must not retroactively invalidate a verification result already recorded before the revocation.
+- Note the identity-duplication between the assertion body's top-level `producer` field and its `producer_chain.producer_id`: these currently assert the same producer identity twice. `producer_chain.producer_id` is authoritative for producer-chain purposes; the top-level `producer` field, if retained, must be validated as byte-equal to it. (This descriptive note becomes a correctness property in a later pass.)
 - Reuse Lock Server's existing policy-store-adjacent trust configuration pattern (`trusted-issuers/`) as the deployment mechanism — producer keys are distributed the same way trusted OAuth issuers are today, so no new distribution channel is required.
 
 ### Component 4: Execution Correlation Service
@@ -181,13 +186,13 @@ graph LR
 This component replaces the session-centric "Session Binding Service" from the earlier draft of this design. The distinction matters: a session-binding service treats `session_id` as mandatory for two of the three producer types and treats records without one as second-class ("stored but not attached to any chain"). An execution-correlation service treats `trace_execution_id` as the thing every governed execution has, and `session_id` as one optional attribute an execution may or may not carry — a scheduled agent execution with no human sponsor is exactly as first-class as one with a human sponsor.
 
 **Responsibilities**:
-- Extract `trace_execution_id` from each verified record and attach the record to that execution node in the evidence graph (creating the execution node on first reference if it does not yet exist, e.g. from an `EXECUTION_STARTED` record).
+- Extract `trace_execution_id` from each verified record and attach the record to that execution node in the evidence graph (creating the execution node on first reference if it does not yet exist, e.g. from an `EXECUTION_STARTED` record). A verified record MAY lack `trace_execution_id` entirely at ingestion time — for example, an early-stage authentication or FIDO ceremony event that occurs before any execution context has been established. Such records are accepted and stored as **unattributed evidence** (flagged `unattributed_flag` in the envelope's `ingestion` part — see Data Models: Stored Record Envelope), not rejected, and are correlated into an execution later, once a `trace_execution_id` becomes available or is backfilled by the producer or an operator. This correlation, once performed, is recorded with `lock_inferred` provenance (see Evidence Graph Relationships) rather than `producer_asserted` or `lock_resolved`, since it was not derivable directly from the record's own signed content at ingestion time.
 - Extract and index, when present, `parent_execution_id` (linking a child execution to its parent), `operation_id`/`transaction_id` (linking a record to a business operation within the execution), `session_id` (linking the execution or operation to a human authentication session), `workload_id`/`workload_instance_id` (attributing the execution to a stable agent/workload identity and its attested runtime instance), `capability_id` (attributing the record to a GovOps action-resource capability), and `jti` (attributing a decision to the token that authorized it).
 - Record causal edges (`caused_by_record_id` / `parent_record_ids`) between records that are causally related across producers — e.g., a Cedarling `AUTHORIZATION_DECISION` caused by an Auth Server token issuance, or a `CAPABILITY_INVOKED` record caused by a `DELEGATION_CREATED` record from a parent execution.
 - Maintain the **producer chain** for each `(producer_id, producer_instance_id)` pair: an append-only, hash-linked sequence ordered by that producer's own `sequence_number`, independent of any other producer's chain.
 - Maintain Lock's own **receipt ledger**: an append-only, hash-linked sequence ordered by `receipt_sequence` (assigned by Lock at ingestion time), independent of producer-reported ordering.
 - Apply the idempotency, equivocation, coverage-gap, and lateness rules described in Error Handling — none of which is a session-chain concept, since they apply equally to sessionless executions.
-- Roll executions over into a new `trace_execution_id` at configurable epoch boundaries (time window, policy version change, runtime restart, identity rotation, or an explicit business boundary), since a long-running agent may never have a clean "session end" the way a human OP session does.
+- Roll executions over into a new `execution_epoch_id` under the **same** `trace_execution_id` (via `previous_epoch_id`) at configurable epoch boundaries: a time window, a runtime restart, or an explicit business boundary. A policy-version change or an identity rotation occurring mid-execution must **not** trigger epoch rollover and must **not** mint a new `trace_execution_id` — doing so would fragment one real business execution across two identities. Policy changes and identity rotations are instead recorded as their own lifecycle events (`POLICY_CHANGED`, `IDENTITY_ROTATED`) attached to the execution's current epoch. A long-running agent may never have a clean "session end" the way a human OP session does, which is why epoch rollover exists independent of any session concept.
 
 ### Component 5: TRACE Store
 
@@ -195,9 +200,20 @@ This component replaces the session-centric "Session Binding Service" from the e
 
 **Responsibilities**:
 - Reuse Lock Server's existing pluggable audit storage abstraction (file-based and RDBMS options already exist for `AuditService`); TRACE records are a new record kind within that same abstraction rather than a new storage engine.
-- Persist the full signed record (so a verifier can be re-run later without contacting the original producer), keyed physically by `(tenant_id, record_id)` — **not** by `session_id` or `trace_execution_id`. `record_id` is the only field that uniquely and immutably identifies one signed record; `trace_execution_id`, `session_id`, `workload_id`, `capability_id`, `jti`, and the various timestamps are indexed correlation fields used for lookup, not primary keys, because many records legitimately share the same value for each of them.
-- Persist the derived evidence-graph edges (`belongs_to_execution`, `belongs_to_operation`, `caused_by_record`, `parent_execution`, `used_identity`, `exercised_capability`, `associated_session`) alongside the record.
-- Support retrieval by `record_id`, by `trace_execution_id` (with child-execution traversal via `parent_execution_id`), by `session_id`, by `workload_id`, by `transaction_id`/`operation_id`, by `capability_id`, and by `producer_id`.
+- Persist each accepted record as the **three-part stored envelope** described in Data Models (Stored Record Envelope) — the producer-signed `assertion`, Lock's `verification` metadata, and Lock's `ingestion` bookkeeping — rather than as one flat signed blob plus loosely attached metadata. The envelope is keyed physically by `(tenant_id, producer_id, record_id)` — **not** by `session_id` or `trace_execution_id`. `record_id` (scoped by `producer_id`) is the only field that uniquely and immutably identifies one signed record; `trace_execution_id`, `session_id`, `workload_id`, `capability_id`, `jti`, and the various timestamps are indexed correlation fields used for lookup, not primary keys, because many records legitimately share the same value for each of them.
+- Persist the derived evidence-graph edges (`belongs_to_execution`, `belongs_to_operation`, `caused_by_record`, `parent_execution`, `previous_epoch`, `used_identity`, `exercised_capability`, `associated_session`), each tagged with its provenance (`producer_asserted`, `lock_resolved`, `lock_inferred`, or `operator_added`), alongside the record.
+- Support retrieval by `record_id`, by `trace_execution_id` (with child-execution traversal via `parent_execution_id`), by `session_id`, by `workload_id`, by `transaction_id`/`operation_id`, by `capability_id`, by `(issuer, jti)`, and by `producer_id`.
+
+### Component 6: Token Enrichment Resolver
+
+**Purpose**: Resolves and maintains Lock-side claims/metadata about tokens referenced by verified TRACE records, kept strictly separate from the immutable signed assertion.
+
+**Responsibilities**:
+- Resolve and maintain `token_enrichment` records keyed by `(tenant_id, issuer, jti)` (falling back to `token_ref` when `jti` is absent and `fingerprint` is used instead), per the Token Enrichment data model.
+- Apply the claims-retention allowlist governing which claims Lock persists, and encrypt any retained sensitive claims at rest.
+- Maintain `claims_at_decision` — the fixed view of what Cedarling (or another producer) actually evaluated, carried inside the signed assertion via `claims_ref`/`token_ref` — strictly separately from `current_token_state`, Lock's own independently-resolved and potentially time-varying view (status, revocation state, further enrichment). The two views may legitimately diverge over time and neither is a "correction" to the other.
+- Enforce that read access to a `token_enrichment` record uses a separate scope/access path from `trace.readonly`, since resolving a token's enrichment is a materially more sensitive operation than reading the TRACE evidence graph itself.
+- Never write resolved or enriched data back into a record's signed `assertion` — enrichment always lives in its own Lock-managed section/record linked back to the originating record(s) by `token_ref`, since appending anything to the signed body after the fact would invalidate the producer's signature.
 
 ## Data Models
 
@@ -205,19 +221,50 @@ This component replaces the session-centric "Session Binding Service" from the e
 
 | Identifier | Cardinality | Purpose |
 |---|---|---|
-| `record_id` | One per signed TRACE record | Immutable identity of a single record. Computed as `sha256(JCS(signed_record))`, or supplied by the producer as a UUID that the signature covers (with the content digest additionally stored separately for tamper detection independent of the producer's own UUID generation). |
-| `trace_execution_id` | Many records per execution | **Primary correlation key.** Identifies one bounded governed execution — the unit of work a human, agent, service account, scheduled workload, device, or delegated B2B agent is performing. |
+| `record_id` | One per signed TRACE record, unique within a producer's namespace | Producer-supplied UUID/ULID identity of a single record, generated by the producer and included inside the signed assertion body (so the signature covers it). Unique only within `producer_id`'s own namespace — see Record Identity below. |
+| `content_digest` | One per signed TRACE record | Lock-computed hash over the complete immutable signed envelope, used to detect conflicting content or producer-id reuse. Not a redefinition of `record_id`. |
+| `trace_execution_id` | Many records per execution | **Primary correlation key.** Identifies one bounded governed execution — the unit of work a human, agent, service account, scheduled workload, device, or delegated B2B agent is performing. Scoped by `execution_authority` — see Composite Identities below. |
+| `execution_authority` | One per execution | The party/origin asserting a given `trace_execution_id` (e.g. the workload's issuing platform or the producer that minted the execution). Prevents two different parties from colliding on the same bare `trace_execution_id` value. |
+| `execution_epoch_id` | Many per execution | A subordinate identifier beneath a stable `trace_execution_id`, marking the current epoch of a long-running execution. Used to bound checkpoint/log growth without fragmenting the business execution's identity. |
+| `previous_epoch_id` | Optional, one per epoch (except the first) | Points to the `execution_epoch_id` this epoch rolled over from. Represents epoch rollover of the *same* logical execution — distinct from `parent_execution_id`, which represents delegation to a genuinely different, spawned child execution. |
 | `parent_execution_id` | Optional, one per child execution | Connects a delegated or spawned child execution to the execution that created it. |
-| `operation_id` / `transaction_id` | Optional, many records per operation | Identifies a business operation or transaction within an execution (an execution may contain many operations). |
-| `session_id` | Optional, many records per session | Connects records to a human authentication session, when one is present. One of several optional correlation dimensions — never required. |
-| `workload_id` | Many executions per workload | Stable identity of the agent/service performing the work (e.g. a SPIFFE URI), independent of any single execution or runtime instance. |
+| `operation_ids` | Optional, many per record, many records per operation | Identifies the business operation(s)/transaction(s) within an execution that a record belongs to (an execution — and a single record — may span many operations). |
+| `session_id` | Optional, many records per session | Connects records to a human authentication session, when one is present. Scoped by `session_issuer` — see Composite Identities below. One of several optional correlation dimensions — never required. |
+| `session_issuer` | Optional, one per session | The issuer (e.g. the Auth Server) that minted a given `session_id`, disambiguating `session_id` values across issuers/organizations. |
+| `workload_id` | Many executions per workload | Stable identity of the agent/service performing the work (e.g. a SPIFFE URI), independent of any single execution or runtime instance. Scoped by `trust_domain` — see Composite Identities below. |
 | `workload_instance_id` | Many executions per instance | Identifies the particular attested runtime instance (a specific process/container/TEE instance) that carried out the execution. |
-| `capability_id` | Many records per capability | The GovOps action-resource capability being exercised (e.g. `read:customer-pii`, `invoke:payment-authorization`). |
-| `jti` | Many records per token | Identifies the token used to authorize a decision. |
+| `capability_ids` | Optional, many per record, many records per capability | The GovOps action-resource capability/capabilities being exercised (e.g. `read:customer-pii`, `invoke:payment-authorization`) — a single decision may authorize several capabilities at once (batch/`authorize_multi_*` decisions). |
+| `issuer` | One per token | The canonical issuer URI (matching the token's `iss`, e.g. `https://accounts.google.com`) that minted a given token — never a bare domain. Disambiguates `jti` across issuers — see Composite Identities and Token Modeling below. |
+| `jti` | Optional, many records per token | Identifies the token used to authorize a decision, when the producer's token format carries one. Optional per token — see Token Modeling below. |
 
-The **physical storage primary key** is `(tenant_id, record_id)`. `trace_execution_id`, `session_id`, `workload_id`, `capability_id`, `jti`, and the record's timestamps (`event_time`, `signed_at`, `received_at`) are indexed correlation fields, not primary keys — each of them legitimately maps to many records, and none of them is guaranteed unique the way `record_id` is.
+The **physical storage primary key** is `(tenant_id, producer_id, record_id)` — `record_id` alone is only unique within a producer's namespace, not globally, so `producer_id` is part of the key (see Record Identity below). `trace_execution_id`, `session_id`, `workload_id`, `capability_ids`, `issuer`/`jti`, and the record's timestamps (`event_time`, `signed_at`, `received_at`) are indexed correlation fields, not primary keys — each of them legitimately maps to many records, and none of them is guaranteed unique the way the `(tenant_id, producer_id, record_id)` key is.
 
-### TRACE Record (as received from any producer)
+### Record Identity
+
+`record_id` is **producer-supplied**, not Lock-derived: the producer generates a UUID or ULID and places it inside the signed assertion body before signing, so the signature itself covers `record_id`. Lock does not compute `record_id` — computing it as a hash of the record (e.g. `sha256(JCS(signed_record))`) would be circular, since the record's own bytes would have to already contain the hash of themselves. Instead, Lock separately computes a `content_digest` (a Lock-computed hash over the complete immutable signed envelope) purely for tamper/collision detection — `content_digest` is not an identity field and does not replace `record_id`.
+
+Because `record_id` is producer-generated, it is only guaranteed unique within that producer's own namespace — two different producers could (accidentally or maliciously) generate the same UUID. The identifying key is therefore `(tenant_id, producer_id, record_id)`, not bare `(tenant_id, record_id)`. `content_digest` is what detects the case where a `(producer_id, record_id)` pair is reused with different content (either a genuine collision or an attempted producer-id spoof), since two records with the same key but different `content_digest` values indicate one of them is not what it claims to be.
+
+An alternative construction — deriving `record_id` deterministically from the canonical assertion bytes *before* `record_id` and `signature` are added to the envelope (i.e., hashing a `record_id`-shaped hole rather than the finished record) — is a viable implementation strategy and avoids relying on producer-side UUID generation quality. This design specifies the producer-supplied-UUID model as primary, since it matches the TRACE standard's reference producer behavior and keeps record identity assignment entirely on the producer side, independent of Lock's own hashing choices.
+
+### Composite Identities
+
+Several identifiers that read as globally unique are, in practice, only unique within a scope — a bare value collision across issuers, organizations, or producers is possible and must not be treated as the same real-world entity. This design's default model uses **composite identities**, pairing each bare identifier with its scoping authority:
+
+| Entity | Composite identity |
+|---|---|
+| Execution | `(tenant_id, execution_authority, trace_execution_id)` |
+| Session | `(tenant_id, session_issuer, session_id)` |
+| Token | `(tenant_id, issuer, jti)` |
+| Workload | `(trust_domain, workload_id)` |
+
+Without the scoping component, a `session_id` minted by one Auth Server tenant could collide with an unrelated `session_id` minted by a different issuer, and a `trace_execution_id` asserted by one producer's workload-local context could collide with an unrelated execution asserted by a different producer. The same reasoning applies to `operation_id`/`transaction_id` values, which are only meaningful scoped to the execution (or business system) that defined them.
+
+An alternative implementation strategy — minting Lock-local internal IDs at first reference and storing the external identifier (`trace_execution_id`, `session_id`, etc.) as an attribute on that Lock-local record rather than as part of the key — is also viable, and may simplify storage/indexing in some backends. This design specifies the composite-key model as the default, since it keeps the externally-asserted identifiers directly queryable without an extra indirection lookup.
+
+### Token Modeling
+
+**TRACE Record (as received from any producer)**
 
 Shape follows the TRACE standard's Trust Record structure, generalized across producer types and across human/agent/workload principals:
 
@@ -230,9 +277,13 @@ Shape follows the TRACE standard's Trust Record structure, generalized across pr
     "event_kind": "AUTHORIZATION_DECISION",
     "signed_at": 1781138542,
     "trace_execution_id": "exec-01JABCXYZQK8P5N9F2C7R3T4V6",
+    "execution_authority": "spiffe://example.org/agent/planner",
+    "execution_epoch_id": "epoch-0001",
+    "previous_epoch_id": null,
     "parent_execution_id": null,
-    "operation_id": "op-payment-authorization-8842",
+    "operation_ids": ["op-payment-authorization-8842"],
     "session_id": null,
+    "session_issuer": null,
     "subject": {
       "workload_id": "spiffe://example.org/agent/planner",
       "workload_instance_id": "04bbe9ef-a853-417c-a2b8-5328b62936e2",
@@ -241,8 +292,23 @@ Shape follows the TRACE standard's Trust Record structure, generalized across pr
     },
     "event": {
       "outcome": "ALLOW",
-      "capability_id": "invoke:payment-authorization",
-      "jti": "9c9f2e77-9a3e-4b62-9a2a-2f6e6e2a9f3e"
+      "capability_ids": [
+        { "capability_id": "invoke:payment-authorization", "outcome": "ALLOW" }
+      ],
+      "tokens": [
+        {
+          "issuer": "https://accounts.example.org",
+          "token_type": "access_token",
+          "jti": "9c9f2e77-9a3e-4b62-9a2a-2f6e6e2a9f3e",
+          "claims_ref": "claims-ref-8842-1",
+          "token_ref": "tok-ref-0001",
+          "fingerprint": null,
+          "parent_token_ref": null,
+          "act": null,
+          "may_act": null,
+          "derived_from": []
+        }
+      ]
     },
     "policy": {
       "bundle_hash": "sha256:...",
@@ -259,11 +325,12 @@ Shape follows the TRACE standard's Trust Record structure, generalized across pr
     "sequence_number": 4821,
     "prev_record_hash": "sha256:..."
   },
+  "parent_record_ids": [],
   "signature": "base64url(Ed25519 signature over RFC 8785 JCS bytes of all fields above except 'signature')"
 }
 ```
 
-This is a fully agentic, sessionless example: `session_id` is explicitly `null`, `workload_id` is a SPIFFE URI, `workload_instance_id` identifies the attested Cedarling instance that made the decision, and `trace_execution_id`/`operation_id` carry the correlation instead. `trace_execution_id` is defined without any human-specific semantics — it is created when the governed execution starts (by whichever producer or workload-local execution context first observes the start of work) and is then propagated forward through:
+This is a fully agentic, sessionless example: `session_id`/`session_issuer` are explicitly `null`, `workload_id` is a SPIFFE URI, `workload_instance_id` identifies the attested Cedarling instance that made the decision, and `trace_execution_id`/`operation_ids` carry the correlation instead. `trace_execution_id` is defined without any human-specific semantics — it is created when the governed execution starts (by whichever producer or workload-local execution context first observes the start of work) and is then propagated forward through:
 
 - OAuth/OIDC token claims (so a token minted for an execution carries its `trace_execution_id`),
 - Cedarling's evaluation context (so every `authorize_*` call within the execution can stamp records with the same id),
@@ -271,33 +338,106 @@ This is a fully agentic, sessionless example: `session_id` is explicitly `null`,
 - workload-local execution context (in-process propagation for a single long-running agent), and
 - child-agent delegation (a `DELEGATION_CREATED` record carries both the parent's `trace_execution_id` and the new child's `trace_execution_id`, becoming that child's `parent_execution_id`).
 
-A human-session example — the same record shape, populated for an Auth Server authentication event — carries a non-null `session_id` and a `human_sponsor` under `subject`, but is otherwise the same schema; there is no separate wire format for the human-present case.
+A human-session example — the same record shape, populated for an Auth Server authentication event — carries a non-null `session_id`/`session_issuer` and a `human_sponsor` under `subject`, but is otherwise the same schema; there is no separate wire format for the human-present case.
+
+**`tokens[]` field shape:**
+
+| Field | Description |
+|---|---|
+| `issuer` | The canonical issuer URI matching the token's `iss` claim (e.g. `https://accounts.google.com`) — never a bare domain. Required. |
+| `token_type` | `access_token`, `id_token`, `userinfo_token`, `transaction_token`, or another producer-defined type. |
+| `jti` | Optional. The token's own JWT ID, when the token format carries one. |
+| `claims_ref` | Optional reference into the record's claims payload for this token, if claims were included. |
+| `token_ref` | Lock-generated compact foreign key for this token entry, used to cross-reference the token from `token_enrichment` and from other records without repeating `(issuer, jti)`. |
+| `fingerprint` | Optional SHA-256 digest of the compact token or its signed payload, used as fallback identity when `jti` is absent. |
+| `parent_token_ref` | Optional `token_ref` of the token this one was derived from (e.g. an exchanged or downscoped token), for OBO/delegation lineage. |
+| `act` | Optional RFC 8693 actor claim, when the token represents delegated/on-behalf-of authority. |
+| `may_act` | Optional RFC 8693 claim describing who is authorized to act on behalf of the subject. |
+| `derived_from` | Optional array of `token_ref` values this token was derived from, when derivation involves more than one contributing token. |
+
+A record's `tokens[]` array may contain multiple entries: the same execution or decision can legitimately involve more than one token (e.g. an access token and a transaction token presented together), and multiple tokens may share the same `issuer` with different `token_type` values. `(tenant_id, issuer, jti)` is the token lookup key, not bare `jti`, because `jti` is unique only within an issuer's own namespace — two different issuers can mint tokens with colliding `jti` values. `jti` is optional per token entry; when a producer's token format does not carry one (or the producer chooses not to expose it), `fingerprint` serves as the fallback identity for that token. `token_ref` is Lock-generated at ingestion purely for compact cross-referencing within Lock's own storage and API responses — it is not part of the token itself and carries no meaning outside Lock.
+
+Whether two tokens sharing the same `(issuer, token_type)` on a single decision constitute an ambiguous duplicate is **Cedarling's own evaluation rule, not Lock's schema concern** — Lock's schema permits multiple same-`(issuer, token_type)` entries because Lock records what Cedarling asserted about the tokens it evaluated, and does not itself adjudicate whether that combination was ambiguous. The lineage fields (`parent_token_ref`, `act`, `may_act`, `derived_from[]`) exist to support on-behalf-of and delegation investigation — tracing which token a downstream token was exchanged or derived from, and who was authorized to act for whom.
+
+### Token Enrichment
+
+Lock separately resolves and stores claims/metadata about tokens it has seen, keyed by `(tenant_id, issuer, jti)` or by `token_ref`. This resolution happens **after ingestion**, is performed by Lock (not by the producer), and is explicitly **not part of the producer-signed body**: appending resolved claims to a TRACE record's signed body after ingestion would invalidate the producer's signature, so token enrichment always lives in a separate, Lock-managed section/record linked back to the originating record(s) by `token_ref` — never inlined into the signed envelope after the fact.
+
+```json
+{
+  "token_ref": "tok-ref-0001",
+  "issuer": "https://accounts.example.org",
+  "jti": "9c9f2e77-9a3e-4b62-9a2a-2f6e6e2a9f3e",
+  "claims_at_decision": {
+    "claims_hash": "sha256:...",
+    "claims": { "sub": "user-4471", "scope": "payments:write" }
+  },
+  "current_token_state": {
+    "resolved_at": "2026-06-11T02:15:00Z",
+    "status": "active",
+    "signature_check": "valid",
+    "contents_check": "valid",
+    "status_check": "valid",
+    "enriched_claims": { "sub": "user-4471", "org": "acme-corp" }
+  }
+}
+```
+
+Two claim views are kept distinct and must never be conflated:
+
+- **`claims_at_decision`** — what Cedarling actually evaluated at decision time. This is part of the signed assertion (referenced via `claims_ref`/`token_ref` back to the record) and does not change after the fact.
+- **`current_token_state`** — status, revocation state, and any further enrichment Lock resolves independently, potentially long after the decision. This view can legitimately diverge from `claims_at_decision` over time (e.g. a token later revoked, a claim later corrected upstream) and represents Lock's own point-in-time re-resolution, not a correction to the historical record.
+
+`claims_hash` — a hash of the claims Cedarling evaluated — is retained inside `claims_at_decision` even when the full claims payload is also stored, so that Lock can prove the claims used at decision time match (or diverge from) an independently re-resolved token record, without depending on the full-claims copy being retained or trusted on its own.
+
+Because full claims may carry PII, entitlements, or other regulated data, an **allowlist governs which claims Lock retains** in `token_enrichment` — not every claim a token carries is persisted by default. Retained sensitive claims are stored encrypted. Read authorization for `token_enrichment` is a **separate scope/access path from `trace.readonly`**, since the ability to read a token's enrichment record is a materially more sensitive operation than reading the TRACE evidence graph itself.
+
+Lock also records, per token, the result of Cedarling's three token checks — **signature**, **contents**, and **status** — as reported by Cedarling (`signature_check`, `contents_check`, `status_check` above), distinct from any later re-resolution Lock itself performs for `current_token_state`.
 
 ### Execution Hierarchy Example
 
-A long-running agent execution that spawns a subagent produces two execution nodes, not one flat chain:
+A long-running agent execution that spawns a subagent produces two execution nodes, not one flat chain — this is **delegation**, linked via `parent_execution_id`:
 
 ```json
 {
   "trace_execution_id": "exec-01JABCXYZQK8P5N9F2C7R3T4V6",
+  "execution_authority": "spiffe://example.org/agent/planner",
   "parent_execution_id": null,
   "workload_id": "spiffe://example.org/agent/planner",
   "started_at": "2026-06-11T00:40:00Z",
-  "operations": ["op-payment-authorization-8842", "op-refund-lookup-1190"]
+  "operation_ids": ["op-payment-authorization-8842", "op-refund-lookup-1190"]
 }
 ```
 
 ```json
 {
   "trace_execution_id": "exec-01JABDAAAQK8P5N9F2C7R3T4V7",
+  "execution_authority": "spiffe://example.org/agent/refund-worker",
   "parent_execution_id": "exec-01JABCXYZQK8P5N9F2C7R3T4V6",
   "workload_id": "spiffe://example.org/agent/refund-worker",
   "started_at": "2026-06-11T00:41:10Z",
-  "operations": ["op-refund-lookup-1190"]
+  "operation_ids": ["op-refund-lookup-1190"]
 }
 ```
 
-The child execution (`refund-worker`) shares `operation_id` `op-refund-lookup-1190` with its parent (the same business operation spans both executions) but has its own `trace_execution_id`, its own `workload_id`, and its own record stream. A long-running agent handling many unrelated business transactions therefore produces a forest of executions rooted at the top-level agent run, each scoped to one transaction/operation, rather than one ever-growing flat chain. A human `session_id`, when present, can be attached to any node in this graph — the root execution, a child execution, or a single operation — without requiring the whole graph to be defined in advance or to share one session.
+The child execution (`refund-worker`) shares `operation_ids` entry `op-refund-lookup-1190` with its parent (the same business operation spans both executions) but has its own `trace_execution_id`, its own `workload_id`, and its own record stream. A long-running agent handling many unrelated business transactions therefore produces a forest of executions rooted at the top-level agent run, each scoped to one or more transactions/operations, rather than one ever-growing flat chain.
+
+Separately, the **same** logical execution can roll over into a new epoch without becoming a different execution — this is **epoch rollover**, linked via `execution_epoch_id`/`previous_epoch_id`, and must not be represented with `parent_execution_id`:
+
+```json
+{
+  "trace_execution_id": "exec-01JABCXYZQK8P5N9F2C7R3T4V6",
+  "execution_authority": "spiffe://example.org/agent/planner",
+  "execution_epoch_id": "epoch-0002",
+  "previous_epoch_id": "epoch-0001",
+  "parent_execution_id": null,
+  "workload_id": "spiffe://example.org/agent/planner",
+  "started_at": "2026-06-12T00:00:00Z",
+  "operation_ids": ["op-payment-authorization-8842"]
+}
+```
+
+`epoch-0002` is the *same* governed execution (`exec-01JABCXYZQK8P5N9F2C7R3T4V6`, same `execution_authority`) continuing under a new epoch boundary — its `previous_epoch_id` points back to `epoch-0001`, and its `parent_execution_id` remains `null` because no delegation occurred; a different, spawned execution would instead get its own `trace_execution_id` and set `parent_execution_id`. A human `session_id`, when present, can be attached to any node in either graph — the root execution, a child execution, an epoch, or a single operation — without requiring the whole graph to be defined in advance or to share one session.
 
 ### Identity Fields (modeled separately from execution)
 
@@ -305,11 +445,11 @@ Identity is recorded on the record/execution, not folded into `trace_execution_i
 
 | Field | Description |
 |---|---|
-| `workload_id` | Stable agent/workload identity (e.g. SPIFFE URI), independent of any one runtime instance. |
+| `workload_id` | Stable agent/workload identity (e.g. SPIFFE URI), independent of any one runtime instance. Scoped by `trust_domain` — see Composite Identities. |
 | `workload_instance_id` | The attested runtime instance (specific process/container/TEE) that produced the record. |
 | `producer_id` (signing-key identity) | Which registered key signed this specific record — may rotate independently of `workload_id`. |
 | `delegating_org` | The organization on whose behalf a B2B-delegated agent is acting, when applicable. |
-| `credential_id` / `jti` | The credential or token identifier that authorized the action recorded. |
+| `tokens[]` | The credential(s)/token(s) that authorized the action recorded — see Token Modeling above. |
 | `human_sponsor` | The human owner/sponsor of the execution, when a human is accountable for a non-human workload's actions (distinct from `session_id`, which identifies a live authentication session rather than an accountable owner). |
 
 This generalizes beyond a human-OP-session-centric identity model to support hardware-attested workload identity (per `beacon-strategy.txt`'s workload-identity and B2B-delegation use cases) without losing the ability to answer purely human-session questions when a session is present.
@@ -331,7 +471,7 @@ This generalizes beyond a human-OP-session-centric identity model to support har
 | `EXECUTION_COMPLETED` | The execution reached a normal end. |
 | `EXECUTION_ABANDONED` | The execution ended without completing normally (crash, timeout, operator termination). |
 
-Executions roll over into a new `trace_execution_id` at a configurable **epoch boundary** — a time window, a policy-version change, a runtime restart, an identity rotation, or an explicit business boundary — rather than growing without bound. This matters because a long-running agent may never produce a clean "session end" analogous to a human logout; epoch rollover gives operators a way to bound the size of any one execution's evidence graph regardless of principal type.
+Executions roll over into a new `execution_epoch_id` under the same `trace_execution_id` at a configurable **epoch boundary** — a time window, a runtime restart, or an explicit business boundary — rather than growing without bound. A policy-version change or an identity rotation mid-execution does **not** trigger epoch rollover and does **not** mint a new `trace_execution_id` or a new epoch on its own; it is instead recorded as its own lifecycle event (`POLICY_CHANGED` or `IDENTITY_ROTATED`) attached to the execution's current epoch, so that one real business execution is never fragmented across identities just because its policy or signing identity changed mid-flight. This matters because a long-running agent may never produce a clean "session end" analogous to a human logout; epoch rollover gives operators a way to bound the size of any one execution's evidence graph regardless of principal type.
 
 ### Producer Chain vs. Lock Receipt Ledger
 
@@ -358,8 +498,20 @@ Two independent hash-linked orderings are maintained per record, plus explicit c
 
 | Field | Description |
 |---|---|
-| `caused_by_record_id` | A single record that causally preceded this one (e.g. a decision caused by a token issuance). |
-| `parent_record_ids` | A set of records that jointly caused this one, when more than one contributing record is relevant. |
+| `parent_record_ids` | A set of records that causally preceded this one, each entry typed by `relationship_type`: `{ "record_id": "...", "relationship_type": "issued_token \| delegated_to \| triggered \| authorized \| produced_effect" }`. Replaces a separate singular "caused-by" field — a record may have zero, one, or several causal parents, and each parent edge carries its own relationship type rather than a single undifferentiated causal pointer. |
+
+A worked example of the investigation path this enables — tracing a `token issuance → authorization decision → capability invocation → observed runtime effect` chain across producers:
+
+```json
+[
+  { "record_id": "R-token-issued-001", "relationship_type": "issued_token" },
+  { "record_id": "R-authz-decision-002", "relationship_type": "authorized" },
+  { "record_id": "R-capability-invoked-003", "relationship_type": "triggered" },
+  { "record_id": "R-runtime-effect-004", "relationship_type": "produced_effect" }
+]
+```
+
+Read as: the Auth Server's token-issuance record (`R-token-issued-001`) is the `issued_token` parent of the Cedarling `AUTHORIZATION_DECISION` record (`R-authz-decision-002`), which is in turn the `authorized` parent of a `CAPABILITY_INVOKED` record (`R-capability-invoked-003`), which is the `triggered` parent of a downstream record capturing the runtime effect actually observed (`R-runtime-effect-004`, e.g. a payment system's confirmation). This is the most valuable GovOps investigation path this design enables: starting from an observed runtime effect and walking `parent_record_ids` backward reconstructs exactly which token, which decision, and which capability grant led to it — across producer boundaries, without relying on either producer's local sequence numbers or Lock's receipt order.
 
 ### Three Timestamps
 
@@ -373,17 +525,20 @@ Every record carries three independently meaningful timestamps rather than one:
 
 ### Evidence Graph Relationships
 
-Internally, Lock stores immutable records plus typed relationships forming a graph rather than a single chain:
+Internally, Lock stores immutable records plus typed relationships forming a graph rather than a single chain. Each edge is tagged with a **provenance**: `producer_asserted` (the producer directly stated this edge in the signed assertion, e.g. `parent_record_ids`), `lock_resolved` (Lock derived it deterministically from directly-asserted data, e.g. `belongs_to_execution` from a `trace_execution_id` the record itself carries), `lock_inferred` (Lock derived it via correlation or backfill without a direct assertion, e.g. attaching previously-unattributed evidence to an execution after the fact), or `operator_added` (a human operator manually added or corrected the edge):
 
-| Relationship | Meaning |
-|---|---|
-| `record → belongs_to_execution` | Which execution a record's evidence belongs to. |
-| `record → belongs_to_operation` | Which business operation/transaction a record's evidence belongs to, if any. |
-| `record → caused_by_record` | Causal link to another record, possibly from a different producer. |
-| `execution → parent_execution` | Links a child execution to the execution that spawned it. |
-| `execution → used_identity` | Links an execution to the workload/human identities involved. |
-| `execution → exercised_capability` | Links an execution to the GovOps capabilities it invoked. |
-| `execution → associated_session` | Optional link to a human authentication session. |
+| Relationship | Meaning | Provenance |
+|---|---|---|
+| `record → belongs_to_execution` | Which execution a record's evidence belongs to. | `lock_resolved` (from a directly-carried `trace_execution_id`), or `lock_inferred` when resolved later from previously-unattributed evidence |
+| `record → belongs_to_operation` | Which business operation/transaction a record's evidence belongs to, if any. | `lock_resolved` |
+| `record → parent_record` | Typed causal link (via `parent_record_ids`, e.g. `issued_token`, `authorized`, `triggered`, `produced_effect`) to another record, possibly from a different producer. | `producer_asserted` |
+| `execution → parent_execution` | Links a child execution to the execution that spawned it (delegation). | `producer_asserted` (via `DELEGATION_CREATED`), or `lock_resolved` when derived from the child's declared `parent_execution_id` |
+| `execution → previous_epoch` | Links an execution epoch to the epoch it rolled over from (via `previous_epoch_id`) — the same logical execution continuing, distinct from `parent_execution` delegation semantics. | `lock_resolved` |
+| `execution → used_identity` | Links an execution to the workload/human identities involved. | `lock_resolved` |
+| `execution → exercised_capability` | Links an execution to the GovOps capabilities it invoked. | `lock_resolved` |
+| `execution → associated_session` | Optional link to a human authentication session. | `lock_resolved`, or `lock_inferred` when backfilled from previously-unattributed evidence |
+
+Inferred correlation (`lock_inferred`) must never be presented as equivalent in evidentiary weight to `producer_asserted` edges — every retrieval endpoint and every UI/API consumer of the evidence graph must be able to distinguish an edge the producer directly signed for from one Lock derived or inferred afterward.
 
 The producer chain and the receipt ledger remain useful for tamper evidence (each is independently hash-linked and verifiable without trusting Lock or any single producer), but the investigation and retrieval model presented to operators is the **evidence graph** described above. A session chain — the ordered set of records reachable from one `session_id` — is simply one path through that graph for the human-authentication case; it is no longer the graph's organizing structure.
 
@@ -393,11 +548,56 @@ The producer chain and the receipt ledger remain useful for tamper evidence (eac
 {
   "producer_id": "cedarling-fleet-1/1.0.0",
   "key_type": "Ed25519",
-  "public_key_jwk": { "kty": "OKP", "crv": "Ed25519", "x": "...", "kid": "..." },
+  "public_key_jwk": { "kty": "OKP", "crv": "Ed25519", "x": "...", "kid": "cedarling-fleet-1-2026-01" },
   "active_since": "2026-01-01T00:00:00Z",
+  "valid_from": "2026-01-01T00:00:00Z",
+  "valid_until": null,
+  "revoked_at": null,
+  "revocation_reason": null,
   "contact": "security@example.com"
 }
 ```
+
+Key selection during verification is by the signed `kid` the record declares (see Component 2 and Component 3), not by comparing `signed_at` against `active_since` — a producer can have several keys with overlapping `active_since`/`valid_from`/`valid_until` windows during a staged rotation, so timestamp comparison alone cannot uniquely determine which key was used. `valid_from`/`valid_until` bound the key's normal validity period; `revoked_at`/`revocation_reason` record an out-of-band emergency revocation, which may occur before `valid_until` would otherwise have been reached. Historical re-verification of an already-accepted record must use the exact key (identified by its `kid`/thumbprint) that was valid when the record was originally verified, independent of the registry's *current* state — revoking a key later must not retroactively flip a previously-recorded valid verification to invalid.
+
+### Stored Record Envelope
+
+Lock persists every accepted TRACE record as three clearly separated parts rather than one flat signed blob plus loosely attached metadata:
+
+- **`assertion`** — the producer-signed content exactly as received: everything under the top-level `producer`, `trace` (including `tokens[]`, `capability_ids[]`, `operation_ids[]`), `producer_chain`, `parent_record_ids`, and `signature` fields shown in the TRACE Record JSON example above. This part is byte-immutable once received — nothing Lock computes or resolves afterward is ever written into it.
+- **`verification`** — Lock-computed data about the signature check: `signature_valid` (bool), `key_id` (the `kid` used to verify — see Producer Key Record above), `verified_at` (timestamp), `algorithm` (`Ed25519`). Computed entirely by Lock; never signed by the producer.
+- **`ingestion`** — Lock's own bookkeeping: `receipt_sequence`, `received_at`, `prev_receipt_hash`, the flags described in Error Handling and above (`equivocation_flag`, `coverage_gap_flag`, `late_flag`, `unattributed_flag`), and enrichment pointers such as `token_enrichment_refs`.
+
+```json
+{
+  "assertion": {
+    "producer": "cedarling-fleet-1/1.0.0",
+    "record_id": "9f3e9e2a-6b0e-4b2c-9f6e-3a2f7b0c9d41",
+    "trace": { "...": "see TRACE Record example above (event_kind, trace_execution_id, subject, event, policy, runtime, etc.)" },
+    "producer_chain": { "producer_id": "cedarling-fleet-1/1.0.0", "producer_instance_id": "cedarling-001", "sequence_number": 4821, "prev_record_hash": "sha256:..." },
+    "parent_record_ids": [],
+    "signature": "base64url(...)"
+  },
+  "verification": {
+    "signature_valid": true,
+    "key_id": "cedarling-fleet-1-2026-01",
+    "verified_at": "2026-06-11T00:41:02Z",
+    "algorithm": "Ed25519"
+  },
+  "ingestion": {
+    "receipt_sequence": 108422,
+    "received_at": "2026-06-11T00:41:02Z",
+    "prev_receipt_hash": "sha256:...",
+    "equivocation_flag": false,
+    "coverage_gap_flag": false,
+    "late_flag": false,
+    "unattributed_flag": false,
+    "token_enrichment_refs": ["tok-ref-0001"]
+  }
+}
+```
+
+`received_at`, `receipt_sequence`, and `prev_receipt_hash` **cannot** be part of the producer-signed `assertion`, because none of them exists until Lock actually receives the record — they belong only in `ingestion`, computed after the fact, and are never covered by the producer's signature.
 
 ## Correctness Properties
 
