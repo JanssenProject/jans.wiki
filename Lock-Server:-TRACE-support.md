@@ -6,7 +6,7 @@ This design adds a **TRACE record ingestion capability** to the Janssen Lock Ser
 
 **Core responsibility.** Lock accepts and verifies signed TRACE records and correlates them around a `trace_execution_id`, representing a bounded governed execution by a human, agent, service, or workload. Each record has its own immutable `record_id`. Human `session_id`, workload identity, transaction, token, and capability identifiers are optional indexed correlation dimensions. Lock preserves producer-local ordering and maintains a separate tamper-evident ingestion ledger without claiming a single global event order.
 
-This is a deliberate shift from an earlier draft of this design, which treated `session_id` as the primary binding key for every TRACE record. A human OP session is not present for every governed execution — a scheduled agent, a long-running autonomous workload, a service account, or a delegated B2B agent may never authenticate a human at all — so a design that requires `session_id` to bind evidence together would either force a synthetic session onto non-human executions or leave their evidence permanently second-class. `trace_execution_id` is the identifier that exists for every governed execution regardless of principal type; `session_id` becomes one of several optional dimensions attached to an execution when a human authentication context happens to be present.
+A human OP session is not present for every governed execution — a scheduled agent, a long-running autonomous workload, a service account, or a delegated B2B agent may never authenticate a human at all. `trace_execution_id` is the identifier that exists for every governed execution regardless of principal type; `session_id` is one of several optional dimensions attached to an execution when a human authentication context happens to be present.
 
 TRACE records remain evidence of what a signed claim asserted at a point in time — accepting and correlating a record does not, by itself, certify that the underlying human authentication, agent action, or policy decision was correct; it certifies that the record was produced by a trusted key, has not been altered since signing, and occupies a verifiable position in its producer's chain and in Lock's own ingestion ledger.
 
@@ -401,43 +401,121 @@ The producer chain and the receipt ledger remain useful for tamper evidence (eac
 
 ## Correctness Properties
 
-> Requirements references below point at the requirements that existed for the session-centric draft; `requirements.md` will be regenerated separately to match this correlation model, and the "Validates" references here should be treated as provisional pending that regeneration.
+*A property is a characteristic or behavior that should hold true across all valid executions of a system-essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
 
 ### Property 1: Acceptance requires registered producer and valid signature
 
-For every TRACE record `r` accepted by the Lock Server, `r` is persisted only if `producer_id(r)` resolves to a registered key **and** the Ed25519 signature over the canonical (RFC 8785) body bytes of `r` verifies against that key.
+For every TRACE record `r` submitted to the Lock Server, `r` is accepted with HTTP 202 and persisted if and only if `producer_id(r)` resolves to a registered key in the Producer Key Registry **and** the Ed25519 signature over the canonical (RFC 8785) body bytes of `r` verifies against that key. Any single-bit mutation of a previously valid signed body always causes verification to fail.
 
-**Validates: Requirements 2.2, 2.3, 2.4**
+**Validates: Requirements 1.5, 1.6, 3.2, 3.3, 3.4**
 
-### Property 2: Rejected and quarantined records are excluded from the evidence graph
+### Property 2: Unverified records are excluded from the evidence graph and every retrieval endpoint
 
-For every TRACE record `r` that fails signature verification, `r` is not linked to any execution, operation, session, workload, or capability node in the evidence graph, and is not returned by any retrieval endpoint that assumes a verified record (executions, records, sessions, workloads, transactions, or capabilities).
+For every TRACE record `r` that fails signature verification, `r` is not linked to any execution, operation, session, workload, or capability node in the evidence graph, and is not returned by any of the six retrieval endpoints (executions, records, sessions, workloads, transactions, capabilities).
 
-**Validates: Requirements 1.6, 4.6**
+**Validates: Requirements 1.6, 2.8**
 
 ### Property 3: Bulk batches are all-or-nothing
 
-For every batch submitted via `/trace/bulk`, either all records in the batch are persisted or none are — a single invalid signature in a batch rejects the whole batch.
+For every batch submitted via `/trace/bulk`, either all records in the batch are persisted or none are — a single invalid signature anywhere in the batch rejects the whole batch.
 
 **Validates: Requirements 1.7**
 
-### Property 4: Producer-chain and receipt-ledger integrity are independently verifiable
+### Property 4: Authorization precedes content processing
 
-For every producer instance `(producer_id, producer_instance_id)`, the accepted records sharing that pair form a hash chain via `prev_record_hash` consistent with `sequence_number` order. Independently, Lock's own accepted records form a hash chain via `prev_receipt_hash` consistent with `receipt_sequence` order. Neither chain's ordering is required to agree with the other's, and no single global order is asserted across two different producer instances.
+For every request to a `/api/v1/audit/trace/*` write or read endpoint that lacks a valid OAuth token or the required scope (`trace.write` for submission, `trace.readonly` for retrieval), the request is rejected with HTTP 401 or 403 before the TRACE Verification Service or Execution Correlation Service is invoked, regardless of what the record or query body contains.
 
-**Validates: Requirements 4.6, 4.7**
+**Validates: Requirements 1.3, 2.7**
 
-### Property 5: Every record belongs to at most one execution, and the execution hierarchy is acyclic
+### Property 5: Retrieval by any correlation dimension returns exactly the matching records, and absence never blocks lookup by identity
 
-For every TRACE record `r` carrying a `trace_execution_id`, `r` is associated with exactly one execution node — the one identified by that `trace_execution_id`. For every execution `e` with a `parent_execution_id`, following `parent_execution_id` references from `e` never revisits `e`, so the set of executions and their parent links forms a forest (no cycles), rooted at executions with no parent.
+For every optional correlation dimension `d` in `{session_id, workload_id, transaction_id/operation_id, capability_id, jti}` and every value `v` of `d`, retrieving by `v` returns exactly the set of records and executions that carry `v` for dimension `d` — no more, no fewer. For every record lacking a value for `d`, the absence of `d` never prevents that record from being retrieved by `record_id` or by `trace_execution_id`.
 
-**Validates: Requirements 4.3, 4.4**
+**Validates: Requirements 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 5.3, 5.4, 5.5, 8.3**
 
-### Property 6: Idempotent replay is stable; re-verification is deterministic
+### Property 6: Canonicalization and record identity are deterministic, and out-of-band producer identity is ignored
 
-Submitting the same `record_id` with the same signed bytes more than once always yields the same acceptance result and never creates a duplicate stored record or duplicate evidence-graph edges — the second and subsequent submissions are recognized as idempotent replays. Independently, re-verifying any previously accepted record against its stored bytes and the producer key that was active at that record's `signed_at` always reproduces the same verification result Lock recorded at ingestion time.
+For every TRACE record body, recomputing the canonical (RFC 8785/JCS) bytes and the derived `record_id` from those bytes always produces the same result for the same signed content, and the `producer_id` used for key resolution is always the value in the signed body, never a value supplied only in a header or URL parameter, even when the two differ.
 
-**Validates: Requirements 2.6**
+**Validates: Requirements 3.1, 3.6**
+
+### Property 7: Re-verification is deterministic
+
+For every previously accepted TRACE record, re-verifying it against its stored bytes and the producer key that was active at its `signed_at` always reproduces the same verification result that was recorded at ingestion time.
+
+**Validates: Requirements 3.7**
+
+### Property 8: Key selection respects `active_since` relative to signing time
+
+For every producer with multiple registered keys, verifying a record signed at time `t` always selects the key whose `active_since` places it as the key in effect at `t`, regardless of how many other keys are registered for that producer or the order in which they were registered.
+
+**Validates: Requirements 4.3**
+
+### Property 9: Key rotation is recorded as a lifecycle event
+
+For every producer key rotation, an `IDENTITY_ROTATED` lifecycle event is created in the evidence graph reflecting that rotation.
+
+**Validates: Requirements 4.5**
+
+### Property 10: Execution correlation is complete and independent of optional dimensions
+
+For every verified TRACE record that carries a `trace_execution_id`, the record is attached to exactly one execution node — the one identified by that `trace_execution_id`, created on first reference if necessary. For every verified TRACE record that lacks a `trace_execution_id`, the record is rejected and not stored. This holds regardless of whether any optional dimension (`session_id`, `workload_id`, `workload_instance_id`, `operation_id`/`transaction_id`, `capability_id`, `jti`) is present — a record with none of them set is correlated exactly as completely as one with all of them set.
+
+**Validates: Requirements 5.1, 5.2, 5.5, 6.1**
+
+### Property 11: The execution hierarchy is an acyclic forest, correctly linked by delegation and rollover
+
+For every set of executions and their `parent_execution_id` links, following `parent_execution_id` references from any execution never revisits that execution, so the set forms a forest rooted at executions with no parent. For every `DELEGATION_CREATED` record, the named child execution's `parent_execution_id` is set to the parent's `trace_execution_id`. For every epoch rollover, the new execution's `parent_execution_id` is set to the prior execution's `trace_execution_id`. Any attempted assignment that would introduce a cycle is rejected.
+
+**Validates: Requirements 6.2, 6.3, 6.4, 14.2, 14.3**
+
+### Property 12: Asserted causal edges are preserved
+
+For every pair of records where a producer asserts a causal relationship via `caused_by_record_id` or `parent_record_ids`, that edge is stored and is retrievable alongside either record.
+
+**Validates: Requirements 5.6**
+
+### Property 13: Producer-chain and receipt-ledger integrity are independently verifiable
+
+For every producer instance `(producer_id, producer_instance_id)`, the accepted records sharing that pair form a hash chain via `prev_record_hash` consistent with `sequence_number` order. Independently, Lock's own accepted records form a hash chain via `prev_receipt_hash` consistent with `receipt_sequence` order. Neither chain's ordering is required to agree with the other's, regardless of how submissions from different producers are interleaved or reordered on arrival.
+
+**Validates: Requirements 7.1, 7.2, 7.3**
+
+### Property 14: Storage is atomic
+
+For every submission that is accepted, either the full signed record and all of its derived evidence-graph edges are persisted together, or neither is persisted — no interruption point leaves a record stored without its edges or edges stored without their record.
+
+**Validates: Requirements 8.1, 8.5**
+
+### Property 15: Idempotent replay is stable
+
+For every accepted TRACE record, resubmitting the exact same `record_id` and signed bytes any number of times always yields the same HTTP 202 acceptance result and never creates a duplicate stored record or duplicate evidence-graph edges.
+
+**Validates: Requirements 10.1, 10.2, 8.2**
+
+### Property 16: Equivocating records are stored and flagged
+
+For every pair of differing record bodies that share the same `(producer_id, producer_instance_id, sequence_number)` position, both records are accepted and stored, both are flagged as an equivocation on that producer chain, and the flag is surfaced on every retrieval endpoint that returns either record and in operator-facing logs at `WARN` level or higher.
+
+**Validates: Requirements 11.1, 11.2**
+
+### Property 17: Coverage gaps are flagged, never silently dropped or closed
+
+For every accepted record whose `sequence_number` does not immediately follow the last accepted `sequence_number` on its `(producer_id, producer_instance_id)` chain, the gap is flagged on that chain, the record is still stored and linked into the evidence graph, and the flag persists across subsequent unrelated submissions until the missing sequence numbers actually arrive.
+
+**Validates: Requirements 12.1, 12.2**
+
+### Property 18: Late arrival is flagged but never causes rejection on that basis alone
+
+For every accepted record whose `received_at` exceeds the configured lateness threshold relative to its `event_time`/`signed_at`, the record is marked late and still accepted with HTTP 202, regardless of how large the lateness duration is.
+
+**Validates: Requirements 13.1, 13.2**
+
+### Property 19: Producer identity separation from transport authorization
+
+For every record submitted with a valid OAuth token but a signature that does not match the record's declared `producer_id`, or that otherwise fails verification, the record is rejected regardless of the OAuth token's validity.
+
+**Validates: Requirements 9.2**
 
 ## Error Handling
 
