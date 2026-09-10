@@ -312,8 +312,10 @@ Shape follows the TRACE standard's Trust Record structure, generalized across pr
     },
     "policy": {
       "bundle_hash": "sha256:...",
-      "policy_store_id": "app-policies",
-      "policy_version": "1.2.3"
+      "policy_store_id": "http://acme.com/apps/analytics/policystore/",
+      "policy_store_version": "1.2.3",
+      "policy_language": "cedar",
+      "policy_language_version": "4.4.0"
     },
     "runtime": {
       "pdp_id": "cedarling-001"
@@ -330,7 +332,7 @@ Shape follows the TRACE standard's Trust Record structure, generalized across pr
 }
 ```
 
-This is a fully agentic, sessionless example: `session_id`/`session_issuer` are explicitly `null`, `workload_id` is a SPIFFE URI, `workload_instance_id` identifies the attested Cedarling instance that made the decision, and `trace_execution_id`/`operation_ids` carry the correlation instead. `trace_execution_id` is defined without any human-specific semantics — it is created when the governed execution starts (by whichever producer or workload-local execution context first observes the start of work) and is then propagated forward through:
+This is a fully agentic, sessionless example: `session_id`/`session_issuer` are explicitly `null`, `workload_id` is a SPIFFE URI, `workload_instance_id` identifies the attested Cedarling instance that made the decision, and `trace_execution_id`/`operation_ids` carry the correlation instead. The record's `policy_store_id`, `policy_store_version`, `policy_language`, and `policy_language_version` fields correspond directly to the `policy_store.id`, `policy_store.version`, `policy_language`, and `policy_language_version` fields defined in the AuthZEN Policy Store `metadata.json` format (per `draft-schwartz-authzen-policy-store`), so a TRACE record's policy-context fields can be correlated directly against the policy store metadata a PDP loaded at decision time; `bundle_hash` remains a Lock/Cedarling-specific tamper-evidence hash of the loaded bundle, outside that spec. `trace_execution_id` is defined without any human-specific semantics — it is created when the governed execution starts (by whichever producer or workload-local execution context first observes the start of work) and is then propagated forward through:
 
 - OAuth/OIDC token claims (so a token minted for an execution carries its `trace_execution_id`),
 - Cedarling's evaluation context (so every `authorize_*` call within the execution can stamp records with the same id),
