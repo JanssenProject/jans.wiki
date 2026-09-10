@@ -105,7 +105,7 @@ graph TD
     REC4 -->|"belongs_to_execution"| ROOT
     CHILD -->|"parent_execution"| ROOT
     REC3 -->|"belongs_to_execution"| CHILD
-    REC3 -->|"caused_by_record"| REC4
+    REC3 -->|"parent_record (relationship_type=triggered)"| REC4
     ROOT -.->|"associated_session (optional)"| SESS
 ```
 
@@ -166,7 +166,7 @@ graph LR
 - Compute `content_digest` (see Record Identity) — a Lock-computed hash over the complete immutable signed envelope, used purely for tamper/collision detection, never as a substitute for `record_id`.
 - Populate the `verification` part of the stored envelope (see Data Models: Stored Record Envelope): `signature_valid`, `key_id`/`kid` used, `verified_at`, `algorithm`.
 - Reject (do not store, or quarantine per configuration) any record whose producer is unknown, whose signature fails, or whose `producer_id` does not match the required `name/semver` pattern.
-- Reject a batch (via `/trace/bulk`) in its entirety if any single record's signature fails — matching the TRACE registry pipeline's all-or-nothing batch behavior.
+- For a batch submitted via `/trace/bulk`, verify each record independently and report a per-record accept/reject result — a signature failure on one record in the batch does not reject the other, independently-valid records in the same batch (see Property 3; this differs deliberately from the TRACE standard's own registry *anchoring* pipeline, which is a separate system with its own all-or-nothing batch behavior).
 
 ### Component 3: Producer Key Registry
 
@@ -188,7 +188,7 @@ This component replaces the session-centric "Session Binding Service" from the e
 **Responsibilities**:
 - Extract `trace_execution_id` from each verified record and attach the record to that execution node in the evidence graph (creating the execution node on first reference if it does not yet exist, e.g. from an `EXECUTION_STARTED` record). A verified record MAY lack `trace_execution_id` entirely at ingestion time — for example, an early-stage authentication or FIDO ceremony event that occurs before any execution context has been established. Such records are accepted and stored as **unattributed evidence** (flagged `unattributed_flag` in the envelope's `ingestion` part — see Data Models: Stored Record Envelope), not rejected, and are correlated into an execution later, once a `trace_execution_id` becomes available or is backfilled by the producer or an operator. This correlation, once performed, is recorded with `lock_inferred` provenance (see Evidence Graph Relationships) rather than `producer_asserted` or `lock_resolved`, since it was not derivable directly from the record's own signed content at ingestion time.
 - Extract and index, when present, `parent_execution_id` (linking a child execution to its parent), `operation_id`/`transaction_id` (linking a record to a business operation within the execution), `session_id` (linking the execution or operation to a human authentication session), `workload_id`/`workload_instance_id` (attributing the execution to a stable agent/workload identity and its attested runtime instance), `capability_id` (attributing the record to a GovOps action-resource capability), and `jti` (attributing a decision to the token that authorized it).
-- Record causal edges (`caused_by_record_id` / `parent_record_ids`) between records that are causally related across producers — e.g., a Cedarling `AUTHORIZATION_DECISION` caused by an Auth Server token issuance, or a `CAPABILITY_INVOKED` record caused by a `DELEGATION_CREATED` record from a parent execution.
+- Record causal edges (`parent_record_ids`, each entry typed by `relationship_type`) between records that are causally related across producers — e.g., a Cedarling `AUTHORIZATION_DECISION` caused by an Auth Server token issuance, or a `CAPABILITY_INVOKED` record caused by a `DELEGATION_CREATED` record from a parent execution.
 - Maintain the **producer chain** for each `(producer_id, producer_instance_id)` pair: an append-only, hash-linked sequence ordered by that producer's own `sequence_number`, independent of any other producer's chain.
 - Maintain Lock's own **receipt ledger**: an append-only, hash-linked sequence ordered by `receipt_sequence` (assigned by Lock at ingestion time), independent of producer-reported ordering.
 - Apply the idempotency, equivocation, coverage-gap, and lateness rules described in Error Handling — none of which is a session-chain concept, since they apply equally to sessionless executions.
@@ -201,7 +201,7 @@ This component replaces the session-centric "Session Binding Service" from the e
 **Responsibilities**:
 - Reuse Lock Server's existing pluggable audit storage abstraction (file-based and RDBMS options already exist for `AuditService`); TRACE records are a new record kind within that same abstraction rather than a new storage engine.
 - Persist each accepted record as the **three-part stored envelope** described in Data Models (Stored Record Envelope) — the producer-signed `assertion`, Lock's `verification` metadata, and Lock's `ingestion` bookkeeping — rather than as one flat signed blob plus loosely attached metadata. The envelope is keyed physically by `(tenant_id, producer_id, record_id)` — **not** by `session_id` or `trace_execution_id`. `record_id` (scoped by `producer_id`) is the only field that uniquely and immutably identifies one signed record; `trace_execution_id`, `session_id`, `workload_id`, `capability_id`, `jti`, and the various timestamps are indexed correlation fields used for lookup, not primary keys, because many records legitimately share the same value for each of them.
-- Persist the derived evidence-graph edges (`belongs_to_execution`, `belongs_to_operation`, `caused_by_record`, `parent_execution`, `previous_epoch`, `used_identity`, `exercised_capability`, `associated_session`), each tagged with its provenance (`producer_asserted`, `lock_resolved`, `lock_inferred`, or `operator_added`), alongside the record.
+- Persist the derived evidence-graph edges (`belongs_to_execution`, `belongs_to_operation`, `parent_record` (via `parent_record_ids`, each typed by `relationship_type`), `parent_execution`, `previous_epoch`, `used_identity`, `exercised_capability`, `associated_session`), each tagged with its provenance (`producer_asserted`, `lock_resolved`, `lock_inferred`, or `operator_added`), alongside the record.
 - Support retrieval by `record_id`, by `trace_execution_id` (with child-execution traversal via `parent_execution_id`), by `session_id`, by `workload_id`, by `transaction_id`/`operation_id`, by `capability_id`, by `(issuer, jti)`, and by `producer_id`.
 
 ### Component 6: Token Enrichment Resolver
@@ -603,21 +603,23 @@ Lock persists every accepted TRACE record as three clearly separated parts rathe
 
 *A property is a characteristic or behavior that should hold true across all valid executions of a system-essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
 
-### Property 1: Acceptance requires registered producer and valid signature
+### Property 1: Valid signature is necessary but not sufficient for acceptance
 
-For every TRACE record `r` submitted to the Lock Server, `r` is accepted with HTTP 202 and persisted if and only if `producer_id(r)` resolves to a registered key in the Producer Key Registry **and** the Ed25519 signature over the canonical (RFC 8785) body bytes of `r` verifies against that key. Any single-bit mutation of a previously valid signed body always causes verification to fail.
+For every TRACE record `r` submitted to the Lock Server, `r` is accepted with HTTP 202 and persisted only if `producer_id(r)`/declared `kid` resolves to a registered key in the Producer Key Registry **and** the Ed25519 signature over the canonical (RFC 8785) body bytes of `r` verifies against that key — this is a **necessary** precondition, not a sufficient one. Acceptance additionally requires all of the following to hold: the assertion body passes schema validation; the record's mandatory identifiers are present (a producer-supplied `record_id` and a resolvable `producer_id` — `trace_execution_id` is **not** mandatory, since a record may legitimately be accepted as unattributed evidence, see Property 10); the submitting client's OAuth authorization succeeds (see Property 4); the declared signing algorithm is on Lock's permitted-algorithm list; and storage of the record succeeds. A record can therefore have a fully valid signature and still be rejected, for example on schema validation failure, a missing `record_id`, a disallowed algorithm, or a storage failure. Any single-bit mutation of a previously valid signed body always causes signature verification to fail.
 
 **Validates: Requirements 1.5, 1.6, 3.2, 3.3, 3.4**
 
 ### Property 2: Unverified records are excluded from the evidence graph and every retrieval endpoint
 
-For every TRACE record `r` that fails signature verification, `r` is not linked to any execution, operation, session, workload, or capability node in the evidence graph, and is not returned by any of the six retrieval endpoints (executions, records, sessions, workloads, transactions, capabilities).
+For every TRACE record `r` that fails signature verification, `r` is not linked to any execution, operation, session, workload, or capability node in the evidence graph, and is not returned by any of the seven retrieval endpoints (executions, records, sessions, workloads, transactions, capabilities, tokens).
 
 **Validates: Requirements 1.6, 2.8**
 
-### Property 3: Bulk batches are all-or-nothing
+### Property 3: Bulk submissions yield independent per-record results
 
-For every batch submitted via `/trace/bulk`, either all records in the batch are persisted or none are — a single invalid signature anywhere in the batch rejects the whole batch.
+For every batch submitted via `/trace/bulk`, each record in the batch is independently accepted or rejected on its own merits, and the response reports a per-record result (accepted/rejected, with a specific reason for each rejection) rather than an all-or-nothing outcome for the whole batch. One invalid record in a batch of many valid ones never causes the valid records to be rejected, and no record's result depends on the presence or outcome of any other record in the same batch.
+
+This is deliberately different from the TRACE standard's own registry *anchoring* pipeline (a separate system, described in `trace-standard.txt`), which rejects an entire submitted group if any single signature fails. Lock's ingestion endpoint and the TRACE anchoring pipeline serve different purposes — evidence ingestion for investigation versus append-only public anchoring — and are permitted to have different atomicity requirements. Adopting per-record results at Lock's ingestion layer does not contradict or require changing the TRACE standard's own anchoring semantics.
 
 **Validates: Requirements 1.7**
 
@@ -627,9 +629,14 @@ For every request to a `/api/v1/audit/trace/*` write or read endpoint that lacks
 
 **Validates: Requirements 1.3, 2.7**
 
-### Property 5: Retrieval by any correlation dimension returns exactly the matching records, and absence never blocks lookup by identity
+### Property 5: Direct-membership and graph-traversal retrieval are each well-defined and correctly scoped to their endpoint
 
-For every optional correlation dimension `d` in `{session_id, workload_id, transaction_id/operation_id, capability_id, jti}` and every value `v` of `d`, retrieving by `v` returns exactly the set of records and executions that carry `v` for dimension `d` — no more, no fewer. For every record lacking a value for `d`, the absence of `d` never prevents that record from being retrieved by `record_id` or by `trace_execution_id`.
+Two retrieval modes exist and must not be conflated:
+
+- **Direct-membership retrieval**: querying by a dimension value `v` returns exactly the set of records/executions that directly carry `v` on the record/execution itself (e.g. a record whose own `tokens[]` entry has `jti = v`) — no more, no fewer.
+- **Graph-traversal retrieval**: querying by `v` additionally includes records/executions reachable from a directly-matching record via `parent_record_ids`/evidence-graph edges (e.g. a record with no `tokens[]` entry for `v`, but causally linked via `parent_record_ids` to one that does).
+
+For every optional correlation dimension `d` in `{session_id, workload_id, transaction_id/operation_id, capability_id, jti}` and every value `v` of `d`: the primary `GET /api/v1/audit/trace/executions/{trace_execution_id}` endpoint performs **graph-traversal retrieval** by design, since it returns the whole evidence graph for that execution. The per-dimension endpoints (`sessions`, `workloads`, `transactions`, `capabilities`, `tokens`) perform **direct-membership retrieval** by default, since a caller asking "what carries this session_id" reasonably expects direct membership, not everything reachable by a few hops of causal inference. For every record lacking a value for `d`, the absence of `d` never prevents that record from being retrieved by `record_id` or by `trace_execution_id`.
 
 **Validates: Requirements 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 5.3, 5.4, 5.5, 8.3**
 
@@ -641,13 +648,13 @@ For every TRACE record body, recomputing the canonical (RFC 8785/JCS) bytes and 
 
 ### Property 7: Re-verification is deterministic
 
-For every previously accepted TRACE record, re-verifying it against its stored bytes and the producer key that was active at its `signed_at` always reproduces the same verification result that was recorded at ingestion time.
+For every previously accepted TRACE record, re-verifying it against its stored bytes and the producer key identified by its declared `kid` always reproduces the same verification result that was recorded at ingestion time.
 
 **Validates: Requirements 3.7**
 
-### Property 8: Key selection respects `active_since` relative to signing time
+### Property 8: Key selection is by declared `kid`, and historical verification results are immune to later revocation
 
-For every producer with multiple registered keys, verifying a record signed at time `t` always selects the key whose `active_since` places it as the key in effect at `t`, regardless of how many other keys are registered for that producer or the order in which they were registered.
+For every record declaring a `kid`, verification always selects the exact key identified by that `kid` from the Producer Key Registry, regardless of how many other keys are registered for that producer or how their `active_since`/`valid_from`/`valid_until` windows overlap with one another. For every previously-accepted record, re-verifying it later always uses the same key (identified by its `kid`/thumbprint) that was valid at original ingestion time, and a subsequent revocation (`revoked_at`) of that key does not change the previously-recorded verification result — a key revoked today never retroactively flips yesterday's valid verification to invalid.
 
 **Validates: Requirements 4.3**
 
@@ -657,21 +664,23 @@ For every producer key rotation, an `IDENTITY_ROTATED` lifecycle event is create
 
 **Validates: Requirements 4.5**
 
-### Property 10: Execution correlation is complete and independent of optional dimensions
+### Property 10: Execution correlation is complete, and unattributed evidence is correlated later with distinct provenance
 
-For every verified TRACE record that carries a `trace_execution_id`, the record is attached to exactly one execution node — the one identified by that `trace_execution_id`, created on first reference if necessary. For every verified TRACE record that lacks a `trace_execution_id`, the record is rejected and not stored. This holds regardless of whether any optional dimension (`session_id`, `workload_id`, `workload_instance_id`, `operation_id`/`transaction_id`, `capability_id`, `jti`) is present — a record with none of them set is correlated exactly as completely as one with all of them set.
+For every verified TRACE record that carries a `trace_execution_id`, the record is attached to exactly one execution node — the one identified by that `trace_execution_id`, created on first reference if necessary — with `lock_resolved` provenance. For every verified TRACE record that lacks a `trace_execution_id`, the record is still accepted and stored as unattributed evidence, flagged `unattributed_flag` in its `ingestion` metadata. Once such a record is correlated later (via a backfilled `trace_execution_id` supplied by the producer or an operator), it is attached to exactly one execution node, tagged with `lock_inferred` provenance rather than `lock_resolved`. This holds regardless of whether any optional dimension (`session_id`, `workload_id`, `workload_instance_id`, `operation_id`/`transaction_id`, `capability_id`, `jti`) is present — a record with none of them set is correlated exactly as completely as one with all of them set.
 
 **Validates: Requirements 5.1, 5.2, 5.5, 6.1**
 
-### Property 11: The execution hierarchy is an acyclic forest, correctly linked by delegation and rollover
+### Property 11: The execution hierarchy is an acyclic forest, correctly linked by delegation, and epoch rollover never fragments an execution's identity
 
-For every set of executions and their `parent_execution_id` links, following `parent_execution_id` references from any execution never revisits that execution, so the set forms a forest rooted at executions with no parent. For every `DELEGATION_CREATED` record, the named child execution's `parent_execution_id` is set to the parent's `trace_execution_id`. For every epoch rollover, the new execution's `parent_execution_id` is set to the prior execution's `trace_execution_id`. Any attempted assignment that would introduce a cycle is rejected.
+For every set of executions and their `parent_execution_id` links, following `parent_execution_id` references from any execution never revisits that execution, so the set forms a forest rooted at executions with no parent. For every `DELEGATION_CREATED` record, the named child execution's `parent_execution_id` is set to the parent's `trace_execution_id`. Any attempted assignment that would introduce a cycle in the `parent_execution_id` graph is rejected.
+
+Separately, for every epoch rollover, the new epoch retains the **same** `trace_execution_id` as the epoch it rolled over from, and its `previous_epoch_id` is set to the prior epoch's `execution_epoch_id` — rollover never creates a new execution, never sets `parent_execution_id`, and never mints a new `trace_execution_id`. Following `previous_epoch_id` references from any epoch never revisits that epoch, so the epoch chain for a given `trace_execution_id` is also acyclic. Any attempted assignment that would introduce a cycle in either the `parent_execution_id` graph or a `previous_epoch_id` chain is rejected.
 
 **Validates: Requirements 6.2, 6.3, 6.4, 14.2, 14.3**
 
-### Property 12: Asserted causal edges are preserved
+### Property 12: Asserted causal edges are preserved together with their relationship type
 
-For every pair of records where a producer asserts a causal relationship via `caused_by_record_id` or `parent_record_ids`, that edge is stored and is retrievable alongside either record.
+For every pair of records where a producer asserts a causal relationship via `parent_record_ids`, that edge — together with its `relationship_type` (e.g. `issued_token`, `delegated_to`, `triggered`, `authorized`, `produced_effect`) — is stored and is retrievable alongside either record.
 
 **Validates: Requirements 5.6**
 
@@ -699,19 +708,25 @@ For every pair of differing record bodies that share the same `(producer_id, pro
 
 **Validates: Requirements 11.1, 11.2**
 
-### Property 17: Coverage gaps are flagged, never silently dropped or closed
+### Property 17: Equivocation is surfaced in the acceptance response itself, not only on later retrieval
+
+For every record accepted where an equivocation is detected against an existing record at the same `(producer_id, producer_instance_id, sequence_number)` position, the HTTP 202 response body for that submission includes an explicit, machine-readable warning/flag identifying the equivocation, distinguishable from the response to a cleanly-accepted record carrying no flags. A producer must be able to tell, from the acceptance response alone, that Lock detected a fork in its own producer chain, without needing a separate out-of-band retrieval call to discover it.
+
+**Validates: Requirements 11.1, 11.2**
+
+### Property 18: Coverage gaps are flagged, never silently dropped or closed
 
 For every accepted record whose `sequence_number` does not immediately follow the last accepted `sequence_number` on its `(producer_id, producer_instance_id)` chain, the gap is flagged on that chain, the record is still stored and linked into the evidence graph, and the flag persists across subsequent unrelated submissions until the missing sequence numbers actually arrive.
 
 **Validates: Requirements 12.1, 12.2**
 
-### Property 18: Late arrival is flagged but never causes rejection on that basis alone
+### Property 19: Late arrival is flagged but never causes rejection on that basis alone
 
 For every accepted record whose `received_at` exceeds the configured lateness threshold relative to its `event_time`/`signed_at`, the record is marked late and still accepted with HTTP 202, regardless of how large the lateness duration is.
 
 **Validates: Requirements 13.1, 13.2**
 
-### Property 19: Producer identity separation from transport authorization
+### Property 20: Producer identity separation from transport authorization
 
 For every record submitted with a valid OAuth token but a signature that does not match the record's declared `producer_id`, or that otherwise fails verification, the record is rejected regardless of the OAuth token's validity.
 
@@ -731,11 +746,17 @@ For every record submitted with a valid OAuth token but a signature that does no
 **Response**: `400 Bad Request`, or — per configuration — the record is quarantined (stored in an unverified holding area, not linked into the evidence graph, pending manual review) rather than discarded outright; either way it is never treated as accepted. Event is logged at `WARN`/`ERROR` in the existing JWT/config-style status log so repeated failures are visible to operators (mirrors the existing `lock_server_jwt_status.log` pattern).
 **Recovery**: Investigate whether the producer's signing key rotated without the registry being updated, or whether the record was tampered with in transit.
 
-### Missing required correlation identity
+### Missing mandatory identifier (`record_id`)
 
-**Condition**: A verified record carries no `trace_execution_id` at all (every record must belong to some execution; unlike `session_id`, `trace_execution_id` is not optional).
-**Response**: `400 Bad Request` — the record is not stored, since it cannot be placed in the evidence graph.
-**Recovery**: Producer-side defect in execution-context propagation; the producer should attach the execution's `trace_execution_id` (from token claims, Cedarling context, OTel baggage, or workload-local context) before resubmitting.
+**Condition**: A verified record has no `record_id` in its assertion body.
+**Response**: `400 Bad Request` — the record is not stored, since `record_id` is required for the physical storage key `(tenant_id, producer_id, record_id)` and, per the TRACE standard, is always producer-supplied inside the signed body rather than derivable by Lock.
+**Recovery**: Producer-side defect; the producer must include a `record_id` inside the signed assertion body before resubmitting. This is unrelated to `trace_execution_id` — see "Unattributed evidence" below.
+
+### Unattributed evidence (missing `trace_execution_id`)
+
+**Condition**: A verified record has a `record_id` but no `trace_execution_id`.
+**Response**: `202 Accepted` — the record is stored and flagged `unattributed_flag` in its `ingestion` metadata rather than rejected, since some events (e.g. early-stage authentication/FIDO ceremonies) legitimately occur before any execution context exists.
+**Recovery**: None required for acceptance; the record is correlated into an execution later once a `trace_execution_id` becomes available (via backfill from the producer or an operator), at which point the correlation is recorded with `lock_inferred` provenance.
 
 ### Idempotent replay
 
@@ -746,8 +767,14 @@ For every record submitted with a valid OAuth token but a signature that does no
 ### Equivocation
 
 **Condition**: A record arrives whose `(producer_id, producer_instance_id, sequence_number)` matches an already-accepted record, but whose content differs (the same producer instance appears to have signed two different records at the same position in its own chain).
-**Response**: `202 Accepted` for the new record (it is independently verified and stored), but both records are flagged as an **equivocation** on that producer chain, and the flag is surfaced on retrieval and in operator-facing logs at `WARN` or higher.
+**Response**: `202 Accepted` for the new record (it is independently verified and stored), but the `202 Accepted` response body itself includes an explicit, machine-readable equivocation warning/flag (see Property 16a) — not merely an internal flag surfaced only on later retrieval — and both records are flagged as an **equivocation** on that producer chain, surfaced on every subsequent retrieval and in operator-facing logs at `WARN` or higher.
 **Recovery**: Operator investigates whether the producer instance was compromised, forked, or misconfigured (e.g. two processes sharing one signing key and one sequence counter).
+
+### Bulk submission with mixed valid and invalid records
+
+**Condition**: A `/trace/bulk` submission contains a mix of valid and invalid records.
+**Response**: The batch as a whole is accepted for processing, with a per-record result array in the response body — each record's own accept/reject outcome and, for rejections, its own specific reason — rather than rejecting the entire batch for one bad record (see Property 3).
+**Recovery**: Producer resubmits only the rejected records after fixing the reported issue; accepted records in the same batch need not be resubmitted.
 
 ### Coverage gap
 
@@ -771,12 +798,14 @@ For every record submitted with a valid OAuth token but a signature that does no
 
 ### Unit Testing Approach
 - TRACE Verification Service: valid signature accepted; tampered body rejected; unknown producer rejected; wrong-key-for-producer rejected; ASCII and non-ASCII body canonicalization parity (the TRACE standard's own history includes a canonicalization defect class worth guarding against explicitly); `record_id` computation is deterministic given the same signed bytes.
-- Execution Correlation Service: correct execution-node creation and record attachment via `trace_execution_id`; correct parent/child linkage via `parent_execution_id` with cycle rejection; correct indexing of optional dimensions (`session_id`, `workload_id`, `operation_id`/`transaction_id`, `capability_id`, `jti`) without requiring any of them; correct idempotent-replay detection; correct equivocation flagging; correct coverage-gap flagging; correct lateness flagging under a configurable policy.
+- Execution Correlation Service: correct execution-node creation and record attachment via `trace_execution_id`; correct parent/child linkage via `parent_execution_id` with cycle rejection; correct indexing of optional dimensions (`session_id`, `workload_id`, `operation_id`/`transaction_id`, `capability_id`, `jti`) without requiring any of them; correct idempotent-replay detection; correct equivocation flagging; correct coverage-gap flagging; correct lateness flagging under a configurable policy; correct **unattributed-evidence** acceptance and `unattributed_flag` tagging for records lacking `trace_execution_id`, followed by correct later correlation once a `trace_execution_id` is backfilled, tagged with `lock_inferred` provenance (as distinct from the `lock_resolved` provenance used for records directly carrying `trace_execution_id` at ingestion); correct **epoch-rollover** linkage via `previous_epoch_id` under the same `trace_execution_id` — asserting rollover never sets `parent_execution_id` and never mints a new `trace_execution_id`.
 
 ### Property-Based Testing Approach
-- Generate randomized valid TRACE record bodies (varying producer type, optional-field presence including all-absent, Unicode content) and assert: sign-then-verify round-trips always succeed; any single-bit mutation of the signed body always fails verification; batches with exactly one mutated record are always rejected in full; resubmitting an accepted record's exact bytes is always accepted as an idempotent replay and never duplicates storage.
+- Generate randomized valid TRACE record bodies (varying producer type, optional-field presence including all-absent, Unicode content) and assert: sign-then-verify round-trips always succeed; any single-bit mutation of the signed body always fails verification; resubmitting an accepted record's exact bytes is always accepted as an idempotent replay and never duplicates storage.
 - Generate randomized execution hierarchies (random `parent_execution_id` graphs, including attempts to introduce a cycle) and assert: valid forests are always accepted; any attempted cycle is always rejected; a record's `trace_execution_id` always resolves to exactly one execution node.
-- Generate randomized producer-chain submission orders (including reordering, duplication, and induced gaps across multiple simulated producer instances) and assert: each producer's own hash chain is always internally consistent for accepted entries; Lock's receipt ledger is always internally consistent independent of producer order; gaps are always flagged, never silently dropped or silently closed; equivocating records are always flagged, never silently overwritten.
+- Generate randomized producer-chain submission orders (including reordering, duplication, and induced gaps across multiple simulated producer instances) and assert: each producer's own hash chain is always internally consistent for accepted entries; Lock's receipt ledger is always internally consistent independent of producer order; gaps are always flagged, never silently dropped or silently closed; equivocating records are always flagged, never silently overwritten, and the flag is present in the acceptance response itself.
+- Generate randomized `/trace/bulk` batches with a random subset of records mutated to be invalid (bad signature, missing `record_id`, disallowed algorithm) and assert: every valid record's accept result is independent of the presence, absence, or position of any invalid record elsewhere in the same batch, and every invalid record is rejected with its own specific reason regardless of how many valid records surround it.
+- Generate randomized sets of registered producer keys with overlapping `valid_from`/`valid_until`/`active_since` windows for the same producer, and randomized records each declaring one specific `kid` among them, and assert: the key selected during verification always matches the record's declared `kid` exactly, never a key inferred purely from comparing `signed_at` against `active_since`/`valid_from`/`valid_until`, even when multiple keys' windows overlap the record's `signed_at`.
 
 **Property Test Library**: Suggested `jqwik` or plain JUnit-based generators for the Java codebase (matching the existing `lock-server` test stack, e.g. `CedarlingProtectionServiceTest`, `AuditServiceTest`).
 
@@ -785,12 +814,14 @@ For every record submitted with a valid OAuth token but a signature that does no
 - Delegation test: a simulated agent execution emits a `DELEGATION_CREATED` record and a child execution submits records under the resulting `trace_execution_id`; the test asserts the parent execution's retrieval includes the child as a linked execution.
 - Sessionless workload test: a simulated Cedarling-only execution (no Auth Server or FIDO Server involvement, `session_id` absent throughout) submits a full record stream; the test asserts full retrieval via `trace_execution_id`, `workload_id`, and `capability_id` with no degradation relative to a session-bearing execution.
 - OAuth-scope enforcement test: submissions without `trace.write` scope, and retrievals without `trace.readonly` scope, are rejected by the existing authorization filter before ever reaching the Verification Service or Execution Correlation Service.
+- Token Enrichment Resolver test: submit records referencing tokens via `tokens[]`, and assert `token_enrichment` is resolved as a separate Lock-managed record (not written back into the signed `assertion`), that `claims_at_decision` matches what was in the signed record while `current_token_state` is independently resolved, and that retrieving the `token_enrichment` record requires its own enrichment-read scope — a caller holding only `trace.readonly` can retrieve the base record/execution but not the token's enrichment.
 
 ## Security Considerations
 
 - **Two independent trust boundaries**: OAuth token validation (transport-level: is this an authorized *client*?) and TRACE signature verification (content-level: is this record genuinely from the claimed *producer*?) are enforced separately, matching the TRACE standard's own separation of concerns. Neither substitutes for the other — a validly-authenticated OAuth client could still submit a record signed by (or forged as) a different producer, which is exactly what signature verification catches.
-- **Producer key compromise**: key rotation must be supported without a service restart, since a compromised Cedarling, Auth Server, or FIDO Server producer key needs to be revocable quickly; the Producer Key Registry's `active_since` mechanism combined with an explicit revocation list (not yet detailed at this design level) should be addressed during detailed design. A rotation is itself recorded as an `IDENTITY_ROTATED` lifecycle event so investigators can see exactly when a producer's signing identity changed relative to the executions it was attesting.
-- **Evidence-graph traversal as a sensitive operation**: the ability to reconstruct the full evidence graph for a `trace_execution_id`, a `session_id`, or a `workload_id` is itself sensitive — it aggregates identity, authorization-decision, and (when present) human-authentication evidence for a real principal. The `trace.readonly` scope should be tightly restricted for all of the retrieval endpoints (executions, records, sessions, workloads, transactions, capabilities), separately from `trace.write`, and this restriction is not limited to the session-retrieval case the way it was in the earlier session-centric draft.
+- **Producer key compromise**: key rotation must be supported without a service restart, since a compromised Cedarling, Auth Server, or FIDO Server producer key needs to be revocable quickly. The Producer Key Registry's `kid`-based selection, together with its `valid_from`/`valid_until`/`revoked_at`/`revocation_reason` fields (see Component 3 and the Producer Key Record data model), lets an operator revoke a specific compromised key immediately by setting `revoked_at`, without a service restart and without invalidating historical verification results recorded before the revocation (see Property 8). A rotation is itself recorded as an `IDENTITY_ROTATED` lifecycle event so investigators can see exactly when a producer's signing identity changed relative to the executions it was attesting.
+- **Evidence-graph traversal as a sensitive operation**: the ability to reconstruct the full evidence graph for a `trace_execution_id`, a `session_id`, or a `workload_id` is itself sensitive — it aggregates identity, authorization-decision, and (when present) human-authentication evidence for a real principal. The `trace.readonly` scope should be tightly restricted for all of the retrieval endpoints (executions, records, sessions, workloads, transactions, capabilities, tokens), separately from `trace.write`, and this restriction is not limited to the session-retrieval case the way it was in the earlier session-centric draft. Inferred correlation (`lock_inferred` provenance — e.g. backfilled unattributed-evidence attachment) must be visibly distinguished from producer-asserted evidence in any investigative or compliance use of the evidence graph; presenting an inference with the same weight as a signed assertion would overstate what Lock can actually prove.
+- **Token claims confidentiality**: full token claims retained in `token_enrichment` may include PII, group memberships, entitlements, or other regulated data; retained claims are subject to an explicit allowlist, encrypted at rest, and gated by a read-authorization scope distinct from `trace.readonly` (per Component 6), since the ability to read TRACE evidence and the ability to read a token's resolved claims are different sensitivity levels and must not share one scope.
 - **Workload identity and B2B delegation**: because `workload_id`/`workload_instance_id` generalize identity beyond a human-OP-session model, the design must not assume every principal has an Auth Server session to anchor to; hardware-attested workload identity (SPIFFE/SVID-style, per `beacon-strategy.txt`) and delegated B2B agent identity are first-class inputs to the Execution Correlation Service, not a fallback path.
 - **Non-repudiation vs. completeness**: per the TRACE standard's own stated limitation, a verified signature proves a record existed in that form at that time — it does not prove every relevant event was captured, nor that an authorized action's effects matched what was authorized. This design should not be presented as a compliance certification on its own.
 - **Idempotency as a security property, not just a convenience**: accepting an exact-byte replay of an already-accepted record as an idempotent success (rather than an error) is deliberate — it removes the incentive for a producer to avoid retrying on timeout, which would otherwise risk silent evidence loss. Equivocation detection (same producer sequence position, different content) is the control that actually matters for detecting a compromised or misbehaving producer instance; a plain staleness/replay rejection on timestamps alone would not catch it.
@@ -799,7 +830,7 @@ For every record submitted with a valid OAuth token but a signature that does no
 
 - **Existing Lock Server audit subsystem**: `AuditRestWebService`, `AuditService`, `AuditForwarderService`, and the file/RDBMS audit storage backends are extended, not replaced.
 - **Existing OAuth/Cedarling protection layer**: `AuthorizationProcessingFilter`, `CedarlingAuthorizationProcessingFilter`, and the embedded `CedarlingProtectionService` continue to gate all new endpoints; new scopes (`lock/trace.write`, `lock/trace.readonly`) are added alongside the existing `log.write`/`health.write`/`telemetry.write` scopes.
-- **Cryptographic primitives**: Ed25519 signing/verification and RFC 8785 (JCS) canonicalization, matching the TRACE standard's reference implementation (`trace-verify`) exactly, so records verified independently against the public TRACE tooling and records verified by Lock Server agree.
+- **Cryptographic primitives**: Ed25519 signing/verification and RFC 8785 (JCS) canonicalization, matching the TRACE standard's reference implementation (`trace-verify`) exactly, so records verified independently against the public TRACE tooling and records verified by Lock Server agree. Key selection during verification depends on the record's declared `kid` matching an entry in the Producer Key Registry, not solely on timestamp comparison against `active_since`/`valid_from`/`valid_until`.
 - **`trace_execution_id` propagation**: requires coordinated support across producers and the surrounding platform — OAuth/OIDC token claims, Cedarling's evaluation context, OpenTelemetry baggage propagation, and workload-local execution context — so that one execution's `trace_execution_id` survives every hop (including delegation to a child execution) rather than being reconstructed after the fact from timestamps or session heuristics.
 - **Workload identity infrastructure**: `workload_id`/`workload_instance_id` are most directly populated from SPIFFE/SVID-style hardware-attested identity where available (per `beacon-strategy.txt` and the existing `spiffe_id` fields already present in Cedarling's context and the Jans Auth Server's SPIFFE-based client authentication), but the schema does not require SPIFFE specifically — any stable workload identifier and any attested-instance identifier satisfy the model.
 - **Jans Auth Server**: must be extended to act as a TRACE producer (new responsibility — no such capability exists in the reviewed documentation today), to expose the session identifier it already maintains (`session_id`/`sid`) as an optional field, and to propagate or mint `trace_execution_id` for the authentication flow it is participating in, most plausibly via an interception script or new core hook.
