@@ -501,6 +501,8 @@ This generalizes beyond a human-OP-session-centric identity model to support har
 | `EXECUTION_CHECKPOINT` | A periodic checkpoint within a long-running execution (used for epoch rollover; see below). |
 | `AUTHORIZATION_DECISION` | A Cedarling policy decision (the existing decision-log case). |
 | `CAPABILITY_INVOKED` | A GovOps-tracked capability was exercised. |
+| `AUTHENTICATION_EVENT` | A human authentication event resolved by the Jans Auth Server. |
+| `FIDO_CEREMONY` | A WebAuthn registration or assertion ceremony resolved by the Jans FIDO Server. |
 | `DELEGATION_CREATED` | An execution spawned a child execution (carries both `trace_execution_id` and the child's new id). |
 | `IDENTITY_ROTATED` | A producer's signing key, or a workload's attested identity, rotated mid-execution. |
 | `POLICY_CHANGED` | The policy bundle/version governing the execution changed. |
@@ -509,6 +511,54 @@ This generalizes beyond a human-OP-session-centric identity model to support har
 | `EXECUTION_ABANDONED` | The execution ended without completing normally (crash, timeout, operator termination). |
 
 Executions roll over into a new `execution_epoch_id` under the same `trace_execution_id` at a configurable **epoch boundary** — a time window, a runtime restart, or an explicit business boundary — rather than growing without bound. A policy-version change or an identity rotation mid-execution does **not** trigger epoch rollover and does **not** mint a new `trace_execution_id` or a new epoch on its own; it is instead recorded as its own lifecycle event (`POLICY_CHANGED` or `IDENTITY_ROTATED`) attached to the execution's current epoch, so that one real business execution is never fragmented across identities just because its policy or signing identity changed mid-flight. This matters because a long-running agent may never produce a clean "session end" analogous to a human logout; epoch rollover gives operators a way to bound the size of any one execution's evidence graph regardless of principal type.
+
+### Event-Kind-Specific Schemas
+
+The TRACE Record example under Token Modeling shows the common envelope every `event_kind` shares (`producer`, `record_id`, the `trace` block's identity/correlation fields, `producer_chain`, `parent_record_ids`, `signature`). The `trace.event` object's own required shape, however, is not the same across every `event_kind` — a Cedarling policy decision and a FIDO ceremony resolution are evidencing fundamentally different things, and a schema that accepts either shape for every `event_kind` cannot catch a producer that, say, submits an `AUTHORIZATION_DECISION` with no policy context, or a `FIDO_CEREMONY` with no authenticator outcome. `event_kind` therefore acts as a discriminator selecting which `trace.event` shape is required, mirroring a discriminated-union/`oneOf` pattern in the OpenAPI schema (keyed on `trace.event_kind`) rather than one large shape with every field optional.
+
+**`AUTHORIZATION_DECISION`** (Cedarling policy decision) — `trace.event` requires:
+
+| Field | Requirement |
+|---|---|
+| `outcome` | Required. `ALLOW` or `DENY`. |
+| `capability_ids[]` | Required, at least one entry, each `{capability_id, outcome}` — a decision that authorizes nothing is not a decision Cedarling would produce; if the record is instead reporting that no capability was authorized, `capability_ids[]` still carries the attempted capability with `outcome: "DENY"`. |
+| `tokens[]` | Optional (per Token Modeling) — a decision may or may not involve tokens. |
+| `trace.policy` | Required (`policy_store_id`, `policy_store_version`, `policy_language`, `policy_language_version`, `bundle_hash`) — an authorization decision without policy context cannot be attributed to the policy version that produced it. |
+| `trace.runtime` | Required (`pdp_id`) — identifies which PDP instance evaluated the decision. |
+
+**`CAPABILITY_INVOKED`** (a GovOps-tracked capability was exercised, distinct from the authorization decision that permitted it) — `trace.event` requires:
+
+| Field | Requirement |
+|---|---|
+| `capability_ids[]` | Required, at least one entry — the capability/capabilities actually invoked. |
+| `outcome` | Required. The invocation's own outcome (`SUCCESS`/`FAILURE`), distinct from the `AUTHORIZATION_DECISION`'s `ALLOW`/`DENY` — a capability can be authorized (`ALLOW`) and still fail at invocation time. |
+| `trace.policy` | Optional — a `CAPABILITY_INVOKED` record may reference the authorizing decision via `parent_record_ids` (`relationship_type: "authorized"`) rather than repeating policy context. |
+
+**`AUTHENTICATION_EVENT`** (Jans Auth Server human authentication) — `trace.event` requires:
+
+| Field | Requirement |
+|---|---|
+| `outcome` | Required. `SUCCESS` or `FAILURE`. |
+| `auth_method` | Required. The authentication method/mechanism used (e.g. `password`, `otp`, `passkey`, `social`). |
+| `acr` | Optional. The achieved Authentication Context Class Reference, when the Auth Server's flow produces one. |
+| `amr[]` | Optional. The Authentication Methods References actually satisfied. |
+| `trace.session_id` | Required (non-null) — an `AUTHENTICATION_EVENT` is definitionally about a human authentication session; unlike the general schema where `session_id` is optional, it is mandatory specifically for this `event_kind`. |
+| `capability_ids[]`, `trace.policy` | Not applicable to this `event_kind`; a schema instance MUST NOT populate them (see Property 23). |
+
+**`FIDO_CEREMONY`** (Jans FIDO Server WebAuthn ceremony) — `trace.event` requires:
+
+| Field | Requirement |
+|---|---|
+| `ceremony_type` | Required. `REGISTRATION` or `ASSERTION`. |
+| `ceremony_outcome` | Required. `SUCCESS`, `FAILURE`, or `ABANDONED` — distinct from the generic `outcome` field used by other event kinds, since a FIDO ceremony has a third terminal state (`ABANDONED`, e.g. the user closed the browser mid-ceremony) that a binary `outcome` cannot represent. |
+| `authenticator_attachment` | Optional. `platform` or `cross-platform`, when the ceremony reports it. |
+| `credential_id_hash` | Optional. A hash of the WebAuthn credential ID involved, when the producer chooses to include it (raw credential IDs are not required and may be sensitive). |
+| `trace.session_id` | Required (non-null), for the same reason as `AUTHENTICATION_EVENT`. |
+| `capability_ids[]`, `trace.policy` | Not applicable; MUST NOT be populated. |
+
+**Lifecycle/checkpoint event kinds** (`EXECUTION_STARTED`, `EXECUTION_CHECKPOINT`, `DELEGATION_CREATED`, `IDENTITY_ROTATED`, `POLICY_CHANGED`, `EXECUTION_SUSPENDED`, `EXECUTION_COMPLETED`, `EXECUTION_ABANDONED`) carry structural metadata rather than a decision/ceremony outcome, and do not require `outcome`, `capability_ids[]`, `tokens[]`, or `trace.policy`; each instead requires the fields already described for it under Lifecycle and Checkpoint Event Kinds and the Execution Hierarchy Example above (e.g. `DELEGATION_CREATED` requires the child's `trace_execution_id`; `IDENTITY_ROTATED` requires identifying which identity rotated).
+
+This discriminated-schema approach also bounds the operational-limits table above per `event_kind` rather than uniformly: the `tokens[]`/`capability_ids[]` maximums in Operational Limits apply to event kinds that use those fields at all, and are simply inapplicable (not merely zero) to event kinds like `FIDO_CEREMONY` that do not carry them.
 
 ### Producer Chain vs. Lock Receipt Ledger
 
@@ -665,6 +715,32 @@ Lock persists every accepted TRACE record as three clearly separated parts rathe
 
 `received_at`, `receipt_sequence`, and `prev_receipt_hash` **cannot** be part of the producer-signed `assertion`, because none of them exists until Lock actually receives the record — they belong only in `ingestion`, computed after the fact, and are never covered by the producer's signature.
 
+### Operational Limits
+
+A schema that permits unbounded arrays, unbounded graph traversal, or unbounded result sets is not fully specified — without explicit bounds, a single malicious or malfunctioning producer, or a single broad retrieval query, can degrade Lock Server for every tenant. The following limits are part of this design, not left to implementation discretion, though each is deployment-configurable within the stated defaults:
+
+**Submission-side array bounds** (enforced by the TRACE Verification Service at schema-validation time, before correlation — see Component 2):
+
+| Field | Default maximum | Rejection behavior when exceeded |
+|---|---|---|
+| `tokens[]` entries per record | 32 | `400 Bad Request`; record not stored |
+| `token_claims[]` entries per record | 32 (matching `tokens[]`) | `400 Bad Request`; record not stored |
+| `capability_ids[]` entries per record | 128 | `400 Bad Request`; record not stored |
+| `operation_ids[]` entries per record | 64 | `400 Bad Request`; record not stored |
+| `parent_record_ids[]` entries per record | 64 | `400 Bad Request`; record not stored |
+| `derived_from[]` entries per `token_enrichment` entry | 16 | `400 Bad Request` on the enrichment resolution step |
+| Total assertion body size | 256 KiB | `400 Bad Request`; record not stored |
+
+These bounds apply to the signed assertion body itself, so a producer that needs more than one entry of a given kind for a single decision (e.g. a batch authorization spanning many capabilities) either splits the decision across multiple records linked by `parent_record_ids`, or a deployment raises the configured maximum — Lock does not silently truncate an oversized array, since silently dropping array entries from a signed body a producer believes it fully asserted would misrepresent what was actually decided.
+
+**Retrieval-side pagination.** Every retrieval endpoint that can return more than one record (`executions`, `sessions`, `workloads`, `transactions`, `capabilities`, `tokens`) is paginated using the same cursor-based pattern already used elsewhere in Lock Server's REST API: a `limit` query parameter (default 50, maximum 500) and an opaque `next_cursor` returned in the response body when more results exist, rather than offset-based paging (which does not hold a stable position under concurrent writes to an append-only evidence graph). `GET /api/v1/audit/trace/records/{record_id}` returns a single record and is not paginated.
+
+**Graph-traversal depth.** `GET /api/v1/audit/trace/executions/{trace_execution_id}` performs graph-traversal retrieval (see Property 5), which is unbounded by definition unless a depth limit is imposed — a sufficiently deep delegation chain or a sufficiently long epoch chain could otherwise force Lock to materialize an unbounded evidence graph in one response. Traversal is bounded by a configurable `max_traversal_depth` (default 25 hops, counting each `parent_execution_id`, `previous_epoch_id`, and `parent_record_ids` edge followed as one hop). A response that hits the depth limit before exhausting the graph includes a `traversal_truncated: true` flag and a `next_cursor`-style continuation token for resuming traversal from the truncation point, rather than silently returning a partial graph indistinguishable from a complete one — an investigator must be able to tell whether they are looking at the whole graph or a bounded slice of it.
+
+**Token enrichment timeouts.** Token enrichment resolution (Component 6) may depend on an external call (e.g. a token-status/introspection lookup) that the producer's own submission does not wait on. A per-resolution timeout (default 5 seconds) bounds how long Lock waits before giving up on a single `current_token_state` resolution attempt; a timed-out resolution does not block or fail the underlying record's acceptance (enrichment is asynchronous and separate from the signed assertion — see Component 6), is retried on a configurable backoff schedule (default: 3 attempts, exponential backoff starting at 10 seconds), and a `token_enrichment` record whose `current_token_state` has never successfully resolved is marked `resolution_status: "pending"` rather than left silently absent, so a caller can distinguish "not yet resolved" from "resolved as empty."
+
+**Retention.** TRACE records, evidence-graph edges, and `token_enrichment` records are subject to a configurable retention period (default 400 days, independently configurable per tenant), after which they are eligible for deletion by a background retention job — mirroring the retention model already used for Lock Server's existing audit data (`AuditService`). A `token_enrichment` record containing retained sensitive claims (see Component 6) MAY be configured with a **shorter** retention period than its associated TRACE record, since minimizing the retained window for PII/entitlement data is a distinct concern from retaining the tamper-evident decision evidence itself; when a `token_enrichment` record's retention expires before its associated TRACE record's, the TRACE record's signed `assertion` (including `tokens[].claims_ref`) is retained and verifiable, but the co-located `claims_at_decision`/`current_token_state` copy is purged, and a subsequent retrieval of that `token_enrichment` record returns `410 Gone` rather than a silently-empty result. Receipt-ledger checkpoints (see Lock Receipt Ledger: Signing, Checkpoints, and Recovery) are retained for the same period as the records they attest to, since a checkpoint that outlives the records it covers is no longer independently verifiable against anything, and a checkpoint that expires before the records it covers would strand those records without ledger-level tamper evidence.
+
 ## Correctness Properties
 
 *A property is a characteristic or behavior that should hold true across all valid executions of a system-essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
@@ -810,6 +886,12 @@ For every emitted ledger checkpoint `C`, `C`'s signature verifies against the le
 
 **Validates: Requirements 7.5, 7.6, 7.7**
 
+### Property 23: Event-kind-specific schema requirements are enforced, and inapplicable fields are rejected rather than silently accepted
+
+For every TRACE record whose `event_kind` is `AUTHORIZATION_DECISION`, the record is accepted only if `trace.event` carries `outcome`, at least one `capability_ids[]` entry, and a fully-populated `trace.policy` block; a record missing any of these is rejected with a schema-validation failure identifying the missing field. For every TRACE record whose `event_kind` is `AUTHENTICATION_EVENT` or `FIDO_CEREMONY`, the record is accepted only if `trace.session_id` is non-null and the event-kind-specific required fields (`auth_method` for `AUTHENTICATION_EVENT`; `ceremony_type` and `ceremony_outcome` for `FIDO_CEREMONY`) are present, and is rejected if `capability_ids[]` or `trace.policy` is populated, since those fields are not applicable to either event kind. For every `event_kind`, the set of fields `trace.event` is required to carry, and the set it must not carry, is determined solely by that `event_kind`'s own schema — never by which fields happen to be present in the submitted body.
+
+**Validates: Requirements 21.1, 21.2, 21.3, 21.4, 21.5**
+
 ## Error Handling
 
 ### Unknown or untrusted producer
@@ -884,6 +966,24 @@ For every emitted ledger checkpoint `C`, `C`'s signature verifies against the le
 **Response**: Lock does **not** silently accept new submissions into a ledger it cannot confirm is intact. The instance refuses new TRACE submissions (`503 Service Unavailable`, distinct from the transient `500` used for a plain storage-backend outage) until an operator resolves the divergence, and raises an operator-facing integrity alert at `ERROR` level identifying the last-verified checkpoint and the point of divergence.
 **Recovery**: Operator investigates whether the divergence stems from an incomplete write during the crash (recoverable by restoring from the last consistent persisted state before the incomplete write) or a deeper storage corruption; the ledger resumes accepting submissions only once its persisted tail is confirmed consistent with its last valid checkpoint, or a new checkpoint is deliberately re-anchored with the discrepancy documented.
 
+### Array-size limit exceeded
+
+**Condition**: A submitted record's `tokens[]`, `token_claims[]`, `capability_ids[]`, `operation_ids[]`, or `parent_record_ids[]` exceeds the configured maximum (see Operational Limits), or the total assertion body exceeds the configured maximum size.
+**Response**: `400 Bad Request` with a `LockApiError` identifying which array/field exceeded its limit and the configured maximum; the record is not stored, and Lock never silently truncates a signed array to fit.
+**Recovery**: Producer-side: split the decision across multiple records linked by `parent_record_ids`, or the deployment operator raises the configured maximum if the volume is legitimate for that deployment's workload.
+
+### Graph-traversal depth limit reached
+
+**Condition**: A `GET .../executions/{trace_execution_id}` graph-traversal retrieval reaches the configured `max_traversal_depth` before exhausting the reachable evidence graph.
+**Response**: `200 OK` with the partial graph collected so far, `traversal_truncated: true`, and a continuation token for resuming traversal — never a silent partial result presented as complete.
+**Recovery**: Caller resubmits using the continuation token to retrieve the next slice of the graph, repeating until `traversal_truncated` is `false`.
+
+### Event-kind schema mismatch
+
+**Condition**: A submitted record's `trace.event` is missing a field required for its declared `event_kind` (e.g. an `AUTHORIZATION_DECISION` with no `capability_ids[]`), or carries a field not applicable to its declared `event_kind` (e.g. an `AUTHENTICATION_EVENT` with `trace.policy` populated).
+**Response**: `400 Bad Request` with a `LockApiError` identifying the `event_kind`, the specific missing or inapplicable field, and whether the problem is a missing required field or a disallowed field; the record is not stored.
+**Recovery**: Producer-side defect; the producer corrects the `trace.event` shape for the declared `event_kind` and resubmits.
+
 ## Testing Strategy
 
 ### Unit Testing Approach
@@ -891,6 +991,8 @@ For every emitted ledger checkpoint `C`, `C`'s signature verifies against the le
 - Execution Correlation Service: correct execution-node creation and record attachment via `trace_execution_id`; correct parent/child linkage via `parent_execution_id` with cycle rejection; correct indexing of optional dimensions (`session_id`, `workload_id`, `operation_id`/`transaction_id`, `capability_id`, `jti`) without requiring any of them; correct idempotent-replay detection; correct equivocation flagging; correct coverage-gap flagging; correct lateness flagging under a configurable policy; correct **unattributed-evidence** acceptance and `unattributed_flag` tagging for records lacking `trace_execution_id`, followed by correct later correlation once a `trace_execution_id` is backfilled, tagged with `lock_inferred` provenance (as distinct from the `lock_resolved` provenance used for records directly carrying `trace_execution_id` at ingestion); correct **epoch-rollover** linkage via `previous_epoch_id` under the same `trace_execution_id` — asserting rollover never sets `parent_execution_id` and never mints a new `trace_execution_id`.
 - TRACE Ingestion Endpoint (retrieval): scoped `executions`/`sessions` lookups (with `execution_authority`/`session_issuer` supplied) always resolve to exactly the matching composite identity, never a different party's colliding same-bare-ID execution/session; unscoped lookups against a bare ID with more than one composite match return an ambiguity response rather than silently picking one.
 - Lock Receipt Ledger: checkpoint emission at the configured entry-count/time-interval boundary (whichever comes first); checkpoint signature verification against the ledger-signing key identified by its `key_id`; recomputing `ledger_head_hash` from persisted entries between two checkpoints always matches the later checkpoint's signed value; a checkpoint's signed fields never change after emission; a subsequent ledger-signing-key rotation does not invalidate a checkpoint signed before the rotation; simulated crash-and-resume correctly resumes `receipt_sequence`/`prev_receipt_hash` from durable storage rather than an in-memory counter; a deliberately corrupted persisted tail is detected against the last checkpoint on resume and submissions are refused with `503` until resolved.
+- Operational Limits: a record whose `tokens[]`/`token_claims[]`/`capability_ids[]`/`operation_ids[]`/`parent_record_ids[]` exceeds the configured maximum is rejected with `400` and never silently truncated; a record at exactly the configured maximum is accepted; retrieval pagination returns at most `limit` results (default and maximum enforced) with a `next_cursor` when more results exist, and paging via successive cursors never repeats or skips a record under concurrent writes; graph traversal halts at `max_traversal_depth` with `traversal_truncated: true` and a working continuation token; a token-enrichment resolution that exceeds its timeout marks `resolution_status: "pending"` without blocking or failing the underlying record's acceptance, and is retried on the configured backoff schedule; a `token_enrichment` record whose shorter retention period expires before its associated TRACE record's returns `410 Gone` on subsequent retrieval while the TRACE record's own signed `assertion` remains retrievable and verifiable.
+- Event-Kind-Specific Schemas: an `AUTHORIZATION_DECISION` missing `outcome`, `capability_ids[]`, or `trace.policy` is rejected; an `AUTHENTICATION_EVENT`/`FIDO_CEREMONY` missing `trace.session_id` or its own required fields (`auth_method`; `ceremony_type`/`ceremony_outcome`) is rejected; an `AUTHENTICATION_EVENT`/`FIDO_CEREMONY` that populates `capability_ids[]` or `trace.policy` is rejected; each lifecycle/checkpoint `event_kind` accepts only its own previously-defined required fields.
 
 ### Property-Based Testing Approach
 - Generate randomized valid TRACE record bodies (varying producer type, optional-field presence including all-absent, Unicode content) and assert: sign-then-verify round-trips always succeed; any single-bit mutation of the signed body always fails verification; resubmitting an accepted record's exact bytes is always accepted as an idempotent replay and never duplicates storage.
@@ -898,6 +1000,8 @@ For every emitted ledger checkpoint `C`, `C`'s signature verifies against the le
 - Generate randomized producer-chain submission orders (including reordering, duplication, and induced gaps across multiple simulated producer instances) and assert: each producer's own hash chain is always internally consistent for accepted entries; Lock's receipt ledger is always internally consistent independent of producer order; gaps are always flagged, never silently dropped or silently closed; equivocating records are always flagged, never silently overwritten, and the flag is present in the acceptance response itself.
 - Generate randomized `/trace/bulk` batches with a random subset of records mutated to be invalid (bad signature, missing `record_id`, disallowed algorithm) and assert: every valid record's accept result is independent of the presence, absence, or position of any invalid record elsewhere in the same batch, and every invalid record is rejected with its own specific reason regardless of how many valid records surround it.
 - Generate randomized sets of registered producer keys with overlapping `valid_from`/`valid_until`/`active_since` windows for the same producer, and randomized records each declaring one specific `kid` among them, and assert: the key selected during verification always matches the record's declared `kid` exactly, never a key inferred purely from comparing `signed_at` against `active_since`/`valid_from`/`valid_until`, even when multiple keys' windows overlap the record's `signed_at`.
+- Generate randomized `trace.event` bodies for each defined `event_kind`, with a random subset of required fields deliberately omitted and a random subset of inapplicable fields deliberately populated, and assert: every record missing a field required for its declared `event_kind` is always rejected; every record populating a field not applicable to its declared `event_kind` is always rejected; every record satisfying exactly its `event_kind`'s required shape is always accepted, regardless of which other optional fields are present or absent.
+- Generate randomized array sizes for `tokens[]`/`capability_ids[]`/`operation_ids[]`/`parent_record_ids[]` spanning below, at, and above each configured maximum, and assert: every record at or below its maximum is accepted; every record above its maximum is rejected with `400` and never silently truncated to fit.
 
 **Property Test Library**: Suggested `jqwik` or plain JUnit-based generators for the Java codebase (matching the existing `lock-server` test stack, e.g. `CedarlingProtectionServiceTest`, `AuditServiceTest`).
 
