@@ -2,15 +2,72 @@
 
 ## Overview
 
-This design adds a **TRACE record ingestion capability** to the Janssen Lock Server. TRACE (per the `agentrust-io` TRACE proposed standard) is a signed "Trust Record" that captures a tamper-evident snapshot of policy, runtime, and authorization context at a point in time. Today, Lock Server already collects unsigned audit data (`HealthEntry`, `LogEntry`, `TelemetryEntry`) from Cedarling PDP instances over OAuth-protected REST/gRPC endpoints (`/api/v1/audit/*`). This design extends that same audit-collection subsystem with a new record kind — the TRACE record — produced by several distinct sources: remote **Cedarling** instances (policy decisions), the **Jans Auth Server** (human authentication events), the **Jans FIDO Server** (WebAuthn registration/authentication ceremonies), and **enforcement points** — PEPs, agent gateways, and tool gateways — which produce the `CAPABILITY_INVOKED` records that evidence an authorized action actually passing through a control. A key separation this design enforces: the record proving *an action was mediated by enforcement* is produced by the enforcement point, never by the agent whose action was enforced — an agent's own activity log is a self-report, not proof that the action passed through a control.
+This design adds **TRACE evidence collection and verification** to the Janssen Lock Server. TRACE records are signed, immutable statements about security-relevant events such as authentication, authorization decisions, capability invocations, delegation, trust-boundary crossings, and observed runtime effects. Lock verifies these records, preserves their original assertions, and correlates them into an evidence graph organized around a `trace_execution_id`.
 
-**Core responsibility.** Lock accepts and verifies signed TRACE records and correlates them around a `trace_execution_id`, representing a bounded governed execution by a human, agent, service, or workload. Each record has its own immutable `record_id`. Human `session_id`, workload identity, transaction, token, and capability identifiers are optional indexed correlation dimensions. Lock preserves producer-local ordering and maintains a separate tamper-evident ingestion ledger without claiming a single global event order. Internally, Lock persists every accepted record as a four-part envelope — the producer's immutable signed `assertion`, Lock's own `verification` metadata, Lock's own `ingestion` bookkeeping, and Lock's own `settlement` status — rather than a single flat signed blob with loosely attached metadata (see Data Models: Stored Record Envelope).
+The principal architectural goal is to create evidence that can be evaluated by someone outside the producer’s trust boundary. An agent’s memory or application log is useful operational data, but it is still a self-report. TRACE separates the party acting from the parties observing, enforcing, signing, verifying, and storing evidence. Cedarling records authorization decisions; Auth Server and FIDO Server record authentication events; enforcement points such as PEPs, agent gateways, and tool gateways record capability invocations; other trusted producers may record resulting runtime effects.
 
-**Submitted vs. settled.** A producer-signed TRACE record is, on arrival, only a *claim* — Lock has received something a producer signed, nothing more. Lock distinguishes such a **submitted** record from a **settled** one: a record becomes settled only after Lock has run the full set of **per-record** settlement checks (its own signature validity, identity soundness, producer-chain predecessor linkage, key revocation state, and execution binding), and Lock attests that outcome with its own **Lock-signed settlement receipt**. Settlement turns only on the record's *own* soundness; whether the *other* records expected for the execution are present is a separate, execution-level completeness question (see below), so a valid record never stays `submitted` merely because a companion record is missing. This is deliberately stronger than a bare `signature_valid: true`: a valid signature says only that the bytes came unaltered from the claimed producer, whereas settlement is Lock's own signed statement that the record passed every check Lock applies before it treats the record as settled evidence rather than an unverified claim. A record that fails a settlement check is retained but stays in a non-settled state (with the failing check named), so an investigator can always tell settled evidence from a claim Lock has not stood behind.
+### Minimal deployment
 
-A human OP session is not present for every governed execution — a scheduled agent, a long-running autonomous workload, a service account, or a delegated B2B agent may never authenticate a human at all. `trace_execution_id` is the identifier that exists for every governed execution regardless of principal type; `session_id` is one of several optional dimensions attached to an execution when a human authentication context happens to be present.
+A minimal deployment requires:
 
-TRACE records remain evidence of what a signed claim asserted at a point in time — accepting and correlating a record does not, by itself, certify that the underlying human authentication, agent action, or policy decision was correct; it certifies that the record was produced by a trusted key, has not been altered since signing, and occupies a verifiable position in its producer's chain and in Lock's own ingestion ledger.
+* Producers that generate and sign TRACE records.
+* A registered signing key and stable identity for each producer.
+* A unique `record_id` and a `trace_execution_id` when one is available.
+* Producer-local sequencing and predecessor hashes.
+* Lock endpoints that authenticate submissions and verify signatures.
+* Immutable storage of the signed assertion.
+* Correlation and retrieval by execution, record, producer, capability, workload, session, transaction, and token.
+* A separate Lock receipt ledger showing when records were accepted.
+
+This minimum provides attributable, tamper-evident evidence. It can show what a producer asserted, verify that the assertion has not changed, identify where it belongs in that producer’s sequence, and correlate evidence from multiple producers around the same governed execution.
+
+A valid signature is necessary, but it is not the same as complete or trustworthy evidence. It proves that a registered producer signed specific bytes. It does not prove that the producer observed the event independently, that every expected record was produced, that a delegated agent stayed within its authority, or that the recorded action caused the claimed runtime effect.
+
+### Submitted, settled, and complete
+
+Lock therefore distinguishes three questions:
+
+1. **Was the record submitted and signed by the claimed producer?**
+2. **Did the individual record pass Lock’s settlement checks?**
+3. **Is the execution’s overall evidence complete under the applicable profile?**
+
+A record becomes **settled** only after its own signature, identity, predecessor linkage, revocation state, and execution binding pass validation. Lock issues an immutable, signed settlement assessment for that record. Execution completeness is evaluated separately. A settled authorization record does not become unsettled merely because an expected capability-invocation or runtime-effect record is missing.
+
+Completeness is always relative to a versioned expectation profile and a point in time. Lock may report an execution as `complete`, `expected_evidence_missing`, or `not_evaluated`. Late evidence can improve a later completeness assessment, but it never causes Lock to rewrite an earlier assessment or modify the original producer assertions.
+
+### Full-assurance deployment
+
+Deployments may add stronger features according to their risk and assurance requirements:
+
+* Enforcement-point evidence proving that an authorized action passed through a control.
+* Operation-binding commitments connecting the exact request, decision, invocation, and result without storing sensitive payloads.
+* Token claims, validation results, and revocation freshness captured at decision time.
+* Lock-managed token enrichment showing the token’s later or current state.
+* Evidence-origin classification and Lock-assigned trust assessments.
+* Expected-evidence profiles for important capabilities.
+* Delegation validation proving that child authority did not expand beyond parent authority.
+* Explicit trust-boundary crossing records with accepted checkpoints and assurance boundaries.
+* Producer lineage checkpoints and full-history validation for collusion-resistant assurance.
+* Signed Lock receipt checkpoints and optional external anchoring.
+* Durable producer outboxes, disconnected candidate evidence, crash-gap disclosure, and late-arrival handling.
+* Portable Evidence Packs that can be verified offline without access to the running Lock Server.
+
+Used together, these features allow an investigator to trace a runtime effect backward through the capability invocation, authorization decision, tokens, authentication context, delegation history, and originating execution. They also expose what is missing, which trust assumptions remain, how much lineage was validated, and where responsibility moved between trust domains.
+
+### Independent evidence, not global truth
+
+Lock preserves several different forms of ordering and assurance without conflating them. Producer chains describe each producer’s local sequence. The Lock receipt ledger describes ingestion order. Causal edges describe asserted relationships between records. None establishes a single global event order across independent systems.
+
+Likewise, a Lock receipt checkpoint proves what Lock received; it does not prove that a producer supplied its complete history. Producer-lineage completeness requires full history or a separately authenticated lineage checkpoint. Trust and completeness are explicit properties of the applicable validation profile, not conclusions inferred from the presence of one valid record.
+
+TRACE also does not guarantee that every real-world action was observed or that every producer told the truth. Its purpose is narrower and more defensible: make assertions attributable, tampering detectable, omissions visible where expectations exist, correlations inspectable, and assurance claims independently verifiable.
+
+### Scope and adoption
+
+The architecture is intentionally incremental. An implementation can begin with signed ingestion, immutable storage, execution correlation, and basic retrieval. Higher-assurance capabilities can be introduced through profiles without changing the core signed-record model.
+
+This design extends Lock Server’s existing audit subsystem; it does not require every deployment to implement every advanced feature immediately. The common foundation is the immutable producer assertion, the separation of producer evidence from Lock-derived assessments, and the ability to explain exactly what was verified, what was not verified, and what evidence may be missing.
+
 
 ## Architecture
 
