@@ -2,7 +2,7 @@
 
 ## Overview
 
-This design adds a **TRACE record ingestion capability** to the Janssen Lock Server. TRACE (per the `agentrust-io` TRACE proposed standard) is a signed "Trust Record" that captures a tamper-evident snapshot of policy, runtime, and authorization context at a point in time. Today, Lock Server already collects unsigned audit data (`HealthEntry`, `LogEntry`, `TelemetryEntry`) from Cedarling PDP instances over OAuth-protected REST/gRPC endpoints (`/api/v1/audit/*`). This design extends that same audit-collection subsystem with a new record kind — the TRACE record — produced by three distinct sources: remote **Cedarling** instances (policy decisions), the **Jans Auth Server** (human authentication events), and the **Jans FIDO Server** (WebAuthn registration/authentication ceremonies).
+This design adds a **TRACE record ingestion capability** to the Janssen Lock Server. TRACE (per the `agentrust-io` TRACE proposed standard) is a signed "Trust Record" that captures a tamper-evident snapshot of policy, runtime, and authorization context at a point in time. Today, Lock Server already collects unsigned audit data (`HealthEntry`, `LogEntry`, `TelemetryEntry`) from Cedarling PDP instances over OAuth-protected REST/gRPC endpoints (`/api/v1/audit/*`). This design extends that same audit-collection subsystem with a new record kind — the TRACE record — produced by several distinct sources: remote **Cedarling** instances (policy decisions), the **Jans Auth Server** (human authentication events), the **Jans FIDO Server** (WebAuthn registration/authentication ceremonies), and **enforcement points** — PEPs, agent gateways, and tool gateways — which produce the `CAPABILITY_INVOKED` records that evidence an authorized action actually passing through a control. A key separation this design enforces: the record proving *an action was mediated by enforcement* is produced by the enforcement point, never by the agent whose action was enforced — an agent's own activity log is a self-report, not proof that the action passed through a control.
 
 **Core responsibility.** Lock accepts and verifies signed TRACE records and correlates them around a `trace_execution_id`, representing a bounded governed execution by a human, agent, service, or workload. Each record has its own immutable `record_id`. Human `session_id`, workload identity, transaction, token, and capability identifiers are optional indexed correlation dimensions. Lock preserves producer-local ordering and maintains a separate tamper-evident ingestion ledger without claiming a single global event order. Internally, Lock persists every accepted record as a three-part envelope — the producer's immutable signed `assertion`, Lock's own `verification` metadata, and Lock's own `ingestion` bookkeeping — rather than a single flat signed blob with loosely attached metadata (see Data Models: Stored Record Envelope).
 
@@ -27,6 +27,10 @@ graph TB
         CLN["Cedarling Instance N"]
     end
 
+    subgraph "Enforcement Points"
+        PEP["PEP / Agent Gateway / Tool Gateway<br/>produces CAPABILITY_INVOKED"]
+    end
+
     subgraph "Lock Server"
         EP["TRACE Ingestion Endpoint<br/>/api/v1/audit/trace"]
         AUTHZ["OAuth + Embedded Cedarling<br/>Authorization Filter"]
@@ -41,6 +45,7 @@ graph TB
     CL1 -- "signed TRACE record<br/>trace_execution_id, capability_id" --> EP
     CL2 --> EP
     CLN --> EP
+    PEP -- "signed CAPABILITY_INVOKED record<br/>enforcement_point_id, capability_id" --> EP
 
     EP --> AUTHZ
     AUTHZ --> VERIFY
@@ -77,12 +82,20 @@ graph LR
         C1 --> C2 --> C3
     end
 
+    subgraph "Enforcement Point (PEP / agent gateway / tool gateway)"
+        E1[Mediates the authorized action\nas the agent attempts to invoke it]
+        E2[Invocation outcome + enforcement_point_id\nassembled into CAPABILITY_INVOKED record]
+        E3[Signs record with enforcement-point producer key]
+        E1 --> E2 --> E3
+    end
+
     A3 -->|"HTTPS POST, OAuth token"| LS[Lock Server TRACE endpoint]
     F3 -->|"HTTPS POST, OAuth token"| LS
     C3 -->|"HTTPS POST, OAuth token (existing lock log-forwarding channel)"| LS
+    E3 -->|"HTTPS POST, OAuth token"| LS
 ```
 
-Each producer signs independently with its own Ed25519 key, registered ahead of time with Lock Server (mirroring the TRACE standard's producer-key registration model). No producer needs to trust another producer's key; Lock Server is the single party that verifies all three.
+Each producer signs independently with its own Ed25519 key, registered ahead of time with Lock Server (mirroring the TRACE standard's producer-key registration model). No producer needs to trust another producer's key; Lock Server is the single party that verifies them all. The **enforcement point** is deliberately a separate producer from both Cedarling (which decides) and the agent (which acts): Cedarling produces the `AUTHORIZATION_DECISION` recording what was permitted, and the enforcement point that actually mediates the action produces the `CAPABILITY_INVOKED` record proving the permitted action passed through a control. The acting agent produces neither — its self-report that it took an action is not evidence the action was mediated by enforcement, and Lock's trust-tier assignment (see Evidence Origin and Trust Tier) keeps an agent's self-reported invocation below the tier of an enforcement-point-observed one.
 
 ### Correlation Model: Executions, Not Sessions
 
@@ -513,7 +526,7 @@ This generalizes beyond a human-OP-session-centric identity model to support har
 | `EXECUTION_STARTED` | A new governed execution began. |
 | `EXECUTION_CHECKPOINT` | A periodic checkpoint within a long-running execution (used for epoch rollover; see below). |
 | `AUTHORIZATION_DECISION` | A Cedarling policy decision (the existing decision-log case). |
-| `CAPABILITY_INVOKED` | A GovOps-tracked capability was exercised. |
+| `CAPABILITY_INVOKED` | A GovOps-tracked capability was actually exercised, as observed and signed by the enforcement point (PEP / agent gateway / tool gateway) that mediated it — never self-reported by the acting agent (see Event-Kind-Specific Schemas). |
 | `CORRELATION_ASSERTED` | A producer's own signed assertion, submitted as a new record, that a previously-submitted record of theirs (identified by its `record_id`) belongs to a given `trace_execution_id` — used when the execution context becomes known only after the original record was already signed, since the producer cannot modify an already-signed assertion (see Component 4 and Error Handling: Unattributed evidence). |
 | `AUTHENTICATION_EVENT` | A human authentication event resolved by the Jans Auth Server. |
 | `FIDO_CEREMONY` | A WebAuthn registration or assertion ceremony resolved by the Jans FIDO Server. |
@@ -591,13 +604,20 @@ The TRACE Record example under Token Modeling shows the common envelope every `e
 | `trace.policy` | Required (`policy_store_id`, `policy_store_version`, `policy_language`, `policy_language_version`, `bundle_hash`) — an authorization decision without policy context cannot be attributed to the policy version that produced it. |
 | `trace.runtime` | Required (`pdp_id`) — identifies which PDP instance evaluated the decision. |
 
-**`CAPABILITY_INVOKED`** (a GovOps-tracked capability was exercised, distinct from the authorization decision that permitted it) — `trace.event` requires:
+**`CAPABILITY_INVOKED`** (a GovOps-tracked capability was actually exercised at an enforcement point, distinct from the authorization decision that permitted it) — `trace.event` requires:
 
 | Field | Requirement |
 |---|---|
 | `capability_ids[]` | Required, at least one entry — the capability/capabilities actually invoked. |
 | `outcome` | Required. The invocation's own outcome (`SUCCESS`/`FAILURE`), distinct from the `AUTHORIZATION_DECISION`'s `ALLOW`/`DENY` — a capability can be authorized (`ALLOW`) and still fail at invocation time. |
+| `enforcement_point_id` | Required. Identifies the PEP / agent gateway / tool gateway that actually mediated the invocation — the enforcement point through which the action passed, not the agent that requested it. |
 | `trace.policy` | Optional — a `CAPABILITY_INVOKED` record may reference the authorizing decision via `parent_record_ids` (`relationship_type: "authorized"`) rather than repeating policy context. |
+
+A `CAPABILITY_INVOKED` record must be **produced at the enforcement point** — the PEP, agent gateway, or tool gateway that actually mediates the action — not by the agent or workload whose action is being enforced. This matters because the whole evidentiary value of a `CAPABILITY_INVOKED` record is that it proves the action *passed through enforcement*; an agent's own activity log asserting "I invoked capability X" is a self-report of intent, not proof that the invocation was mediated by a control that could have stopped it. Concretely:
+
+- The enforcement point is a **distinct producer** from the agent: it signs the `CAPABILITY_INVOKED` record with its own registered producer key, so the record is attributable to the enforcement point, not to the agent it was enforcing against. An agent cannot mint a `CAPABILITY_INVOKED` record on its own behalf, because it does not hold the enforcement point's key.
+- Because trust classification is Lock-assigned (see Evidence Origin and Trust Tier), a `CAPABILITY_INVOKED` record from a genuine enforcement-point producer, declaring `evidence_origin: "directly_observed"`, earns the enforcement point's key class and the `attested`/`verified` tier its collection path justifies. A record of the same `capability_id` submitted by (or self-reported from) the agent itself is `self_reported` at best, and Lock classifies it accordingly — never letting an agent's self-report reach the trust tier of an enforcement-point-observed invocation. This is exactly the case the trust-tier rules exist to prevent: an agent cannot self-grade its own activity log up to enforcement-grade evidence.
+- The pairing that constitutes real GovOps evidence is therefore a Cedarling-signed `AUTHORIZATION_DECISION` (what was permitted, at the PDP) linked via `parent_record_ids` (`relationship_type: "authorized"`) to an enforcement-point-signed `CAPABILITY_INVOKED` (what was actually mediated, at the PEP). The decision alone proves a permission was granted; only the enforcement-point record proves the granted action was actually taken through a control. Neither substitutes for the other, and neither is produced by the acting agent.
 
 **`AUTHENTICATION_EVENT`** (Jans Auth Server human authentication) — `trace.event` requires:
 
@@ -1005,6 +1025,12 @@ For every accepted TRACE record, exactly one `trust_tier` is present in the reco
 
 **Validates: Requirements 23.1, 23.2, 23.3, 23.4, 23.5**
 
+### Property 25: CAPABILITY_INVOKED evidence originates at the enforcement point, not the acting agent
+
+For every accepted `CAPABILITY_INVOKED` record, the record carries an `enforcement_point_id` and is signed by a producer key belonging to an enforcement point (PEP / agent gateway / tool gateway), distinct from the workload/agent identity whose action is being enforced. A record asserting a capability invocation that is signed by the acting agent's own producer key is not treated as enforcement evidence: it is classified by Lock's trust-tier rules (see Property 24) at `self_reported` or lower, never at the tier an enforcement-point-observed invocation receives, and no agent-signed record can attain the trust tier of an enforcement-point `CAPABILITY_INVOKED` record for the same `capability_id`. The existence of an `AUTHORIZATION_DECISION` record permitting a capability never, on its own, causes Lock to synthesize or imply a `CAPABILITY_INVOKED` record — the invocation is evidenced only if and when the enforcement point produces its own record.
+
+**Validates: Requirements 24.1, 24.2, 24.3**
+
 ## Error Handling
 
 ### Unknown or untrusted producer
@@ -1122,6 +1148,7 @@ For every accepted TRACE record, exactly one `trust_tier` is present in the reco
 ### Integration Testing Approach
 - End-to-end test per producer type: a simulated Cedarling instance, a simulated Auth Server, and a simulated FIDO server each submit signed TRACE records under a shared `trace_execution_id` (with only the Auth Server and FIDO Server records additionally carrying a shared `session_id`), and the test asserts `GET /api/v1/audit/trace/executions/{trace_execution_id}` returns all three, correctly linked, and that `GET /api/v1/audit/trace/sessions/{session_id}` returns the subset that actually carries that session.
 - Delegation test: a simulated agent execution emits a `DELEGATION_CREATED` record and a child execution submits records under the resulting `trace_execution_id`; the test asserts the parent execution's retrieval includes the child as a linked execution.
+- Enforcement-point provenance test: a simulated Cedarling instance submits an `AUTHORIZATION_DECISION` and a *separate* simulated enforcement-point producer submits the corresponding `CAPABILITY_INVOKED` (carrying `enforcement_point_id` and a `parent_record_ids` `authorized` edge to the decision); the test asserts the two are linked and that the `CAPABILITY_INVOKED` is attributed to the enforcement-point producer key, not the agent's. A companion negative case submits a `CAPABILITY_INVOKED`-shaped record signed by the acting agent's own key and asserts it is classified below enforcement-point tier (see trust-tier tests) and never presented as equivalent enforcement evidence.
 - Sessionless workload test: a simulated Cedarling-only execution (no Auth Server or FIDO Server involvement, `session_id` absent throughout) submits a full record stream; the test asserts full retrieval via `trace_execution_id`, `workload_id`, and `capability_id` with no degradation relative to a session-bearing execution.
 - OAuth-scope enforcement test: submissions without `trace.write` scope, and retrievals without `trace.readonly` scope, are rejected by the existing authorization filter before ever reaching the Verification Service or Execution Correlation Service.
 - Token Enrichment Resolver test: submit records referencing tokens via `tokens[]`, and assert `token_enrichment` is resolved as a separate Lock-managed record (not written back into the signed `assertion`), that `claims_at_decision` and `validation_at_decision` both match what was in the signed record (never resolved or altered by Lock) while `current_token_state` is independently resolved using Lock's own later checks, and that retrieving the `token_enrichment` record requires its own enrichment-read scope — a caller holding only `trace.readonly` can retrieve the base record/execution but not the token's enrichment.
@@ -1134,6 +1161,7 @@ For every accepted TRACE record, exactly one `trust_tier` is present in the reco
 - **Token claims confidentiality**: full token claims retained in `token_enrichment` may include PII, group memberships, entitlements, or other regulated data; retained claims are subject to an explicit allowlist, encrypted at rest, and gated by a read-authorization scope distinct from `trace.readonly` (per Component 6), since the ability to read TRACE evidence and the ability to read a token's resolved claims are different sensitivity levels and must not share one scope.
 - **Workload identity and B2B delegation**: because `workload_id`/`workload_instance_id` generalize identity beyond a human-OP-session model, the design must not assume every principal has an Auth Server session to anchor to; hardware-attested workload identity (SPIFFE/SVID-style, per `beacon-strategy.txt`) and delegated B2B agent identity are first-class inputs to the Execution Correlation Service, not a fallback path.
 - **Trust classification is Lock's job, not the producer's**: a producer declares how it obtained evidence (`evidence_origin`/`measurement_point`) in its signed body, but the resulting `trust_tier` is assigned by Lock from the Producer Key Registry key class and the observed collection path (see Data Models: Evidence Origin and Trust Tier). A producer's declaration can only lower the tier, never raise it, and a `trust_tier` embedded in a producer's signed body is ignored — this prevents a compromised or misbehaving producer from self-grading its evidence as more trustworthy than its registry standing warrants, which would otherwise let an attacker who controls a low-assurance producer key launder low-trust evidence into high-trust evidence.
+- **Evidence must originate at the enforcement point, not the acting party**: the record that proves an authorized action was actually taken (`CAPABILITY_INVOKED`) is produced and signed by the enforcement point (PEP / agent gateway / tool gateway) that mediated it, never by the agent whose action is being enforced. An agent's own activity log is a claim of intent, not proof the action passed through a control that could have blocked it — a compromised or buggy agent can log whatever it likes. Treating an agent's self-report as enforcement evidence would let an agent manufacture proof that it acted within policy without any control having actually verified that; Lock's producer-key attribution and trust-tier rules (see Property 24, Property 25) keep an agent-signed invocation claim strictly below an enforcement-point-signed one, and Lock never synthesizes a `CAPABILITY_INVOKED` record from an `AUTHORIZATION_DECISION` alone.
 - **Non-repudiation vs. completeness**: per the TRACE standard's own stated limitation, a verified signature proves a record existed in that form at that time — it does not prove every relevant event was captured, nor that an authorized action's effects matched what was authorized. This design should not be presented as a compliance certification on its own.
 - **Idempotency as a security property, not just a convenience**: accepting an exact-byte replay of an already-accepted record as an idempotent success (rather than an error) is deliberate — it removes the incentive for a producer to avoid retrying on timeout, which would otherwise risk silent evidence loss. Equivocation detection (same producer sequence position, different content) is the control that actually matters for detecting a compromised or misbehaving producer instance; a plain staleness/replay rejection on timestamps alone would not catch it.
 
@@ -1147,3 +1175,4 @@ For every accepted TRACE record, exactly one `trust_tier` is present in the reco
 - **Jans Auth Server**: must be extended to act as a TRACE producer (new responsibility — no such capability exists in the reviewed documentation today), to expose the session identifier it already maintains (`session_id`/`sid`) as an optional field, and to propagate or mint `trace_execution_id` for the authentication flow it is participating in, most plausibly via an interception script or new core hook.
 - **Jans FIDO Server**: must be extended to act as a TRACE producer at ceremony resolution (`SUCCESS`/`FAILURE`/`ABANDONED`), reusing the `session_id` it already captures for its existing passkey telemetry, and carrying the `trace_execution_id` of the execution the ceremony is part of.
 - **Cedarling**: already has a `lock` log-forwarding channel and already produces structured Decision logs, and already carries `spiffe_id` in its evaluation context; this design assumes that channel is extended to emit TRACE-formatted, signed records — including `trace_execution_id`, `capability_id`, and producer-chain fields — in addition to (or instead of) its current unsigned Decision log format when a Lock Server target is configured for TRACE ingestion.
+- **Enforcement points (PEP / agent gateway / tool gateway)**: must be extended to act as TRACE producers that emit signed `CAPABILITY_INVOKED` records at the point they actually mediate an authorized action, each with its own registered producer key and its own `enforcement_point_id`, carrying the `trace_execution_id` of the execution and linking to the authorizing `AUTHORIZATION_DECISION` via `parent_record_ids` (`relationship_type: "authorized"`). This is a new producer responsibility distinct from Cedarling's decision-logging: the enforcement point, not the acting agent, is the party that can attest an action passed through a control, so `CAPABILITY_INVOKED` evidence must originate there. Deployments that route agent actions through a gateway or PEP already have the natural home for this; deployments where an agent can act without passing through any enforcement point simply have no `CAPABILITY_INVOKED` evidence for those actions — and that absence is itself the honest signal, rather than being papered over by accepting the agent's self-report as if it were enforcement proof.
