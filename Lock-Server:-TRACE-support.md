@@ -1,5 +1,15 @@
 # Design Document: lock-server-trace-records
 
+## Executive Summary
+
+Agentic identity must establish more than **which agent acted**. It must show which workload instance was running, what authority it possessed, which policy authorized the action, whether delegation remained within its limits, and what the agent actually did. This accountability is a core requirement of **GovOps**, which connects governed capabilities to authorization decisions, runtime execution, risk, and business impact.
+
+This specification enables Lock Server to collect signed TRACE records from identity systems, policy decision points, enforcement points, and target systems, then correlate them into a verifiable execution history. Each governed capability can be traced from the originating credential through authorization and invocation to the resulting runtime effect.
+
+This evidence is especially important when agents access highly confidential data or perform high-impact actions. Before execution, an enforcement point can require proof of identity, current authority, policy compliance, delegation integrity, and sufficient lineage assurance. After execution, an auditor can verify what was authorized, enforced, and observed—and identify missing evidence.
+
+TRACE therefore turns agentic identity from a credential presented at the start of a transaction into continuous, attributable evidence. It gives GovOps the accountability needed to govern agent capabilities and enables organizations to grant access to sensitive data based on verifiable proof.
+
 ## Overview
 
 This design adds **TRACE evidence collection and verification** to the Janssen Lock Server. TRACE records are signed, immutable statements about security-relevant events such as authentication, authorization decisions, capability invocations, delegation, trust-boundary crossings, and observed runtime effects. Lock verifies these records, preserves their original assertions, and correlates them into an evidence graph organized around a `trace_execution_id`.
