@@ -177,7 +177,8 @@ The token retrieval endpoints follow the same **Lock-local-reference-first** pat
 - Recompute the canonical body bytes (RFC 8785 / JCS over all fields except `signature`) and verify the Ed25519 signature.
 - Reject a record whose `assertion` body has no `record_id` — `record_id` is always producer-supplied (see Record Identity); Lock never computes it.
 - Compute `content_digest` (see Record Identity) — a Lock-computed hash over the producer-signed `assertion` only (never the `verification`/`ingestion` parts added later), used purely for tamper/collision detection, never as a substitute for `record_id`.
-- Populate the `verification` part of the stored envelope (see Data Models: Stored Record Envelope): `signature_valid`, `key_id`/`kid` used, `verified_at`, `algorithm`.
+- Populate the `verification` part of the stored envelope (see Data Models: Stored Record Envelope): `signature_valid`, `key_id`/`kid` used, `verified_at`, `algorithm`, and `trust_tier`.
+- Assign the record's `trust_tier` (see Data Models: Evidence Origin and Trust Tier) from the producer's key class in the Producer Key Registry, the collection path Lock observed (submitting OAuth client, endpoint, normal-vs-bulk-import path), and the producer-declared `evidence_origin`/`measurement_point` — treating the producer's declaration only as an input that can lower, never raise, the tier. Never accept a `trust_tier` from the producer's signed body; if one is present there, ignore it and flag the attempt.
 - Reject (do not store, or quarantine per configuration) any record whose producer is unknown, whose signature fails, or whose `producer_id` does not match the required `name/semver` pattern.
 - For a batch submitted via `/trace/bulk`, verify each record independently and report a per-record accept/reject result — a signature failure on one record in the batch does not reject the other, independently-valid records in the same batch (see Property 3; this differs deliberately from the TRACE standard's own registry *anchoring* pipeline, which is a separate system with its own all-or-nothing batch behavior).
 
@@ -186,7 +187,7 @@ The token retrieval endpoints follow the same **Lock-local-reference-first** pat
 **Purpose**: Holds the set of Ed25519 public keys Lock Server trusts as TRACE producers — one entry per Cedarling instance/fleet, one for the Jans Auth Server, and one for the Jans FIDO Server (a given deployment may register multiple keys per producer type, e.g. one per Cedarling fleet or per Auth Server node).
 
 **Responsibilities**:
-- Store `producer_id`, `key_type` (`Ed25519`), `public_key_jwk` (including a `kid`), `active_since`, `valid_from`, `valid_until`, `revoked_at`, `revocation_reason`, and `contact`, mirroring the TRACE standard's `producer-key.schema.json`.
+- Store `producer_id`, `key_type` (`Ed25519`), `public_key_jwk` (including a `kid`), `active_since`, `valid_from`, `valid_until`, `revoked_at`, `revocation_reason`, `contact`, and a `key_class` (the producer key's assurance level, e.g. `attested`/`registered`/`flagged`) that feeds the `trust_tier` Lock assigns during verification (see Data Models: Evidence Origin and Trust Tier), mirroring the TRACE standard's `producer-key.schema.json` plus this trust-classification extension.
 - Support key rotation: multiple active keys per logical producer, selected by the signed `kid` the record declares — not by inferring which key should have been in effect from `signed_at`/`active_since` alone. Time-based (`active_since`) selection is ambiguous during a rotation-overlap window, a staged rotation, or an emergency revocation, since more than one key can be "active" for overlapping periods; requiring the record to declare which key it used, and looking that key up directly by `kid`, removes the ambiguity. Rotation is itself recorded as an `IDENTITY_ROTATED` lifecycle event (see Data Models) so the evidence graph shows exactly when a producer's signing identity changed.
 - Preserve, for historical re-verification, the exact key (or key thumbprint/`kid`) that was valid at ingestion time, independent of the registry's current state — a key revoked or expired later must not retroactively invalidate a verification result already recorded before the revocation.
 - Note the identity-duplication between the assertion body's top-level `producer` field and its `producer_chain.producer_id`: these currently assert the same producer identity twice. `producer_chain.producer_id` is authoritative for producer-chain purposes; the top-level `producer` field, if retained, must be validated as byte-equal to it. (This descriptive note becomes a correctness property in a later pass.)
@@ -344,7 +345,9 @@ Shape follows the TRACE standard's Trust Record structure, generalized across pr
     },
     "runtime": {
       "pdp_id": "cedarling-001"
-    }
+    },
+    "evidence_origin": "directly_observed",
+    "measurement_point": "cedarling-pdp-in-process"
   },
   "producer_chain": {
     "producer_id": "cedarling-fleet-1/1.0.0",
@@ -743,7 +746,8 @@ The producer chain and the receipt ledger remain useful for tamper evidence (eac
   "valid_until": null,
   "revoked_at": null,
   "revocation_reason": null,
-  "contact": "security@example.com"
+  "contact": "security@example.com",
+  "key_class": "attested"
 }
 ```
 
@@ -753,8 +757,8 @@ Key selection during verification is by the signed `kid` the record declares (se
 
 Lock persists every accepted TRACE record as three clearly separated parts rather than one flat signed blob plus loosely attached metadata:
 
-- **`assertion`** — the producer-signed content exactly as received: everything under the top-level `producer`, `trace` (including `tokens[]`, `token_claims[]`, `capability_ids[]`, `operation_ids[]`), `producer_chain`, `parent_record_ids`, and `signature` fields shown in the TRACE Record JSON example above. This part is byte-immutable once received — nothing Lock computes or resolves afterward is ever written into it. `content_digest` (see Record Identity) is computed over this part alone; it is never computed over `verification` or `ingestion`, both of which are populated only after this part already exists.
-- **`verification`** — Lock-computed data about the signature check: `signature_valid` (bool), `key_id` (the `kid` used to verify — see Producer Key Record above), `verified_at` (timestamp), `algorithm` (`Ed25519`). Computed entirely by Lock; never signed by the producer.
+- **`assertion`** — the producer-signed content exactly as received: everything under the top-level `producer`, `trace` (including `tokens[]`, `token_claims[]`, `capability_ids[]`, `operation_ids[]`, and the producer's declared `evidence_origin`/`measurement_point` — see Evidence Origin and Trust Tier below), `producer_chain`, `parent_record_ids`, and `signature` fields shown in the TRACE Record JSON example above. This part is byte-immutable once received — nothing Lock computes or resolves afterward is ever written into it. `content_digest` (see Record Identity) is computed over this part alone; it is never computed over `verification` or `ingestion`, both of which are populated only after this part already exists.
+- **`verification`** — Lock-computed data about the signature check and the record's assigned trust class: `signature_valid` (bool), `key_id` (the `kid` used to verify — see Producer Key Record above), `verified_at` (timestamp), `algorithm` (`Ed25519`), and `trust_tier` (Lock's assigned trust classification — see Evidence Origin and Trust Tier below). Computed entirely by Lock; never signed by the producer — in particular, `trust_tier` is Lock's own judgment, never a value the producer supplies or can influence except indirectly through the `evidence_origin`/`measurement_point` it declares in the signed assertion.
 - **`ingestion`** — Lock's own bookkeeping: `receipt_sequence`, `received_at`, `prev_receipt_hash`, the flags described in Error Handling and above (`equivocation_flag`, `coverage_gap_flag`, `late_flag`, `unattributed_flag`), and enrichment pointers such as `token_enrichment_refs`.
 
 ```json
@@ -771,7 +775,8 @@ Lock persists every accepted TRACE record as three clearly separated parts rathe
     "signature_valid": true,
     "key_id": "cedarling-fleet-1-2026-01",
     "verified_at": "2026-06-11T00:41:02Z",
-    "algorithm": "Ed25519"
+    "algorithm": "Ed25519",
+    "trust_tier": "attested"
   },
   "ingestion": {
     "receipt_sequence": 108422,
@@ -787,6 +792,35 @@ Lock persists every accepted TRACE record as three clearly separated parts rathe
 ```
 
 `received_at`, `receipt_sequence`, and `prev_receipt_hash` **cannot** be part of the producer-signed `assertion`, because none of them exists until Lock actually receives the record — they belong only in `ingestion`, computed after the fact, and are never covered by the producer's signature.
+
+### Evidence Origin and Trust Tier
+
+Not all evidence is equally trustworthy, and the difference is not something a producer can be trusted to grade about itself. This design separates two concerns that are frequently conflated:
+
+- **What the producer declares about how it obtained the evidence** — carried in the signed `assertion`, so the claim is attributable to the producer and tamper-evident, but *is only the producer's own claim*.
+- **What trust class Lock assigns to the resulting record** — carried in the Lock-computed `verification` part, derived by Lock from the Producer Key Registry and the collection path, never taken from the producer.
+
+**Producer-declared, in the signed `trace` block:**
+
+| Field | Description |
+|---|---|
+| `evidence_origin` | Required. The producer's declaration of how it came by the evidence in this record. One of: `directly_observed` (the producer itself performed or directly witnessed the event — e.g. Cedarling evaluating a decision in-process), `self_reported` (the subject of the evidence reported it to the producer, which the producer is relaying — e.g. a client-supplied outcome the producer did not independently observe), or `transcribed` (the producer copied the evidence from another system, log, or record it did not itself produce — e.g. importing a legacy audit line). |
+| `measurement_point` | Required. A producer-defined string naming *where in the collection path* the evidence was captured (e.g. `cedarling-pdp-in-process`, `auth-server-interception-script`, `fido-ceremony-callback`, `batch-import-from-legacy-audit`). Lets an investigator distinguish, for instance, a decision measured inside the PDP from one reconstructed at an edge proxy. |
+
+Both fields are part of the producer-signed body, so they are the producer's own attributable, tamper-evident claims — but they are exactly that: *claims*. A producer asserting `evidence_origin: "directly_observed"` does not make the evidence directly observed; it makes the producer accountable for having asserted so.
+
+**Lock-assigned, in the `verification` part (never producer-supplied):**
+
+`trust_tier` is Lock's own classification of the record, assigned at verification time from inputs the producer cannot forge: (1) the producer's standing in the Producer Key Registry (Component 3) — e.g. whether the key is a first-class attested producer key, a lower-assurance registered key, or a key flagged for a producer under investigation; (2) the collection path Lock actually observed (which OAuth client submitted it, over which endpoint, whether it arrived via the normal ingestion path or a bulk backfill import); and (3) the producer-declared `evidence_origin`/`measurement_point`, used only as *one input downgraded by Lock's own assessment*, never as the authoritative answer. The default tiers are:
+
+| `trust_tier` | Meaning |
+|---|---|
+| `attested` | Highest. Signed by a first-class attested producer key, `evidence_origin: "directly_observed"`, and collected over the normal ingestion path. This is the tier for a record a trusted producer directly observed and Lock verified end-to-end. |
+| `verified` | Signed by a registered producer key and signature-verified, but with at least one trust-reducing factor — e.g. `self_reported` origin, a lower-assurance key class, or a producer that relays rather than directly observes. |
+| `transcribed` | Evidence the producer declares as `transcribed`, or that arrived via a bulk backfill/import path — genuine and attributable, but a copy of something the producer did not itself observe. |
+| `untrusted` | Reserved for records Lock accepted and stored (e.g. quarantined, or from a producer key later flagged) but which must never be presented with the weight of a normally-verified record. |
+
+Lock assigns exactly one `trust_tier` per record, deterministically, from a documented, operator-configurable mapping of `(producer key class, collection path, declared evidence_origin)` to tier. Two rules are non-negotiable regardless of how a deployment tunes that mapping: (1) a producer's own declaration can only ever *lower* the tier Lock would otherwise assign, never raise it — declaring `directly_observed` cannot promote a record above what its producer key class and collection path justify; and (2) `trust_tier` lives only in `verification`, is never written into the signed `assertion`, and a producer that attempts to include a `trust_tier` in its signed body has that field ignored (Lock computes its own) and the attempt flagged, since it indicates a producer trying to self-grade. Because `trust_tier` depends on registry state at ingestion time, it is preserved with the record the same way the verifying `key_id` is (see Property 8): a producer key later reclassified or flagged does not retroactively rewrite the `trust_tier` recorded for records verified before the change, though Lock MAY additionally record a later re-assessment separately, exactly as it keeps `current_token_state` separate from `validation_at_decision`.
 
 ### Operational Limits
 
@@ -965,6 +999,12 @@ For every TRACE record whose `event_kind` is `AUTHORIZATION_DECISION`, the recor
 
 **Validates: Requirements 21.1, 21.2, 21.3, 21.4, 21.5**
 
+### Property 24: Trust tier is Lock-assigned, and a producer can never raise its own record's tier
+
+For every accepted TRACE record, exactly one `trust_tier` is present in the record's `verification` part and none in its signed `assertion`; if the producer's signed body contained a `trust_tier`, that value is ignored and Lock's own computed `trust_tier` is used instead. The assigned `trust_tier` is a deterministic function of the producer key's `key_class` in the Producer Key Registry, the collection path Lock observed, and the producer-declared `evidence_origin`/`measurement_point`, under the constraint that the producer's declaration can only lower the tier below what the key class and collection path would otherwise justify, never raise it — so no producer can obtain a higher `trust_tier` than its registry standing and collection path allow by declaring a more favorable `evidence_origin`. The `trust_tier` recorded at ingestion is preserved for a record even if the producer's `key_class` is later reclassified, mirroring Property 8's treatment of the verifying key.
+
+**Validates: Requirements 23.1, 23.2, 23.3, 23.4, 23.5**
+
 ## Error Handling
 
 ### Unknown or untrusted producer
@@ -1061,6 +1101,7 @@ For every TRACE record whose `event_kind` is `AUTHORIZATION_DECISION`, the recor
 
 ### Unit Testing Approach
 - TRACE Verification Service: valid signature accepted; tampered body rejected; unknown producer rejected; wrong-key-for-producer rejected; ASCII and non-ASCII body canonicalization parity (the TRACE standard's own history includes a canonicalization defect class worth guarding against explicitly); `content_digest` computation is deterministic given the same accepted `assertion` (including its `signature` field, but never the `verification`/`ingestion` parts of the stored envelope), and never substitutes for the producer-supplied `record_id`.
+- Trust tier assignment: for a fixed `(key_class, collection path, declared evidence_origin)` input, `trust_tier` is assigned deterministically to the documented tier; a producer declaring `directly_observed` never receives a higher tier than its key class and collection path justify (declaration can only lower, never raise); a `trust_tier` present in the producer's signed `assertion` is ignored and the attempt flagged, with Lock's own computed tier used instead; a bulk-import/backfill collection path yields at most `transcribed`; a later `key_class` reclassification does not rewrite the `trust_tier` recorded for previously-verified records.
 - Execution Correlation Service: correct execution-node creation and record attachment via `trace_execution_id`; correct parent/child linkage via `parent_execution_id` with cycle rejection; correct indexing of optional dimensions (`session_id`, `workload_id`, `operation_id`/`transaction_id`, `capability_id`, `jti`) without requiring any of them; correct idempotent-replay detection; correct equivocation flagging; correct coverage-gap flagging; correct lateness flagging under a configurable policy; correct **unattributed-evidence** acceptance and `unattributed_flag` tagging for records lacking `trace_execution_id`, followed by correct later correlation once a `CORRELATION_ASSERTED` record or operator action backfills it, tagged `producer_asserted` or `operator_added` respectively (never `lock_inferred`, and never by modifying the original record's bytes) and distinct from the `lock_resolved` provenance used for records directly carrying `trace_execution_id` at ingestion; correct **epoch-rollover** linkage via `previous_epoch_id` under the same `trace_execution_id` — asserting rollover never sets `parent_execution_id` and never mints a new `trace_execution_id`.
 - TRACE Ingestion Endpoint (retrieval): scoped `executions`/`sessions`/`records` lookups (with `execution_authority`/`session_issuer`/`producer_id` supplied) always resolve to exactly the matching composite identity, never a different party's colliding same-bare-ID execution/session/record; unscoped lookups against a bare ID with more than one composite match return an ambiguity response rather than silently picking one.
 - Lock Receipt Ledger: checkpoint emission at the configured entry-count/time-interval boundary (whichever comes first); checkpoint signature verification against the ledger-signing key identified by its `key_id`; recomputing `ledger_head_hash` from persisted entries between two checkpoints always matches the later checkpoint's signed value; a checkpoint's signed fields never change after emission; a subsequent ledger-signing-key rotation does not invalidate a checkpoint signed before the rotation; simulated crash-and-resume correctly resumes `receipt_sequence`/`prev_receipt_hash` from durable storage rather than an in-memory counter; a deliberately corrupted persisted tail is detected against the last checkpoint on resume and submissions are refused with `503` until resolved.
@@ -1092,6 +1133,7 @@ For every TRACE record whose `event_kind` is `AUTHORIZATION_DECISION`, the recor
 - **Evidence-graph traversal as a sensitive operation**: the ability to reconstruct the full evidence graph for a `trace_execution_id`, a `session_id`, or a `workload_id` is itself sensitive — it aggregates identity, authorization-decision, and (when present) human-authentication evidence for a real principal. The `trace.readonly` scope should be tightly restricted for all of the retrieval endpoints (executions, records, sessions, workloads, transactions, capabilities, tokens), separately from `trace.write`.  A backfilled correlation carries `producer_asserted` provenance when made via a `CORRELATION_ASSERTED` record (a genuine, independently-signed claim) or `operator_added` when made via an operator action (an administrative claim, not a producer signature) — either way, it must be visibly distinguished from the original record's own directly-carried, ingestion-time correlation in any investigative or compliance use of the evidence graph, since the two were established at different times under different evidentiary weight. `lock_inferred` correlation, reserved for Lock's own correlation heuristics without any producer or operator assertion behind it, must likewise never be presented with the same weight as a signed assertion.
 - **Token claims confidentiality**: full token claims retained in `token_enrichment` may include PII, group memberships, entitlements, or other regulated data; retained claims are subject to an explicit allowlist, encrypted at rest, and gated by a read-authorization scope distinct from `trace.readonly` (per Component 6), since the ability to read TRACE evidence and the ability to read a token's resolved claims are different sensitivity levels and must not share one scope.
 - **Workload identity and B2B delegation**: because `workload_id`/`workload_instance_id` generalize identity beyond a human-OP-session model, the design must not assume every principal has an Auth Server session to anchor to; hardware-attested workload identity (SPIFFE/SVID-style, per `beacon-strategy.txt`) and delegated B2B agent identity are first-class inputs to the Execution Correlation Service, not a fallback path.
+- **Trust classification is Lock's job, not the producer's**: a producer declares how it obtained evidence (`evidence_origin`/`measurement_point`) in its signed body, but the resulting `trust_tier` is assigned by Lock from the Producer Key Registry key class and the observed collection path (see Data Models: Evidence Origin and Trust Tier). A producer's declaration can only lower the tier, never raise it, and a `trust_tier` embedded in a producer's signed body is ignored — this prevents a compromised or misbehaving producer from self-grading its evidence as more trustworthy than its registry standing warrants, which would otherwise let an attacker who controls a low-assurance producer key launder low-trust evidence into high-trust evidence.
 - **Non-repudiation vs. completeness**: per the TRACE standard's own stated limitation, a verified signature proves a record existed in that form at that time — it does not prove every relevant event was captured, nor that an authorized action's effects matched what was authorized. This design should not be presented as a compliance certification on its own.
 - **Idempotency as a security property, not just a convenience**: accepting an exact-byte replay of an already-accepted record as an idempotent success (rather than an error) is deliberate — it removes the incentive for a producer to avoid retrying on timeout, which would otherwise risk silent evidence loss. Equivocation detection (same producer sequence position, different content) is the control that actually matters for detecting a compromised or misbehaving producer instance; a plain staleness/replay rejection on timestamps alone would not catch it.
 
