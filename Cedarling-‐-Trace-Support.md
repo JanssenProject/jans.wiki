@@ -180,9 +180,3 @@ Each phase is additive over the same signed-record foundation and none requires 
 - **Batch authorization.** `authorize_*_batch` runs one setup phase then N decisions sharing a `batch_id`. Each decision should become its own `AUTHORIZATION_DECISION` record (each advancing the chain), correlated by the shared `batch_id` — but whether the batch itself warrants a correlating record is open.
 - **`bundle_hash` definition.** The exact bytes hashed for `bundle_hash` (policies + schema + trusted issuers, in what canonical form) must be pinned so Lock and Cedarling agree; this document defers the precise definition.
 
-## References
-
-- Target spec: `.kiro/specs/lock-server-trace-records/design.md` (TRACE record model, `AUTHORIZATION_DECISION` schema, settlement, evidence graph).
-- `research/cedarling_docs.txt` — Cedarling authorization interfaces, decision logs, Lock Server integration, bootstrap properties, JWT validation.
-- `research/lock-docs.txt` — Lock Server audit endpoints, OAuth scopes, decision-log schema.
-- `research/trace-standard.txt` — TRACE registry, anchor format, signed-record/checkpoint model.
