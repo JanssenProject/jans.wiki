@@ -2,13 +2,14 @@
 
 ## Executive Summary
 
-Agentic identity must establish more than **which agent acted**. It must show which workload instance was running, what authority it possessed, which policy authorized the action, whether delegation remained within its limits, and what the agent actually did. This accountability is a core requirement of **GovOps**, which connects governed capabilities to authorization decisions, runtime execution, risk, and business impact.
+The primary unit of governance in this architecture is the **capability**: a defined action on a resource, such as `approve:loan`, `transfer:funds`, or `access:confidential-record`. Identity remains essential, but it is an input to authorization—not the organizing principle. The important question is not simply **“Who is this agent?”** but **“Should this actor exercise this capability, on this resource, under these conditions, right now?”**
 
-This specification enables Lock Server to collect signed TRACE records from identity systems, policy decision points, enforcement points, and target systems, then correlate them into a verifiable execution history. Each governed capability can be traced from the originating credential through authorization and invocation to the resulting runtime effect.
+This capability-centric model aligns TRACE with **Beyond Zero**. Authorization is continuously evaluated using identity, workload, token, delegation, policy, risk, and runtime context. High-impact capabilities can require stronger evidence before execution, including current authority, non-expanding delegation, workload attestation, recent authentication, and independently verifiable lineage.
 
-This evidence is especially important when agents access highly confidential data or perform high-impact actions. Before execution, an enforcement point can require proof of identity, current authority, policy compliance, delegation integrity, and sufficient lineage assurance. After execution, an auditor can verify what was authorized, enforced, and observed—and identify missing evidence.
+TRACE gives **GovOps** the accountability layer for this model. Lock Server correlates signed evidence showing which capability was requested, authorized, invoked at an enforcement point, and reflected in an observed runtime effect. It preserves the policy and credentials used, identifies the responsible actors and producers, and reports missing or contradictory evidence rather than treating an authorization decision as proof that the intended action occurred.
 
-TRACE therefore turns agentic identity from a credential presented at the start of a transaction into continuous, attributable evidence. It gives GovOps the accountability needed to govern agent capabilities and enables organizations to grant access to sensitive data based on verifiable proof.
+This is especially important when agents handle highly confidential data or perform consequential operations. An enforcement point can require sufficient proof before enabling a capability, while investigators and auditors can later verify what authority existed, what control was applied, what action occurred, and who is accountable. TRACE therefore turns capability authorization into an attributable, tamper-evident chain from **intent → authority → decision → invocation → effect**.
+
 
 ## Overview
 
