@@ -2,14 +2,15 @@
 
 ## Executive Summary
 
-The primary unit of governance in this architecture is the **capability**: a defined action on a resource, such as `approve:loan`, `transfer:funds`, or `access:confidential-record`. Identity remains essential, but it is an input to authorization—not the organizing principle. The important question is not simply **“Who is this agent?”** but **“Should this actor exercise this capability, on this resource, under these conditions, right now?”**
+## Executive Summary
 
-This capability-centric model aligns TRACE with **Beyond Zero**. Authorization is continuously evaluated using identity, workload, token, delegation, policy, risk, and runtime context. High-impact capabilities can require stronger evidence before execution, including current authority, non-expanding delegation, workload attestation, recent authentication, and independently verifiable lineage.
+When an agent exercises a governed capability, the organization must be able to determine what was authorized, what control was applied, what action occurred, and whether the resulting effect matched the authorization. This evidence enables the accountability required by **GovOps**.
 
-TRACE gives **GovOps** the accountability layer for this model. Lock Server correlates signed evidence showing which capability was requested, authorized, invoked at an enforcement point, and reflected in an observed runtime effect. It preserves the policy and credentials used, identifies the responsible actors and producers, and reports missing or contradictory evidence rather than treating an authorization decision as proof that the intended action occurred.
+This specification enables Lock Server to collect signed TRACE records from policy decision points, enforcement points, identity systems, and target systems, then correlate them into a verifiable execution history. Each capability can be traced from the originating authority through policy evaluation and invocation to the observed runtime effect. Identity, workload, token, delegation, and policy information provide supporting context for that evaluation.
 
-This is especially important when agents handle highly confidential data or perform consequential operations. An enforcement point can require sufficient proof before enabling a capability, while investigators and auditors can later verify what authority existed, what control was applied, what action occurred, and who is accountable. TRACE therefore turns capability authorization into an attributable, tamper-evident chain from **intent → authority → decision → invocation → effect**.
+This is especially important when agents access highly confidential data or perform high-impact actions. Before execution, an enforcement point can require evidence of sufficient authority, policy compliance, delegation integrity, workload assurance, and lineage. After execution, an auditor can evaluate whether the evidence establishes accountability and identify anything missing or contradictory.
 
+TRACE enables organizations to govern agent capabilities using verifiable evidence rather than relying on authorization decisions, credentials, or agent-generated logs alone.
 
 ## Overview
 
