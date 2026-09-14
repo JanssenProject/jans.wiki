@@ -1,7 +1,3 @@
-# Design Document: lock-server-trace-records
-
-## Executive Summary
-
 ## Executive Summary
 
 When an agent exercises a governed capability, the organization must be able to determine what was authorized, what control was applied, what action occurred, and whether the resulting effect matched the authorization. This evidence enables the accountability required by **GovOps**.
