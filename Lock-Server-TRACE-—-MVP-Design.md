@@ -87,11 +87,11 @@ There are three independent security checks. They must not be confused:
 
 | Check | Question answered | Mechanism |
 |---|---|---|
-| Capability authorization | May the agent perform this action on this resource? | Cedarling or another PDP; the result is evidence recorded by TRACE. |
+| Capability authorization | May the agent exercise this action on this resource? | Cedarling or another PDP; the result is evidence recorded by TRACE. |
 | TRACE API access control | May this client submit or read evidence through Lock's API? | OAuth access token, TRACE API scope, and Lock endpoint policy. |
 | Record verification | Who signed this record, and have the signed fields changed? | Producer key lookup and Ed25519 signature verification. |
 
-Lock performs the second and third checks. The first happened at the PDP and is what an `AUTHORIZATION_DECISION` record describes. Protecting the TRACE endpoint does not make Lock the PDP for the agent's capability.
+Lock performs the second and third checks. The first happened at the PDP and is what an `AUTHORIZATION_DECISION` record describes. 
 
 ### 4.1 Evidence-domain isolation
 
