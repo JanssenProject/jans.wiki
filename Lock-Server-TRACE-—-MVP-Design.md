@@ -48,7 +48,7 @@ The authorization decision and capability invocation should come from different 
 - A Lock receipt hash chain.
 - Multiple token references per record, identified by issuer plus `jti`, or by fingerprint when `jti` is absent.
 - Retrieval by record and execution.
-- Coverage-gap, chain-link-failure, equivocation, and late-arrival flagging (accept-and-flag, never silent).
+- Coverage-gap, chain-link-failure, equivocation, and late-arrival flagging.
 - Structured errors and idempotent replay.
 
 ### Explicitly deferred
@@ -73,23 +73,45 @@ The MVP does not implement:
 
 These features can be added later without changing accepted MVP assertions. Lock-derived assessments and export artifacts must remain separate from the immutable producer assertion.
 
-## 4. Trust boundaries
+## 4. Security and responsibility boundaries
 
-### 4.1 Evidence domain
+TRACE involves several parties with different responsibilities:
 
-`evidence_domain_id` is an opaque Lock-local isolation identifier. Lock derives it from the authenticated OAuth client and the client's configured domain binding.
+- A **policy decision point (PDP)**, such as Cedarling, decides whether a governed capability is allowed and produces an `AUTHORIZATION_DECISION` record.
+- An **enforcement point**, such as a PEP, agent gateway, or tool gateway, mediates the action and produces a `CAPABILITY_INVOKED` record.
+- An **evidence producer** signs the record it creates. A PDP or enforcement point is therefore a producer for its own records.
+- A **submitting client** sends a signed record to Lock. It is usually the producer, but an approved forwarder may submit on a producer's behalf.
+- **Lock Server** verifies, stores, correlates, and returns evidence. Lock does not decide whether the governed capability should run.
 
-Lock MUST NOT take `evidence_domain_id` from the submitted assertion. If the body contains that field, Lock MUST ignore it and flag or reject the request according to configuration.
+There are three independent security checks. They must not be confused:
 
-Every key lookup, record lookup, execution lookup, index, chain, and receipt is restricted to the authenticated evidence domain. A producer key registered in one evidence domain grants no access in another. A producer serving multiple domains must be registered separately in each domain.
+| Check | Question answered | Mechanism |
+|---|---|---|
+| Capability authorization | May the agent exercise this capability on this resource? | Cedarling or another PDP; the result is evidence recorded by TRACE. |
+| TRACE API access control | May this client submit or read evidence through Lock's API? | OAuth access token, TRACE API scope, and Lock endpoint policy. |
+| Record verification | Who signed this record, and have the signed fields changed? | Producer key lookup and Ed25519 signature verification. |
 
-A single-domain deployment may configure one implicit domain, but it must retain the same internal partition and derivation rule.
+Lock performs the second and third checks. The first happened at the PDP and is what an `AUTHORIZATION_DECISION` record describes. Protecting the TRACE endpoint does not make Lock the PDP for the agent's capability.
 
-### 4.2 Transport authorization and record authorship
+### 4.1 Evidence-domain isolation
 
-OAuth answers whether the submitting client may call the endpoint. The producer signature answers who authored the record. These are separate checks.
+One Lock deployment may collect evidence for several organizations, environments, or other administrative partitions. Records from those partitions must not collide or become visible to one another. `evidence_domain_id` is the opaque Lock-local identifier for that isolation boundary.
 
-Lock MUST authorize the request before processing the record body. It MUST then verify the signed `producer_id` against a key registered in the derived evidence domain. The OAuth client and record producer may differ only where Lock configuration explicitly permits forwarding on behalf of that producer.
+Lock determines the domain from the authenticated submitting client and that client's configured domain binding. The producer does not choose the domain by placing a value in the record. Otherwise, a producer could claim another domain's identifier and attempt to write into its namespace.
+
+Lock MUST NOT derive `evidence_domain_id` from the submitted assertion. If the body contains that field, Lock must either reject the request or ignore the field and flag the attempt; it must never use the submitted value for routing or storage.
+
+Within Lock, the derived domain scopes producer-key lookup, record identity, execution correlation, indexes, and retrieval. A producer key registered in one evidence domain grants no authority in another. A producer serving several domains must have an explicit registration in each one.
+
+A single-domain deployment may configure one implicit domain. It should still retain the internal partition so a later move to multiple domains does not change record identities or weaken isolation.
+
+### 4.2 Submitting client and record producer
+
+Before doing record-dependent work, Lock MUST validate that the OAuth client may use the TRACE ingestion endpoint—for example, by checking the access token and `trace.write` scope. This is ordinary API access control for Lock as an OAuth resource server. It is not a decision about whether the agent may exercise the capability described in the record.
+
+After the API caller is accepted, Lock verifies the signed `producer` and `kid` against a producer key registered in the derived evidence domain. This establishes record authorship independently of the transport credential.
+
+Normally the submitting OAuth client and signed producer represent the same component. They may differ only when Lock configuration explicitly allows the client to forward records for that producer. A forwarding client cannot replace the producer signature or select a different evidence domain in the record body.
 
 ## 5. Minimal architecture
 
@@ -97,7 +119,7 @@ The MVP has five logical components:
 
 | Component | Responsibility |
 |---|---|
-| TRACE API | Authenticate, authorize, derive `evidence_domain_id`, and parse requests. |
+| TRACE API | Validate API access, derive `evidence_domain_id`, and parse requests. It does not decide whether the governed capability is allowed. |
 | Verification service | Validate schema, resolve `(evidence_domain_id, producer_id, kid)`, canonicalize, and verify the signature. |
 | Producer key registry | Store trusted Ed25519 public keys and validity/revocation metadata per evidence domain. |
 | Correlation service | Validate producer-chain position and create direct execution, capability, producer, and token indexes. |
@@ -105,7 +127,7 @@ The MVP has five logical components:
 
 Processing order is fixed:
 
-1. Authenticate and authorize the OAuth client.
+1. Validate the OAuth client and its permission to use the TRACE endpoint.
 2. Derive `evidence_domain_id`.
 3. Validate the JSON structure and limits.
 4. Resolve the signed producer and `kid` within that domain.
@@ -176,6 +198,16 @@ The following is the MVP wire shape. Fields shown as `null` may be omitted unles
           "jti": "9c9f2e77-9a3e-4b62-9a2a-2f6e6e2a9f3e"
         }
       ]
+    },
+    "policy": {
+      "policy_store_id": "https://example.org/policy-stores/payments",
+      "policy_store_version": "1.2.3",
+      "policy_language": "cedar",
+      "policy_language_version": "4.4.0",
+      "bundle_hash": "sha256:..."
+    },
+    "runtime": {
+      "pdp_id": "cedarling-001"
     }
   },
   "producer_chain": {
@@ -200,7 +232,7 @@ The following is the MVP wire shape. Fields shown as `null` may be omitted unles
 
 | Field | MVP rule |
 |---|---|
-| `producer` | Required. Stable producer identifier. Must equal `producer_chain.producer_id` byte-for-byte. |
+| `producer` | Required. Stable `name/semver` producer identifier. Must equal `producer_chain.producer_id` byte-for-byte. |
 | `kid` | Required and signed. Selects the registered verification key. |
 | `record_id` | Required and producer-generated UUID or ULID. |
 | `trace.eat_profile` | Required and fixed to the supported TRACE profile version. |
@@ -215,23 +247,23 @@ The following is the MVP wire shape. Fields shown as `null` may be omitted unles
 
 Requiring the execution ID at ingestion deliberately avoids correlation-backfill behavior in Phase 1.
 
+The workload orchestrator or other component that begins the governed execution creates the `(execution_authority, trace_execution_id)` pair and propagates it to the PDP, enforcement point, and effect observer. Lock does not mint the identifier or authorize the execution; it uses the signed pair to correlate evidence. If a producer cannot obtain that context, it cannot submit the record under the MVP profile and must wait for the later correlation-backfill feature.
+
+Every `parent_record_ids` reference is resolved inside the same Lock-derived `evidence_domain_id`. Cross-domain causal edges are not supported by the MVP.
+
 ### 7.2 MVP event catalog
 
-The MVP recognizes these event kinds:
+The MVP recognizes only the three event kinds needed for the capability-evidence path:
 
 | Event kind | Producer | Minimum event data |
 |---|---|---|
-| `AUTHORIZATION_DECISION` | Cedarling or another PDP | `outcome`, non-empty `capability_ids[]`, and policy identifier or bundle hash. |
-| `CAPABILITY_INVOKED` | PEP, agent gateway, or tool gateway | `capability_id`, `enforcement_point_id`, and `outcome`. |
-| `RUNTIME_EFFECT` | Target system or trusted observer | `capability_id`, effect/result code, and target identifier. |
-| `AUTHENTICATION_EVENT` | Auth Server | authentication outcome and a **required** scoped session reference (`session_id` with its `session_issuer`). |
+| `AUTHORIZATION_DECISION` | Cedarling or another PDP | `outcome`; non-empty `capability_ids[]`; complete `trace.policy` block; and `trace.runtime.pdp_id`. |
+| `CAPABILITY_INVOKED` | PEP, agent gateway, or tool gateway | non-empty `capability_ids[]`, `enforcement_point_id`, and invocation `outcome`. |
+| `RUNTIME_EFFECT` | Target system or trusted observer | effect `outcome`; normally a `produced_effect` parent edge to the originating invocation. |
 
-`AUTHORIZATION_DECISION` and `CAPABILITY_INVOKED` are required for the primary capability-governance flow. The other event kinds are optional deployment integrations.
+`AUTHORIZATION_DECISION` and `CAPABILITY_INVOKED` are required for the primary capability-governance flow. `RUNTIME_EFFECT` is optional. Authentication, FIDO, lifecycle, correlation-backfill, delegation, intent, approval, and transition events are deferred to later phases.
 
-The MVP catalog is a strict subset of the full TRACE design's event catalog — it introduces no event kind of its own. Two consequences follow deliberately:
-
-- **`AUTHENTICATION_EVENT` requires a non-null scoped session reference**, matching the full design (a session is definitional for that kind); the MVP does not accept a session-less authentication event, so a record the MVP accepts is also valid under the full design.
-- **Token issuance is not a separate event kind.** The full design has no `TOKEN_ISSUED` kind; token-issuance causality is expressed as a `parent_record_ids` edge with `relationship_type: "issued_token"` from the issuer's record (see the §7 example), and a token issuer that needs its own record uses an existing kind. The MVP follows that model rather than inventing a kind, so accepted MVP records remain valid when later phases are added.
+These requirements intentionally match the corresponding event-kind schemas in the full design. The MVP narrows the catalog; it does not define weaker versions of the retained event kinds. In particular, `RUNTIME_EFFECT` does not repeat `capability_ids[]`; its causal link to the invocation is expressed by `parent_record_ids`.
 
 Lock MUST validate the schema for the declared `event_kind` and reject fields that contradict that kind. Lock records evidence; it does not infer that an authorization caused an invocation merely because their timestamps are close. Producers express causal relationships with `parent_record_ids`.
 
@@ -258,9 +290,9 @@ Each producer instance maintains its own chain. Lock does not impose a global or
 
 For the MVP, a chain genesis MUST be pre-registered with Lock. Producer restart creates and registers a new `producer_chain_id`; chain-to-chain restart links are deferred.
 
-Records may arrive out of order. A missing predecessor does not cause rejection: Lock accepts the record with `coverage_gap_flag: true` and clears that derived condition when the missing position arrives and links correctly. A present but nonmatching predecessor is a different case — a genuine chain-link break, surfaced as `chain_link_failure_flag: true` and **not** cleared by later arrival (the conflicting predecessor is already present); it remains visible as an integrity finding. The two are never conflated (see the full design's Error Handling: Coverage gap vs. Chain-link mismatch).
+Records may arrive out of order. A missing predecessor does not cause rejection: Lock accepts the record with `coverage_gap_flag: true` and clears that derived condition when the missing position arrives and links correctly. A present but nonmatching predecessor is a chain-link failure and remains visible.
 
-If different records claim the same `(evidence_domain_id, producer_id, producer_instance_id, producer_chain_id, sequence_number)`, Lock stores the first accepted record normally, preserves or quarantines the conflicting evidence according to implementation policy, and surfaces `equivocation_flag`. It never silently selects a winner or overwrites an accepted assertion.
+If independently valid records with different `record_id` values claim the same `(evidence_domain_id, producer_id, producer_instance_id, producer_chain_id, sequence_number)`, Lock stores and flags both records as equivocation. It never silently selects a winner. This differs from reuse of the same `record_id`, which is a content conflict and cannot create two records under one primary key.
 
 Producer order, Lock receipt order, and causal relationships are separate:
 
@@ -274,7 +306,7 @@ None is a global event clock.
 
 For every accepted record, Lock atomically assigns:
 
-- `receipt_sequence`: monotonically increasing within the evidence domain;
+- `receipt_sequence`: monotonically increasing within the evidence domain's Lock receipt chain;
 - `received_at`: Lock's receipt timestamp; and
 - `prev_receipt_hash`: hash of the preceding receipt entry.
 
@@ -314,7 +346,7 @@ Lock stores three clearly separated parts:
 
 `assertion` is byte-immutable after acceptance. Lock MUST NOT insert resolved claims, status, trust, corrections, or receipt data into it. Future assessments must be stored beside the assertion as new Lock-authored artifacts.
 
-`content_digest` is a **top-level** envelope value, not a member of `verification`, because it is identity-adjacent (used for conflict/reuse detection) and is **not a signature-verification input** — placing it beside `verification` rather than inside it keeps that distinction clear, matching the full design's model. The producer signature is verified over JCS canonical bytes of every assertion field except `signature`. `content_digest` is SHA-256 over JCS canonical bytes of the full assertion including `signature`. These scopes are intentionally different, and neither is the other: the signature scope excludes `signature`; the `content_digest` scope includes it.
+`content_digest` is a top-level Lock-computed envelope value used for replay and conflict detection; it is not a signature-verification result. The producer signature is verified over JCS canonical bytes of every assertion field except `signature`. `content_digest` is SHA-256 over JCS canonical bytes of the full assertion including `signature`. These scopes are intentionally different.
 
 ## 11. API
 
@@ -342,11 +374,12 @@ Success response:
   "idempotent_replay": false,
   "coverage_gap_flag": false,
   "chain_link_failure_flag": false,
-  "equivocation_flag": false
+  "equivocation_flag": false,
+  "late_flag": false
 }
 ```
 
-Return `202 Accepted` only after verification and atomic persistence succeed. Use `400` for malformed or invalid signed content, `401`/`403` for OAuth failures, `409` for reuse of the same record identity with different content, and `503` when durable storage cannot complete.
+Return `202 Accepted` only after verification and atomic persistence succeed. Use `400` for malformed or invalid signed content, `401`/`403` for OAuth failures, `409` for reuse of the same record identity with different content, and `500` when durable storage cannot complete. A deployment may use `503` instead when it deliberately exposes a retryable service-unavailable condition, but the OpenAPI contract must choose one behavior consistently.
 
 ### 11.2 Retrieve one record
 
@@ -381,9 +414,9 @@ The MVP response contains the execution identity and its directly associated rec
 | `producer` differs from `producer_chain.producer_id` | Reject. |
 | Missing required execution scope | Reject in the MVP. |
 | Missing predecessor | Accept and flag a coverage gap. |
-| Present predecessor with wrong digest | Accept with `chain_link_failure_flag: true` (a genuine chain-link break, distinct from a coverage gap — see the full design's Error Handling: Chain-link mismatch), or quarantine according to policy; never report the chain as intact. Unlike a coverage gap, this flag is not cleared by later arrival, since the conflicting predecessor is already present. |
-| Duplicate chain position with different content | Surface equivocation; never overwrite. |
-| Record accepted substantially later than its `signed_at` | Accept and set `late_flag: true` under a configurable lateness policy; lateness alone is never a rejection reason (long-running or intermittently-connected producers legitimately upload late). |
+| Present predecessor with wrong digest | Accept and flag the chain-link failure; never report the chain as intact. |
+| Same chain position, different `record_id`, and valid signatures | Store and flag both records as equivocation; never select one silently. |
+| Record received substantially later than `signed_at` | Accept and set `late_flag: true` under a configurable lateness policy; lateness alone is not a rejection reason. |
 | Storage or receipt append failure | Fail the request; no partial record or index entry may remain visible. |
 
 ## 13. Minimum storage keys and indexes
@@ -416,7 +449,7 @@ Session, workload, transaction, assessment, checkpoint, and graph-traversal inde
 
 The MVP is complete when all of the following tests pass:
 
-1. A valid, authorized record is verified, stored unchanged, indexed, and assigned exactly one receipt sequence.
+1. A valid record from a client permitted to use the TRACE API is verified, stored unchanged, indexed, and assigned exactly one receipt sequence.
 2. An invalid signature, unknown key, or mismatched producer identity never appears in normal retrieval.
 3. Replaying identical content returns the original receipt without creating another entry.
 4. Reusing a record identity with changed content cannot overwrite the accepted record.
@@ -428,8 +461,8 @@ The MVP is complete when all of the following tests pass:
 10. Execution retrieval never crosses an evidence domain and never silently guesses among ambiguous authorities.
 11. The authorization decision and enforcement-point invocation can be retrieved under the same execution.
 12. A failed atomic write leaves neither a visible record, receipt entry, nor index entry.
-13. Record retrieval never crosses an evidence domain: a `record_id` present in another domain is not returned to a caller authorized only for this domain.
-14. A bare-ID lookup (record or execution) that resolves to more than one candidate within the authenticated evidence domain returns an ambiguity error rather than silently guessing a single result.
+13. A record lookup never returns a matching identifier from another evidence domain.
+14. An unscoped record or execution lookup with several in-domain matches returns an ambiguity error rather than selecting one.
 
 ## 16. Later phases
 
