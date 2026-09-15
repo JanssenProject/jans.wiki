@@ -1,6 +1,8 @@
+# Lock Server TRACE — MVP Design
+
 ## 1. Purpose
 
-This document defines the smallest useful implementation of TRACE evidence support in Janssen Lock Server. It is an implementation profile of the [full TRACE design](https://github.com/JanssenProject/jans/wiki/Lock-Server:-TRACE-support), not a replacement for it.
+This document defines the smallest useful implementation of TRACE evidence support in Janssen Lock Server. It is an implementation profile of the full TRACE design, not a replacement for it.
 
 The MVP answers four practical questions about a governed agent action:
 
@@ -46,6 +48,7 @@ The authorization decision and capability invocation should come from different 
 - A Lock receipt hash chain.
 - Multiple token references per record, identified by issuer plus `jti`, or by fingerprint when `jti` is absent.
 - Retrieval by record and execution.
+- Coverage-gap, chain-link-failure, equivocation, and late-arrival flagging (accept-and-flag, never silent).
 - Structured errors and idempotent replay.
 
 ### Explicitly deferred
@@ -221,10 +224,14 @@ The MVP recognizes these event kinds:
 | `AUTHORIZATION_DECISION` | Cedarling or another PDP | `outcome`, non-empty `capability_ids[]`, and policy identifier or bundle hash. |
 | `CAPABILITY_INVOKED` | PEP, agent gateway, or tool gateway | `capability_id`, `enforcement_point_id`, and `outcome`. |
 | `RUNTIME_EFFECT` | Target system or trusted observer | `capability_id`, effect/result code, and target identifier. |
-| `AUTHENTICATION_EVENT` | Auth Server | authentication outcome and optional scoped session reference. |
-| `TOKEN_ISSUED` | Token issuer | at least one token reference and issuance outcome. |
+| `AUTHENTICATION_EVENT` | Auth Server | authentication outcome and a **required** scoped session reference (`session_id` with its `session_issuer`). |
 
 `AUTHORIZATION_DECISION` and `CAPABILITY_INVOKED` are required for the primary capability-governance flow. The other event kinds are optional deployment integrations.
+
+The MVP catalog is a strict subset of the full TRACE design's event catalog — it introduces no event kind of its own. Two consequences follow deliberately:
+
+- **`AUTHENTICATION_EVENT` requires a non-null scoped session reference**, matching the full design (a session is definitional for that kind); the MVP does not accept a session-less authentication event, so a record the MVP accepts is also valid under the full design.
+- **Token issuance is not a separate event kind.** The full design has no `TOKEN_ISSUED` kind; token-issuance causality is expressed as a `parent_record_ids` edge with `relationship_type: "issued_token"` from the issuer's record (see the §7 example), and a token issuer that needs its own record uses an existing kind. The MVP follows that model rather than inventing a kind, so accepted MVP records remain valid when later phases are added.
 
 Lock MUST validate the schema for the declared `event_kind` and reject fields that contradict that kind. Lock records evidence; it does not infer that an authorization caused an invocation merely because their timestamps are close. Producers express causal relationships with `parent_record_ids`.
 
@@ -251,7 +258,7 @@ Each producer instance maintains its own chain. Lock does not impose a global or
 
 For the MVP, a chain genesis MUST be pre-registered with Lock. Producer restart creates and registers a new `producer_chain_id`; chain-to-chain restart links are deferred.
 
-Records may arrive out of order. A missing predecessor does not cause rejection: Lock accepts the record with `coverage_gap_flag: true` and clears that derived condition when the missing position arrives and links correctly. A present but nonmatching predecessor is a chain-link failure and remains visible.
+Records may arrive out of order. A missing predecessor does not cause rejection: Lock accepts the record with `coverage_gap_flag: true` and clears that derived condition when the missing position arrives and links correctly. A present but nonmatching predecessor is a different case — a genuine chain-link break, surfaced as `chain_link_failure_flag: true` and **not** cleared by later arrival (the conflicting predecessor is already present); it remains visible as an integrity finding. The two are never conflated (see the full design's Error Handling: Coverage gap vs. Chain-link mismatch).
 
 If different records claim the same `(evidence_domain_id, producer_id, producer_instance_id, producer_chain_id, sequence_number)`, Lock stores the first accepted record normally, preserves or quarantines the conflicting evidence according to implementation policy, and surfaces `equivocation_flag`. It never silently selects a winner or overwrites an accepted assertion.
 
@@ -286,18 +293,19 @@ Lock stores three clearly separated parts:
   "assertion": {
     "...": "the complete producer-signed record, unchanged"
   },
+  "content_digest": "sha256:...",
   "verification": {
     "signature_valid": true,
     "key_id": "cedarling-fleet-1-2026-01",
     "verified_at": "2026-06-11T00:41:02Z",
-    "algorithm": "Ed25519",
-    "content_digest": "sha256:..."
+    "algorithm": "Ed25519"
   },
   "ingestion": {
     "receipt_sequence": 108422,
     "received_at": "2026-06-11T00:41:02Z",
     "prev_receipt_hash": "sha256:...",
     "coverage_gap_flag": false,
+    "chain_link_failure_flag": false,
     "equivocation_flag": false,
     "late_flag": false
   }
@@ -306,7 +314,7 @@ Lock stores three clearly separated parts:
 
 `assertion` is byte-immutable after acceptance. Lock MUST NOT insert resolved claims, status, trust, corrections, or receipt data into it. Future assessments must be stored beside the assertion as new Lock-authored artifacts.
 
-The producer signature is verified over JCS canonical bytes of every assertion field except `signature`. `content_digest` is SHA-256 over JCS canonical bytes of the full assertion including `signature`. These scopes are intentionally different.
+`content_digest` is a **top-level** envelope value, not a member of `verification`, because it is identity-adjacent (used for conflict/reuse detection) and is **not a signature-verification input** — placing it beside `verification` rather than inside it keeps that distinction clear, matching the full design's model. The producer signature is verified over JCS canonical bytes of every assertion field except `signature`. `content_digest` is SHA-256 over JCS canonical bytes of the full assertion including `signature`. These scopes are intentionally different, and neither is the other: the signature scope excludes `signature`; the `content_digest` scope includes it.
 
 ## 11. API
 
@@ -333,6 +341,7 @@ Success response:
   "receipt_sequence": 108422,
   "idempotent_replay": false,
   "coverage_gap_flag": false,
+  "chain_link_failure_flag": false,
   "equivocation_flag": false
 }
 ```
@@ -372,8 +381,9 @@ The MVP response contains the execution identity and its directly associated rec
 | `producer` differs from `producer_chain.producer_id` | Reject. |
 | Missing required execution scope | Reject in the MVP. |
 | Missing predecessor | Accept and flag a coverage gap. |
-| Present predecessor with wrong digest | Accept with an explicit chain-link failure flag, or quarantine according to policy; never report the chain as intact. |
+| Present predecessor with wrong digest | Accept with `chain_link_failure_flag: true` (a genuine chain-link break, distinct from a coverage gap — see the full design's Error Handling: Chain-link mismatch), or quarantine according to policy; never report the chain as intact. Unlike a coverage gap, this flag is not cleared by later arrival, since the conflicting predecessor is already present. |
 | Duplicate chain position with different content | Surface equivocation; never overwrite. |
+| Record accepted substantially later than its `signed_at` | Accept and set `late_flag: true` under a configurable lateness policy; lateness alone is never a rejection reason (long-running or intermittently-connected producers legitimately upload late). |
 | Storage or receipt append failure | Fail the request; no partial record or index entry may remain visible. |
 
 ## 13. Minimum storage keys and indexes
@@ -418,6 +428,8 @@ The MVP is complete when all of the following tests pass:
 10. Execution retrieval never crosses an evidence domain and never silently guesses among ambiguous authorities.
 11. The authorization decision and enforcement-point invocation can be retrieved under the same execution.
 12. A failed atomic write leaves neither a visible record, receipt entry, nor index entry.
+13. Record retrieval never crosses an evidence domain: a `record_id` present in another domain is not returned to a caller authorized only for this domain.
+14. A bare-ID lookup (record or execution) that resolves to more than one candidate within the authenticated evidence domain returns an ambiguity error rather than silently guessing a single result.
 
 ## 16. Later phases
 
