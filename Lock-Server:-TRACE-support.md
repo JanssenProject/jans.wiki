@@ -2234,6 +2234,12 @@ For every submitted record, `evidence_domain_id` is derived from the authenticat
 **Response**: `202 Accepted` — the record is stored and linked into the evidence graph normally, but the gap is flagged as a **possible coverage gap** on that producer chain rather than being silently ignored or hard-rejected.
 **Recovery**: Operator/investigator reviews flagged chains; a genuine gap may indicate a producer outage, a dropped submission, or evidence still in flight from a disconnected agent that has not yet uploaded (see Late arrival, below) — the gap may close itself once the missing record eventually arrives.
 
+### Chain-link mismatch (present but non-matching predecessor)
+
+**Condition**: The record at `sequence_number - 1` on a record's `(producer_id, producer_instance_id, producer_chain_id)` chain **is** present, but its `content_digest` does **not** equal this record's `producer_chain.prev_record_hash`. This is distinct from a coverage gap (a *missing* predecessor, which is transient and expected under out-of-order arrival): a present-but-non-matching predecessor is a **genuine chain-link break**, not a pending gap, and the two are never conflated (see the `predecessor_linked` cases under Settlement).
+**Response**: `202 Accepted` — the record is stored unchanged and remains retrievable — but the break is surfaced as an explicit **chain-link failure** (the `predecessor_linked` check fails as a genuine break rather than staying pending, and the condition is flagged on the chain, distinct from `coverage_gap_flag`), so it is never reported as an intact chain. A coverage gap can close itself when the missing predecessor arrives; a chain-link mismatch cannot be cleared by mere arrival, because the conflicting predecessor is already present — it stands as a visible integrity finding.
+**Recovery**: Operator/investigator treats the mismatch as a potential tamper or producer-bug signal (a rewritten or misrehashed predecessor), separate from a benign in-flight gap; the underlying records on both sides remain present and unmodified for inspection.
+
 ### Late arrival
 
 **Condition**: A record's `received_at` is substantially later than its `event_time`/`signed_at`, beyond what recent submissions from the same producer would suggest — but the record is otherwise valid.
