@@ -21,7 +21,7 @@ At the end of Phase 1, Lock Server can:
 - derive the record's evidence-domain partition from the submitting OAuth client;
 - verify the producer identity, key, signature, and required schema;
 - preserve the producer-signed assertion without modification;
-- detect replay, record-ID conflict, producer-chain gaps, and equivocation;
+- detect replay, record-ID conflict, producer-chain coverage gaps, chain-link failures, equivocation, and late arrival, flagging each rather than silently dropping or rejecting it;
 - assign a Lock receipt sequence and append the record to Lock's receipt chain;
 - correlate records by governed execution, capability, producer, and token reference; and
 - retrieve either one record or the direct records for one execution.
@@ -259,11 +259,11 @@ The MVP recognizes only the three event kinds needed for the capability-evidence
 |---|---|---|
 | `AUTHORIZATION_DECISION` | Cedarling or another PDP | `outcome`; non-empty `capability_ids[]`; complete `trace.policy` block; and `trace.runtime.pdp_id`. |
 | `CAPABILITY_INVOKED` | PEP, agent gateway, or tool gateway | non-empty `capability_ids[]`, `enforcement_point_id`, and invocation `outcome`. |
-| `RUNTIME_EFFECT` | Target system or trusted observer | effect `outcome`; normally a `produced_effect` parent edge to the originating invocation. |
+| `RUNTIME_EFFECT` | Target system or trusted observer | effect `outcome` (the only hard requirement, matching the full design); normally a `produced_effect` parent edge to the originating invocation, and SHOULD carry a result/target identifier or `result_digest` when available so the effect is useful evidence rather than a bare outcome. |
 
 `AUTHORIZATION_DECISION` and `CAPABILITY_INVOKED` are required for the primary capability-governance flow. `RUNTIME_EFFECT` is optional. Authentication, FIDO, lifecycle, correlation-backfill, delegation, intent, approval, and transition events are deferred to later phases.
 
-These requirements intentionally match the corresponding event-kind schemas in the full design. The MVP narrows the catalog; it does not define weaker versions of the retained event kinds. In particular, `RUNTIME_EFFECT` does not repeat `capability_ids[]`; its causal link to the invocation is expressed by `parent_record_ids`.
+These requirements intentionally match the corresponding event-kind schemas in the full design. The MVP narrows the catalog; it does not define weaker versions of the retained event kinds. Where `capability_ids[]` is present (`AUTHORIZATION_DECISION` and `CAPABILITY_INVOKED`), each entry uses the same `{capability_id, outcome}` shape shown in the §7 example — the per-entry `outcome` is that capability's own result and is distinct from any event-level `outcome`. In particular, `RUNTIME_EFFECT` does not repeat `capability_ids[]`; its causal link to the invocation is expressed by `parent_record_ids`.
 
 Lock MUST validate the schema for the declared `event_kind` and reject fields that contradict that kind. Lock records evidence; it does not infer that an authorization caused an invocation merely because their timestamps are close. Producers express causal relationships with `parent_record_ids`.
 
@@ -290,7 +290,7 @@ Each producer instance maintains its own chain. Lock does not impose a global or
 
 For the MVP, a chain genesis MUST be pre-registered with Lock. Producer restart creates and registers a new `producer_chain_id`; chain-to-chain restart links are deferred.
 
-Records may arrive out of order. A missing predecessor does not cause rejection: Lock accepts the record with `coverage_gap_flag: true` and clears that derived condition when the missing position arrives and links correctly. A present but nonmatching predecessor is a chain-link failure and remains visible.
+Records may arrive out of order. A missing predecessor does not cause rejection: Lock accepts the record with `coverage_gap_flag: true` and clears that derived condition when the missing position arrives and links correctly. A present but nonmatching predecessor is a different case: Lock accepts the record with `chain_link_failure_flag: true`, a genuine chain-link break rather than a pending gap. Unlike a coverage gap, this flag is **not** self-clearing — the conflicting predecessor is already present, so later arrival cannot resolve it — and it remains visible as an integrity finding.
 
 If independently valid records with different `record_id` values claim the same `(evidence_domain_id, producer_id, producer_instance_id, producer_chain_id, sequence_number)`, Lock stores and flags both records as equivocation. It never silently selects a winner. This differs from reuse of the same `record_id`, which is a content conflict and cannot create two records under one primary key.
 
@@ -417,7 +417,7 @@ The MVP response contains the execution identity and its directly associated rec
 | Present predecessor with wrong digest | Accept and flag the chain-link failure; never report the chain as intact. |
 | Same chain position, different `record_id`, and valid signatures | Store and flag both records as equivocation; never select one silently. |
 | Record received substantially later than `signed_at` | Accept and set `late_flag: true` under a configurable lateness policy; lateness alone is not a rejection reason. |
-| Storage or receipt append failure | Fail the request; no partial record or index entry may remain visible. |
+| Storage or receipt append failure | Fail the request with the storage-failure status chosen in §11.1 (`500`, or `503` if the deployment exposes a retryable condition); no partial record, receipt entry, or index entry may remain visible. |
 
 ## 13. Minimum storage keys and indexes
 
