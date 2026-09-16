@@ -1,5 +1,3 @@
-# Design Document: lock-server-trace-records
-
 ## Executive Summary
 
 When an agent exercises a governed capability, the organization must be able to determine what was authorized, what control was applied, what action occurred, and whether the resulting effect matched the authorization. This evidence enables the accountability required by GovOps.
@@ -9,6 +7,10 @@ This specification enables Lock Server to collect signed [TRACE](https://github.
 This is especially important when agents access highly confidential data or perform high-impact actions. Before execution, an enforcement point can require evidence of sufficient authority, policy compliance, delegation integrity, workload assurance, and lineage. After execution, an auditor can evaluate whether the evidence establishes accountability and identify anything missing or contradictory.
 
 TRACE enables organizations to govern agent capabilities using verifiable evidence rather than relying on authorization decisions, credentials, or agent-generated logs alone.
+
+## MVP Profile
+
+* https://github.com/JanssenProject/jans/wiki/Lock-Server-TRACE-%E2%80%94-MVP-Design 
 
 ## Overview
 
@@ -2386,4 +2388,4 @@ For every submitted record, `evidence_domain_id` is derived from the authenticat
 - **Workload identity infrastructure**: `workload_id`/`workload_instance_id` are most directly populated from SPIFFE/SVID-style hardware-attested identity where available (per `beacon-strategy.txt` and the existing `spiffe_id` fields already present in Cedarling's context and the Jans Auth Server's SPIFFE-based client authentication), but the schema does not require SPIFFE specifically — any stable workload identifier and any attested-instance identifier satisfy the model.
 - **Jans Auth Server**: must be extended to act as a TRACE producer (new responsibility — no such capability exists in the reviewed documentation today), to expose the session identifier it already maintains (`session_id`/`sid`) as an optional field, and to propagate or mint `trace_execution_id` for the authentication flow it is participating in, most plausibly via an interception script or new core hook.
 - **Jans FIDO Server**: must be extended to act as a TRACE producer at ceremony resolution (`SUCCESS`/`FAILURE`/`ABANDONED`), reusing the `session_id` it already captures for its existing passkey telemetry, and carrying the `trace_execution_id` of the execution the ceremony is part of.
-- **Cedarling**: already has a `lock` log-forwarding channel and already produces structured Decision logs, and already carries `spiffe_id` in its evaluation context; this design assumes th
+- **Cedarling**: already has a `lock` log-forwarding channel and already produces structured Decision logs, and already carries `spiffe_id` in 
