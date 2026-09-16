@@ -77,8 +77,6 @@ The MVP also defers the AIMS/WIMSE identity and lifecycle features the full desi
 - credential-provisioning evidence (`CREDENTIAL_PROVISIONED`) and its posture/assessment references; and
 - security-signal and remediation evidence (`SECURITY_SIGNAL_RECEIVED` / `REMEDIATION_APPLIED`, the SSF/CAEP/RISC signal-and-remediation causal pair).
 
-These features can be added later without changing accepted MVP assertions: every one of them is either a new `event_kind` the MVP does not emit, an optional field on a record the MVP already accepts, or a Lock-derived assessment kept separate from the immutable producer assertion. In particular, the MVP's `workload_id`, `capability_ids[]` (`{capability_id, outcome}`), and `tokens[]` (issuer/type/jti/fingerprint) remain valid under the full design — the WIMSE-URI requirement and the AIMS `capability_id`→(action, resource) resolution are profile-gated, not base-schema changes. Lock-derived assessments and export artifacts must remain separate from the immutable producer assertion.
-
 ## 4. Security and responsibility boundaries
 
 TRACE involves several parties with different responsibilities:
