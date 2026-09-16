@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This document defines the smallest useful implementation of TRACE evidence support in Janssen Lock Server. It is an implementation profile of the full TRACE design, not a replacement for it.
+This document defines the smallest useful implementation of [TRACE evidence](https://github.com/agentrust-io/trace-spec) support in Janssen Lock Server. It is an implementation profile of the full TRACE design, not a replacement for it.
 
 The MVP answers four practical questions about a governed agent action:
 
