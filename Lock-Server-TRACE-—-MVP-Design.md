@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This document defines the smallest useful implementation of [TRACE evidence](https://github.com/agentrust-io/trace-spec) support in Janssen Lock Server. It is an implementation profile of the full TRACE design, not a replacement for it.
+This document defines the smallest useful implementation of TRACE evidence support in Janssen Lock Server. It is an implementation profile of the full TRACE design, not a replacement for it.
 
 The MVP answers four practical questions about a governed agent action:
 
@@ -56,13 +56,13 @@ The authorization decision and capability invocation should come from different 
 The MVP does not implement:
 
 - settlement assessments or Lock-signed settlement receipts;
-- execution completeness or assurance profiles;
+- execution completeness or assurance profiles, including the AIMS evidence-completeness profile;
 - lineage checkpoints or claims of complete producer history;
 - delegation non-expansion analysis;
 - authorization-transition reconstruction;
-- user-intent and approval records;
-- operation-binding commitments;
-- token-claim enrichment or current-state resolution;
+- user-intent and approval records, including `USER_CONFIRMATION_RECORDED` and the `APPROVAL_GRANTED` authorization-grant binding (confirmation-vs-authorization distinction);
+- operation-binding commitments, including proof-of-possession binding (`pop_binding` — WPT/HTTP-Message-Signature proof binding);
+- token-claim enrichment or current-state resolution, and token-exchange / transaction-token lineage (including the forwarded-access-token anti-pattern finding);
 - RATS-based attestation assessment or trust tiers;
 - cross-domain correlation or import;
 - privacy-preserving trust-boundary profiles;
@@ -71,7 +71,13 @@ The MVP does not implement:
 - bulk ingestion; or
 - graph traversal beyond direct execution membership.
 
-These features can be added later without changing accepted MVP assertions. Lock-derived assessments and export artifacts must remain separate from the immutable producer assertion.
+The MVP also defers the AIMS/WIMSE identity and lifecycle features the full design specifies:
+
+- the WIMSE Agent Identifier profile (requiring `workload_id` to be a WIMSE URI) — the MVP accepts any stable `workload_id`, and defers `credential_type`/`audience`/`expiration`/`cnf_key_thumbprint`/`credential_id` on `tokens[]` (the MVP records only issuer/type/jti/fingerprint) and the `workload_authentication` record of how the workload authenticated (transport vs. application, mtls/wpt/http_message_signature);
+- credential-provisioning evidence (`CREDENTIAL_PROVISIONED`) and its posture/assessment references; and
+- security-signal and remediation evidence (`SECURITY_SIGNAL_RECEIVED` / `REMEDIATION_APPLIED`, the SSF/CAEP/RISC signal-and-remediation causal pair).
+
+These features can be added later without changing accepted MVP assertions: every one of them is either a new `event_kind` the MVP does not emit, an optional field on a record the MVP already accepts, or a Lock-derived assessment kept separate from the immutable producer assertion. In particular, the MVP's `workload_id`, `capability_ids[]` (`{capability_id, outcome}`), and `tokens[]` (issuer/type/jti/fingerprint) remain valid under the full design — the WIMSE-URI requirement and the AIMS `capability_id`→(action, resource) resolution are profile-gated, not base-schema changes. Lock-derived assessments and export artifacts must remain separate from the immutable producer assertion.
 
 ## 4. Security and responsibility boundaries
 
@@ -466,6 +472,8 @@ The MVP is complete when all of the following tests pass:
 
 ## 16. Later phases
 
-Phase 2 can add signed settlement assessments, receipt checkpoints, richer retrieval, token claims captured at decision time, and operation-binding commitments. Phase 3 can add completeness and assurance profiles, delegation and authorization-state analysis, lineage validation, external transparency, and Evidence Packets for offline verification.
+Phase 2 can add signed settlement assessments, receipt checkpoints, richer retrieval, token claims captured at decision time, and operation-binding commitments (including proof-of-possession binding). Phase 3 can add completeness and assurance profiles, delegation and authorization-state analysis, lineage validation, external transparency, and Evidence Packets for offline verification.
+
+The AIMS/WIMSE identity and lifecycle features layer onto these phases without altering the MVP's accepted assertions: the WIMSE Agent Identifier profile and the AIMS-recognized credential metadata on `tokens[]`; the `workload_authentication` record of how a workload authenticated; credential-provisioning/posture evidence (`CREDENTIAL_PROVISIONED`); user-confirmation-vs-authorization evidence (`USER_CONFIRMATION_RECORDED` with the `APPROVAL_GRANTED` authorization-grant binding); token-exchange/transaction-token lineage and the forwarded-access-token anti-pattern finding; security-signal and remediation evidence (`SECURITY_SIGNAL_RECEIVED` / `REMEDIATION_APPLIED`); and the AIMS evidence-completeness profile that checks an execution against the AIMS audit minimum. Each is an additive `event_kind`, optional field, or Lock-derived assessment.
 
 All later features should remain additive: they may assess, correlate, checkpoint, or package an accepted assertion, but must never rewrite it.
