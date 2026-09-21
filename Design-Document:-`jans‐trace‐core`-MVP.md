@@ -1,3 +1,5 @@
+# Design Document: `jans-trace-core` MVP
+
 ## 1. Summary
 
 `jans-trace-core` is a reusable Rust library for the deterministic cryptographic operations required by the Lock Server TRACE MVP. It provides one implementation of TRACE JSON validation, RFC 8785 canonicalization, Ed25519 signing and verification, content-digest calculation, and Lock receipt-chain hashing.
