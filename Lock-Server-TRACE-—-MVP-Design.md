@@ -2,9 +2,9 @@
 
 ## Purpose
 
-This document specifies how the **Cedarling** — the embeddable, Rust-based Cedar Policy Decision Point (PDP) — participates as a **TRACE producer** for the Lock Server TRACE evidence system defined in `.kiro/specs/lock-server-trace-records/`.
+This document specifies how the **Cedarling** — the embeddable, Rust-based Cedar Policy Decision Point (PDP) — participates as a [TRACE](https://github.com/agentrust-io/trace-spec) producer for the Lock Server TRACE evidence system .
 
-The TRACE design (`design.md`) treats Cedarling as the canonical source of `AUTHORIZATION_DECISION` records: "Cedarling records authorization decisions." Today Cedarling already emits a `Decision` log for every `authorize_*` call and can ship those logs to the Lock Server `/audit` endpoint. That existing decision log is **operational telemetry** — it is not a signed, sequenced, correlatable TRACE record. This document describes the gap between what Cedarling emits now and what the TRACE spec requires, and specifies the additions needed to close it.
+The [TRACE design](https://github.com/JanssenProject/jans/wiki/Lock-Server:-TRACE-support) treats Cedarling as the canonical source of `AUTHORIZATION_DECISION` records: "Cedarling records authorization decisions." Today Cedarling already emits a `Decision` log for every `authorize_*` call and can ship those logs to the Lock Server `/audit` endpoint. That existing decision log is **operational telemetry** — it is not a signed, sequenced, correlatable TRACE record. This document describes the gap between what Cedarling emits now and what the TRACE spec requires, and specifies the additions needed to close it.
 
 Scope of this document:
 
@@ -179,10 +179,3 @@ Each phase is additive over the same signed-record foundation and none requires 
 - **WASM signing.** WASM Cedarling builds cannot use native key stores or the pre-issued `CEDARLING_LOCK_ACCESS_TOKEN_JWT` shortcut. TRACE signing in WASM needs a browser/host-provided key mechanism; this may restrict Phase 1+ to native builds initially.
 - **Batch authorization.** `authorize_*_batch` runs one setup phase then N decisions sharing a `batch_id`. Each decision should become its own `AUTHORIZATION_DECISION` record (each advancing the chain), correlated by the shared `batch_id` — but whether the batch itself warrants a correlating record is open.
 - **`bundle_hash` definition.** The exact bytes hashed for `bundle_hash` (policies + schema + trusted issuers, in what canonical form) must be pinned so Lock and Cedarling agree; this document defers the precise definition.
-
-## References
-
-- Target spec: `.kiro/specs/lock-server-trace-records/design.md` (TRACE record model, `AUTHORIZATION_DECISION` schema, settlement, evidence graph).
-- `research/cedarling_docs.txt` — Cedarling authorization interfaces, decision logs, Lock Server integration, bootstrap properties, JWT validation.
-- `research/lock-docs.txt` — Lock Server audit endpoints, OAuth scopes, decision-log schema.
-- `research/trace-standard.txt` — TRACE registry, anchor format, signed-record/checkpoint model.
