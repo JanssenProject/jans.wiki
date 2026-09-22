@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document specifies how the **Janssen FIDO2 Server** participates as a **TRACE producer** for the Lock Server TRACE evidence system defined [here](https://github.com/JanssenProject/jans/wiki/Lock-Server:-TRACE-support). It is the companion to [Cedarling Trace Support](https://github.com/JanssenProject/jans/wiki/Cedarling-%E2%80%90-Trace-Support) and follows the same structure: what the component produces today, where that falls short of a signed TRACE record, the additions required, and a phased adoption path.
+This document specifies how the **Janssen FIDO2 Server** participates as a **TRACE producer** for the Lock Server TRACE evidence system defined in `.kiro/specs/lock-server-trace-records/`. It is the companion to `cedarling-trace-design.md` and follows the same structure: what the component produces today, where that falls short of a signed TRACE record, the additions required, and a phased adoption path.
 
 In the TRACE architecture, the FIDO Server is one of the two **Human Authentication Producers** (alongside the Jans Auth Server). The target design states plainly: "Auth Server and FIDO Server record authentication events." The FIDO Server's specific contribution is the **`FIDO_CEREMONY`** record — signed evidence that a WebAuthn registration or assertion ceremony resolved, and how. This is distinct from the Auth Server's `AUTHENTICATION_EVENT`: a FIDO ceremony is a lower-level, cryptographic event (an authenticator produced or verified an assertion) that a higher-level authentication flow may build on.
 
