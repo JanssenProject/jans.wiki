@@ -4,7 +4,7 @@
 
 This document specifies how the **Cedarling** — the embeddable, Rust-based Cedar Policy Decision Point (PDP) — participates as a [TRACE](https://github.com/agentrust-io/trace-spec) producer for the Lock Server TRACE evidence system .
 
-The [TRACE design](https://github.com/JanssenProject/jans/wiki/Lock-Server:-TRACE-support) treats Cedarling as the canonical source of `AUTHORIZATION_DECISION` records: "Cedarling records authorization decisions." Today Cedarling already emits a `Decision` log for every `authorize_*` call and can ship those logs to the Lock Server `/audit` endpoint. That existing decision log is **operational telemetry** — it is not a signed, sequenced, correlatable TRACE record. This document describes the gap between what Cedarling emits now and what the TRACE spec requires, and specifies the additions needed to close it.
+The [Lock Server TRACE design](https://github.com/JanssenProject/jans/wiki/Lock-Server:-TRACE-support) treats Cedarling as the canonical source of `AUTHORIZATION_DECISION` records: "Cedarling records authorization decisions." Today Cedarling already emits a `Decision` log for every `authorize_*` call and can ship those logs to the Lock Server `/audit` endpoint. That existing decision log is **operational telemetry** — it is not a signed, sequenced, correlatable TRACE record. This document describes the gap between what Cedarling emits now and what the TRACE spec requires, and specifies the additions needed to close it.
 
 Scope of this document:
 
