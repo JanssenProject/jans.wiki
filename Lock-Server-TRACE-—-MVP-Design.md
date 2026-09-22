@@ -1,181 +1,502 @@
-# Cedarling TRACE Support Design
+# Lock Server TRACE — MVP Design
 
-## Purpose
+## 1. Purpose
 
-This document specifies how the **Cedarling** — the embeddable, Rust-based Cedar Policy Decision Point (PDP) — participates as a [TRACE](https://github.com/agentrust-io/trace-spec) producer for the Lock Server TRACE evidence system .
+This document defines the smallest useful implementation of TRACE evidence support in Janssen Lock Server. It is an implementation profile of the full TRACE design, not a replacement for it.
 
-The [Lock Server TRACE design](https://github.com/JanssenProject/jans/wiki/Lock-Server:-TRACE-support) treats Cedarling as the canonical source of `AUTHORIZATION_DECISION` records: "Cedarling records authorization decisions." Today Cedarling already emits a `Decision` log for every `authorize_*` call and can ship those logs to the Lock Server `/audit` endpoint. That existing decision log is **operational telemetry** — it is not a signed, sequenced, correlatable TRACE record. This document describes the gap between what Cedarling emits now and what the TRACE spec requires, and specifies the additions needed to close it.
+The MVP answers four practical questions about a governed agent action:
 
-Scope of this document:
+1. What capability was authorized?
+2. What enforcement point attempted or performed the invocation?
+3. What did each evidence producer sign?
+4. Which records belong to the same governed execution?
 
-- What Cedarling produces today (decision logs, Lock Server integration) and where it falls short of a TRACE `AUTHORIZATION_DECISION`.
-- The additional producer responsibilities Cedarling must take on: signing, producer-chain sequencing, execution correlation, token-context capture, and operation-binding digests.
-- A phased adoption path that keeps the existing Cedar evaluation hot path unchanged and adds TRACE emission as an additive, opt-in capability.
+The MVP provides attributable, tamper-evident records and basic correlation. It does **not** claim that an execution's evidence is complete, that a producer reported every event, or that a recorded action caused a claimed real-world effect.
 
-Non-goals: this document does not redefine the TRACE record model, the Lock ingestion/verification/settlement pipeline, or the evidence graph — those are owned by `design.md`. It maps Cedarling onto that model.
+## 2. MVP outcome
 
-## Background: two systems, one boundary
+At the end of Phase 1, Lock Server can:
 
-**Cedarling** (see `research/cedarling_docs.txt`) answers one question per call: *given this action, on this resource, in this context, for these tokens/principal — allow or deny?* It is designed for sub-millisecond, embedded evaluation and "never fetches data to make a decision." Its outputs are:
+- accept a signed TRACE record from an authenticated producer;
+- derive the record's evidence-domain partition from the submitting OAuth client;
+- verify the producer identity, key, signature, and required schema;
+- preserve the producer-signed assertion without modification;
+- detect replay, record-ID conflict, producer-chain coverage gaps, chain-link failures, equivocation, and late arrival, flagging each rather than silently dropping or rejecting it;
+- assign a Lock receipt sequence and append the record to Lock's receipt chain;
+- correlate records by governed execution, capability, producer, and token reference; and
+- retrieve either one record or the direct records for one execution.
 
-- an `AuthorizeResult` (`decision`, `request_id`, Cedar `diagnostics` with the `reason` policy IDs), and
-- a `Decision` log entry (see `cedarling-logs.md`) carrying `pdp_id`, `policystore_id`, `policystore_version`, `principal`, `action`, `resource`, `decision`, `tokens` (jti only), and `decision_time_micro_sec`.
+This is sufficient to demonstrate the core evidence path:
 
-**Lock Server** (see `research/lock-docs.txt`) is the Policy Retrieval Point and audit collector. Cedarling already registers with it via SSA→DCR, obtains the `https://jans.io/oauth/lock/log.write` scope, and periodically POSTs decision logs to `/audit`. That path is governed by the `CEDARLING_LOCK_*` bootstrap properties (`cedarling-lock-server.md`, `cedarling-properties.md`).
+`authorization decision → capability invocation → optional runtime effect`
 
-The TRACE spec sits **on top of** that audit relationship. It reuses the same OAuth-protected transport and the same `pdp_id`/`policy_store` vocabulary, but it demands that the payload be a **signed, immutable, sequenced TRACE record** — not a best-effort log line. The TRACE `AUTHORIZATION_DECISION` example in `design.md` (the `"producer": "cedarling-fleet-1/1.0.0"` record) is precisely the target artifact this document tells Cedarling how to produce.
+The authorization decision and capability invocation should come from different control points. Cedarling records what was authorized. The PEP, agent gateway, or tool gateway that mediates the action records `CAPABILITY_INVOKED`. An agent's own statement that it invoked a capability is not equivalent to enforcement-point evidence.
 
-## Gap analysis: decision log vs. TRACE `AUTHORIZATION_DECISION`
+## 3. Scope
 
-The existing Cedarling `Decision` log and a TRACE `AUTHORIZATION_DECISION` record overlap on identity fields but differ on every property that makes TRACE evidence defensible. The TRACE design's own framing — "A valid signature is necessary, but it is not the same as complete or trustworthy evidence" — sets the bar.
+### Required in the MVP
 
-| Concern | Cedarling `Decision` log today | TRACE `AUTHORIZATION_DECISION` requires |
+- OAuth-protected single-record ingestion.
+- Per-evidence-domain producer-key registration.
+- Ed25519 signatures selected by signed `kid`.
+- RFC 8785 JSON Canonicalization Scheme (JCS).
+- Immutable storage of accepted producer assertions.
+- Lock-derived verification and ingestion metadata.
+- Execution correlation using `(evidence_domain_id, execution_authority, trace_execution_id)`.
+- Record identity using `(evidence_domain_id, producer_id, record_id)`.
+- Producer-local sequence and predecessor-hash checking.
+- A Lock receipt hash chain.
+- Multiple token references per record, identified by issuer plus `jti`, or by fingerprint when `jti` is absent.
+- Retrieval by record and execution.
+- Coverage-gap, chain-link-failure, equivocation, and late-arrival flagging.
+- Structured errors and idempotent replay.
+
+### Explicitly deferred
+
+The MVP does not implement:
+
+- settlement assessments or Lock-signed settlement receipts;
+- execution completeness or assurance profiles, including the AIMS evidence-completeness profile;
+- lineage checkpoints or claims of complete producer history;
+- delegation non-expansion analysis;
+- authorization-transition reconstruction;
+- user-intent and approval records, including `USER_CONFIRMATION_RECORDED` and the `APPROVAL_GRANTED` authorization-grant binding (confirmation-vs-authorization distinction);
+- operation-binding commitments, including proof-of-possession binding (`pop_binding` — WPT/HTTP-Message-Signature proof binding);
+- token-claim enrichment or current-state resolution, and token-exchange / transaction-token lineage (including the forwarded-access-token anti-pattern finding);
+- RATS-based attestation assessment or trust tiers;
+- cross-domain correlation or import;
+- privacy-preserving trust-boundary profiles;
+- signed receipt checkpoints or external transparency anchoring;
+- Evidence Packet export;
+- bulk ingestion; or
+- graph traversal beyond direct execution membership.
+
+The MVP also defers the AIMS/WIMSE identity and lifecycle features the full design specifies:
+
+- the WIMSE Agent Identifier profile (requiring `workload_id` to be a WIMSE URI) — the MVP accepts any stable `workload_id`, and defers `credential_type`/`audience`/`expiration`/`cnf_key_thumbprint`/`credential_id` on `tokens[]` (the MVP records only issuer/type/jti/fingerprint) and the `workload_authentication` record of how the workload authenticated (transport vs. application, mtls/wpt/http_message_signature);
+- credential-provisioning evidence (`CREDENTIAL_PROVISIONED`) and its posture/assessment references; and
+- security-signal and remediation evidence (`SECURITY_SIGNAL_RECEIVED` / `REMEDIATION_APPLIED`, the SSF/CAEP/RISC signal-and-remediation causal pair).
+
+## 4. Security and responsibility boundaries
+
+TRACE involves several parties with different responsibilities:
+
+- A **policy decision point (PDP)**, such as Cedarling, decides whether a governed capability is allowed and produces an `AUTHORIZATION_DECISION` record.
+- An **enforcement point**, such as a PEP, agent gateway, or tool gateway, mediates the action and produces a `CAPABILITY_INVOKED` record.
+- An **evidence producer** signs the record it creates. A PDP or enforcement point is therefore a producer for its own records.
+- A **submitting client** sends a signed record to Lock. It is usually the producer, but an approved forwarder may submit on a producer's behalf.
+- **Lock Server** verifies, stores, correlates, and returns evidence. Lock does not decide whether the governed capability should run.
+
+There are three independent security checks. They must not be confused:
+
+| Check | Question answered | Mechanism |
 |---|---|---|
-| **Signature** | None. The log is plaintext JSON emitted by the PDP. | A producer signature over RFC 8785 (JCS) canonical bytes of the whole assertion, using a **registered producer key**. |
-| **Record identity** | `id` / `request_id` (UUIDv7), unique per call but not a globally attributable record id. | `record_id` plus `producer_id`; `(evidence_domain_id, producer_id, record_id)` is the storage primary key. |
-| **Producer chain** | None. Logs are independent. | `producer_chain` with `producer_chain_id`, monotonic `sequence_number`, and `prev_record_hash` linking to the predecessor — so Lock can detect gaps and equivocation. |
-| **Execution correlation** | None. | `trace_execution_id` (plus `operation_ids`, `parent_execution_id`, `session_id`) so Lock can attach the decision to a governed execution's evidence graph. |
-| **Token context** | `tokens.{type}.jti` only. | `tokens[]` with `issuer`, `token_type`, `jti`/`fingerprint`, and the producer's own `validation_at_decision` (signature/contents/status checks + `revocation_freshness`), plus a sibling `token_claims[]` carrying `claims_at_decision`. |
-| **Policy context** | `policystore_id`, `policystore_version`. | `trace.policy`: `policy_store_id`, `policy_store_version`, `policy_language`, `policy_language_version`, `bundle_hash`. |
-| **Operation binding** | None. | Optional `request_digest` / `input_digest` / `tool_call_digest` so a downstream enforcement-point `CAPABILITY_INVOKED` can be provably bound to this decision. |
-| **Immutability** | Log lines are transient in-memory or streamed; no immutability contract. | The signed `assertion` is byte-immutable; Lock never rewrites it, and all Lock-derived assessments live outside it. |
-| **Event kind** | Implicitly a decision. | Explicit `trace.event_kind: "AUTHORIZATION_DECISION"` acting as the schema discriminator. |
+| Capability authorization | May the agent exercise this action on this resource? | Cedarling or another PDP; the result is evidence recorded by TRACE. |
+| TRACE API access control | May this client submit or read evidence through Lock's API? | OAuth access token, TRACE API scope, and Lock endpoint policy. |
+| Record verification | Who signed this record, and have the signed fields changed? | Producer key lookup and Ed25519 signature verification. |
 
-The through-line: Cedarling's decision log records **that a decision happened**; a TRACE record makes the decision **attributable, tamper-evident, sequenced, and correlatable** by someone outside Cedarling's trust boundary. Everything below is about supplying the fields in the right-hand column without disturbing Cedar's evaluation.
+Lock performs the second and third checks. The first happened at the PDP and is what an `AUTHORIZATION_DECISION` record describes. 
 
-## Where TRACE emission fits in the Cedarling call flow
+### 4.1 Evidence-domain isolation
 
-TRACE emission is a **post-decision, off-hot-path** step. Cedar evaluation and the returned `AuthorizeResult` are unchanged; the TRACE record is assembled from the same inputs and the decision result, then handed to an async emitter.
+One Lock deployment may collect evidence for several organizations, environments, or other administrative partitions. Records from those partitions must not collide or become visible to one another. `evidence_domain_id` is the opaque Lock-local identifier for that isolation boundary.
 
-```mermaid
-sequenceDiagram
-    participant App as Host application
-    participant Ced as Cedarling core
-    participant Cedar as Cedar engine
-    participant Trace as TRACE emitter (new)
-    participant Lock as Lock Server /audit/trace
+Lock determines the domain from the authenticated submitting client and that client's configured domain binding. The producer does not choose the domain by placing a value in the record. Otherwise, a producer could claim another domain's identifier and attempt to write into its namespace.
 
-    App->>Ced: authorize_multi_issuer / authorize_unsigned
-    Ced->>Cedar: evaluate(principal/tokens, action, resource, context)
-    Cedar-->>Ced: decision + diagnostics (reason policy IDs)
-    Ced-->>App: AuthorizeResult (unchanged, returned immediately)
-    Note over Ced,Trace: TRACE path runs after the decision is returned
-    Ced->>Trace: build AUTHORIZATION_DECISION from inputs + result
-    Trace->>Trace: canonicalize (JCS) + assign chain seq + sign
-    Trace->>Lock: buffered, periodic POST (log.write scope)
-    alt accepted
-        Lock-->>Trace: 202 + current_settlement (usually submitted)
-    else transport failure
-        Trace->>Trace: retain in producer buffer, retry w/ backoff
-    end
+Lock MUST NOT derive `evidence_domain_id` from the submitted assertion. If the body contains that field, Lock must either reject the request or ignore the field and flag the attempt; it must never use the submitted value for routing or storage.
+
+Within Lock, the derived domain scopes producer-key lookup, record identity, execution correlation, indexes, and retrieval. A producer key registered in one evidence domain grants no authority in another. A producer serving several domains must have an explicit registration in each one.
+
+A single-domain deployment may configure one implicit domain. It should still retain the internal partition so a later move to multiple domains does not change record identities or weaken isolation.
+
+### 4.2 Submitting client and record producer
+
+Before doing record-dependent work, Lock MUST validate that the OAuth client may use the TRACE ingestion endpoint—for example, by checking the access token and `trace.write` scope. This is ordinary API access control for Lock as an OAuth resource server. It is not a decision about whether the agent may exercise the capability described in the record.
+
+After the API caller is accepted, Lock verifies the signed `producer` and `kid` against a producer key registered in the derived evidence domain. This establishes record authorship independently of the transport credential.
+
+Normally the submitting OAuth client and signed producer represent the same component. They may differ only when Lock configuration explicitly allows the client to forward records for that producer. A forwarding client cannot replace the producer signature or select a different evidence domain in the record body.
+
+## 5. Minimal architecture
+
+The MVP has five logical components:
+
+| Component | Responsibility |
+|---|---|
+| TRACE API | Validate API access, derive `evidence_domain_id`, and parse requests. It does not decide whether the governed capability is allowed. |
+| Verification service | Validate schema, resolve `(evidence_domain_id, producer_id, kid)`, canonicalize, and verify the signature. |
+| Producer key registry | Store trusted Ed25519 public keys and validity/revocation metadata per evidence domain. |
+| Correlation service | Validate producer-chain position and create direct execution, capability, producer, and token indexes. |
+| TRACE store | Atomically persist the assertion, verification metadata, ingestion metadata, and receipt-chain entry. |
+
+Processing order is fixed:
+
+1. Validate the OAuth client and its permission to use the TRACE endpoint.
+2. Derive `evidence_domain_id`.
+3. Validate the JSON structure and limits.
+4. Resolve the signed producer and `kid` within that domain.
+5. Verify the Ed25519 signature over the JCS form of every assertion field except `signature`.
+6. Compute `content_digest` over the JCS form of the complete assertion, including `signature`.
+7. Apply idempotency, conflict, chain-gap, and equivocation checks.
+8. Atomically store the record and append its Lock receipt entry.
+9. Return the acceptance result.
+
+Unverified records MUST NOT enter the normal TRACE store or any retrieval index. An implementation may place them in a separately access-controlled quarantine.
+
+## 6. Producer key registration
+
+Each key is identified by:
+
+`(evidence_domain_id, producer_id, kid)`
+
+The minimum key record is:
+
+```json
+{
+  "producer_id": "cedarling-fleet-1/1.0.0",
+  "kid": "cedarling-fleet-1-2026-01",
+  "public_key_jwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "..."
+  },
+  "valid_from": "2026-01-01T00:00:00Z",
+  "valid_until": null,
+  "revoked_at": null
+}
 ```
 
-The decision returned to the caller must never wait on signing or transmission. This mirrors the existing decision-log model, which is already buffered and shipped on `CEDARLING_LOCK_LOG_INTERVAL`.
+The assertion MUST carry `kid` inside the signed scope. Lock selects the key by `kid`; it must not guess the key from the record timestamp. Key rotation may leave old keys available for historical verification. Revoking a key later must not rewrite a verification result recorded before the revocation.
 
-## Field-by-field: building the record from a Cedarling call
+## 7. Minimal TRACE assertion
 
-This section maps each part of the TRACE `AUTHORIZATION_DECISION` envelope (as defined in `design.md`) to the Cedarling data that populates it.
+The following is the MVP wire shape. Fields shown as `null` may be omitted unless an event-kind rule requires them.
 
-### Envelope identity
+```json
+{
+  "producer": "cedarling-fleet-1/1.0.0",
+  "kid": "cedarling-fleet-1-2026-01",
+  "record_id": "9f3e9e2a-6b0e-4b2c-9f6e-3a2f7b0c9d41",
+  "trace": {
+    "eat_profile": "tag:jans.io,2026:trace-v1",
+    "event_kind": "AUTHORIZATION_DECISION",
+    "signed_at": 1781138542,
+    "trace_execution_id": "exec-01JABCXYZQK8P5N9F2C7R3T4V6",
+    "execution_authority": "spiffe://example.org/agent/planner",
+    "subject": {
+      "workload_id": "spiffe://example.org/agent/planner",
+      "workload_instance_id": "04bbe9ef-a853-417c-a2b8-5328b62936e2"
+    },
+    "event": {
+      "outcome": "ALLOW",
+      "capability_ids": [
+        {
+          "capability_id": "invoke:payment-authorization",
+          "outcome": "ALLOW"
+        }
+      ],
+      "tokens": [
+        {
+          "issuer": "https://accounts.example.org",
+          "token_type": "access_token",
+          "jti": "9c9f2e77-9a3e-4b62-9a2a-2f6e6e2a9f3e"
+        }
+      ]
+    },
+    "policy": {
+      "policy_store_id": "https://example.org/policy-stores/payments",
+      "policy_store_version": "1.2.3",
+      "policy_language": "cedar",
+      "policy_language_version": "4.4.0",
+      "bundle_hash": "sha256:..."
+    },
+    "runtime": {
+      "pdp_id": "cedarling-001"
+    }
+  },
+  "producer_chain": {
+    "producer_id": "cedarling-fleet-1/1.0.0",
+    "producer_instance_id": "cedarling-001",
+    "producer_chain_id": "chain-01JABC9Z0K",
+    "sequence_number": 4821,
+    "prev_record_hash": "sha256:..."
+  },
+  "parent_record_ids": [
+    {
+      "producer_id": "jans-auth-server/1.0.0",
+      "record_id": "R-token-issued-001",
+      "relationship_type": "issued_token"
+    }
+  ],
+  "signature": "base64url(...)"
+}
+```
 
-- **`producer`** / **`producer_chain.producer_id`** — a stable Cedarling fleet+version identifier (e.g. `cedarling-fleet-1/1.0.0`). Derived from `CEDARLING_APPLICATION_NAME` plus the Cedarling build version. This is the identity whose key Lock's Producer Key Registry must hold.
-- **`record_id`** — a fresh UUID per emitted record. Cedarling already mints a UUIDv7 `request_id` per authorize call; the TRACE `record_id` can reuse it (one decision → one record) so the TRACE record and the operational decision log correlate trivially.
-- **`producer_chain.producer_instance_id`** — the per-instance `pdp_id` Cedarling already generates at startup (present in every decision log). One PDP instance = one producer instance.
-- **`trace.runtime.pdp_id`** — the same `pdp_id`. Required by the `AUTHORIZATION_DECISION` schema.
+### 7.1 Required common fields
 
-### Producer chain (new state Cedarling must keep)
+| Field | MVP rule |
+|---|---|
+| `producer` | Required. Stable `name/semver` producer identifier. Must equal `producer_chain.producer_id` byte-for-byte. |
+| `kid` | Required and signed. Selects the registered verification key. |
+| `record_id` | Required and producer-generated UUID or ULID. |
+| `trace.eat_profile` | Required and fixed to the supported TRACE profile version. |
+| `trace.event_kind` | Required and limited to the MVP event catalog below. |
+| `trace.signed_at` | Required NumericDate. Producer time; not treated as receipt time. |
+| `trace.trace_execution_id` | Required for the MVP. |
+| `trace.execution_authority` | Required. Scopes the execution ID. Distinct from `subject.workload_id` (see below): the authority scopes the execution identifier, the workload is the subject participating in it. |
+| `trace.subject.workload_id` | **Event-specific.** Required for `AUTHORIZATION_DECISION` and `CAPABILITY_INVOKED` (these records identify the workload requesting or exercising the capability); not required for event kinds where no workload is known or relevant. |
+| `trace.subject.workload_instance_id` | Optional. Some deployments cannot reliably identify a particular process, pod, or runtime instance. |
+| `trace.event` | Required; shape depends on `event_kind`. |
+| `producer_chain` | Required. Identifies the producer-local chain and position. |
+| `parent_record_ids` | Optional array of typed causal references. Empty array is valid. |
+| `signature` | Required base64url Ed25519 signature. |
 
-Cedarling must maintain, per instance, an append-only **producer chain**:
+Requiring the execution ID at ingestion deliberately avoids correlation-backfill behavior in Phase 1.
 
-- **`producer_chain_id`** — assigned once per instance (or per instance+epoch); stable for the life of the chain.
-- **`sequence_number`** — a monotonic counter incremented for every emitted TRACE record, not just decisions (any future `EXECUTION_CHECKPOINT` or `CORRELATION_ASSERTED` records Cedarling emits share the chain).
-- **`prev_record_hash`** — the hash of the immediately preceding record in this chain, so Lock's predecessor-linkage settlement check passes and any gap/equivocation is detectable.
+The **execution initiator** — whichever component creates the governed unit of work — creates the `(execution_authority, trace_execution_id)` pair and propagates it to the PDP, enforcement point, and effect observer. There is no single Jans component that always plays this role: it may be an agent runtime or workflow engine, an agent/API/tool gateway, a PEP receiving the first governed request, an application host embedding Cedarling, or a scheduler starting an autonomous job. `trace_execution_id` and `execution_authority` always travel together. Cedarling and Lock do **not** generate these identifiers — Cedarling consumes the normalized context and Lock correlates the resulting evidence. Lock does not mint the identifier or authorize the execution; it uses the signed pair to correlate evidence. If a producer cannot obtain that context, it cannot submit the record under the MVP profile and must wait for the later correlation-backfill feature.
 
-This is the single most significant new piece of producer state. It must survive within an instance's lifetime and be advanced atomically with signing so two records never claim the same `sequence_number` (which Lock treats as equivocation). Chain persistence across instance restarts is a **producer durability concern explicitly out of scope in the TRACE spec** (see its "Durable producer outboxes" / "Crash-gap disclosure" future profiles); a restarted Cedarling that cannot resume its prior chain starts a new `producer_chain_id`, and the resulting boundary surfaces to Lock as an ordinary coverage gap, not a silent rewrite.
+Note that `execution_authority` and `workload_id` are **different concepts**: the authority scopes the execution identifier, while the workload is the subject participating in the execution. They are identical in the §7 example above, but they do not have to be.
 
-### Genesis and history-completeness
+#### Canonical propagation wire profile
 
-The TRACE spec's `history_complete: true` claim requires a `pre_registered_genesis` (or a `linked_restart_genesis` rooted in one) — a `first_observed_genesis` never yields it. A Cedarling instance that begins emitting without a pre-registered genesis will have its chain treated as first-observed: Lock anchors what it saw but cannot assert the chain is complete from its true beginning. Deployments that need full producer-lineage assurance for Cedarling decisions must **pre-register the instance's chain genesis** with Lock before the first record. This is a deployment/registration step, not a code path in the hot loop.
+To keep nominally-conforming producers correlatable, the MVP fixes one canonical mapping for the base correlation fields. A host, sidecar, PEP, or gateway translates the applicable carrier into the producer's (and Cedarling's) input model.
 
-### Correlation
+| TRACE field | HTTP header | OTel baggage key | Token claim |
+|---|---|---|---|
+| `trace_execution_id` | `Audit-Trace-ID` | `audit.trace_id` | `https://jans.io/trace/execution_id` |
+| `execution_authority` | `Audit-Execution-Authority` | `audit.execution_authority` | `https://jans.io/trace/execution_authority` |
+| `workload_id` | `Audit-Workload-ID` | `audit.workload_id` | `https://jans.io/trace/workload_id` |
+| `workload_instance_id` | `Audit-Workload-Instance-ID` | `audit.workload_instance_id` | `https://jans.io/trace/workload_instance_id` |
 
-- **`trace.trace_execution_id`** — Cedarling does not invent this; it **propagates** an execution id supplied to it. Per `design.md`, `trace_execution_id` flows through OAuth/OIDC token claims, Cedarling's evaluation context, OpenTelemetry baggage, workload-local context, and child delegation. Concretely, Cedarling reads it from the **normalized values supplied through its authorization API** — it does not itself parse HTTP headers, token wire formats, or OTel baggage; the host, sidecar, PEP, or gateway translates whichever carrier is in use (`Audit-Trace-ID` header, `https://jans.io/trace/execution_id` token claim, or `audit.trace_id` baggage — see `design.md`: Audit Context Propagation Profile) into Cedarling's input model. `trace_execution_id` and `execution_authority` are supplied together. When neither is present, **missing TRACE context must not change the authorization decision, but it must not fail silently either**: Cedarling emits the record **without** `trace_execution_id` (Lock stores it as unattributed evidence, to be correlated later — Cedarling must not fabricate a correlation id) **and** returns/emits a diagnostic `trace_record_status: "not_emitted_missing_context"` and increments an operational metric. Cedarling itself remains the PDP: it does not turn evidence collection into an authorization decision. A deployment that requires TRACE evidence can have the **host or PEP** treat that diagnostic as a governance failure (e.g. refuse the operation), but that enforcement lives outside Cedarling's decision path.
-- **`operation_ids`**, **`parent_execution_id`**, **`session_id`**, **`session_issuer`** — likewise read from the request context / token claims when present, else null. The fully-agentic example in `design.md` shows these as null with a SPIFFE `workload_id` carrying the identity instead.
-- **`subject.workload_id` / `workload_instance_id`** — the attested workload identity of the agent the decision was made for, supplied by the host (e.g. a SPIFFE id and an instance id). These are inputs to Cedarling, not values it derives.
+Rules accompanying the mapping:
 
-### Event payload (`trace.event`)
+- `trace_execution_id` and `execution_authority` MUST travel together.
+- Cedarling receives normalized values through its authorization API. It does not parse headers, tokens, or OTel baggage.
+- The host, sidecar, PEP, or gateway translates the applicable carrier into Cedarling's input model.
+- Unsigned headers and baggage are correlation hints, not authoritative claims.
+- A trusted ingress component SHOULD validate or replace externally-supplied values rather than forwarding them blindly.
+- Signed token claims provide stronger binding, but their issuer and signature MUST still be validated.
+- When several carriers disagree, precedence is validated token claim, then trusted ingress/host input, then unsigned header, then OTel baggage; the conflict MUST be recorded rather than silently resolved.
 
-- **`outcome`** — `ALLOW`/`DENY`, taken directly from the Cedar decision (`AuthorizeResult.decision`).
-- **`capability_ids[]`** — at least one `{capability_id, outcome}`. The `capability_id` maps to the Cedar **action** (and, where a deployment models capabilities as resources, the resource). A `DENY` decision still lists the attempted capability with `outcome: "DENY"`, per the schema.
-- **`tokens[]`** — for `authorize_multi_issuer`, one entry per validated token. Cedarling already validates each token (signature, status, `exp`/`nbf`), so it can populate `validation_at_decision` (`signature_check`, `contents_check`, `status_check`) from its own JWT-validation results, and `revocation_freshness` from its status-list check (`revocation_source: token_status_list`, the status list `source_version`, `checked_at`, and the configured freshness limit). This is genuinely valuable: it is the producer's own, signed attestation of *what it checked and how fresh its revocation view was at decision time* — something Lock's later re-check cannot reconstruct. For `authorize_unsigned`, `tokens[]` is omitted (no tokens were involved).
-- **`token_claims[]`** — the sibling array carrying `claims_at_decision`. Cedarling maps each token's evaluated claims here, each with a `claims_hash` and (optionally) the `claims` themselves. A deployment that does not want raw claims in the signed body emits `claims_hash` only. Each `tokens[].claims_ref` points at its matching `token_claims[]` entry within the same signed record.
-- **`trace.policy`** — `policy_store_id` and `policy_store_version` come straight from the loaded policy store metadata (already in the decision log as `policystore_id`/`policystore_version`); `policy_language` is `cedar` and `policy_language_version` is the Cedar language version Cedarling reports at startup (`cedar_lang_version` in the startup log). `bundle_hash` is a Cedarling-computed hash of the loaded policy bundle — a new value Cedarling must compute once per loaded store and cache.
+Every `parent_record_ids` reference is resolved inside the same Lock-derived `evidence_domain_id`. Cross-domain causal edges are not supported by the MVP.
 
-### Operation binding (optional, high-assurance)
+### 7.2 MVP event catalog
 
-`request_digest` / `input_digest` / `tool_call_digest` bind the decision to the exact request and (when the decision authorizes a specific tool call) the tool call, so a downstream enforcement-point `CAPABILITY_INVOKED` carrying the same digest is provably the authorized operation. Cedarling can compute these from the authorize request inputs it already receives (the request/context, and any tool-call descriptor the host passes). They are optional: a deployment that does not need cross-record binding omits them. When present, they use the comparable-commitment construction the TRACE spec defines (matching `scheme`/`algorithm`/`canonicalization`/`media_type`/`digest_scope`), and may be salted commitments so no sensitive plaintext is stored.
+The MVP recognizes only the three event kinds needed for the capability-evidence path:
 
-Cedarling produces the **decision** half of the GovOps pairing; it never produces the `CAPABILITY_INVOKED`. The TRACE spec is emphatic that the enforcement-point record must be signed by the enforcement point's own key, not the agent's or the PDP's. Cedarling's role ends at the signed `AUTHORIZATION_DECISION`; the enforcement point links back to it via `parent_record_ids` (`relationship_type: "authorized"`).
-
-### Signature
-
-The signature is `base64url(Ed25519 over RFC 8785 JCS bytes of all fields except signature)`. Cedarling must:
-
-1. Assemble the full record minus `signature`.
-2. Canonicalize with RFC 8785 (JCS) — the same canonicalization TRACE mandates, so Lock re-derives identical bytes.
-3. Sign with the instance's registered producer key.
-
-The signing key is **distinct from Lock's settlement key**: producers sign assertions, Lock signs its own derived assessments. Cedarling holds a producer key; it never holds Lock's key.
-
-## Trust tier: why a signed Cedarling record earns high assurance
-
-The TRACE spec assigns `trust_tier` from the producer key class and collection path — it is Lock-assigned, never self-declared. A Cedarling `AUTHORIZATION_DECISION` declaring `evidence_origin: "directly_observed"` and `measurement_point: "cedarling-pdp-in-process"` is exactly the case that earns a high tier: the decision is observed at the point it is made, by the component that made it, signed with a registered key. This is the contrast the spec draws against an agent's self-reported activity log, which is `self_reported` at best. Cedarling is a legitimate first-party observer of its own decisions — but only once those decisions are **signed and sequenced**, which is the entire point of the additions above.
-
-## Cedarling changes summary
-
-| Area | Change | Hot path? |
+| Event kind | Producer | Minimum event data |
 |---|---|---|
-| Producer key | Provision/register an Ed25519 producer key per instance (or fleet), distinct from any Lock key. | No (startup) |
-| Chain state | Maintain `producer_chain_id`, monotonic `sequence_number`, `prev_record_hash`; advance atomically with signing. | Emitter only |
-| Genesis registration | Optional pre-registration of chain genesis with Lock for `history_complete` assurance. | No (deploy) |
-| Bundle hash | Compute `bundle_hash` once per loaded policy store; cache it. | No (on load) |
-| Record assembly | Build the `AUTHORIZATION_DECISION` envelope from existing authorize inputs + decision result + token-validation results. | Off hot path |
-| Canonicalize + sign | RFC 8785 JCS + Ed25519 signature over the assertion. | Off hot path |
-| Transport | Reuse the existing Lock `log.write` audit channel; POST TRACE records (buffered, periodic, retry with backoff). | Off hot path |
-| Correlation propagation | Read `trace_execution_id` / `operation_ids` / session fields from context, token claims, or OTel baggage; never fabricate. | Read at call |
+| `AUTHORIZATION_DECISION` | Cedarling or another PDP | `outcome`; non-empty `capability_ids[]`; complete `trace.policy` block; and `trace.runtime.pdp_id`. |
+| `CAPABILITY_INVOKED` | PEP, agent gateway, or tool gateway | non-empty `capability_ids[]`, `enforcement_point_id`, and invocation `outcome`. |
+| `RUNTIME_EFFECT` | Target system or trusted observer | effect `outcome` (the only hard requirement, matching the full design); normally a `produced_effect` parent edge to the originating invocation, and SHOULD carry a result/target identifier or `result_digest` when available so the effect is useful evidence rather than a bare outcome. |
 
-Cedar evaluation, the `AuthorizeResult` contract, and the decision returned to the caller are unchanged.
+`AUTHORIZATION_DECISION` and `CAPABILITY_INVOKED` are required for the primary capability-governance flow. `RUNTIME_EFFECT` is optional. Authentication, FIDO, lifecycle, correlation-backfill, delegation, intent, approval, and transition events are deferred to later phases.
 
-## Bootstrap properties (proposed)
+These requirements intentionally match the corresponding event-kind schemas in the full design. The MVP narrows the catalog; it does not define weaker versions of the retained event kinds. Where `capability_ids[]` is present (`AUTHORIZATION_DECISION` and `CAPABILITY_INVOKED`), each entry uses the same `{capability_id, outcome}` shape shown in the §7 example — the per-entry `outcome` is that capability's own result and is distinct from any event-level `outcome`. In particular, `RUNTIME_EFFECT` does not repeat `capability_ids[]`; its causal link to the invocation is expressed by `parent_record_ids`.
 
-Following the existing `CEDARLING_*` naming (`cedarling-properties.md`), TRACE emission is gated by new opt-in properties, disabled by default so existing deployments are unaffected:
+Lock MUST validate the schema for the declared `event_kind` and reject fields that contradict that kind. Lock records evidence; it does not infer that an authorization caused an invocation merely because their timestamps are close. Producers express causal relationships with `parent_record_ids`.
 
-| Property | Meaning | Default |
-|---|---|---|
-| `CEDARLING_TRACE` | `enabled` / `disabled` — master switch for TRACE `AUTHORIZATION_DECISION` emission. | `disabled` |
-| `CEDARLING_TRACE_PRODUCER_ID` | The `producer` / `producer_id` string for this fleet+version. | derived from app name + version |
-| `CEDARLING_TRACE_SIGNING_KEY` | Reference to the Ed25519 producer signing key (path or key store handle; never the raw key inline in logs). | — |
-| `CEDARLING_TRACE_CHAIN_GENESIS` | `pre_registered` / `first_observed` — whether the instance's chain genesis is pre-registered with Lock. | `first_observed` |
-| `CEDARLING_TRACE_INCLUDE_CLAIMS` | Whether `token_claims[].claims` carries raw claims or `claims_hash` only. | `hash_only` |
-| `CEDARLING_TRACE_OPERATION_BINDING` | `enabled` / `disabled` — compute `request_digest` / `tool_call_digest`. | `disabled` |
-| `CEDARLING_TRACE_ENDPOINT` | Lock TRACE ingestion endpoint (`/api/v1/audit/trace`); may default to the discovered Lock audit endpoint. | discovered |
+### 7.3 Token references
 
-TRACE transport reuses the Lock integration machinery (`CEDARLING_LOCK_*`): the SSA→DCR flow, the `log.write` scope, the buffered channel (`CEDARLING_LOCK_LOG_CHANNEL_CAPACITY`), and retry (`CEDARLING_LOCK_LOG_MAX_RETRIES`). TRACE does not need a new transport, only a new payload and a distinct emission path.
+`tokens[]` is an array because one decision or action may use several tokens. Each entry MUST contain:
 
-## Phased adoption
+- canonical `issuer` URI;
+- `token_type`; and
+- either `jti` or `fingerprint`.
 
-The TRACE spec is explicitly incremental, and so is Cedarling's adoption of it.
+The external token identity is `(evidence_domain_id, issuer, jti)`, never bare `jti`. When no `jti` exists, Lock uses `(evidence_domain_id, issuer, fingerprint)`. Raw bearer tokens MUST NOT be stored.
 
-1. **Phase 0 — today.** Cedarling emits operational `Decision` logs to Lock `/audit`. No TRACE records, no signing, no chain. Fully functional; simply not TRACE evidence.
-2. **Phase 1 — signed, sequenced decisions.** Add the producer key, chain state, record assembly, JCS canonicalization, and signing. Emit `AUTHORIZATION_DECISION` records with `first_observed` genesis over the existing audit channel. This alone gives attributable, tamper-evident, sequenced decision evidence.
-3. **Phase 2 — full token and policy context.** Populate `validation_at_decision` (with `revocation_freshness`) and `token_claims[]` from Cedarling's own JWT-validation results, and compute `bundle_hash`. This makes the decision's token/policy basis part of the signed body.
-4. **Phase 3 — high assurance.** Pre-register chain genesis (`history_complete`-capable lineage), enable operation-binding digests so decisions can be provably paired with downstream enforcement-point `CAPABILITY_INVOKED` records, and integrate with lineage checkpoints for collusion-resistant assurance.
+Token claims, decision-time validation details, revocation freshness, token lineage, and later Lock enrichment are deferred. Their omission must be reported as “not captured,” never as “valid.”
 
-Each phase is additive over the same signed-record foundation and none requires changing the Cedar evaluation core — matching the TRACE design's own "begin with signed ingestion, add higher-assurance capabilities through profiles" philosophy.
+## 8. Producer chain
 
-## Open questions
+Each producer instance maintains its own chain. Lock does not impose a global order across producers.
 
-- **Chain persistence across restarts.** The TRACE spec leaves durable producer outboxes out of scope. For Cedarling specifically, should a restarted instance attempt to resume its prior `producer_chain_id` (requiring persisted chain state, at odds with Cedarling's ephemeral, embeddable design), or always start a fresh chain and let the boundary surface as a coverage gap? This document assumes the latter as the default.
-- **WASM signing.** WASM Cedarling builds cannot use native key stores or the pre-issued `CEDARLING_LOCK_ACCESS_TOKEN_JWT` shortcut. TRACE signing in WASM needs a browser/host-provided key mechanism; this may restrict Phase 1+ to native builds initially.
-- **Batch authorization.** `authorize_*_batch` runs one setup phase then N decisions sharing a `batch_id`. Each decision should become its own `AUTHORIZATION_DECISION` record (each advancing the chain), correlated by the shared `batch_id` — but whether the batch itself warrants a correlating record is open.
-- **`bundle_hash` definition.** The exact bytes hashed for `bundle_hash` (policies + schema + trusted issuers, in what canonical form) must be pinned so Lock and Cedarling agree; this document defers the precise definition.
+- `producer_chain_id` identifies one chain instance.
+- `sequence_number` increases by one within that chain.
+- `prev_record_hash` is the prior position's `content_digest`.
+- The genesis record uses `sequence_number: 1` and the configured all-zero predecessor sentinel.
+
+For the MVP, a chain genesis MUST be pre-registered with Lock. Producer restart creates and registers a new `producer_chain_id`; chain-to-chain restart links are deferred.
+
+Records may arrive out of order. A missing predecessor does not cause rejection: Lock accepts the record with `coverage_gap_flag: true` and clears that derived condition when the missing position arrives and links correctly. A present but nonmatching predecessor is a different case: Lock accepts the record with `chain_link_failure_flag: true`, a genuine chain-link break rather than a pending gap. Unlike a coverage gap, this flag is **not** self-clearing — the conflicting predecessor is already present, so later arrival cannot resolve it — and it remains visible as an integrity finding.
+
+If independently valid records with different `record_id` values claim the same `(evidence_domain_id, producer_id, producer_instance_id, producer_chain_id, sequence_number)`, Lock stores and flags both records as equivocation. It never silently selects a winner. This differs from reuse of the same `record_id`, which is a content conflict and cannot create two records under one primary key.
+
+Producer order, Lock receipt order, and causal relationships are separate:
+
+- producer order says what one producer signed in sequence;
+- receipt order says when Lock accepted records; and
+- `parent_record_ids` says which causal relationship a producer asserted.
+
+None is a global event clock.
+
+## 9. Lock receipt chain
+
+For every accepted record, Lock atomically assigns:
+
+- `receipt_sequence`: monotonically increasing within the evidence domain's Lock receipt chain;
+- `received_at`: Lock's receipt timestamp; and
+- `prev_receipt_hash`: hash of the preceding receipt entry.
+
+The receipt-entry hash MUST bind at least:
+
+`evidence_domain_id`, `receipt_sequence`, `received_at`, `producer_id`, `record_id`, `content_digest`, and `prev_receipt_hash`.
+
+This chain makes local insertion, deletion, and rewriting detectable during verification. Without signed checkpoints or an independent external anchor, it does not prove integrity against a Lock operator able to rewrite the entire chain. The API and documentation must not overstate that guarantee.
+
+## 10. Stored envelope
+
+Lock stores three clearly separated parts:
+
+```json
+{
+  "assertion": {
+    "...": "the complete producer-signed record, unchanged"
+  },
+  "content_digest": "sha256:...",
+  "verification": {
+    "signature_valid": true,
+    "key_id": "cedarling-fleet-1-2026-01",
+    "verified_at": "2026-06-11T00:41:02Z",
+    "algorithm": "Ed25519"
+  },
+  "ingestion": {
+    "receipt_sequence": 108422,
+    "received_at": "2026-06-11T00:41:02Z",
+    "prev_receipt_hash": "sha256:...",
+    "coverage_gap_flag": false,
+    "chain_link_failure_flag": false,
+    "equivocation_flag": false,
+    "late_flag": false
+  }
+}
+```
+
+`assertion` is byte-immutable after acceptance. Lock MUST NOT insert resolved claims, status, trust, corrections, or receipt data into it. Future assessments must be stored beside the assertion as new Lock-authored artifacts.
+
+`content_digest` is a top-level Lock-computed envelope value used for replay and conflict detection; it is not a signature-verification result. The producer signature is verified over JCS canonical bytes of every assertion field except `signature`. `content_digest` is SHA-256 over JCS canonical bytes of the full assertion including `signature`. These scopes are intentionally different.
+
+## 11. API
+
+### 11.1 Submit one record
+
+```http
+POST /api/v1/audit/trace
+Authorization: Bearer <access-token>
+Content-Type: application/json
+```
+
+Required scope:
+
+`https://jans.io/oauth/lock/trace.write`
+
+Success response:
+
+```json
+{
+  "accepted": true,
+  "producer_id": "cedarling-fleet-1/1.0.0",
+  "record_id": "9f3e9e2a-6b0e-4b2c-9f6e-3a2f7b0c9d41",
+  "content_digest": "sha256:...",
+  "receipt_sequence": 108422,
+  "idempotent_replay": false,
+  "coverage_gap_flag": false,
+  "chain_link_failure_flag": false,
+  "equivocation_flag": false,
+  "late_flag": false
+}
+```
+
+Return `202 Accepted` only after verification and atomic persistence succeed. Use `400` for malformed or invalid signed content, `401`/`403` for OAuth failures, `409` for reuse of the same record identity with different content, and `500` when durable storage cannot complete. A deployment may use `503` instead when it deliberately exposes a retryable service-unavailable condition, but the OpenAPI contract must choose one behavior consistently.
+
+### 11.2 Retrieve one record
+
+```http
+GET /api/v1/audit/trace/records/{record_id}?producer_id={producer_id}
+```
+
+Required scope:
+
+`https://jans.io/oauth/lock/trace.readonly`
+
+`producer_id` SHOULD be supplied. If omitted, Lock may return the record only when the bare ID resolves to exactly one producer within the authenticated evidence domain; otherwise it returns an ambiguity error.
+
+### 11.3 Retrieve one execution
+
+```http
+GET /api/v1/audit/trace/executions/{trace_execution_id}?execution_authority={execution_authority}
+```
+
+The MVP response contains the execution identity and its directly associated records, ordered by Lock receipt sequence. It does not claim global event order, traverse child executions, or compute completeness.
+
+`execution_authority` SHOULD be supplied. If omitted, Lock may return the execution only when the bare ID resolves uniquely within the authenticated evidence domain.
+
+## 12. Idempotency and errors
+
+| Condition | Required behavior |
+|---|---|
+| Same composite record identity and same `content_digest` | Return the original acceptance result with `idempotent_replay: true`; do not append a second receipt. |
+| Same composite record identity and different `content_digest` | Return `409`; never overwrite the first record. |
+| Unknown producer or `kid` | Reject or quarantine; do not index. |
+| Invalid signature | Reject or quarantine; do not index. |
+| `producer` differs from `producer_chain.producer_id` | Reject. |
+| Missing required execution scope | Reject in the MVP. |
+| Missing predecessor | Accept and flag a coverage gap. |
+| Present predecessor with wrong digest | Accept and flag the chain-link failure; never report the chain as intact. |
+| Same chain position, different `record_id`, and valid signatures | Store and flag both records as equivocation; never select one silently. |
+| Record received substantially later than `signed_at` | Accept and set `late_flag: true` under a configurable lateness policy; lateness alone is not a rejection reason. |
+| Storage or receipt append failure | Fail the request with the storage-failure status chosen in §11.1 (`500`, or `503` if the deployment exposes a retryable condition); no partial record, receipt entry, or index entry may remain visible. |
+
+## 13. Minimum storage keys and indexes
+
+The implementation needs only these keys and indexes:
+
+- primary record key: `(evidence_domain_id, producer_id, record_id)`;
+- execution index: `(evidence_domain_id, execution_authority, trace_execution_id)`;
+- producer-chain position: `(evidence_domain_id, producer_id, producer_instance_id, producer_chain_id, sequence_number)`;
+- capability index: `(evidence_domain_id, capability_id)`;
+- token index: `(evidence_domain_id, issuer, jti-or-fingerprint)`; and
+- receipt-chain position: `(evidence_domain_id, receipt_sequence)`.
+
+Session, workload, transaction, assessment, checkpoint, and graph-traversal indexes may be added in later phases.
+
+## 14. Security requirements
+
+- Enforce TLS and OAuth on every TRACE endpoint.
+- Derive the evidence domain before any key lookup or content-based routing.
+- Apply maximum request size, nesting depth, string length, and array length before expensive cryptographic processing.
+- Use constant-time cryptographic implementations and approved Ed25519 libraries.
+- Never log raw bearer tokens or sensitive token claims.
+- Preserve the original assertion and the exact verifying `kid` for historical verification.
+- Treat producer timestamps as claims. Use `received_at` for Lock receipt order.
+- Authorize reads within the same evidence domain as writes; never perform cross-domain fallback searches.
+- Do not equate a valid signature with truth, completeness, independent observation, or successful enforcement.
+- Do not label the MVP evidence as `settled`, `complete`, or externally anchored.
+
+## 15. MVP acceptance criteria
+
+The MVP is complete when all of the following tests pass:
+
+1. A valid record from a client permitted to use the TRACE API is verified, stored unchanged, indexed, and assigned exactly one receipt sequence.
+2. An invalid signature, unknown key, or mismatched producer identity never appears in normal retrieval.
+3. Replaying identical content returns the original receipt without creating another entry.
+4. Reusing a record identity with changed content cannot overwrite the accepted record.
+5. Two producers may use the same `record_id` without collision because `producer_id` scopes identity.
+6. Two issuers may use the same `jti` without collision because `issuer` scopes token identity.
+7. A record may reference multiple tokens and all references are indexed.
+8. A producer-chain gap is visible, and out-of-order arrival can resolve the gap without rewriting assertions.
+9. Equivocation at one producer-chain position is visible and no conflicting record is silently preferred.
+10. Execution retrieval never crosses an evidence domain and never silently guesses among ambiguous authorities.
+11. The authorization decision and enforcement-point invocation can be retrieved under the same execution.
+12. A failed atomic write leaves neither a visible record, receipt entry, nor index entry.
+13. A record lookup never returns a matching identifier from another evidence domain.
+14. An unscoped record or execution lookup with several in-domain matches returns an ambiguity error rather than selecting one.
+
+## 16. Later phases
+
+Phase 2 can add signed settlement assessments, receipt checkpoints, richer retrieval, token claims captured at decision time, and operation-binding commitments (including proof-of-possession binding). Phase 3 can add completeness and assurance profiles, delegation and authorization-state analysis, lineage validation, external transparency, and Evidence Packets for offline verification.
+
+The AIMS/WIMSE identity and lifecycle features layer onto these phases without altering the MVP's accepted assertions: the WIMSE Agent Identifier profile and the AIMS-recognized credential metadata on `tokens[]`; the `workload_authentication` record of how a workload authenticated; credential-provisioning/posture evidence (`CREDENTIAL_PROVISIONED`); user-confirmation-vs-authorization evidence (`USER_CONFIRMATION_RECORDED` with the `APPROVAL_GRANTED` authorization-grant binding); token-exchange/transaction-token lineage and the forwarded-access-token anti-pattern finding; security-signal and remediation evidence (`SECURITY_SIGNAL_RECEIVED` / `REMEDIATION_APPLIED`); and the AIMS evidence-completeness profile that checks an execution against the AIMS audit minimum. Each is an additive `event_kind`, optional field, or Lock-derived assessment.
+
+All later features should remain additive: they may assess, correlate, checkpoint, or package an accepted assertion, but must never rewrite it.
