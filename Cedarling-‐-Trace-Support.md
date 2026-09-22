@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document specifies how the **Cedarling** — the embeddable, Rust-based Cedar Policy Decision Point (PDP) — participates as a **TRACE producer** for the Lock Server TRACE evidence system defined [here](https://github.com/JanssenProject/jans/wiki/Lock-Server:-TRACE-support).
+This document specifies how the **Cedarling** — the embeddable, Rust-based Cedar Policy Decision Point (PDP) — participates as a **TRACE producer** for the Lock Server TRACE evidence system defined in `.kiro/specs/lock-server-trace-records/`.
 
 The TRACE design (`design.md`) treats Cedarling as the canonical source of `AUTHORIZATION_DECISION` records: "Cedarling records authorization decisions." Today Cedarling already emits a `Decision` log for every `authorize_*` call and can ship those logs to the Lock Server `/audit` endpoint. That existing decision log is **operational telemetry** — it is not a signed, sequenced, correlatable TRACE record. This document describes the gap between what Cedarling emits now and what the TRACE spec requires, and specifies the additions needed to close it.
 
@@ -99,7 +99,7 @@ The TRACE spec's `history_complete: true` claim requires a `pre_registered_genes
 
 ### Correlation
 
-- **`trace.trace_execution_id`** — Cedarling does not invent this; it **propagates** an execution id supplied to it. Per `design.md`, `trace_execution_id` flows through OAuth/OIDC token claims, Cedarling's evaluation context, OpenTelemetry baggage, workload-local context, and child delegation. Concretely, Cedarling reads it from (in precedence order): an explicit field in the authorize request `context`, a well-known token claim on a presented token, or OTel baggage available to the host. When none is present, the record is emitted **without** `trace_execution_id` and Lock stores it as unattributed evidence, to be correlated later — Cedarling must not fabricate a correlation id.
+- **`trace.trace_execution_id`** — Cedarling does not invent this; it **propagates** an execution id supplied to it. Per `design.md`, `trace_execution_id` flows through OAuth/OIDC token claims, Cedarling's evaluation context, OpenTelemetry baggage, workload-local context, and child delegation. Concretely, Cedarling reads it from the **normalized values supplied through its authorization API** — it does not itself parse HTTP headers, token wire formats, or OTel baggage; the host, sidecar, PEP, or gateway translates whichever carrier is in use (`Audit-Trace-ID` header, `https://jans.io/trace/execution_id` token claim, or `audit.trace_id` baggage — see `design.md`: Audit Context Propagation Profile) into Cedarling's input model. `trace_execution_id` and `execution_authority` are supplied together. When neither is present, **missing TRACE context must not change the authorization decision, but it must not fail silently either**: Cedarling emits the record **without** `trace_execution_id` (Lock stores it as unattributed evidence, to be correlated later — Cedarling must not fabricate a correlation id) **and** returns/emits a diagnostic `trace_record_status: "not_emitted_missing_context"` and increments an operational metric. Cedarling itself remains the PDP: it does not turn evidence collection into an authorization decision. A deployment that requires TRACE evidence can have the **host or PEP** treat that diagnostic as a governance failure (e.g. refuse the operation), but that enforcement lives outside Cedarling's decision path.
 - **`operation_ids`**, **`parent_execution_id`**, **`session_id`**, **`session_issuer`** — likewise read from the request context / token claims when present, else null. The fully-agentic example in `design.md` shows these as null with a SPIFFE `workload_id` carrying the identity instead.
 - **`subject.workload_id` / `workload_instance_id`** — the attested workload identity of the agent the decision was made for, supplied by the host (e.g. a SPIFFE id and an instance id). These are inputs to Cedarling, not values it derives.
 
@@ -180,3 +180,9 @@ Each phase is additive over the same signed-record foundation and none requires 
 - **Batch authorization.** `authorize_*_batch` runs one setup phase then N decisions sharing a `batch_id`. Each decision should become its own `AUTHORIZATION_DECISION` record (each advancing the chain), correlated by the shared `batch_id` — but whether the batch itself warrants a correlating record is open.
 - **`bundle_hash` definition.** The exact bytes hashed for `bundle_hash` (policies + schema + trusted issuers, in what canonical form) must be pinned so Lock and Cedarling agree; this document defers the precise definition.
 
+## References
+
+- Target spec: `.kiro/specs/lock-server-trace-records/design.md` (TRACE record model, `AUTHORIZATION_DECISION` schema, settlement, evidence graph).
+- `research/cedarling_docs.txt` — Cedarling authorization interfaces, decision logs, Lock Server integration, bootstrap properties, JWT validation.
+- `research/lock-docs.txt` — Lock Server audit endpoints, OAuth scopes, decision-log schema.
+- `research/trace-standard.txt` — TRACE registry, anchor format, signed-record/checkpoint model.
