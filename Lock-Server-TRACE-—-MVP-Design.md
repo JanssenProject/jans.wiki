@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This document defines the smallest useful implementation of [TRACE](https://github.com/agentrust-io/trace-spec) evidence support in Janssen Lock Server. It is an implementation profile of the [full Lock Server TRACE design](https://github.com/JanssenProject/jans/wiki/Lock-Server:-TRACE-support), not a replacement for it.
+This document defines the smallest useful implementation of TRACE evidence support in Janssen Lock Server. It is an implementation profile of the full TRACE design, not a replacement for it.
 
 The MVP answers four practical questions about a governed agent action:
 
@@ -37,7 +37,7 @@ The authorization decision and capability invocation should come from different 
 ### Required in the MVP
 
 - OAuth-protected single-record ingestion.
-- Per-evidence-domain producer-key registration.
+- Per-evidence-domain producer-key registration through an administrative path (configuration or an admin API under a separate scope), never implicitly from a submitted record.
 - Ed25519 signatures selected by signed `kid`.
 - RFC 8785 JSON Canonicalization Scheme (JCS).
 - Immutable storage of accepted producer assertions.
@@ -153,18 +153,23 @@ The minimum key record is:
 
 ```json
 {
-  "producer_id": "cedarling-fleet-1/1.0.0",
-  "kid": "cedarling-fleet-1-2026-01",
+  "producer_id": "cedarling-fleet-1",
+  "kid": "key-2026-01",
   "public_key_jwk": {
     "kty": "OKP",
     "crv": "Ed25519",
     "x": "..."
   },
+  "authorized_event_kinds": ["AUTHORIZATION_DECISION"],
   "valid_from": "2026-01-01T00:00:00Z",
   "valid_until": null,
   "revoked_at": null
 }
 ```
+
+`producer_id` is the **stable logical producer** (`cedarling-fleet-1`), not a `name/semver` string — software version is separate signed metadata (see §7.1), so a software upgrade does not force a new producer identity, key, or chain. `authorized_event_kinds` scopes which event kinds this key may sign; a record whose `event_kind` is outside the key's authorized set is **rejected**, exactly like an unknown key (the full design elaborates this as the `producer_authorized_for_claim` check). The full design additionally scopes a key by `authorized_measurement_points` (which collection points the key may claim); the MVP defers that finer scoping and enforces only `authorized_event_kinds`.
+
+**Keys are provisioned administratively, never implicitly.** Lock registers producer keys through configuration or an **administrative API protected by a separate scope** (e.g. `trace.producers.manage`, distinct from `trace.write`). Lock MUST NOT accept a public key merely because it accompanied the first record — that would make the signature self-authenticating. Possession of a signing key must not let the holder define its own producer identity or claim scope; those come only from the administrative registration.
 
 The assertion MUST carry `kid` inside the signed scope. Lock selects the key by `kid`; it must not guess the key from the record timestamp. Key rotation may leave old keys available for historical verification. Revoking a key later must not rewrite a verification result recorded before the revocation.
 
@@ -236,7 +241,7 @@ The following is the MVP wire shape. Fields shown as `null` may be omitted unles
 
 | Field | MVP rule |
 |---|---|
-| `producer` | Required. Stable `name/semver` producer identifier. Must equal `producer_chain.producer_id` byte-for-byte. |
+| `producer` | Required. **Stable logical producer identifier** (e.g. `cedarling-fleet-1`), not a `name/semver` string. Must equal `producer_chain.producer_id` byte-for-byte. Software version/build/runtime, when carried, travel as separate signed metadata (e.g. `producer_version`), never folded into `producer_id`. |
 | `kid` | Required and signed. Selects the registered verification key. |
 | `record_id` | Required and producer-generated UUID or ULID. |
 | `trace.eat_profile` | Required and fixed to the supported TRACE profile version. |
@@ -296,6 +301,19 @@ These requirements intentionally match the corresponding event-kind schemas in t
 
 Lock MUST validate the schema for the declared `event_kind` and reject fields that contradict that kind. Lock records evidence; it does not infer that an authorization caused an invocation merely because their timestamps are close. Producers express causal relationships with `parent_record_ids`.
 
+#### What each record establishes (and does not)
+
+Each record kind establishes a **narrow, specific claim** and nothing stronger. This boundary is normative: Lock, and any system consuming Lock's MVP evidence, MUST NOT promote a record into a claim it does not make — a lower-level piece of evidence is never silently elevated into proof of authorization, correctness, or occurrence it does not carry.
+
+| Record | Establishes | Does **not** establish |
+|---|---|---|
+| `AUTHORIZATION_DECISION` | The PDP signed that it returned this decision under the referenced policy. | That the action occurred or was appropriate. |
+| `CAPABILITY_INVOKED` | The enforcement point asserts it mediated the invocation. | That the target produced the claimed effect. |
+| `RUNTIME_EFFECT` | The observer asserts that it observed the effect. | That the effect was authorized. |
+| Lock receipt | Lock accepted these bytes at this position in its receipt chain. | That the producer's assertion is true or complete. |
+
+This mirrors the full design's per-record-kind claim boundaries, narrowed to the MVP's three event kinds and its receipt chain. It is the MVP expression of the §14 rule that a valid signature is not equated with truth, completeness, independent observation, or successful enforcement.
+
 ### 7.3 Token references
 
 `tokens[]` is an array because one decision or action may use several tokens. Each entry MUST contain:
@@ -310,14 +328,19 @@ Token claims, decision-time validation details, revocation freshness, token line
 
 ## 8. Producer chain
 
-Each producer instance maintains its own chain. Lock does not impose a global order across producers.
+Each producer instance maintains one or more chains. Lock does not impose a global order across producers, and does not impose a single chain per instance.
 
 - `producer_chain_id` identifies one chain instance.
-- `sequence_number` increases by one within that chain.
+- A producer instance MAY own **more than one chain concurrently**: the model is `producer_id → producer_instance_id → one or more producer_chain_id values`. Each record belongs to exactly one chain and each chain stays strictly linear, but a busy instance (e.g. an embedded Cedarling handling many concurrent `authorize_*` calls) MAY allocate chains by worker, partition, thread, or execution lane so concurrent writers do not contend on one serialized sequence allocator. TRACE does not claim a total order within an instance; cross-chain ordering comes from causal links and `trace_execution_id`.
+- `sequence_number` increases by one within one chain.
 - `prev_record_hash` is the prior position's `content_digest`.
 - The genesis record uses `sequence_number: 1` and the configured all-zero predecessor sentinel.
 
-For the MVP, a chain genesis MUST be pre-registered with Lock. Producer restart creates and registers a new `producer_chain_id`; chain-to-chain restart links are deferred.
+**Genesis authentication.** The signing **key** is always administratively registered first (§6); genesis authentication is a separate question about the *chain*. For deployments needing stronger lineage assurance, a chain genesis is **pre-registered** with Lock (`pre_registered_genesis`). Otherwise an already-registered key MAY open a new chain simply by submitting its first signed record, which Lock anchors at first sight as `first_observed_genesis`. A first-observed chain establishes tamper-evident history from the moment Lock sees it, but cannot establish complete producer history before that point.
+
+**Restart does not automatically mean a new chain.** A producer that has **durably retained** its `producer_chain_id`, last `sequence_number`, and previous record hash SHOULD **continue its existing chain** across a restart. A new chain is necessary only when that state is unavailable, when a new independently-sequenced writer is created, or when the producer deliberately rotates to another chain. Where a new chain is unavoidable, its genesis SHOULD reference the previous chain head where known (the full design specifies the signed `chain_link`; the MVP records the reference and defers full link validation).
+
+**Cedarling deployment patterns.** The MVP recognizes that the producer's longevity and key custody vary by deployment: **embedded/server Cedarling** — the host supplies the key and durable chain state; **sidecar Cedarling** — the sidecar owns the key and one or more chain writers; **ephemeral pod** — uses a fleet or workload-provisioned key and opens a `first_observed_genesis` chain for that pod/writer; **WASM Cedarling** — preferably returns the assertion to a trusted host for signing, since a browser-held key provides weaker producer assurance and is classified accordingly. The rule throughout: keys identify trusted producers, chains identify independently-sequenced record streams, and versions describe software — they are not the same identifier.
 
 Records may arrive out of order. A missing predecessor does not cause rejection: Lock accepts the record with `coverage_gap_flag: true` and clears that derived condition when the missing position arrives and links correctly. A present but nonmatching predecessor is a different case: Lock accepts the record with `chain_link_failure_flag: true`, a genuine chain-link break rather than a pending gap. Unlike a coverage gap, this flag is **not** self-clearing — the conflicting predecessor is already present, so later arrival cannot resolve it — and it remains visible as an integrity finding.
 
@@ -439,6 +462,7 @@ The MVP response contains the execution identity and its directly associated rec
 | Same composite record identity and same `content_digest` | Return the original acceptance result with `idempotent_replay: true`; do not append a second receipt. |
 | Same composite record identity and different `content_digest` | Return `409`; never overwrite the first record. |
 | Unknown producer or `kid` | Reject or quarantine; do not index. |
+| `event_kind` outside the key's `authorized_event_kinds` | Reject; a key authorized for one event kind cannot sign another. |
 | Invalid signature | Reject or quarantine; do not index. |
 | `producer` differs from `producer_chain.producer_id` | Reject. |
 | Missing required execution scope | Reject in the MVP. |
@@ -492,6 +516,7 @@ The MVP is complete when all of the following tests pass:
 12. A failed atomic write leaves neither a visible record, receipt entry, nor index entry.
 13. A record lookup never returns a matching identifier from another evidence domain.
 14. An unscoped record or execution lookup with several in-domain matches returns an ambiguity error rather than selecting one.
+15. A record signed by a key not authorized for its `producer_id`, or whose `event_kind` is outside the key's `authorized_event_kinds`, is rejected and never appears in normal retrieval — exactly as an unknown key is.
 
 ## 16. Later phases
 
