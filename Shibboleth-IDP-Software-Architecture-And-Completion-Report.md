@@ -1,3 +1,10 @@
+## 1. Executive Summary
+
+The Janssen Shibboleth IdP lets the Janssen platform act as a SAML 2.0 Identity Provider.
+Admins provision **trust relationships** (relying parties) through a UI/TUI backed by the
+Config API; the Shibboleth IdP server then authenticates users via Jans-auth and issues
+SAML assertions.
+
 ## Progress at a Glance 
 
 ### Front-facing (business) components 
@@ -28,9 +35,12 @@
 | openapi | 🟢 | 100% |
 | docs | 🔴 | <10% |
 
+**Main risk:** the provisioning path — without the plugin APIs and UI, admins cannot
+configure trust relationships end-to-end, even though the runtime is nearly ready.
+
 ---
 
-## Front-Facing Components
+## 2. Front-Facing Components
 
 _These are the deliverables that deliver business value. Each is built from the
 sub-components, and its progress is the roll-up of those sub-components._
@@ -91,4 +101,45 @@ flowchart LR
 | **Config API Shibboleth Plugin** | trust-domain, trust-adapters, file-staging-*, kernel, adapter-kernel, openapi | composed-of (models to be wired) |
 | **UI/TUI Frontends** | (none — external client) | consumes contracts |
 
+---
 
+## 3. What the Software Does
+
+### Trust-relationship lifecycle
+
+```
+DRAFT ──(update: complete config)──► READY ──(activate)──► ACTIVATING ──(verified)──► ACTIVE
+```
+
+| State | Meaning | Entered when |
+|-------|---------|--------------|
+| DRAFT | Configuration incomplete | Created (name, description, nature) |
+| READY | Ready to activate | Display name + metadata source + ≥1 active SSO profile + released attributes |
+| ACTIVATING | Final verification in progress | Admin activates a READY relationship |
+| ACTIVE | Live; users can authenticate | Verification succeeds |
+
+Deactivation is possible **irrespective of state**.
+
+### Operations
+
+1. **Provisioning** (UI/TUI → Config API): create, update, activate, deactivate a trust
+   relationship.
+2. **Activation** — the Config API emits an event; a background sub-component in the IDP
+   server picks **at most one** ACTIVATING relationship (spreading load across instances),
+   runs costly final verification (metadata valid/loadable), and reports diagnostics back.
+3. **Reconciliation** — a periodic sweep reconciles trust relationships with the IdP's
+   live configuration: new+active → add; version-changed → reload or remove; removed → delete.
+4. **Authentication** — the IdP redirects to Jans-auth; on success it injects the
+   configured released attributes into the SAML response.
+
+## 4. Goals & Success Criteria
+
+| # | Goal | Success criterion (measurable) | Met? |
+|---|------|-------------------------------|------|
+| 1 | Provision trust relationships end-to-end | Admin creates → activates a relationship via UI/TUI | [] |
+| 2 | Activate relationships reliably | Background activation verifies metadata and reports diagnostics | [] |
+| 3 | Reconcile config with the IdP | Periodic sweep keeps IdP config in sync (add/reload/remove) | [] |
+| 4 | Authenticate users via Jans-auth | SAML SSO with released attributes works end-to-end | [] |
+| 5 | Implement the three APIs in the plugin | `trust-config`, `trust-activation`, `file-staging` live | [] |
+
+---
